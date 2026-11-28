@@ -161,6 +161,7 @@ try{
     for(const i of plan.items){const bytes=fs.readFileSync(path.resolve(input,'../reviewed-card-plane-preparation-20261127-v2/derived-assets/'+i.printing_id+'.jpg'));
       originals.set(i.prepared_asset.source_refs.front_storage_path,bytes);}
     let storageWrites=0;const fakeSdk={storage:{getBucket:async()=>({data:{public:false},error:null}),from:()=>({
+      async info(p){return originals.has(p)||derived.has(p)?{data:{name:p},error:null}:{data:null,error:{name:'StorageApiError',status:400,statusCode:'404',message:'Object not found'}};},
       async download(p){const bytes=originals.get(p)??derived.get(p);return bytes?{data:new Blob([bytes]),error:null}:{data:null,error:{statusCode:'404',message:'Object not found'}};},
       async upload(p,bytes,options){assert.equal(options.upsert,false);assert.ok(!originals.has(p));assert.ok(!derived.has(p));storageWrites++;derived.set(p,Buffer.from(bytes));return {data:{path:p},error:null};}
     })}};
@@ -174,8 +175,13 @@ try{
     const unavailableSdk={storage:{...fakeSdk.storage,from:()=>({...fakeSdk.storage.from(),download:async p=>p===first?{data:null,error:{statusCode:'500'}}:fakeSdk.storage.from().download(p)})}};
     await assert.rejects(prepareReviewedImageStorageV1(unavailableSdk,plan,{upload:true}),/image_storage_error_requires_reconciliation/);assert.equal(storageWrites,33);
     report.cases.push('private_bucket_and_contradictory_or_uncertain_object_checks_never_overwrite');
+    const badInfoSdk={storage:{...fakeSdk.storage,from:()=>({...fakeSdk.storage.from(),info:async p=>p===first
+      ?{data:null,error:{name:'StorageApiError',status:500,statusCode:'404'}}:fakeSdk.storage.from().info(p)})}};
+    await assert.rejects(prepareReviewedImageStorageV1(badInfoSdk,plan,{upload:true}),/image_storage_error_requires_reconciliation/);
+    assert.equal(storageWrites,33);report.cases.push('contradictory_metadata_error_never_authorizes_creation_or_overwrite');
     const ambiguousObjects=new Map();let ambiguousWrites=0;
     const ambiguousSdk={storage:{getBucket:fakeSdk.storage.getBucket,from:()=>({
+      async info(p){return originals.has(p)||ambiguousObjects.has(p)?{data:{name:p},error:null}:{data:null,error:{name:'StorageApiError',status:400,statusCode:'404',message:'Object not found'}};},
       async download(p){const bytes=originals.get(p)??ambiguousObjects.get(p);return bytes?{data:new Blob([bytes]),error:null}:{data:null,error:{statusCode:'404'}};},
       async upload(p,bytes,options){assert.equal(options.upsert,false);assert.ok(!ambiguousObjects.has(p));ambiguousWrites++;ambiguousObjects.set(p,Buffer.from(bytes));return {data:null,error:{statusCode:'500',message:'Synthetic acknowledgement loss after actual immutable copy'}};}
     })}};

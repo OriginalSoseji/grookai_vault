@@ -43,7 +43,9 @@ export const REVIEWED_IMAGE_PUBLICATION_QUALIFICATION_DATABASES_V1=Object.freeze
   'reviewed_image_publication_qualification_v9','reviewed_image_publication_qualification_v9_commit_loss',
   'reviewed_image_publication_qualification_v9_rollback_loss',
   'reviewed_image_publication_qualification_v10','reviewed_image_publication_qualification_v10_commit_loss',
-  'reviewed_image_publication_qualification_v10_rollback_loss']);
+  'reviewed_image_publication_qualification_v10_rollback_loss',
+  'reviewed_image_publication_qualification_v11','reviewed_image_publication_qualification_v11_commit_loss',
+  'reviewed_image_publication_qualification_v11_rollback_loss']);
 
 export async function assertReviewedImageDatabaseV1(c,{qualification=false}={}){
   const actual=(await rows(c,"select current_database() name,current_setting('TimeZone') timezone"))[0];
@@ -150,6 +152,21 @@ export async function assertReviewedImagePlanBeforeV1(c,plan,{lock=false}={}){
 }
 
 async function download(sdk,path){const r=await sdk.storage.from('user-card-images').download(path);if(r.error)throw new Error('image_storage_download_failed:'+r.error.message);return Buffer.from(await r.data.arrayBuffer());}
+export async function readReviewedImageObjectV1(sdk,path){
+  const store=sdk.storage.from('user-card-images'),info=await store.info(path);
+  if(info.error){
+    // The locked SDK deliberately leaves download error Responses unresolved.
+    // Its JSON info API preserves the Storage statusCode; only an explicit
+    // not-found API response is absence. Permission/server/transport errors stop.
+    assert.ok(info.error.name==='StorageApiError'&&[400,404].includes(Number(info.error.status))&&
+      String(info.error.statusCode)==='404','image_storage_error_requires_reconciliation');
+    return {data:null,missing:true};
+  }
+  assert.ok(info.data&&typeof info.data==='object','image_storage_error_requires_reconciliation');
+  const result=await store.download(path);
+  assert.ok(!result.error&&result.data,'image_storage_error_requires_reconciliation');
+  return {data:result.data,missing:false};
+}
 export async function prepareReviewedImageStorageV1(sdk,plan,{upload=false}={}){
   validateReviewedStampedImagePublicationPlanV1(plan);assert.equal(typeof upload,'boolean');
   const bucket=await sdk.storage.getBucket('user-card-images');if(bucket.error)throw new Error(bucket.error.message);
@@ -161,9 +178,8 @@ export async function prepareReviewedImageStorageV1(sdk,plan,{upload=false}={}){
         evidence_slot:'front',storage_path:p.source_refs.front_storage_path,metadata_payload:{original_image:{...p.asset,
           path:p.source_refs.front_storage_path,mimeType:p.asset.mime_type}}}});
     const {buffer,...actual}=prepared;equal(actual,p,'image_preparation_changed');
-    let result=await sdk.storage.from('user-card-images').download(p.asset.storage_path),disposition='existing_exact';
-    if(result.error){
-      assert.equal(String(result.error.statusCode??result.error.status),'404','image_storage_error_requires_reconciliation');
+    let result=await readReviewedImageObjectV1(sdk,p.asset.storage_path),disposition='existing_exact';
+    if(result.missing){
       assert.equal(upload,true,'derived_image_not_uploaded');
       // No retry after an ambiguous upload. The next independent read reconciles
       // its exact immutable bytes; nothing is ever overwritten or deleted.
