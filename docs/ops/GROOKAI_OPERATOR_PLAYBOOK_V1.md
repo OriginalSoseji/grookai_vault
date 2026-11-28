@@ -1,3 +1,12 @@
+# Reviewed image Storage lookup — November 28, 2026
+
+Follow [the Storage lookup checkpoint](../checkpoints/warehouse/REVIEWED_IMAGE_STORAGE_LOOKUP_20261128.md).
+Binary SDK downloads can hide a missing object's API status in an unknown error.
+Use the official JSON object-information API for explicit absence; preserve all
+permission, transport and server error stops. Keep exact byte readback and
+no-overwrite behavior. Preserve the received approval and failed one-attempt run;
+source repair does not reset its attempt or repeat the original visual reviews.
+
 # Manual founder approvals from the phone — November 27, 2026
 
 Use the existing Founder Operations queue for batches of independent decisions
