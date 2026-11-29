@@ -1,6 +1,6 @@
 {
   "version": "CARDTRADER_NORMAL_CONTAINMENT_V1",
-  "generated_at": "2026-11-28T12:18:13.367Z",
+  "generated_at": "2026-11-29T12:31:38.420Z",
   "audit_only": true,
   "db_writes_performed": false,
   "migrations_created": false,
@@ -658,11 +658,11 @@
     ],
     "master_printings": {
       "path": "docs/audits/verified_master_set_index_v1/english_master_index_v1/english_master_index_printings_v1.json",
-      "sha256": "46696cddd628e249d77935032cf883a6bdbb2a3339af12680b0b60d023b083f3"
+      "sha256": "afa2c0ba989f33a9a94e00addfadb3327dcbbead286aeb807be499eb51b44f7d"
     },
     "alias_normalization": {
       "path": "docs/audits/verified_master_set_index_v1/english_master_index_v1/english_master_index_set_alias_normalization_v1.json",
-      "sha256": "e4b8a0178e84934d5b57a2a0eea1bf0a096aa455fee50922a6cd713ca9245441"
+      "sha256": "0db254e3684a70d446887d755e3ae8aa36b05cc5cc604b3a8a3f708eba152162"
     },
     "classifier": {
       "path": "scripts/audits/verified_master_set_index_v1/source_adapters/human_fixtures.mjs",
