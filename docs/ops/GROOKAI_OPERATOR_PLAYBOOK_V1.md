@@ -1,3 +1,42 @@
+# Consolidation hosted drift connection safety — November28,2026
+
+The consolidation coordinator continues local integration and qualification under
+the existing controlled-consolidation authorization. Strengthening the connection
+safeguards of an existing check without changing its SQL, severity rules or
+acceptance assertions does not require a new local approval token. Production
+SQL, source publication, deployments and remote-control changes remain separately
+authorized boundaries. Never infer those permissions from a local source pass.
+
+The hosted workflow uses the unchanged package command with an explicit CLI flag:
+npm run contracts:drift-audit -- --hosted
+Only the CLI main function dispatches that flag to the guarded hosted runner.
+The shared exported runDriftAuditV1 and severity/classification functions and the
+local runtime preflight remain byte-identical to the retained R8 implementation.
+The package file stays byte-identical to preserve every consumed producer
+fingerprint. Never update frozen receipts or expected fingerprints for routing.
+The hosted job keeps the same13-check SQL, critical rules, name, triggers and
+permissions. Every TLS/read-only/target refusal remains blocking.
+
+The hosted Contracts Drift Gate must validate the canonical direct database route,
+the hash-pinned public CA and hostname, and explicit pg configuration before any
+connection. Announce the REMOTE canonical target without credentials. Require
+authorized TLS, startup and transaction READ ONLY, bounded timeouts, canonical
+maturity and the unchanged hash-pinned13-check SQL; roll back and close the session.
+The public CA is not a private credential. Never disable certificate verification,
+skip the drift check, change severity or reuse a historical schema observation to
+admit this route. Real hosted transport and production inspection still require
+their separately reviewed exact scope and readback.
+
+Keep the qualified R8 source/artifacts and every failed attempt preserved while
+the isolated R9 successor qualifies. The R9 branch is deployment-disabled and its
+strict branch-map assertion includes that exact exclusion. One authoritative
+candidate is promoted only after its real source qualification, and every binary
+retains its actual source provenance. Existing525/531 and consumed pricing/mapping
+receipts remain historical evidence; no replay or production application follows.
+
+The integration register and launch manifest remain under
+`C:/grookai_vault_operator_artifacts/final_integration_release_20261125/`.
+
 # Reviewed image Storage lookup — November 28, 2026
 
 Follow [the Storage lookup checkpoint](../checkpoints/warehouse/REVIEWED_IMAGE_STORAGE_LOOKUP_20261128.md).
@@ -26,6 +65,10 @@ version/fingerprint and provenance, and continue through the applicable domain
 gates. Do not submit decisions on the founder's behalf or infer publication from
 review approval. Executable outcomes use the existing registered workflow and
 advance already-approved stages without repeated permission requests.
+
+# Consolidation source status - November26,2026
+
+The owner-approved named524 baseline passed on source tree c5751cf86bb6a08a0ed1b119764e1cfad529e47d. Square exact-six is now being reconciled locally against mainbf991741. Source pins, laboratories and running-shadow statements in the older sections below remain historical context, not fresh execution authority. Preserve all consumed Japanese and worker32 receipts. Production still has524 migrations; pending recovery RPC consumers must not be deployed or activated before the separate exact-six schema/release decisions. The integration branch is excluded from automatic Vercel deployment in its source configuration. No live control setting is changed.
 
 # Cached source fallback transport — November 25, 2026
 
@@ -111,6 +154,65 @@ It enforces read-only TLS, project maturity and all nine actual warehouse
 previews. It exports the preparation plan and historical whole-row digests,
 never historical owner notes; there is no apply argument.
 
+# Square source after PR1059 — November25,2026
+
+The stamp source release is independently deployed on main d2713f63. Carry its
+37 accepted paths into the Square branch and qualify the new complete tree.
+The complete615-file Japanese/Square composition and all six SQL payloads remain
+exact. Preserve b30f115's genuine commit/push passes as historical receipts;
+new versioned normal/hosted/review receipts are required for the combined source.
+Continue using the1055 evidence root with new output versions. Neither this
+source merge nor the read-only schema audit authorizes the nine-parent stamp
+programme, any replayed Japanese data writes, schema application or publication.
+
+# Square source after PR1055 — November25,2026
+
+The [current-source composition contract](../contracts/SQUARE_MAIN1055_PRODUCER_CONTINUITY_V1.md)
+binds the original605/609 Japanese producer packages, two exact test-only
+adaptations and six unchanged Square SQL files. Source preparation uses
+`bulk-authority-v1/current-main-1055-v1`, accepted main69a2ec80, and its own
+normal/hosted receipts. Both Square candidate branches keep automatic Vercel
+deployments disabled. Historical source and consumed production data decisions
+are preserved. Do not replay the applied5,343 Japanese links or start another
+pricing run: the DB120 worker32 unlimited shadow is already running under the
+original locks. Require its genuine complete acceptance, guarded publication,
+actual source/consumer/app amounts and natural refresh before the separate
+exact-six Square release and schema-first activation.
+
+# Square source after PR1050 — November24,2026
+
+The [source continuity contract](../contracts/SQUARE_MAIN1050_PRODUCER_CONTINUITY_V1.md)
+pins all600 accepted Japanese producer files and the six exact additional Square
+SQL files. Use it for source checks only; Japanese execution stays on its accepted
+immutable runtime and original594/600 fingerprints. Missing/changed/extra files
+fail closed. Preserve the failed113/116 fixed-count run.
+
+The candidate now integrates accepted main136d9879, retaining both Japanese
+427+1 and4916+1 programmes and every unchanged Square524-to530 payload. Follow
+[real Sandbox/native acceptance](../audits/SQUARE_REAL_SANDBOX_NATIVE_20261124.md)
+and the [read-only release contract](../contracts/SQUARE_PRICE_BATCH_RELEASE_V1.md).
+Evidence continues in `bulk-authority-v1/current-main-1050-v1` under the Square
+launch-readiness artifact root. The read-only release binding now names
+main136d9879 and this new source/market evidence root. Its fresh V4 audit
+namespace starts at105001; all earlier outputs are retained. Old qualified sources and laboratories remain
+frozen; never replay consumed native adds, market fixtures, stock/price requests,
+response-loss cases, auth fixture repairs or closures.
+
+Actual native Auth/HTTP plus real Square Sandbox passed default rounding,
+manual precedence and accepted-response recovery. The owned clone is retained
+at91 copies/28 Sandbox items; original530 and large528 laboratories remain
+at63 and100002 copies. All own servers are stopped and private batch admission
+is off. These local fixture publications do not prove live daily freshness,
+hosted scheduling, production capacity or reader checkout.
+
+Require full normal/hosted checks on the new combined source. Preserve both
+Japanese programmes until their own deployed source/data closure; no Square
+production migration may invalidate their524 plans. Then qualify a new accepted
+publication and natural consumer/price refresh before the exact release decision,
+schema-first publication and separately qualified activation. Never repeat
+regular29 or149. The old raw missing13 stamp diagnostic does not establish
+global absence: preserve all four existing stamped parents/Normal facts and
+every approved alias; unresolved identities remain held under their own rules.
 # Fifteen GameStop maintenance adapter — November 24, 2026
 
 Follow the [adapter checkpoint](../checkpoints/identity/GAMESTOP_REGISTRY_FIFTEEN_MAINTENANCE_ADAPTER_20261124.md).
@@ -176,6 +278,21 @@ be less than one hour old before apply. Unknown outcomes require independent
 readback; never blindly retry, delete referenced rows or silently refresh an
 approved baseline. Durable data/public/collector verification remains required.
 No image promotion or pricing publication is included in this programme.
+
+# Square canonical524 integration — November24,2026
+
+Continue from `bulk-authority-v1/current-main-524-v1` under the Square
+launch-readiness artifact root. Follow the [current audit](../audits/SQUARE_CANONICAL_524_INTEGRATION_20261124.md).
+Production independently released retained-price524 on main086cf597. The new
+Square source composes its unchanged six late-day payloads after524, targeting530.
+V4 is audit-only. Keep every earlier source, applied migration, failed receipt
+and populated lab. Fresh530, populated524-to530, full schema/security, official
+export and bounded current-runtime recovery passed; production is unchanged.
+The frozen100,001-copy ordinary stock-check drain continues independently.
+Prior checkpoint statements below retain their original historical scope;
+consult the shared coordination status for the current main-pause state.
+Complete current normal/hosted and exact production release gates before SQL,
+schema-before-server publication and separately qualified clock activation.
 
 # Regular-product mapping correction candidate — November24,2026
 
@@ -257,6 +374,53 @@ not permission to publish. Require the runtime's own full reconciled V3 shadow,
 complete normal/hosted and actual-schema gates, guarded publication, independent
 source-price/app readback and natural refresh proof. Older shadows cannot qualify
 worker V1_29. Keep the shared main-merge pause and original approval boundaries.
+
+# Square scheduled price batch candidate — November 23, 2026
+
+Continue from `bulk-authority-v1/scheduled-batches-v1` under the November22
+Square readiness artifact root below. Follow the
+[scheduled integration audit](../audits/SQUARE_PRICE_BATCH_SCHEDULING_20261123.md).
+Prepared source integrates recover-only/focused/manual and scheduled batch
+work, with both clock flags default off. No deployed setting changed.
+
+The sixth forward SQL240060 repairs vendor pause and pending-only recovery.
+The populated527 upgrade is now528; preserve its four-copy/sale/review fixtures.
+The separate new528 project passed full replay, four-schema/2,656-security-object
+comparison and official export before adding two real local Auth users and60
+synthetic copies. Actual overlapping clock functions admitted each seller once,
+checked10 ordinary targets and acknowledged50 batch members. A focused new61st
+copy reached positive stock with21 price changes still pending. Its existing
+five-target call also advanced four older copies. Preserve the original failed
+harness expectation and read-only continuation; do not repeat provider writes.
+The new lab is populated and must never be reset. All six SQL bytes are immutable.
+
+The audit-only V2 gate binds canonical522 plus six candidates; V1 stays unchanged.
+Neither grants PrePush/apply authority. Full100,000-copy and varied reference/
+manual-price/artwork checks, real provider/hosted delivery, normal managed/hosted
+and exact current-canonical release checks remain. The shared main pause stays
+active; do not merge another PR, unlock main or enable the dashboard writer.
+
+# Earlier Square durable price batch checkpoint — November 23, 2026
+
+Continue from C:/grookai_vault_operator_artifacts/square_launch_readiness_20261122/hardening-v1/bulk-authority-v1.
+Follow [the batch authority contract](../contracts/SQUARE_PRICE_BATCH_AUTHORITY_V1.md)
+and [its qualification audit](../audits/SQUARE_PRICE_BATCH_AUTHORITY_20261123.md).
+This is prepared source on feat/square-bulk-price-authority-20261123, based on
+canonical522 source4b5489e4, with no production application or activation.
+The five forward SQL files have now been persistently applied only in the new
+owned local database (ledger 527). Preserve their bytes and consumed local receipts;
+any SQL correction must be forward-only. Old prototype sources/labs are retained.
+The new isolated 527-prefix reset/full replay/no-op, fresh/populated four-schema
+and 2,656-object security comparison, read-only official experimental pull/export,
+real local Auth and bounded concurrent-service/sale/withdrawal checks passed.
+Continue from bulk-authority-v1/replay-qualification-v1 and its retained receipts.
+The signed-in runtime fixture is only in sq-price-fresh527-20261123-v1; preserve
+its two synthetic users, four copies, sale and zero-stock review claim. It is no
+longer empty and must never be reset. No existing laboratory was reset or seeded.
+Scheduling/both clocks, the full launch backlog and exact normal/release gates
+remain. Local transport models do not qualify live Square or mass-scale use.
+The shared duplicate-release main pause remains binding; do not change its
+control files, protection, dashboard writer or approved release packet.
 
 # Duplicate-set bulk catalog authority V17 — November23,2026
 
@@ -840,6 +1004,17 @@ Worker: `backend/competitive/pokemon_playables/current_standard_cli.mjs daily --
 The workflow attempts refresh at 06:23 and 18:23 UTC, using canonical Actions secret names `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Both names now exist in repository Actions configuration; hosted runtime credential validity still requires actual run readback after activation. The worker uses bounded public source collection, rate headers/backoff, exact current catalog bindings and 24-hour output expiry. Initial coverage is a bounded 292-member cohort, not the entire catalog. Metadata renewal is a genuine fetch preserving repository commit/blob/license pins. Continue the existing retention-plan/apply lifecycle; expired seeds require fresh bootstrap input.
 
 A live local invocation renewed 147 qualified printings from 68 lists across five events. The reviewed candidate passed the full shipcheck and actual desktop/mobile browser readback; see [the release checkpoint](../checkpoints/2026-11-18_pokemon_playables_release_candidate_v1.md). The owner authorized publication, merge and activation on November 18. Retain normal managed commit/push hooks and verify the integrated candidate, hosted deployment and refresh run directly. Local validation or a prepared workflow alone does not establish activation.
+## SWSH301 promo rarity correction
+
+The exact Lugia V SWSH301 correction was applied and independently verified on 2026-11-19; see [its audit](../audits/swsh301_promo_rarity_review_20261119/README.md), apply run `89a4e7b4-e951-4fbc-8746-8afc014a50c1`, and durable receipt `176969`. Its catalog image remains `representative_shared`; this package does not upgrade that claim or alter source traits, printings, mappings, ownership or prices. `backend/catalog/swsh301_promo_rarity_apply_v1.mjs` provides read-only `inspect` and `verify`; `rollback-proof` and `apply` require `--approval PROCEED`, record ledger entries, and apply requires an exact-plan same-writer rollback proof. Changed evidence, identity or preimage requires fresh review.
+
+## Yellow A XY promo rarity correction
+
+The exact XY200a and XY67a corrections were applied and independently verified on 2026-11-19; see [their audit](../audits/xy_yellow_a_promo_review_20261119/README.md), apply run `0938a860-73a8-4488-85a1-e696f62c316f`, and durable receipt `176957`. The unowned Alternate Art Promos products are evidence only; this package changes no mapping. `backend/catalog/xy_yellow_a_promo_rarity_apply_v1.mjs` has read-only `inspect` and `verify` modes; `rollback-proof` and `apply` require `--approval PROCEED` and create ledger entries. Apply requires the exact plan and same-writer rollback proof. A changed source, preimage, image, mapping or proof requires fresh review.
+
+## XY150 promo rarity correction
+
+The exact XY150 Yveltal EX correction was applied and independently verified on 2026-11-19; see [its audit](../audits/xy150_promo_review_20261119/README.md), apply run `50be7881-ed47-4911-9eca-9fb57d87764b`, and durable receipt `176937`. It preserves the conflicting TCGdex trait, printed identity, variants, ownership and prices. `backend/catalog/xy150_promo_rarity_apply_v1.mjs` provides read-only `inspect` and `verify` modes; `rollback-proof` and `apply` require `--approval PROCEED` and create operational ledger entries. Apply requires the exact plan and same-writer rollback proof. A changed source, preimage, image or proof requires fresh review rather than a blind retry.
 
 # Prismatic identity query guard V5 — November17,2026
 

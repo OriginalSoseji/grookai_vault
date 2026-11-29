@@ -84,6 +84,8 @@ import 'services/scanner/native_condition_camera_bridge.dart';
 import 'services/navigation/grookai_web_route_service.dart';
 import 'services/navigation/pending_personal_card_action.dart';
 import 'services/vault/vault_card_service.dart';
+import 'services/vault/vault_copy_count_label.dart';
+import 'services/vault/vault_recent_rows.dart';
 import 'services/vault/vault_exact_pricing.dart';
 import 'services/sealed/owned_sealed_service_v1.dart';
 import 'services/sealed/owned_sealed_totals_controller.dart';

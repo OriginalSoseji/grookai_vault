@@ -14,6 +14,18 @@ import '../../screens/vault/slab_upgrade_screen.dart';
 import '../../services/pricing/condition_price_service.dart';
 import '../pricing/condition_price_panel.dart';
 
+enum VaultAddReviewSource { manual, scanner }
+
+extension VaultAddReviewSourcePresentation on VaultAddReviewSource {
+  String batchTitle(String cardName) {
+    final sourceLabel = switch (this) {
+      VaultAddReviewSource.manual => 'manual add',
+      VaultAddReviewSource.scanner => 'scan add',
+    };
+    return '$cardName · $sourceLabel';
+  }
+}
+
 /// Keeps the caller's post-add navigation behind an explicitly requested search.
 /// The intake modal must finish first; neither nested sheet pushes over it.
 class VaultAddReviewNavigation {
@@ -38,6 +50,7 @@ Future<String?> showVaultAddReview({
   required String setName,
   String? imageUrl,
   String? printingId,
+  VaultAddReviewSource source = VaultAddReviewSource.manual,
   IntakeService? service,
 }) async {
   final printing = await chooseVaultPrinting(
@@ -71,6 +84,7 @@ Future<String?> showVaultAddReview({
         printingId: printing.id,
         finish: printing.label,
         imageUrl: imageUrl,
+        source: source,
         onAddAnother: navigation.addAnother,
       ),
     ),
@@ -92,8 +106,10 @@ class VaultAddReviewSheet extends StatefulWidget {
     this.initialAcquiredOn,
     this.onAddAnother,
     this.conditionPriceReader,
+    this.source = VaultAddReviewSource.manual,
   });
   final String cardPrintId, gvId, name, setName, printingId, finish;
+  final VaultAddReviewSource source;
   final String? imageUrl;
   final IntakeService? service;
   final DateTime? initialAcquiredOn;
@@ -166,7 +182,7 @@ class _VaultAddReviewSheetState extends State<VaultAddReviewSheet> {
           'lot_revision': _lot?.revision,
         };
         final batch = IntakeBatch(
-          title: '${widget.name} · manual add',
+          title: widget.source.batchTitle(widget.name),
           userId: _service.userId,
           lotId: _lot?.id,
           currency: _lot?.currency ?? 'USD',

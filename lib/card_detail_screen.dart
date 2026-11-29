@@ -165,6 +165,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
   bool _printingOptionsLoading = true;
   int _cardContextRequestVersion = 0;
   bool _priceLoading = false;
+  int _pricingRequestVersion = 0;
   String? _priceError;
   OwnershipState? _ownershipState;
   bool _ownershipLoading = false;
@@ -739,6 +740,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
   }
 
   Future<void> _loadPricing() async {
+    final version = ++_pricingRequestVersion;
     setState(() {
       _priceLoading = true;
       _priceError = null;
@@ -746,7 +748,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 
     try {
       final response = await _fetchPricingUi();
-      if (!mounted) {
+      if (!mounted || version != _pricingRequestVersion) {
         return;
       }
 
@@ -758,6 +760,9 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         '[pricing] _loadPricing data for ${widget.cardPrintId}: $_priceData',
       );
     } catch (e, st) {
+      if (!mounted || version != _pricingRequestVersion) {
+        return;
+      }
       // Log the full error so we can diagnose it
       // ignore: avoid_print
       print('[pricing] _loadPricing error: $e');
@@ -768,7 +773,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         _priceError = 'Failed to load pricing';
       });
     } finally {
-      if (mounted) {
+      if (mounted && version == _pricingRequestVersion) {
         setState(() {
           _priceLoading = false;
         });

@@ -117,7 +117,7 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
 
   Future<void> _saveDraft() async {
     try {
-      if (_ownerId != Supabase.instance.client.auth.currentUser?.id) {
+      if (_ownerId != (Supabase.instance.client.auth.currentUser?.id ?? '')) {
         throw StateError('owner changed');
       }
       final prefs = await SharedPreferences.getInstance();
@@ -605,6 +605,19 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
                             const SizedBox(height: 10),
                             const Text(
                               'Agreed values are your negotiation notes. Market references stay separate. Save this draft, then record each actual outcome through Sold / Traded. Incoming cards require their own reviewed Vault add.',
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.icon(
+                              key: const Key('collector_save_trade_draft'),
+                              onPressed: _busy ? null : _saveDraft,
+                              icon: const Icon(Icons.save_outlined),
+                              label: const Text('Save private trade draft'),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Saved on this device only.',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
                             TextButton(
                               onPressed: () async {

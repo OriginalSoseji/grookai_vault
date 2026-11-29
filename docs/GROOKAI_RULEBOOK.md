@@ -1,3 +1,15 @@
+# iOS beta release preflight — November28,2026
+
+Follow [IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1](contracts/IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1.md). Validate App Store Connect app/build and distribution-key use before compilation or archive. Archive/export must run in the logged-in Mac GUI Terminal session, never over SSH. Existing production and upload authority stays separate.
+
+# Current525-to531 consolidation scope — November27,2026
+
+[CONSOLIDATION_RELEASE_525_TO_531_V1](contracts/CONSOLIDATION_RELEASE_525_TO_531_V1.md) is Active, explicitly owner-approved implementation under qualification. Only its separately named strict-entry AuditLinkedSchema and exact-six PrePush are admitted after all pinned local/transport/source prerequisites actually qualify. Preserve every older/default gate and migration byte; no production application or release authority.
+
+# Consolidation schema baseline — November26,2026
+
+The explicit owner-approved [CONSOLIDATION_SCHEMA_BASELINE_524_V1](contracts/CONSOLIDATION_SCHEMA_BASELINE_524_V1.md) admits only the named AuditLinkedSchema baseline for exact524 history before local Square integration. Keep the ordinary empty-shadow failure and earlier scope boundaries intact. Pin genuine owned reset/prerequisites/CLI replay/no-op; require fresh verified read-only canonical ledger, full four-schema/raw definition comparison and exact security equality. No generated diff execution or production-write authority.
+
 # Fifteen GameStop maintenance adapter — November 24, 2026
 
 The [maintenance adapter checkpoint](checkpoints/identity/GAMESTOP_REGISTRY_FIFTEEN_MAINTENANCE_ADAPTER_20261124.md)
