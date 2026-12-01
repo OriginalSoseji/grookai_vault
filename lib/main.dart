@@ -2150,7 +2150,7 @@ class _SearchResultActionSheet extends StatelessWidget {
         action == OwnershipAction.addToVault ||
         action == OwnershipAction.addAnotherCopy ||
         action == OwnershipAction.none;
-    final printingUnavailable = isAddAction && printingOptions.isEmpty;
+    final printingNeedsReview = isAddAction && printingOptions.isEmpty;
     final normalizedCompareId = normalizeCompareCardId(card.gvId ?? '');
     final gvid = (card.gvId ?? '').trim();
     final ownershipPrimaryLabel = switch (action) {
@@ -2171,8 +2171,8 @@ class _SearchResultActionSheet extends StatelessWidget {
             ? 'Added ✓'
             : 'Add to Vault',
     };
-    final primaryLabel = printingUnavailable
-        ? 'Variant unavailable'
+    final primaryLabel = printingNeedsReview
+        ? 'Review printing'
         : printingSelectionRequired
         ? 'Choose variant'
         : ownershipPrimaryLabel;
@@ -2299,7 +2299,7 @@ class _SearchResultActionSheet extends StatelessWidget {
               ] else if (isAddAction) ...[
                 const SizedBox(height: 10),
                 Text(
-                  'No verified variant is available. Try again before adding.',
+                  'Review the printing before adding. You can confirm an unassigned copy if no verified finishes are available.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: colorScheme.error,
@@ -2446,10 +2446,7 @@ class _SearchResultActionSheet extends StatelessWidget {
               ],
               const SizedBox(height: 12),
               _ActionSheetPrimaryButton(
-                onPressed:
-                    interactionLocked ||
-                        printingSelectionRequired ||
-                        printingUnavailable
+                onPressed: interactionLocked || printingSelectionRequired
                     ? null
                     : onPrimaryAction,
                 successState:
@@ -5320,17 +5317,6 @@ class HomePageState extends State<HomePage> with WidgetsBindingObserver {
       );
       return null;
     }
-    if ((cardPrintingId ?? '').trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'No verified variant is available. Try again before adding.',
-          ),
-        ),
-      );
-      return null;
-    }
-
     setState(() {
       _addingCardIds.add(card.id);
     });

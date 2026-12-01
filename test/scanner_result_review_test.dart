@@ -68,6 +68,8 @@ Widget review({
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   var twoPrintings = false;
+  var printingReads = 0;
+  var authRequests = 0;
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await Supabase.initialize(
@@ -78,6 +80,12 @@ void main() {
         autoRefreshToken: false,
       ),
       httpClient: MockClient((request) async {
+        if (request.url.path.startsWith('/auth/')) {
+          authRequests++;
+        }
+        if (request.url.path.endsWith('get_public_card_printing_options_v1')) {
+          printingReads++;
+        }
         if (twoPrintings &&
             request.url.path.endsWith('get_public_card_printing_options_v1')) {
           return http.Response(
@@ -176,9 +184,46 @@ void main() {
     },
   );
 
+  testWidgets('signed-out scan add is rejected before printing reads', (
+    tester,
+  ) async {
+    late BuildContext reviewContext;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) {
+            reviewContext = context;
+            return const Scaffold();
+          },
+        ),
+      ),
+    );
+    final before = printingReads;
+    expect(Supabase.instance.client.auth.currentUser, isNull);
+    await expectLater(
+      showVaultAddReview(
+        context: reviewContext,
+        cardPrintId: candidate.cardId!,
+        gvId: candidate.id,
+        name: candidate.name,
+        setName: 'Local fixture',
+        service: PreviewIntakeService(),
+      ),
+      throwsStateError,
+    );
+    expect(printingReads, before);
+    expect(find.byType(VaultAddReviewSheet), findsNothing);
+  });
+
   testWidgets(
     'scan add requires finish choice and leaves condition unspecified',
     (tester) async {
+      final beforeAuth = authRequests;
+      await tester.runAsync(restoreCollectorPreviewSession);
+      expect(authRequests, beforeAuth);
+      addTearDown(
+        () => Supabase.instance.client.auth.signOut(scope: SignOutScope.local),
+      );
       twoPrintings = true;
       addTearDown(() => twoPrintings = false);
       await tester.pumpWidget(

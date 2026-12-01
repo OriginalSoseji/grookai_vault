@@ -559,7 +559,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
     return options;
   }
 
-  Future<_CardDetailPrintingOption> _resolvePrintingOptionForVaultAdd() async {
+  Future<_CardDetailPrintingOption?> _resolvePrintingOptionForVaultAdd() async {
     final selected = _selectedPrintingOption;
     if (selected != null && _hasExplicitPrintingContext) {
       return selected;
@@ -576,9 +576,13 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
       'card.detail.printings.add.resolve: $cardPrintId (${options.length})',
     );
     if (options.isEmpty) {
-      throw Exception(
-        'No verified variant is available. Try again before adding this card.',
-      );
+      if (_hasExplicitPrintingContext) {
+        throw StateError(
+          'The selected variant is unavailable. Choose it again.',
+        );
+      }
+      // Reviewed intake rechecks the successful empty lookup around explicit consent.
+      return null;
     }
     if (options.length > 1 && !_hasExplicitPrintingContext) {
       if (mounted) {
@@ -1521,7 +1525,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    late final _CardDetailPrintingOption printingOption;
+    late final _CardDetailPrintingOption? printingOption;
     try {
       final edition = await getJungleEditionResolution(
         supabase,
@@ -1595,7 +1599,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         name: _displayName,
         setName: _resolvedSetName,
         imageUrl: widget.imageUrl,
-        printingId: printingOption.id,
+        printingId: printingOption?.id,
       );
       if (gvviId == null) return;
 

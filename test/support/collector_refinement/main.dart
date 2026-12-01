@@ -328,6 +328,36 @@ class PreviewIntakeService extends IntakeService {
       throw StateError('Preview only: collection changes are not saved.');
 }
 
+/// Restore only local mock SDK state for this test-support app. Its transport
+/// continues to reject every account and inventory write; no auth HTTP call is
+/// made, and this is not real authentication evidence.
+Future<void> restoreCollectorPreviewSession() async {
+  if (Supabase.instance.client.auth.currentUser?.id == 'collector-preview') {
+    return;
+  }
+  final payload = base64Url
+      .encode(
+        utf8.encode(
+          jsonEncode({'exp': 4000000000, 'sub': 'collector-preview'}),
+        ),
+      )
+      .replaceAll('=', '');
+  await Supabase.instance.client.auth.setInitialSession(
+    jsonEncode({
+      'access_token': 'e30.$payload.fixture',
+      'refresh_token': 'fixture',
+      'expires_in': 3600,
+      'token_type': 'bearer',
+      'user': {
+        'id': 'collector-preview',
+        'aud': 'authenticated',
+        'email': 'collector-preview@example.invalid',
+        'created_at': '2026-12-01T00:00:00Z',
+      },
+    }),
+  );
+}
+
 class PreviewWorkspaceService extends VendorPricingWorkspaceService {
   @override
   Future<VendorPricingWorkspaceData> load() async => VendorPricingWorkspaceData(
@@ -465,6 +495,8 @@ class _PreviewHomeState extends State<PreviewHome> {
           (candidate?.vaultCardPrintId ?? previewCatalog.first['id']),
     );
     try {
+      await restoreCollectorPreviewSession();
+      if (!mounted) return;
       await showVaultAddReview(
         context: context,
         service: PreviewIntakeService(),

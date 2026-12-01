@@ -9,6 +9,7 @@ import '../../services/intake/intake_service.dart';
 import '../../services/scanner_v5/scanner_v5_identity_service.dart';
 import '../../services/public/jungle_edition_resolution_service.dart';
 import 'vault_printing_picker.dart';
+import 'vault_add_printing_review.dart';
 import 'vault_copy_sale_sheet.dart';
 import '../../screens/vault/slab_upgrade_screen.dart';
 import '../../services/pricing/condition_price_service.dart';
@@ -53,19 +54,39 @@ Future<String?> showVaultAddReview({
   VaultAddReviewSource source = VaultAddReviewSource.manual,
   IntakeService? service,
 }) async {
-  final printing = await chooseVaultPrinting(
-    context: context,
-    client: Supabase.instance.client,
-    cardPrintId: cardPrintId,
-    cardName: name,
+  final client = Supabase.instance.client;
+  final actor = client.auth.currentUser?.id;
+  if (actor == null) throw StateError('Sign in to add cards to your vault.');
+  void assertActorUnchanged() {
+    if (client.auth.currentUser?.id != actor) {
+      throw StateError(
+        'Account changed. Reopen this review for the current account.',
+      );
+    }
+    if (!context.mounted) throw StateError('The review was closed.');
+  }
+
+  final printing = await resolveVaultAddPrinting(
+    load: () =>
+        loadVaultPrintingChoices(client: client, cardPrintId: cardPrintId),
+    choose: () async => await chooseVaultPrinting(
+      context: context,
+      client: client,
+      cardPrintId: cardPrintId,
+      cardName: name,
+      preferredPrintingId: printingId,
+    ),
+    confirmUnassigned: () => confirmUnassignedVaultPrinting(context),
+    assertActorUnchanged: assertActorUnchanged,
     preferredPrintingId: printingId,
   );
   if (printing == null || !context.mounted) return null;
   (await getJungleEditionResolution(
     Supabase.instance.client,
     cardPrintId,
-  )).assertSelection(cardPrintId, printing.id);
+  )).assertSelection(cardPrintId, printing.printingId);
   if (!context.mounted) return null;
+  assertActorUnchanged();
   final navigation = VaultAddReviewNavigation();
   return navigation.complete(
     context,
@@ -81,8 +102,9 @@ Future<String?> showVaultAddReview({
         gvId: gvId,
         name: name,
         setName: setName,
-        printingId: printing.id,
-        finish: printing.label,
+        printingId: printing.printingId,
+        finish: printing.finishLabel,
+        expectedUserId: actor,
         imageUrl: imageUrl,
         source: source,
         onAddAnother: navigation.addAnother,
@@ -106,9 +128,12 @@ class VaultAddReviewSheet extends StatefulWidget {
     this.initialAcquiredOn,
     this.onAddAnother,
     this.conditionPriceReader,
+    this.expectedUserId,
     this.source = VaultAddReviewSource.manual,
   });
-  final String cardPrintId, gvId, name, setName, printingId, finish;
+  final String cardPrintId, gvId, name, setName;
+  final String? printingId, finish;
+  final String? expectedUserId;
   final VaultAddReviewSource source;
   final String? imageUrl;
   final IntakeService? service;
@@ -146,6 +171,12 @@ class _VaultAddReviewSheetState extends State<VaultAddReviewSheet> {
       _error = null;
     });
     try {
+      if (widget.expectedUserId != null &&
+          _service.userId != widget.expectedUserId) {
+        throw StateError(
+          'Account changed. Reopen this review for the current account.',
+        );
+      }
       if (_controller == null) {
         final quantity = int.tryParse(_quantity.text);
         if (quantity == null ||
@@ -302,7 +333,8 @@ class _VaultAddReviewSheetState extends State<VaultAddReviewSheet> {
               ),
               CollectorCardContext(
                 name: widget.name,
-                contextLabel: '${widget.setName} · ${widget.finish}',
+                contextLabel:
+                    '${widget.setName} · ${widget.finish ?? 'Printing unassigned'}',
                 imageUrl: widget.imageUrl,
               ),
               const Divider(height: 1),
@@ -385,11 +417,14 @@ class _VaultAddReviewSheetState extends State<VaultAddReviewSheet> {
               ),
               const SizedBox(height: 10),
               if (!_graded) ...[
-                ConditionPricePanel(
-                  printingId: widget.printingId,
-                  condition: _condition,
-                  createReader: widget.conditionPriceReader,
-                ),
+                if (widget.printingId == null)
+                  const Text('Printing unassigned · no exact market value')
+                else
+                  ConditionPricePanel(
+                    printingId: widget.printingId,
+                    condition: _condition,
+                    createReader: widget.conditionPriceReader,
+                  ),
                 const SizedBox(height: 10),
               ],
               Padding(
