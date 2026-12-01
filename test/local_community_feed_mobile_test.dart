@@ -29,7 +29,7 @@ void main() {
     expect(screen, isNot(contains('NetworkStreamService')));
   });
 
-  test('Nearby Map keeps collectors list-only and reserves map for stores', () {
+  test('Store Map keeps collectors list-only and reserves map for stores', () {
     final mapScreen = File(
       'lib/screens/network/network_nearby_map_screen.dart',
     ).readAsStringSync();
@@ -40,7 +40,7 @@ void main() {
       mapScreen,
       contains('PublicCollectorScreen(slug: collector.ownerSlug)'),
     );
-    expect(mapScreen, contains('Verified store map'));
+    expect(mapScreen, contains('Store Map preview'));
     expect(mapScreen, contains('Nearby collectors'));
     expect(
       mapScreen,
@@ -68,7 +68,7 @@ void main() {
     expect(main, contains("screens/network/network_nearby_map_screen.dart"));
     expect(shell, contains('NetworkNearbyMapScreen'));
     expect(shell, contains("label: 'Nearby'"));
-    expect(shell, contains("label: 'Nearby Map'"));
+    expect(shell, contains("label: 'Store Map'"));
     expect(shell, isNot(contains('_ShellDestination.nearby')));
   });
 }

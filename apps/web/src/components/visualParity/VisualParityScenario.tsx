@@ -233,7 +233,7 @@ function SearchDiscovery({ menuOpen = false }: { menuOpen?: boolean }) {
 
   const drawerItems = [
     "Nearby",
-    "Nearby Map",
+    "Store Map",
     "grookai Dex",
     "Sets",
     "Compare",
