@@ -119,6 +119,15 @@ const STAMP_PATTERNS: Array<{ pattern: RegExp; label: string; residual: string }
   { pattern: /\bincorrect\s+artist(?:\s+variants?)?\b/gi, label: "Incorrect Artist Variant", residual: "incorrect artist variant" },
 ];
 
+// WB is a bounded shorthand for the existing Pokemon stamp family. Keep it
+// separate from the full phrases so Magic color text and other games stay literal.
+// Recognized error states must be consumed before the ordinary family shorthand.
+const POKEMON_WB_SHORTHANDS: typeof STAMP_PATTERNS = [
+  { pattern: /(?<![\p{L}\p{N}_\/-])inverted\s+wb(?:\s+(?:promos?|stamps?|stamped))?(?![\p{L}\p{N}_\/-])/giu, label: "Inverted WB Kids Stamp", residual: "inverted wb kids stamp" },
+  { pattern: /(?<![\p{L}\p{N}_\/-])missing\s+wb(?:\s+(?:promos?|stamps?|stamped))?(?![\p{L}\p{N}_\/-])/giu, label: "Missing WB Kids Stamp", residual: "missing wb kids stamp" },
+  { pattern: /(?<![\p{L}\p{N}_\/-])wb(?:\s+(?:promos?|stamps?|stamped))?(?![\p{L}\p{N}_\/-])/giu, label: "WB Kids Stamp", residual: "wb kids stamp" },
+];
+
 function normalizeWhitespace(value: string) {
   return value.trim().replace(/[,\s]+/g, " ");
 }
@@ -331,7 +340,10 @@ export function buildSmartSearchIntent(rawQuery: string, options: { gameScope?: 
   }
 
   // Specific stamps/errors take precedence over generic finish words.
-  for (const stamp of STAMP_PATTERNS) {
+  const stampPatterns = (gameScope ?? options.gameScope ?? "pokemon") === "pokemon"
+    ? [...STAMP_PATTERNS, ...POKEMON_WB_SHORTHANDS]
+    : STAMP_PATTERNS;
+  for (const stamp of stampPatterns) {
     stamp.pattern.lastIndex = 0;
     // A bare non-holo describes a finish; the error requires its qualifier.
     if (stamp.label === "Non-Holo Error" && !/\bnon[-\s]?holo\s+errors?\b/i.test(residual)) continue;

@@ -101,6 +101,31 @@ function loadRoute({ fail = false, fastSearchTimeout = false, softTimeout = fals
   return request => get({headers:new Headers(),...request});
 }
 
+test('bare WB routes to complete governed stamp discovery and pages all three stamp states', async () => {
+  const rows = ['wb_kids_stamp', 'inverted_wb_kids_stamp', 'missing_wb_kids_stamp'].map((key, i) => ({
+    id: `wb-${i}`, gv_id: `GV-PK-BASEP-WBFIXTURE-${i}`, name: 'Pikachu', number: String(i + 1),
+    variant_key: key, set_code: 'basep',
+  }));
+  for (const q of ['WB', 'WB Kids stamp']) {
+    let scope;
+    const get = loadRoute({ rows, capture: options => { scope = options; },
+      captureCollector: () => { throw new Error('WB must use governed stamp discovery, not generic text lookup'); } });
+    const first = await get({ nextUrl: new URL('https://fixture?q=' + encodeURIComponent(q) + '&game=pokemon&limit=2&pagination=1') });
+    assert.equal(first.status, 200);
+    const body = await first.json();
+    assert.equal(scope.textQuery, '');
+    assert.deepEqual(Array.from(scope.stampLabels), ['WB Kids Stamp']);
+    assert.equal(body.rows.length, 2);
+    assert.equal(body.pagination.total_count, 3);
+    assert.equal(body.pagination.has_more, true);
+    assert.equal(body.meta.autoResolved, false);
+    const last = await (await get({ nextUrl: new URL('https://fixture?q=' + encodeURIComponent(q) + '&game=pokemon&limit=2&pagination=1&offset=2') })).json();
+    assert.equal(last.rows.length, 1);
+    assert.equal(last.rows[0].variant_key, 'missing_wb_kids_stamp');
+    assert.equal(last.pagination.has_more, false);
+  }
+});
+
 test('provisional lookup timeout aborts its request without losing canonical results', async () => {
   let signal;
   const response = await loadRoute({ stallProvisional: true, captureProvisional: input => { signal = input.signal; } })({

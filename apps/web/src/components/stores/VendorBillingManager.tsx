@@ -13,7 +13,9 @@ async function request<T>(body?:unknown):Promise<T>{
 export default function VendorBillingManager(){
  const [status,setStatus]=useState<VendorBillingStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  useEffect(()=>{let active=true;async function load(){try{
-   const current=await request<VendorBillingStatus>();if(active)setStatus(current);
+   const current=await request<VendorBillingStatus>();
+   // Cleanup/replay must not start payment verification from an obsolete read.
+   if(!active)return;setStatus(current);
    if(current.enabled&&new URLSearchParams(window.location.search).get("checkout")==="returned"){
     if(active){setBusy(true);setNotice("Checking your payment. Store access changes only after verification.");}
     const next=await request<{status:VendorBillingStatus}>({action:"refresh"});if(active){setStatus(next.status);setNotice("Subscription status refreshed.");}
