@@ -1,3 +1,35 @@
+# Source-feed diagnostic recovery — December2,2026
+
+The consolidation source includes a prepared standalone operator successor at
+`scripts/ops/pricing_source_feed_publisher_v3.py`. It is not installed or activated
+by repository integration. The last observed operator still has the original
+V2publisher and exact unchanged collector. Follow the authoritative integration
+register and scoped recovery under
+`final_integration_release_20261125/recovery/source-feed-safe-failure-diagnostics-20261202-v1/`.
+
+The successor adds only the versioned finite diagnostic object to failed journal
+output. Its whitelist covers the exact pinned publisher and collector validation
+codes,including fixed psql/record/field guards;it never inspects psql stderr. Stored status/latest/generation formats,successful output,source and SQL
+hashes,verified-TLS/read-only capture boundaries,root-owned trusted paths,locks,
+fsync and retention logic remain unchanged. Never log exception text,tracebacks,
+SQL,database-object details,URLs or credentials. Unknown errors remain unknown;
+a diagnostic code cannot retroactively explain the retained generic failures.
+
+`tests/contracts/pricing_source_feed_diagnostics_v1.test.mjs` runs13portable
+isolated Python checks,including exact original behavior/AST fingerprints and
+synthetic failure/privacy cases. These tests never invoke a collector,database
+or privileged publisher filesystem boundary. They require Python3.10+ and fail
+rather than skip when no supported runtime is available. The immutable original
+V2baseline is in `tests/fixtures/pricing_source_feed_publisher_v2_baseline.json`.
+
+Before any operator installation,recheck exact current installed source and
+runtime,preserve the original executable and controls,and complete the existing
+operator-authority/security/release qualification and separate installation
+approval. Keep execution as a fixed root-owned standalone script with no
+repository imports. A source commit or local test does not authorize installation,
+a service intervention,a live source capture,production SQL,pricing activation
+or replay of a consumed operation.
+
 # Consolidation hosted drift connection safety — November28,2026
 
 The consolidation coordinator continues local integration and qualification under
