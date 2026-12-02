@@ -1,3 +1,16 @@
+# Native Sales Desk receipt-kind containment — December2,2026
+
+Cloud receipt books may contain version2 inventory purchases alongside sales.
+Native Sales Desk reporting and receipt sharing use the existing sales-only
+shape, so its display projection excludes those purchase receipts during cloud
+hydration. The original cloud book, purchase records, inventory ledger, sale
+writers and web mixed-transaction reporting remain intact. This is containment
+of a reproduced sales-parser crash, not unified purchase-report implementation.
+The scoped recovery and real valid-purchase reproduction are retained under
+`final_integration_release_20261125/recovery/native-sales-receipt-kind-containment-20261202-v1/`.
+Normal source qualification and physical-device acceptance remain separate;
+this local correction grants no build, deployment or production authority.
+
 # Source-feed diagnostic recovery — December2,2026
 
 The consolidation source includes a prepared standalone operator successor at
