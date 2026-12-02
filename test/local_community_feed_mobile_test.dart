@@ -1,8 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:grookai_vault/services/network/local_community_feed_service.dart';
 
 void main() {
+  test('unqualified Nearby defaults off in the compiled native client', () {
+    expect(kLocalCommunityFeedV1Enabled, isFalse);
+  });
+
   test('mobile nearby surface uses the governed RPC contract only', () {
     final service = File(
       'lib/services/network/local_community_feed_service.dart',
@@ -63,7 +68,7 @@ void main() {
     ).readAsStringSync();
 
     expect(shell, contains('kLocalCommunityFeedV1Enabled'));
-    expect(service, contains('defaultValue: true'));
+    expect(service, contains('defaultValue: false'));
     expect(shell, contains('NetworkNearbyScreen'));
     expect(main, contains("screens/network/network_nearby_map_screen.dart"));
     expect(shell, contains('NetworkNearbyMapScreen'));

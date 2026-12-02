@@ -6,7 +6,7 @@ import '../../utils/display_image_contract.dart';
 
 const bool kLocalCommunityFeedV1Enabled = bool.fromEnvironment(
   'LOCAL_COMMUNITY_FEED_V1_ENABLED',
-  defaultValue: true,
+  defaultValue: false,
 );
 
 class LocalCommunityFeedPage {

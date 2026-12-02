@@ -102,11 +102,12 @@ test("Discover is an explicit Pulse tab; every section exposes its active route"
   }
 });
 
-test("Nearby still respects default-off, staging enablement and explicit disable precedence", () => {
+test("Nearby defaults off across environments and requires explicit opt-in", () => {
   for (const [env, enabled] of [
     [{}, false],
-    [{ APP_ENV: "staging" }, true],
-    [{ VERCEL_ENV: "preview" }, true],
+    [{ APP_ENV: "staging" }, false],
+    [{ VERCEL_ENV: "preview" }, false],
+    [{ LOCAL_COMMUNITY_FEED_V1_ENABLED: "true" }, true],
     [{ NEXT_PUBLIC_LOCAL_COMMUNITY_FEED_V1_ENABLED: "true" }, true],
     [{ APP_ENV: "staging", LOCAL_COMMUNITY_FEED_V1_ENABLED: "false" }, false],
     [{ LOCAL_COMMUNITY_FEED_V1_ENABLED: "true", NEXT_PUBLIC_LOCAL_COMMUNITY_FEED_V1_ENABLED: "false" }, false],
