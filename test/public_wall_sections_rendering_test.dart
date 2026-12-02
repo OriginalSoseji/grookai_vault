@@ -134,12 +134,16 @@ void main() {
     expect(sectionsSource, contains('.from("wall_sections")'));
     expect(sectionsSource, contains('!profile.vault_sharing_enabled'));
     expect(sectionShareModelSource, contains('!profile.vault_sharing_enabled'));
-    expect(
+    for (final source in [
+      sectionsSource,
       sectionShareModelSource,
-      contains(
-        'Section share routes expose active custom sections automatically.',
-      ),
-    );
+      sectionCardsSource,
+    ]) {
+      expect(source, contains('.eq("is_active", true)'));
+      expect(source, contains('.eq("is_public", true)'));
+    }
+    expect(sectionShareModelSource, contains('row.is_active !== true'));
+    expect(sectionShareModelSource, contains('row.is_public !== true'));
     expect(
       sectionShareModelSource,
       contains(

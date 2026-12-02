@@ -16,6 +16,7 @@ type PublicWallSectionRow = {
   name: string | null;
   position: number | null;
   is_active: boolean | null;
+  is_public: boolean | null;
 };
 
 function normalizeSlug(value: string) {
@@ -23,7 +24,7 @@ function normalizeSlug(value: string) {
 }
 
 function toPublicWallSectionSummary(row: PublicWallSectionRow): PublicWallSectionSummary | null {
-  if (!row.id || !row.name || row.is_active !== true) {
+  if (!row.id || !row.name || row.is_active !== true || row.is_public !== true) {
     return null;
   }
 
@@ -54,11 +55,12 @@ export const getPublicWallSectionsBySlug = cache(async (slug: string): Promise<P
     // LOCK: Read the RLS-protected base table instead of the aggregate view.
     // The security-invoker view also touches private vault_item_instances and
     // therefore cannot be queried by the anonymous public role.
-    // LOCK: Custom sections surface automatically when active; is_public is not a product visibility gate.
+    // LOCK: Public navigation requires explicit section publication and active state.
     // LOCK: Do not leak inactive or unrelated sections through public section navigation.
-    .select("id,name,position,is_active")
+    .select("id,name,position,is_active,is_public")
     .eq("user_id", profile.user_id)
     .eq("is_active", true)
+    .eq("is_public", true)
     .order("position", { ascending: true })
     .limit(20);
 

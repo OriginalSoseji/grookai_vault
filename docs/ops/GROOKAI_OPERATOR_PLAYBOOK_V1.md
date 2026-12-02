@@ -6851,3 +6851,12 @@ requires the existing grounded-output,cost/privacy and real acceptance gates.
 This local containment needs unchanged normal source qualification and final
 deployed advertising/exposure acceptance. Mobile release packaging remains on
 hold;older binaries retain their original source identities.
+
+
+## Existing Wall private-section recovery
+
+Public navigation and share readers require both active state and explicit section publication. Native navigation reads the RLS-protected section table after public profile/sharing proof, matching the website; it does not query the aggregate view over owner-private inventory. Private/inactive proof failures stop before any privileged website card read or native card projection. Owner management remains independent.
+
+The matching forward-only backend component restores private-section gates in public policies/projections and retains exact-copy intent and catalog publication eligibility. It has a separate532recovery scope; do not append it to the protected exact-six Square release, rewrite applied history, or infer production privacy acceptance from client guards or local fixtures. Preserve stored section flags,IDs,memberships,canonical identities,ownership/GVVI,costs and history. The completed current1995 read-only schema audit is local-entry evidence only.
+
+Public native collector readers omit pricing RPCs while signed out. Signed-in exact-printing pricing still uses the existing authorized service. This prevents a public-card load failure without granting anonymous pricing access or inventing values. The real owned GoTrue/PostgREST native consumer qualifies both visitor card visibility and owner pricing access separately from physical-device acceptance.
