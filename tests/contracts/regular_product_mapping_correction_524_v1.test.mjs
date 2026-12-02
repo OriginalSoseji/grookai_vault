@@ -1,5 +1,5 @@
 import {fileURLToPath} from 'node:url';
-import {assertSquareForwardSourceV4} from './helpers/consolidation_forward_source_531_v1.mjs';
+import {assertWall532ForwardSourceV4 as assertSquareForwardSourceV4} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

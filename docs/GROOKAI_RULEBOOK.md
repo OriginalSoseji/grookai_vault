@@ -1,3 +1,7 @@
+# Wall532privacy consolidation local scope — December2,2026
+
+[WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1](contracts/WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1.md) is Active owner-approved local implementation under qualification. It admits the exact privacy migration,distinct test/source continuity evidence and one new owned local ordering exception. Every original531gate/helper/manifest and consumed receipt remains unchanged;no production or release admission is granted.
+
 # iOS beta release preflight — November28,2026
 
 Follow [IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1](contracts/IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1.md). Validate App Store Connect app/build and distribution-key use before compilation or archive. Archive/export must run in the logged-in Mac GUI Terminal session, never over SSH. Existing production and upload authority stays separate.

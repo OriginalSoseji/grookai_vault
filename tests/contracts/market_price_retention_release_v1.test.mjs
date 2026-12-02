@@ -1,4 +1,4 @@
-import {assertSquareForwardSourceV4} from './helpers/consolidation_forward_source_531_v1.mjs';
+import {retained531InventoryV1,assertWall532ForwardSourceV4 as assertSquareForwardSourceV4} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
 import {validatePriceReleaseInvocationV1,assertPriceReleaseInventoryV1,assertPriceReleaseHostedV1} from '../../scripts/schema/verify_market_price_retention_release_v1.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),out='C:/grookai_vault_operator_artifacts/pricing_retention_release_523_20261123/release-gate-v1-contract-negative';
@@ -7,7 +7,7 @@ test('final price inventory requires all523 original hashes plus the unchanged s
  const b=JSON.parse(fs.readFileSync(root+'/scripts/schema/best_of_game_discovery_candidate_v17.json')),history={...b.history,...b.candidates},actual=Object.fromEntries(fs.readdirSync(root+'/supabase/migrations').filter(f=>/^\d+.*\.sql$/.test(f)).map(f=>[f,createHash('sha256').update(fs.readFileSync(root+'/supabase/migrations/'+f)).digest('hex')]));
  assertSquareForwardSourceV4(root,history);
  assert.throws(()=>assertPriceReleaseInventoryV1(history,candidate,actual));
- const scoped={...actual};for(const file of Object.keys(JSON.parse(fs.readFileSync(root+'/scripts/schema/square_price_batch_candidate_v4.json')).candidates))delete scoped[file];delete scoped['20261126193000_jungle_scoped_price_lineage_recovery_v1.sql'];
+ const scoped={...retained531InventoryV1(actual)};for(const file of Object.keys(JSON.parse(fs.readFileSync(root+'/scripts/schema/square_price_batch_candidate_v4.json')).candidates))delete scoped[file];delete scoped['20261126193000_jungle_scoped_price_lineage_recovery_v1.sql'];
  assertPriceReleaseInventoryV1(history,candidate,scoped);
  for(const file of [Object.keys(history)[0],...Object.keys(b.candidates),...Object.keys(candidate)]){const missing={...scoped};delete missing[file];assert.throws(()=>assertPriceReleaseInventoryV1(history,candidate,missing));assert.throws(()=>assertPriceReleaseInventoryV1(history,candidate,{...scoped,[file]:'0'.repeat(64)}));}
  assert.throws(()=>assertPriceReleaseInventoryV1(history,candidate,{...scoped,'20261124050000_unreviewed.sql':'0'.repeat(64)}));assert.throws(()=>assertPriceReleaseInventoryV1(history,{},scoped));

@@ -1,3 +1,7 @@
+# Wall532privacy consolidation local scope — December2,2026
+
+[WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1](contracts/WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1.md) is Active owner-approved local implementation under qualification. It admits the exact privacy migration,distinct test/source continuity evidence and one new owned local ordering exception. Every original531gate/helper/manifest and consumed receipt remains unchanged;no production or release admission is granted.
+
 # iOS beta release governance — November28,2026
 
 | Contract | Status | Description |

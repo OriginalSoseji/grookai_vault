@@ -1,4 +1,4 @@
-import {assertSquareForwardSourceV4} from './helpers/consolidation_forward_source_531_v1.mjs';
+import {assertWall532ForwardSourceV4 as assertSquareForwardSourceV4} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';

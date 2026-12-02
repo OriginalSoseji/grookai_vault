@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {retained531BindingV1} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {printingManifestHash as hash} from '../../backend/catalog/printing_completeness_gate_v1.mjs';
@@ -20,7 +21,7 @@ test('531 source requires every historical byte, six original Square files and t
   const bad=structuredClone(inventory);change(bad);assert.throws(()=>assert531InventoryV1(square,bad));
  }
 });
-const programmes=[['japaneseV1',priceLinkCodeBindingV1(),594],['japaneseV2',priceLinkCodeBindingV2(),600],['japaneseV3',priceLinkCodeBindingV3(),605],['japaneseV4',priceLinkCodeBindingV4(),609]];
+const programmes=[['japaneseV1',priceLinkCodeBindingV1(),594],['japaneseV2',priceLinkCodeBindingV2(),600],['japaneseV3',priceLinkCodeBindingV3(),605],['japaneseV4',priceLinkCodeBindingV4(),609]].map(([name,current,original])=>[name,retained531BindingV1(current,name),original]);
 for(const[name,binding,original]of programmes){
  test(name+' preserves consumed source continuity while retaining a distinct actual runtime fingerprint',()=>{
   const result=check(binding,name),retained=retainedSquareBindingV1(binding,name);

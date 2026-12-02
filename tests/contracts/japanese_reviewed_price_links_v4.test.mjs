@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {assertConsolidationProducerContinuityV1} from '../../scripts/lib/consolidation_531_producer_continuity_v1.mjs';
+import {assertWall532ProducerContinuityV1 as assertConsolidationProducerContinuityV1} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
