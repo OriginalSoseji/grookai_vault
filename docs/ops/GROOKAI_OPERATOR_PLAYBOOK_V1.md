@@ -1,3 +1,16 @@
+# Native Nearby session boundary — December2,2026
+
+The Nearby service binds its result to the authenticated user at request start.
+It rechecks that identity after the feed RPC and after identity enrichment,
+discarding an old account's result after sign-out or account switching. The
+real local GoTrue/PostgREST consumer previously returned four old-viewer rows
+and claimed authentication after sign-out; the scoped reproduction is retained
+under `final_integration_release_20261125/recovery/native-nearby-session-boundary-20261202-v1/`.
+The existing application-wide sign-out route clearing remains intact. Nearby
+defaults, RPCs, UI, schema and stored ownership are unchanged. This adapter
+correction and local backend privacy proofs do not establish device, hosted or
+production acceptance, or authorize feature activation/mobile release packaging.
+
 # Native Sales Desk receipt-kind containment — December2,2026
 
 Cloud receipt books may contain version2 inventory purchases alongside sales.
