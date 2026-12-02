@@ -270,7 +270,7 @@ function emitAbuseEvent(
   eventName: "abuse_signal" | "abuse_throttled",
   metadata: Record<string, unknown>,
 ) {
-  if (process.env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production" || process.env.GROOKAI_DISABLE_TELEMETRY === "1") {
     return;
   }
 

@@ -1247,7 +1247,7 @@ class _PnlPaneState extends State<_PnlPane> {
     await SharePlus.instance.share(
       ShareParams(
         text: lines.join('\n'),
-        subject: 'Grookai card P&L',
+        subject: 'grookai card P&L',
         sharePositionOrigin: box == null
             ? null
             : box.localToGlobal(Offset.zero) & box.size,
