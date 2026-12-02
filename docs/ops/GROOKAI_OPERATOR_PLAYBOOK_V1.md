@@ -6802,3 +6802,26 @@ stay in the warehouse and retained operator evidence.
 ## 2026-11-29 — Four ETB origin descriptions recovered locally
 
 See [the current recovery checkpoint](../checkpoints/2026-11-29_four_etb_origin_recovery_v1.md). The original PR865 packets and exporters are retained exactly. Use the guarded V2 exporter for these four existing parents; the frozen V1 packet and brand corrections must not be rewritten. Local tests pass; current full managed commit/release gates and separate publication authority remain required. Historical source approvals/allowlists are not transferred to this working tree.
+
+
+## Assistant public exposure containment — December2,2026
+
+Consolidation found a public Search details panel promising premium AI and
+reporting account access as Assistant availability,although the current handler
+returns only a deterministic preview and performs no model call. The card page
+also exposed an unfinished Assistant grounding diagnostic. Remove these two
+public entry points from the local release source;keep deterministic Search,
+filters,existing source-backed variant explanations and source links intact.
+
+The exact original component bytes are preserved under the authoritative
+consolidation recovery record `assistant-launch-exposure-containment-20261202-v1`.
+The unused context component,read-only preview APIs,capability/access/runtime
+guards,entitlement records and all backend groundwork remain preserved. No
+provider call,AI feature activation,new model handler,quota waiver,entitlement
+change or production/deployment authority is introduced. A locked/access-check
+entry is not an implemented premium AI product. Any later public re-exposure
+requires the existing grounded-output,cost/privacy and real acceptance gates.
+
+This local containment needs unchanged normal source qualification and final
+deployed advertising/exposure acceptance. Mobile release packaging remains on
+hold;older binaries retain their original source identities.
