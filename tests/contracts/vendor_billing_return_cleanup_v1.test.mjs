@@ -30,6 +30,7 @@ function harness({ returned = true } = {}) {
     require(id) {
       if (id === 'react') return {
         useEffect(effect) { effects.push(effect); },
+        useRef(value) { return { current: value }; },
         useState(value) { return [value, next => updates.push(next)]; },
       };
       if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx };

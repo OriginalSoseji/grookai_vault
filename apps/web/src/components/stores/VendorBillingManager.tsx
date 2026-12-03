@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { VendorBillingStatus } from "@/lib/billing/vendorBillingTypes";
 import type { VendorPlan } from "@/lib/billing/vendorSubscriptionPolicy";
 import s from "./StoreManager.module.css";
@@ -11,8 +11,9 @@ async function request<T>(body?:unknown):Promise<T>{
  const data=await response.json();if(!response.ok)throw new Error(data.error??"Billing could not be loaded.");return data;
 }
 export default function VendorBillingManager(){
+ const mounted=useRef(false);
  const [status,setStatus]=useState<VendorBillingStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- useEffect(()=>{let active=true;async function load(){try{
+ useEffect(()=>{mounted.current=true;let active=true;async function load(){try{
    const current=await request<VendorBillingStatus>();
    // Cleanup/replay must not start payment verification from an obsolete read.
    if(!active)return;setStatus(current);
@@ -21,15 +22,18 @@ export default function VendorBillingManager(){
     const next=await request<{status:VendorBillingStatus}>({action:"refresh"});if(active){setStatus(next.status);setNotice("Subscription status refreshed.");}
    }
   }catch(e){if(active)setError(e instanceof Error?e.message:"Billing could not be loaded.");}finally{if(active)setBusy(false);}}
-  void load();return()=>{active=false;};},[]);
+  void load();return()=>{active=false;mounted.current=false;};},[]);
  async function act(action:"checkout"|"refresh"|"portal",plan?:VendorPlan){
+  if(!mounted.current)return;
   setBusy(true);setError("");setNotice("");
   try{
    const result=await request<{url?:string|null;state?:string;status?:VendorBillingStatus}>(action==="checkout"?{action,plan}:{action});
+   if(!mounted.current)return;
    if(result.url){const url=new URL(result.url);if(!["https://checkout.stripe.com","https://billing.stripe.com"].includes(url.origin)||url.username||url.password)throw new Error("Unexpected billing destination.");window.location.assign(url.toString());return;}
-   setStatus(result.status??await request<VendorBillingStatus>());
+   const nextStatus=result.status??await request<VendorBillingStatus>();
+   if(!mounted.current)return;setStatus(nextStatus);
    setNotice(result.state==="pending"?"Payment verification is pending. Use Check payment to refresh access.":result.state==="expired"?"That checkout expired. You can start a new checkout.":"Subscription status refreshed.");
-  }catch(e){setError(e instanceof Error?e.message:"Billing could not be updated.");}finally{setBusy(false);}
+  }catch(e){if(mounted.current)setError(e instanceof Error?e.message:"Billing could not be updated.");}finally{if(mounted.current)setBusy(false);}
  }
  const blocked=busy||!status?.checkoutEnabled||Boolean(status.hasSubscription||status.eligibilityIssue||status.recoveryRequired||status.closeoutPending||status.checkoutState==="completed");
  return <div className={s.workspace}>
