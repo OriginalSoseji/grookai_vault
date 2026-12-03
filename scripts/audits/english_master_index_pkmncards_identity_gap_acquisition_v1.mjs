@@ -56,15 +56,16 @@ async function readJson(file) {
 }
 
 function decodeHtml(value) {
-  return String(value ?? '')
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(Number.parseInt(code, 16)))
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+  const namedEntities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
+  // Replace tokens from the original input once; never decode replacement text.
+  return String(value ?? '').replace(
+    /&#(\d+);|&#[xX]([0-9a-fA-F]+);|&(amp|quot|apos|lt|gt);/g,
+    (_, decimal, hexadecimal, named) => {
+      if (decimal !== undefined) return String.fromCharCode(Number(decimal));
+      if (hexadecimal !== undefined) return String.fromCharCode(Number.parseInt(hexadecimal, 16));
+      return namedEntities[named];
+    },
+  );
 }
 
 function namesCompatible(expected, actual) {

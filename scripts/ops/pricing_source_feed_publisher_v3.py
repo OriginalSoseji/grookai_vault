@@ -528,8 +528,14 @@ def failure_diagnostic(error):
             result['failureClass'] = 'invalid_json'
         elif isinstance(error, ValueError):
             result['failureClass'] = 'validation_failed'
-            if len(error.args) == 1 and type(error.args[0]) is str and error.args[0] in SAFE_OPERATOR_GUARDS:
-                result['guardCode'] = error.args[0]
+            # Snapshot untrusted exception arguments once. Emit the matching
+            # trusted enum object, never a second read of exception-owned data.
+            args = error.args
+            if type(args) is tuple and len(args) == 1 and type(args[0]) is str:
+                for trusted_guard in SAFE_OPERATOR_GUARDS:
+                    if trusted_guard == args[0]:
+                        result['guardCode'] = trusted_guard
+                        break
         else:
             # psycopg2 exposes pgcode; newer adapters expose sqlstate. Only
             # explicitly mapped codes are accepted, never the raw attribute.

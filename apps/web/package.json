@@ -60,10 +60,12 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "brace-expansion": "5.0.12",
-    "minimatch": "11.0.1",
+    "minimatch": "11.0.8",
     "nanoid": "5.1.16",
     "postcss": "$postcss",
     "sharp": "0.35.5",
-    "source-map-js": "1.2.2"
+    "source-map-js": "1.2.2",
+    "cross-spawn": "7.1.0",
+    "zod": "4.6.6"
   }
 }

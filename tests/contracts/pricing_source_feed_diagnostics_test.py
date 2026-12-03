@@ -186,6 +186,24 @@ class SafeFailureDiagnostics(unittest.TestCase):
         self.assertEqual(source_sha(source),BASELINE['function_source_sha256']['main'])
 
 
+    def test_mutating_exception_args_cannot_turn_an_allowed_guard_into_secret_output(self):
+        class ChangingArgs(ValueError):
+            def __init__(self):
+                super().__init__('capture_boundary')
+                self.reads = 0
+            @property
+            def args(self):
+                self.reads += 1
+                return ('capture_boundary' if self.reads <= 3 else SECRET,)
+        result, writes, journal, closed = run_synthetic_main(new, ChangingArgs())
+        self.assertEqual(result, 1)
+        self.assertEqual(journal['errorCode'], 'collector_capture_failed')
+        self.assertNotIn(SECRET, json.dumps(journal))
+        self.assertEqual(journal['diagnostic']['guardCode'], 'capture_boundary')
+        self.assertFalse(any(path.endswith('latest.json') for path, value in writes))
+        self.assertEqual(closed, 1)
+
+
 if __name__=='__main__':
     assert sys.flags.isolated==1,'Run tests with Python -I -B'
     unittest.main(verbosity=2)
