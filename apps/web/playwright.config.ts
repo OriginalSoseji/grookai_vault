@@ -31,6 +31,7 @@ export default defineConfig({
     "gvvi-vendor-qr.responsive.spec.ts",
     "release-convergence.spec.ts",
     "collector-refinement.spec.ts",
+    "private-trade-owner.spec.ts",
     "binder-refinement-completion.spec.ts",
     "vault-collection.pagination.spec.ts",
     "ebay-seller-workspace.spec.ts",

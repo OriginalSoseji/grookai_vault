@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -35,26 +36,68 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
   String? _error, _status;
   bool _loading = true, _busy = false;
   bool _restoredDraft = false;
+  bool _ownerInvalidated = false;
+  StreamSubscription<AuthState>? _authSubscription;
   final String _ownerId = Supabase.instance.client.auth.currentUser?.id ?? '';
   String get _draftKey => 'collector_trade_v1:$_ownerId';
+  bool get _hasCurrentOwner =>
+      !_ownerInvalidated &&
+      _ownerId == (Supabase.instance.client.auth.currentUser?.id ?? '');
   List<VendorPricingWorkspaceRow> get _chosen =>
       _rows.where((row) => _selected.contains(row.instanceId)).toList();
   @override
   void initState() {
     super.initState();
+    _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((
+      event,
+    ) {
+      if (mounted && _ownerId != (event.session?.user.id ?? '')) {
+        _invalidateOwner();
+      }
+    });
     _load();
   }
 
   @override
   void dispose() {
+    _authSubscription?.cancel();
     _cash.dispose();
     super.dispose();
   }
 
+  void _invalidateOwner() {
+    if (!mounted || _ownerInvalidated) return;
+    setState(() {
+      _ownerInvalidated = true;
+      _rows = [];
+      _selected.clear();
+      _agreed.clear();
+      _incoming.clear();
+      _cash.clear();
+      _cashDirection = 'none';
+      _query = '';
+      _error = null;
+      _status = null;
+      _loading = false;
+      _busy = false;
+    });
+    // Pushed dialogs/search routes are separate from the workspace widget.
+    // Dismiss them when their captured owner is no longer the active account.
+    final route = ModalRoute.of(context);
+    if (route != null) {
+      Navigator.of(
+        context,
+      ).popUntil((entry) => entry == route || entry.isFirst);
+    }
+  }
+
   Future<void> _load() async {
+    if (!_hasCurrentOwner) return;
     try {
       final data = await _service.load();
+      if (!mounted || !_hasCurrentOwner) return;
       final prefs = await SharedPreferences.getInstance();
+      if (!mounted || !_hasCurrentOwner) return;
       Map? draft;
       if (!_restoredDraft) {
         try {
@@ -66,7 +109,7 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
               'Local trade draft could not be restored. Your Vault copies are available.';
         }
       }
-      if (!mounted) return;
+      if (!mounted || !_hasCurrentOwner) return;
       setState(() {
         _rows = List.of(data.rows);
         if (!_restoredDraft && draft != null) {
@@ -106,7 +149,7 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
         _error = null;
       });
     } catch (_) {
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(() {
           _loading = false;
           _error = 'Copies or the local draft could not be loaded. Retry.';
@@ -117,10 +160,11 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
 
   Future<void> _saveDraft() async {
     try {
-      if (_ownerId != (Supabase.instance.client.auth.currentUser?.id ?? '')) {
+      if (!_hasCurrentOwner) {
         throw StateError('owner changed');
       }
       final prefs = await SharedPreferences.getInstance();
+      if (!_hasCurrentOwner) return;
       await prefs.setString(
         _draftKey,
         jsonEncode({
@@ -131,17 +175,18 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
           'cash': _cash.text,
         }),
       );
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(() => _status = 'Private draft saved on this device.');
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(() => _error = 'Draft could not be saved on this device.');
       }
     }
   }
 
   Future<void> _bulkIntent() async {
+    if (!_hasCurrentOwner) return;
     String intent = 'hold';
     final confirmed = await showDialog<bool>(
       context: context,
@@ -193,7 +238,7 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
         ),
       ),
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !mounted || !_hasCurrentOwner) return;
     setState(() {
       _busy = true;
       _error = null;
@@ -204,37 +249,38 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
         instanceIds: _selected,
         intent: intent,
       );
+      if (!mounted || !_hasCurrentOwner) return;
       final data = await _service.load();
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(() {
           _rows = List.of(data.rows);
           _status = '${_selected.length} copies updated.';
         });
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(
           () => _error =
               'Copies could not all be verified. Reload before retrying.',
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && _hasCurrentOwner) setState(() => _busy = false);
     }
   }
 
   Future<void> _recordOutcome() async {
-    if (_chosen.length != 1) return;
+    if (!_hasCurrentOwner || _chosen.length != 1) return;
     final row = _chosen.single;
     final submission = await showExactCopyDispositionSheet(context, row);
-    if (submission == null || !mounted) return;
+    if (submission == null || !mounted || !_hasCurrentOwner) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       await _service.disposeCopy(row: row, submission: submission);
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(() {
           _rows.removeWhere((value) => value.instanceId == row.instanceId);
           _selected.remove(row.instanceId);
@@ -242,28 +288,29 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
         });
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(
           () => _error =
               'Outcome could not be confirmed. Reload the exact copy before retrying.',
         );
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && _hasCurrentOwner) setState(() => _busy = false);
     }
   }
 
   Future<void> _addIncoming() async {
+    if (!_hasCurrentOwner) return;
     final candidate = await Navigator.of(context).push<ScannerV5Candidate>(
       MaterialPageRoute(builder: (_) => const IntakeCardSearch()),
     );
-    if (candidate?.cardId == null || !mounted) return;
+    if (candidate?.cardId == null || !mounted || !_hasCurrentOwner) return;
     try {
       final finishes = await PublicCardPrintingOptionsService.fetch(
         client: Supabase.instance.client,
         cardPrintIds: [candidate!.cardId!],
       );
-      if (!mounted) return;
+      if (!mounted || !_hasCurrentOwner) return;
       final finish = await showModalBottomSheet<Map<String, dynamic>>(
         context: context,
         showDragHandle: true,
@@ -286,7 +333,7 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
           ),
         ),
       );
-      if (finish != null && mounted) {
+      if (finish != null && mounted && _hasCurrentOwner) {
         setState(
           () => _incoming.add({
             'id': newIntakeId(),
@@ -303,7 +350,7 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
         );
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && _hasCurrentOwner) {
         setState(
           () => _error = 'Incoming printing options could not be loaded.',
         );
@@ -327,6 +374,19 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_ownerInvalidated || !_hasCurrentOwner) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Collector workspace')),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Account changed. Return to your Vault to reopen this workspace.',
+            ),
+          ),
+        ),
+      );
+    }
     final chosen = _chosen;
     final priced = chosen
         .where((row) => !row.isGraded && row.marketPrice != null)
@@ -621,10 +681,12 @@ class _CollectorWorkspaceScreenState extends State<CollectorWorkspaceScreen> {
                             ),
                             TextButton(
                               onPressed: () async {
+                                if (!_hasCurrentOwner) return;
                                 final prefs =
                                     await SharedPreferences.getInstance();
+                                if (!_hasCurrentOwner) return;
                                 await prefs.remove(_draftKey);
-                                if (mounted) {
+                                if (mounted && _hasCurrentOwner) {
                                   setState(() {
                                     _incoming.clear();
                                     _selected.clear();
