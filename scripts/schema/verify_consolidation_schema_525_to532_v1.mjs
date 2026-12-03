@@ -2,6 +2,7 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';import{execFileSync,spawnSync}from'node:child_process';import{gzipSync,gunzipSync}from'node:zlib';
 import{marketPipelineDatabaseConfigV1}from'../../backend/pricing/market_pipeline_database_config_v1.mjs';
 import{reconcileKnownTableColumnOrderV1}from'./column_order_reconciliation_v1.mjs';
+import{directoryInventory}from'./consolidation_schema_525_to532_policy_v1.mjs';
 import{VERSION,PROJECT,BASE,SCHEMAS,sha,verifyPin,invocation,inventory,ledger,localQualification,ownedLab,dryRunPlan,cliEnvironment,cliArguments,cliTransport,sourceSeal,validateRoute,validateEnvironment,validateSession,requireParity,protectedInputs,local532Qualification,localState,beginAttempt,claimOperation}from'./consolidation_schema_525_to532_policy_v1.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)).replaceAll('\\','/').replace(/\/$/,'');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));const git=(...args)=>execFileSync('git',['--no-optional-locks',...args],{cwd:root,encoding:'utf8',windowsHide:true}).trim();
@@ -12,7 +13,7 @@ export async function main(args=process.argv.slice(2)){
  const report={version:VERSION,phase,startedAt:new Date().toISOString(),pass:false,baseline:525,target:532,productionWrites:0,productionApplyAuthority:false,ordinaryDefaultGatePass:false,ordinaryDefaultGateWaived:false};let client,secrets=[];
  try{
   const binding=read(root+'/scripts/schema/consolidation_schema_525_to532_v1.json');const oldBinding=protectedInputs(binding,root);
-  const entries=fs.readdirSync(root+'/supabase/migrations');assert.ok(entries.every(n=>/^\d+.*\.sql$/.test(n)&&fs.lstatSync(root+'/supabase/migrations/'+n).isFile()),'unknown_migration_directory_entry');const actual=Object.fromEntries(entries.sort().map(n=>[n,sha(fs.readFileSync(root+'/supabase/migrations/'+n))]));const baseline=inventory(actual,binding,oldBinding);
+  const actual=directoryInventory(root+'/supabase/migrations',binding);const baseline=inventory(actual,binding,oldBinding);
   assert.equal(git('status','--porcelain=v1'),'','clean_exact_committed_source_required');assert.equal(git('rev-parse','HEAD^{tree}'),git('write-tree'));
   report.source={head:git('rev-parse','HEAD'),tree:git('write-tree'),implementationSha256:sha(fs.readFileSync(fileURLToPath(import.meta.url))),policySha256:sha(fs.readFileSync(root+'/scripts/schema/consolidation_schema_525_to532_policy_v1.mjs'))};
   // These missing or altered proofs stop before credentials are read or a connection is opened.

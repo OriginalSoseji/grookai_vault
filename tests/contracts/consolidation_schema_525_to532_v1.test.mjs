@@ -107,3 +107,14 @@ for(const kind of ['head','tree','missing-file','duplicate-file','missing-hook',
 const state={database:'postgres',users:0,copies:0,workers:'0',cards:1316,admission:false,system_identifier:'fixture-system',ledger:Object.keys(all).sort().map(n=>n.match(/^\d+/)[0])};
 test('owned local state binds zero users/copies,disabled workers/admission and532ledger',()=>p.localState(state,all,{systemIdentifier:'fixture-system',currentLocalState:pinValue(state)}));
 for(const [key,value]of [['users',1],['copies',1],['workers','1'],['admission',true],['system_identifier','other']])test('owned local state rejects '+key,()=>assert.throws(()=>p.localState({...state,[key]:value},all,{systemIdentifier:'fixture-system',currentLocalState:pinValue(state)})));
+function directoryFixture(){
+ const dir=path.join(temp,'directory-'+sequence++);fs.mkdirSync(dir);for(const name of Object.keys(all))fs.writeFileSync(path.join(dir,name),'synthetic unit fixture only');fs.mkdirSync(path.join(dir,'_quarantine'));
+ for(const name of Object.keys(p.RETAINED_QUARANTINE))fs.copyFileSync(fileURLToPath(new URL('../../supabase/migrations/_quarantine/'+name,import.meta.url)),path.join(dir,'_quarantine',name));return dir;
+}
+test('directory admission preserves exact historical quarantine while returning only532executable files',()=>{const actual=p.directoryInventory(directoryFixture(),binding);assert.equal(Object.keys(actual).length,532);assert.equal(Object.hasOwn(actual,'_quarantine'),false);});
+for(const kind of ['extra-file','extra-directory','missing-migration','changed-quarantine','extra-quarantine','missing-quarantine','directory-in-quarantine'])test('directory admission rejects '+kind,()=>{
+ const dir=directoryFixture(),q=path.join(dir,'_quarantine'),first=Object.keys(p.RETAINED_QUARANTINE)[0];
+ if(kind==='extra-file')fs.writeFileSync(path.join(dir,'unknown.sql'),'held');if(kind==='extra-directory')fs.mkdirSync(path.join(dir,'unknown'));
+ if(kind==='missing-migration')fs.unlinkSync(path.join(dir,Object.keys(all)[0]));if(kind==='changed-quarantine')fs.appendFileSync(path.join(q,first),'changed');if(kind==='extra-quarantine')fs.writeFileSync(path.join(q,'unknown.sql'),'held');if(kind==='missing-quarantine')fs.unlinkSync(path.join(q,first));if(kind==='directory-in-quarantine'){fs.unlinkSync(path.join(q,first));fs.mkdirSync(path.join(q,first));}
+ assert.throws(()=>p.directoryInventory(dir,binding));
+});

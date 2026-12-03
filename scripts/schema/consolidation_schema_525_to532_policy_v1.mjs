@@ -11,6 +11,7 @@ export const SCOPE_SHA='262815bbc478f3a94597850ff7f2e1044058491457b1358f119a4889
 export const REVIEW_SHA='58950b34ec5085015dfe84a58fd00cec530788d4ce17ae634d10ad3246b9e0ab';
 export const WALL_FILE='20261202195500_wall_private_section_read_boundary_v1.sql';
 export const WALL_SHA='6f0055a88d99e7fdc599b26d48a6f4afc374f8a874312496902455859de4ff90';
+export const RETAINED_QUARANTINE=Object.freeze({'20260323221422_remote_schema.sql':'a5c2ff839ef05292abaef8b186aa2881d28b281142a5d1ed7eca6fc9e6aee537','20261005150000_vendor_receipt_delivery_v1.sql':'b23a47b9892a5a2ccfc65f9fb81b350496ba560baaaab0ac8cd961d6eb2da84d'});
 export const EXACT_IDS=Object.freeze([...prior.EXACT_IDS,'20261202195500']);
 export const ATTEMPT_DIR=prior.BASE+'/qualification/distinct532-final-source-schema-entry-scope-review-20261202-v1';
 export const SOURCE_PATHS=Object.freeze(['scripts/migration_preflight_wall532_strict.ps1','scripts/schema/consolidation_schema_525_to532_policy_v1.mjs','scripts/schema/verify_consolidation_schema_525_to532_v1.mjs','scripts/schema/consolidation_schema_525_to532_v1.json','tests/contracts/consolidation_schema_525_to532_v1.test.mjs','docs/contracts/CONSOLIDATION_SCHEMA_525_TO_532_V1.md','docs/GROOKAI_RULEBOOK.md','docs/CONTRACT_INDEX.md']);
@@ -45,6 +46,16 @@ export function inventory(actual,binding,old){
  assert.deepEqual(binding.pending,{...old.pending,[WALL_FILE]:WALL_SHA});
  const rest={...actual};assert.equal(rest[WALL_FILE],WALL_SHA,'wall_payload_changed_or_missing');delete rest[WALL_FILE];
  const baseline=prior.inventory(rest,old);assert.equal(Object.keys(actual).length,532);assert.deepEqual(actual,{...baseline,...binding.pending});return baseline;
+}
+export function directoryInventory(directory,binding){
+ assert.deepEqual(binding.retainedQuarantine,RETAINED_QUARANTINE,'retained_quarantine_binding_changed');
+ const names=Object.keys({...binding.baselineMigrations,...binding.pending}).sort();
+ assert.deepEqual(fs.readdirSync(directory).sort(),[...names,'_quarantine'].sort(),'unknown_or_missing_migration_directory_entry');
+ const actual={};for(const name of names){const f=path.join(directory,name),s=fs.lstatSync(f);assert.ok(s.isFile()&&!s.isSymbolicLink(),'regular_migration_file_required');actual[name]=prior.sha(fs.readFileSync(f));}
+ const dir=path.join(directory,'_quarantine'),s=fs.lstatSync(dir);assert.ok(s.isDirectory()&&!s.isSymbolicLink(),'retained_quarantine_directory_required');
+ assert.deepEqual(fs.readdirSync(dir).sort(),Object.keys(RETAINED_QUARANTINE).sort(),'unknown_or_missing_quarantine_entry');
+ for(const[name,sha256]of Object.entries(RETAINED_QUARANTINE))prior.verifyPin({path:path.join(dir,name),sha256});
+ return actual;
 }
 export function protectedInputs(binding,root){
  const {auth}=scopeAuthorization(binding);const payload=pinned(auth.approved_payload);

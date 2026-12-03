@@ -621,5 +621,9 @@
   "runtimeNode": {
     "path": "C:/grookai_vault_operator_artifacts/square_onboarding_20261112/candidate-v2/verification-runtime/node-v22.23.5-win-x64/node.exe",
     "sha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+  },
+  "retainedQuarantine": {
+    "20260323221422_remote_schema.sql": "a5c2ff839ef05292abaef8b186aa2881d28b281142a5d1ed7eca6fc9e6aee537",
+    "20261005150000_vendor_receipt_delivery_v1.sql": "b23a47b9892a5a2ccfc65f9fb81b350496ba560baaaab0ac8cd961d6eb2da84d"
   }
 }
