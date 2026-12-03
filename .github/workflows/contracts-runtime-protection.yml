@@ -41,6 +41,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/contracts-runtime-protection.yml'
+      - '**'
 
 permissions:
   contents: read
