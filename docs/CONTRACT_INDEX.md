@@ -1,3 +1,9 @@
+# Distinct consolidation schema scope
+
+| Contract | Status | Description |
+|---|---|---|
+| CONSOLIDATION_SCHEMA_525_TO_532_V1 | Active | [Exact 532 read-only scope](contracts/CONSOLIDATION_SCHEMA_525_TO_532_V1.md): separate AuditLinkedSchema entry only; original gates preserved; no PrePush, production application or release authority. |
+
 # Wall532privacy consolidation local scope — December2,2026
 
 [WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1](contracts/WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1.md) is Active owner-approved local implementation under qualification. It admits the exact privacy migration,distinct test/source continuity evidence and one new owned local ordering exception. Every original531gate/helper/manifest and consumed receipt remains unchanged;no production or release admission is granted.

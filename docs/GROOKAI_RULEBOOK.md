@@ -1,3 +1,7 @@
+# Distinct 525-to532 read-only schema scope — December 2, 2026
+
+[CONSOLIDATION_SCHEMA_525_TO_532_V1](contracts/CONSOLIDATION_SCHEMA_525_TO_532_V1.md) is Active owner-approved implementation under qualification. Only the separate strict AuditLinkedSchema entry admits the exact seven-file read-only inspection after unchanged normal/local/source/transport qualification. Original gates and all consumed scopes stay unchanged; no PrePush or production-write/release authority.
+
 # Wall532privacy consolidation local scope — December2,2026
 
 [WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1](contracts/WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1.md) is Active owner-approved local implementation under qualification. It admits the exact privacy migration,distinct test/source continuity evidence and one new owned local ordering exception. Every original531gate/helper/manifest and consumed receipt remains unchanged;no production or release admission is granted.
