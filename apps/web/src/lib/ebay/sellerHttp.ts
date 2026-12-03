@@ -56,6 +56,7 @@ const messages: Record<string, [string, number]> = {
   seller_authorization_required: ['Reconnect your eBay seller account to continue.', 409],
   seller_token_refresh_in_progress: ['Your eBay connection is refreshing. Check its status shortly.', 409],
   seller_draft_revision_conflict: ['This draft changed. Refresh it before continuing.', 409],
+  seller_request_id_conflict: ['That request was already recorded with different details. Refresh the saved sale before trying again.', 409],
   seller_review_changed_or_expired: ['Refresh the listing review and fee quote before publishing.', 409],
   seller_copy_reserved: ['This copy is reserved for an eBay listing. Check that listing first.', 409],
   seller_operation_in_progress: ['An eBay operation is already in progress. Check its status.', 409],
