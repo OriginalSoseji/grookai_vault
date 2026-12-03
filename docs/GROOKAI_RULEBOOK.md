@@ -326,3 +326,8 @@ Before any L2/L3 audit or implementation:
 ---
 
 This rulebook is a living document. Future Codex tasks and onboarding should reference this file first, then the linked contracts for detail. Keep it updated as rules evolve.***
+
+
+## Local root dependency security continuity — December3,2026
+
+[CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1.md) is Active owner-approved local source/test implementation under qualification. Only its19named paths and exact dependency payloads are admitted;original guards and consumed receipts retain their behavior. Actual runtime and retained source-view fingerprints remain separate. No production SQL,publication,deployment or release admission.

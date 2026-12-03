@@ -41,10 +41,18 @@ test("web dependency overrides retain the audited transitive security floor", ()
   assert.equal(packageLock.packages["node_modules/cross-spawn"].version, "7.1.0");
   assert.equal(packageJson.overrides["zod"], "4.6.6");
   assert.equal(packageLock.packages["node_modules/zod"].version, "4.6.6");
-  const backendManifest = json("backend/package.json");
-  const backendLock = json("backend/package-lock.json");
-  assert.equal(backendManifest.overrides.ws, "8.23.0");
-  assert.equal(backendLock.packages["node_modules/ws"].version, "8.23.0");
+  for (const prefix of ["", "backend/"]) {
+    const manifest = json(`${prefix}package.json`);
+    const lock = json(`${prefix}package-lock.json`);
+    assert.equal(manifest.overrides.ws, "8.23.0");
+    assert.equal(lock.packages["node_modules/ws"].version, "8.23.0");
+    if (prefix === "") {
+      assert.equal(manifest.overrides.zod, "4.6.6");
+      assert.equal(lock.packages["node_modules/zod"].version, "4.6.6");
+      assert.equal(manifest.overrides["trpc-cli"], "0.11.0");
+      assert.equal(lock.packages["node_modules/trpc-cli"].version, "0.11.0");
+    }
+  }
   // npm may nest a different optional wasm version under its consuming package.
   // Preserve the dependency check without requiring one hoisting arrangement.
   for (const name of ["@emnapi/core", "@emnapi/runtime"]) {

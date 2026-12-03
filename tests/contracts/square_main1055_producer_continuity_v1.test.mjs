@@ -1,4 +1,4 @@
-import {retainedSquareBindingForWall532V1 as retainedSquareBindingV1} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
+import {retainedSquareBindingForSecurityDependenciesV1 as retainedSquareBindingV1} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v1.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {printingManifestHash as hash} from '../../backend/catalog/printing_completeness_gate_v1.mjs';
