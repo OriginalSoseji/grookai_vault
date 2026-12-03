@@ -1,3 +1,5 @@
+[CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1](contracts/CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1.md) is the separately owner-approved exact532 PrePush-only admission under qualification. Require the exact seven expected IDs and unchanged complete local,normal,source,transport,ledger,four-schema and raw-security proofs. All previous gates/scopes remain unchanged and consumed attempts remain consumed. This read-only qualification grants no application,publication,deployment or commercial release authority.
+
 [CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md) is the separately owner-approved final-product-source continuity entry under qualification. Only its named AuditLinkedSchema inspection is conditional on exact eight-path source continuity, unchanged full qualification and preserved local/source/transport proofs. All older gates and consumed attempts remain unchanged; no PrePush, application, publication or release authority.
 
 # Distinct 525-to532 read-only schema scope — December 2, 2026

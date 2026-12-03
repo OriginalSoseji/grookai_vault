@@ -1,3 +1,5 @@
+| CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1 | Active | [Exact532 PrePush-only qualification](contracts/CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1.md): separately approved one-use read-only PrePush; preserve old gates/hooks/payloads/receipts; no application,publication or release authority. |
+
 | CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1 | Active | [Final-source 532 read-only continuity](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md): separately approved one-time named entry; original gates/counters preserved; no PrePush, application or release authority. |
 
 # Distinct consolidation schema scope
