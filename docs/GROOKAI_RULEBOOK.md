@@ -1,3 +1,5 @@
+[CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md) is the separately owner-approved final-product-source continuity entry under qualification. Only its named AuditLinkedSchema inspection is conditional on exact eight-path source continuity, unchanged full qualification and preserved local/source/transport proofs. All older gates and consumed attempts remain unchanged; no PrePush, application, publication or release authority.
+
 # Distinct 525-to532 read-only schema scope — December 2, 2026
 
 [CONSOLIDATION_SCHEMA_525_TO_532_V1](contracts/CONSOLIDATION_SCHEMA_525_TO_532_V1.md) is Active owner-approved implementation under qualification. Only the separate strict AuditLinkedSchema entry admits the exact seven-file read-only inspection after unchanged normal/local/source/transport qualification. Original gates and all consumed scopes stay unchanged; no PrePush or production-write/release authority.

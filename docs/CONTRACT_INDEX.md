@@ -1,3 +1,5 @@
+| CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1 | Active | [Final-source 532 read-only continuity](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md): separately approved one-time named entry; original gates/counters preserved; no PrePush, application or release authority. |
+
 # Distinct consolidation schema scope
 
 | Contract | Status | Description |
