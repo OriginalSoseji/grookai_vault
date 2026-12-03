@@ -20,7 +20,8 @@ test('source-feed publisher retains trust/status/lock authority and emits only f
   const result=spawnSync(command,[...prefix,'-I','-B',path.join(root,'tests/contracts/pricing_source_feed_diagnostics_test.py')],{env,cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});
   assert.ifError(result.error);
   assert.equal(result.status,0,result.stderr);
-  assert.match(result.stderr,/Ran 14 tests/);
+  assert.match(result.stderr,/Ran 15 tests/);
   assert.match(result.stderr,/test_mutating_exception_args_cannot_turn_an_allowed_guard_into_secret_output/);
+  assert.match(result.stderr,/test_historical_identifier_view_never_changes_literals_comments_or_other_names/);
   assert.match(result.stderr,/\nOK\s*$/);
 });

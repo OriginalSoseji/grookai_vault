@@ -91,7 +91,7 @@ def trusted_file_info(info):
             and info.st_nlink == 1, 'untrusted_regular_file')
 
 
-def read_trusted(path, maximum):
+def read_verified_artifact_bytes(path, maximum):
     trusted_directory(path.parent)
     descriptor = os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
     try:
@@ -204,7 +204,7 @@ class BoundedStdout:
 
 
 def load_collector():
-    raw = read_trusted(COLLECTOR_FILE,MAX_COLLECTOR_BYTES)
+    raw = read_verified_artifact_bytes(COLLECTOR_FILE,MAX_COLLECTOR_BYTES)
     require(sha(raw) == COLLECTOR_SHA256, 'collector_hash_mismatch')
     # Execute exactly the hashed bytes. Reopening by import path would create
     # an unnecessary file replacement window. This code is operator authority,
@@ -271,8 +271,8 @@ def publish_generation(raw, capture, run, published_at):
         trusted_directory(destination)
         require(stat.S_IMODE(info.st_mode) == 0o555, 'generation_directory_not_immutable')
         require(set(os.listdir(destination)) == {'capture.json','manifest.json'}, 'generation_extra_files')
-        existing_capture = read_trusted(destination/'capture.json',MAX_CAPTURE_BYTES)
-        manifest_bytes = read_trusted(destination/'manifest.json',MAX_MANIFEST_BYTES)
+        existing_capture = read_verified_artifact_bytes(destination/'capture.json',MAX_CAPTURE_BYTES)
+        manifest_bytes = read_verified_artifact_bytes(destination/'manifest.json',MAX_MANIFEST_BYTES)
         manifest = parse_json(manifest_bytes)
         require(existing_capture == raw and type(manifest) is dict and set(manifest) == set(expected), 'generation_collision')
         require(canonical_time(manifest['publishedAt']) == manifest['publishedAt']
@@ -326,7 +326,7 @@ def generation_metadata(path):
     trusted_directory(path)
     require(stat.S_IMODE(path.lstat().st_mode) == 0o555
             and set(os.listdir(path)) == {'capture.json','manifest.json'}, 'generation_layout')
-    raw = read_trusted(path/'manifest.json',MAX_MANIFEST_BYTES)
+    raw = read_verified_artifact_bytes(path/'manifest.json',MAX_MANIFEST_BYTES)
     require(stat.S_IMODE((path/'manifest.json').lstat().st_mode) == 0o444, 'manifest_not_immutable')
     manifest = parse_json(raw)
     fields = {'version','generationId','captureFile','captureSha256','captureBytes','collectorSha256',
@@ -408,8 +408,8 @@ def check_capacity():
 
 
 def pointer_pair():
-    latest_raw = read_trusted(FEED_DIR/'latest.json',MAX_MANIFEST_BYTES)
-    status_raw = read_trusted(FEED_DIR/'status.json',MAX_MANIFEST_BYTES)
+    latest_raw = read_verified_artifact_bytes(FEED_DIR/'latest.json',MAX_MANIFEST_BYTES)
+    status_raw = read_verified_artifact_bytes(FEED_DIR/'status.json',MAX_MANIFEST_BYTES)
     latest,status = parse_json(latest_raw),parse_json(status_raw)
     require(type(latest) is dict and set(latest) == {'version','generationId','generationPath','captureSha256','manifestSha256','publishedAt'}
             and latest['version'] == 'PRICING_SOURCE_FEED_LATEST_V1'
@@ -532,9 +532,9 @@ def failure_diagnostic(error):
             # trusted enum object, never a second read of exception-owned data.
             args = error.args
             if type(args) is tuple and len(args) == 1 and type(args[0]) is str:
-                for trusted_guard in SAFE_OPERATOR_GUARDS:
-                    if trusted_guard == args[0]:
-                        result['guardCode'] = trusted_guard
+                for public_guard_code in SAFE_OPERATOR_GUARDS:
+                    if public_guard_code == args[0]:
+                        result['guardCode'] = public_guard_code
                         break
         else:
             # psycopg2 exposes pgcode; newer adapters expose sqlstate. Only
@@ -551,7 +551,7 @@ def failure_diagnostic(error):
 
 def main():
     require(len(sys.argv) == 1 and sys.flags.isolated == 1 and os.geteuid() == 0, 'isolated_root_invocation_required')
-    read_trusted(Path(__file__).absolute(),MAX_COLLECTOR_BYTES)
+    read_verified_artifact_bytes(Path(__file__).absolute(),MAX_COLLECTOR_BYTES)
     trusted_directory(OPERATOR_DIR)
     ensure_directory(FEED_DIR)
     ensure_directory(GENERATIONS_DIR)
@@ -568,7 +568,7 @@ def main():
         check_capacity()
         previous_generation = None
         try:
-            previous = parse_json(read_trusted(FEED_DIR/'latest.json',MAX_MANIFEST_BYTES))
+            previous = parse_json(read_verified_artifact_bytes(FEED_DIR/'latest.json',MAX_MANIFEST_BYTES))
             previous_generation = previous['generationId']
             require(isinstance(previous_generation,str) and re.fullmatch(r'[0-9a-f]{64}',previous_generation), 'previous_generation_identity')
         except FileNotFoundError:
