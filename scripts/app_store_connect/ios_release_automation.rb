@@ -1113,8 +1113,22 @@ class IosReleaseAutomation
 
     request = request_class.new(uri)
     (operation["requestHeaders"] || []).each do |header|
-      request[header.fetch("name")] = header.fetch("value")
+      name = header.fetch("name")
+      value = header.fetch("value")
+      unless name.is_a?(String) && name.match?(/\A[!#$%&'*+\-.^_`|~0-9A-Za-z]+\z/) &&
+             value.is_a?(String) && !value.match?(/[\r\n\0]/)
+        raise AppStoreConnectError, "Apple returned an invalid asset upload header"
+      end
+      if name.casecmp?("Host")
+        unless [uri.host.downcase, "#{uri.host.downcase}:443"].include?(value.downcase)
+          raise AppStoreConnectError, "Apple returned an asset upload Host inconsistent with its trusted URL"
+        end
+        next
+      end
+      request[name] = value
     end
+    # Transport authority comes from the validated URL, never response headers.
+    request["Host"] = uri.host
     request.body = body
 
     http = Net::HTTP.new(uri.host, uri.port)
