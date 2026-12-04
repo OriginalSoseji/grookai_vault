@@ -13,7 +13,7 @@ void main() {
     expect(screen, contains('showVaultAddReview'));
     expect(screen, contains('_resolvePrintingOptionForVaultAdd'));
     expect(screen, contains('swallowErrors: false'));
-    expect(screen, contains('printingId: printingOption.id'));
+    expect(screen, contains('printingId: printingOption?.id'));
     expect(screen, contains("eventType: 'add_to_vault'"));
     expect(screen, contains('VaultManageCardScreen(gvviId: gvviId)'));
     expect(screen, contains("throw Exception('Copy could not be created.')"));

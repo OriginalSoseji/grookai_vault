@@ -5,6 +5,11 @@ import { recordValidationFailureV1 } from './validate_write_v1.mjs';
 
 export const POST_WRITE_PROOF_MODES_V1 = {
   reviewed_stamped_image_publication_v1: 'transactional_authoritative',
+  catalog_swsh301_promo_rarity_apply_v1: 'transactional_authoritative',
+  catalog_xy_yellow_a_promo_rarity_apply_v1: 'transactional_authoritative',
+  catalog_xy150_promo_rarity_apply_v1: 'transactional_authoritative',
+  catalog_xy_promo_rarity_apply_v1: 'transactional_authoritative',
+  catalog_mcd22_rarity_apply_v1: 'transactional_authoritative',
   reviewed_stamped_reverse_programme_v1: 'transactional_authoritative',
   external_discovery_to_warehouse_bridge_v1: 'transactional_authoritative',
   reviewed_play_normal_nine_price_links_v1: 'transactional_authoritative',

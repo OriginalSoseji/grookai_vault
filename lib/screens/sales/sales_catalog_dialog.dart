@@ -450,7 +450,7 @@ class _SalesCatalogDialogState extends State<SalesCatalogDialog> {
                                   _loading
                                       ? 'Searching catalog…'
                                       : _query.text.trim().length < 2
-                                      ? 'Search by name, set, number or exact Grookai ID.'
+                                      ? 'Search by name, set, number or exact grookai ID.'
                                       : 'No matching cards. Refine your search.',
                                 ),
                               )

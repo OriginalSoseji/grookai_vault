@@ -1,5 +1,5 @@
 export const TCGPLAYER_MARKET_OPERATIONS_POLICY_V1 =
-  "TCGPLAYER_MARKET_OPERATIONS_POLICY_V1";
+  "TCGPLAYER_MARKET_OPERATIONS_POLICY_V1_1";
 
 const EXTERNAL_SOURCE_BLOCK_PATTERNS = [
   /TCGCSV_SOURCE_BLOCKED/i,
@@ -9,6 +9,7 @@ const EXTERNAL_SOURCE_BLOCK_PATTERNS = [
 ];
 
 const NON_RETRYABLE_PATTERNS = [
+  /cross_tcg_market_activation_blocked:/i,
   /reconciliation.*mismatch/i,
   /source-to-publication trace/i,
   /resume refused/i,
@@ -62,9 +63,18 @@ export function classifyMarketPipelineFailureV1({
       retryable: false,
     };
   }
+  // Child-process command options and stack line numbers are diagnostic
+  // metadata, not evidence of a transient source or transport failure.
+  const transportText = text
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*at\s/.test(line))
+    .map((line) =>
+      line.replace(/--[\w-]+(?:=(?:"[^"]*"|'[^']*'|[^\s]+))?/g, ""),
+    )
+    .join("\n");
   if (
     failedPhase === "warehouse_current_sync" ||
-    RETRYABLE_PATTERNS.some((pattern) => pattern.test(text))
+    RETRYABLE_PATTERNS.some((pattern) => pattern.test(transportText))
   ) {
     return {
       classification: "retryable_source_or_transport_failure",

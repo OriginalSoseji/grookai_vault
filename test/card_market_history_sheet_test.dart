@@ -269,6 +269,18 @@ void main() {
                   askingPrice: 15,
                   askingPriceCurrency: 'USD',
                 ),
+                CardPersonalSaleRecord(
+                  id: 'sale-2',
+                  soldAt: DateTime.utc(2026, 8, 2),
+                  price: 7.66,
+                  currency: 'USD',
+                ),
+                CardPersonalSaleRecord(
+                  id: 'sale-3',
+                  soldAt: DateTime.utc(2026, 8, 3),
+                  price: 4,
+                  currency: 'EUR',
+                ),
               ];
             },
           ),
@@ -284,7 +296,22 @@ void main() {
     );
     expect(find.text('Your recorded sales'), findsOneWidget);
     expect(find.textContaining('not marketwide comps'), findsOneWidget);
+    expect(
+      find.textContaining(r'Your average realized sale: $10.00 · 2 sales'),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.textContaining('Your average realized sale: EUR 4.00 · 1 sale'),
+      120,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(
+      find.textContaining('Your average realized sale: EUR 4.00 · 1 sale'),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('personal_sale_sale-1')), findsOneWidget);
+    expect(find.byKey(const Key('personal_sale_sale-2')), findsOneWidget);
+    expect(find.byKey(const Key('personal_sale_sale-3')), findsOneWidget);
     expect(find.text(r'$12.34'), findsOneWidget);
     expect(find.textContaining(r'asking price was $15.00'), findsOneWidget);
   });

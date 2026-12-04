@@ -25,6 +25,54 @@ function load(file) {
 const { buildSmartSearchIntent: parse } = load(path.join(web, 'lib/search/smartSearchIntent.ts'));
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
+test('Pokemon WB shorthand uses the existing governed stamp family and specific error states', () => {
+  for (const [query, label, residual] of [
+    ['WB', 'WB Kids Stamp', ''],
+    ['wb stamped', 'WB Kids Stamp', ''],
+    ['WB promos Pikachu', 'WB Kids Stamp', 'Pikachu'],
+    ['inverted WB Pikachu', 'Inverted WB Kids Stamp', 'Pikachu'],
+    ['missing WB Dragonite', 'Missing WB Kids Stamp', 'Dragonite'],
+    ['WB Kids Stamp Pikachu', 'WB Kids Stamp', 'Pikachu'],
+  ]) {
+    const result = parse(query, { gameScope: 'pokemon' });
+    assert.deepEqual(plain(result.stampLabels), [label], query);
+    assert.equal(result.residualQuery, residual, query);
+    const chip = result.queryFilters.find(filter => filter.kind === 'stamp');
+    assert.ok(chip, query);
+    assert.deepEqual(plain(parse(chip.queryWithout, { gameScope: 'pokemon' }).stampLabels), [], query);
+  }
+});
+
+test('WB shorthand preserves other games, quoted literals, identifiers and protected catalog phrases', () => {
+  for (const [query, options, residual] of [
+    ['WB', { gameScope: 'mtg' }, 'WB'],
+    ['WB', { gameScope: 'one_piece' }, 'WB'],
+    ['MTG WB', { gameScope: 'pokemon' }, 'WB'],
+    ['One Piece WB', { gameScope: 'pokemon' }, 'WB'],
+    ['"WB" Pikachu', { gameScope: 'pokemon' }, 'WB Pikachu'],
+    ['WB-001', { gameScope: 'pokemon' }, 'WB-001'],
+    ['WBé', { gameScope: 'pokemon' }, 'WBé'],
+    ['WB', { gameScope: 'pokemon', protectedPhrases: ['WB'] }, 'WB'],
+  ]) {
+    const result = parse(query, options);
+    assert.deepEqual(plain(result.stampLabels), [], query);
+    assert.equal(result.residualQuery, residual, query);
+  }
+});
+
+test('WB shorthand retains finish, year and unknown name constraints independently', () => {
+  const result = parse('WB Pikachu unknown reverse holo 1999-2000', { gameScope: 'pokemon' });
+  assert.deepEqual(plain(result.stampLabels), ['WB Kids Stamp']);
+  assert.deepEqual(plain(result.finishKeys), ['reverse']);
+  assert.equal(result.releaseYearMin, 1999);
+  assert.equal(result.releaseYearMax, 2000);
+  assert.equal(result.residualQuery, 'Pikachu unknown');
+  const withoutStamp = parse(result.queryFilters.find(filter => filter.kind === 'stamp').queryWithout);
+  assert.deepEqual(plain(withoutStamp.stampLabels), []);
+  assert.deepEqual(plain(withoutStamp.finishKeys), ['reverse']);
+  assert.equal(withoutStamp.residualQuery, 'Pikachu unknown');
+});
+
 test('artwork cameo intent is separate from card-name text and preserves finish/year filters', () => {
   for (const query of ['Gengar cameo', 'show me all Gengar cameos', 'Gengar cameos 2022-2024 reverse holo']) {
     const result = parse(query);
@@ -41,6 +89,24 @@ test('artwork cameo intent is separate from card-name text and preserves finish/
   const byArtist = parse('Gengar cameo Ken Sugimori');
   assert.equal(byArtist.cameoSubject, 'Gengar');
   assert.equal(byArtist.artist, 'Ken Sugimori');
+});
+
+test('image filters consume their connecting word without losing card names', () => {
+  for (const [query, state, residual] of [
+    ['all cards with no exact image', 'missing', ''],
+    ['Pikachu with missing images', 'missing', 'Pikachu'],
+    ['Pikachu with exact images', 'exact', 'Pikachu'],
+    ['Pikachu with representative image', 'representative', 'Pikachu'],
+  ]) {
+    const intent = parse(query);
+    assert.equal(intent.imageState, state, query);
+    assert.equal(intent.residualQuery, residual, query);
+    const image = intent.queryFilters.find(filter => filter.kind === 'image');
+    assert.match(image.sourceText, /^with /i);
+    assert.equal(parse(image.queryWithout).imageState, undefined);
+    assert.doesNotMatch(parse(image.queryWithout).residualQuery, /\bwith\b/i);
+  }
+  assert.equal(parse('"With No Exact Image"').residualQuery, 'With No Exact Image');
 });
 
 test('Game Stop is a retailer phrase, while a separate artist retains its exact span', () => {

@@ -144,6 +144,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   golden-windows:
+    name: Android release golden-windows
     runs-on: windows-latest
 
     steps:

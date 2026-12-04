@@ -52,4 +52,4 @@ jobs:
           fi
 
       - name: Run contracts drift gate
-        run: npm run contracts:drift-audit
+        run: npm run contracts:drift-audit -- --hosted

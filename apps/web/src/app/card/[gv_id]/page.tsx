@@ -11,7 +11,6 @@ import CompareTray from "@/components/compare/CompareTray";
 import CardPageMarketVaultPanels from "@/components/cards/CardPageMarketVaultPanels";
 import CardFaceGallery from "@/components/cards/CardFaceGallery";
 import MobilePushedRouteHeader from "@/components/layout/MobilePushedRouteHeader";
-import VariantExplanationContextPreview from "@/components/cards/VariantExplanationContextPreview";
 import PricingDisclosure from "@/components/common/PricingDisclosure";
 import type { AddSlabActionResult } from "@/components/slabs/AddSlabCardAction";
 import TrackPageEvent from "@/components/telemetry/TrackPageEvent";
@@ -1239,16 +1238,7 @@ async function CardPageContent({
                       ) : null}
                     </div>
                   </details>
-                  <details className="mt-3 rounded-[14px] border border-violet-200/60 bg-violet-50/50 px-3 py-3 dark:border-violet-300/20 dark:bg-violet-400/[0.08]">
-                    <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-700 transition hover:text-violet-950 dark:text-violet-200 dark:hover:text-white">
-                      Assistant grounding
-                    </summary>
-                    <VariantExplanationContextPreview
-                      gvId={resolvedCard.gv_id}
-                      printingGvId={selectedRoutePrinting?.printing_gv_id}
-                      finishKey={selectedRoutePrinting?.finish_key}
-                    />
-                  </details>
+
                 </details>
               ) : null}
 

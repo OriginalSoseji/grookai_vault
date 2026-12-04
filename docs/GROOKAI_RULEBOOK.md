@@ -1,3 +1,27 @@
+[CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1](contracts/CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1.md) is the separately owner-approved exact532 PrePush-only admission under qualification. Require the exact seven expected IDs and unchanged complete local,normal,source,transport,ledger,four-schema and raw-security proofs. All previous gates/scopes remain unchanged and consumed attempts remain consumed. This read-only qualification grants no application,publication,deployment or commercial release authority.
+
+[CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md) is the separately owner-approved final-product-source continuity entry under qualification. Only its named AuditLinkedSchema inspection is conditional on exact eight-path source continuity, unchanged full qualification and preserved local/source/transport proofs. All older gates and consumed attempts remain unchanged; no PrePush, application, publication or release authority.
+
+# Distinct 525-to532 read-only schema scope — December 2, 2026
+
+[CONSOLIDATION_SCHEMA_525_TO_532_V1](contracts/CONSOLIDATION_SCHEMA_525_TO_532_V1.md) is Active owner-approved implementation under qualification. Only the separate strict AuditLinkedSchema entry admits the exact seven-file read-only inspection after unchanged normal/local/source/transport qualification. Original gates and all consumed scopes stay unchanged; no PrePush or production-write/release authority.
+
+# Wall532privacy consolidation local scope — December2,2026
+
+[WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1](contracts/WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1.md) is Active owner-approved local implementation under qualification. It admits the exact privacy migration,distinct test/source continuity evidence and one new owned local ordering exception. Every original531gate/helper/manifest and consumed receipt remains unchanged;no production or release admission is granted.
+
+# iOS beta release preflight — November28,2026
+
+Follow [IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1](contracts/IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1.md). Validate App Store Connect app/build and distribution-key use before compilation or archive. Archive/export must run in the logged-in Mac GUI Terminal session, never over SSH. Existing production and upload authority stays separate.
+
+# Current525-to531 consolidation scope — November27,2026
+
+[CONSOLIDATION_RELEASE_525_TO_531_V1](contracts/CONSOLIDATION_RELEASE_525_TO_531_V1.md) is Active, explicitly owner-approved implementation under qualification. Only its separately named strict-entry AuditLinkedSchema and exact-six PrePush are admitted after all pinned local/transport/source prerequisites actually qualify. Preserve every older/default gate and migration byte; no production application or release authority.
+
+# Consolidation schema baseline — November26,2026
+
+The explicit owner-approved [CONSOLIDATION_SCHEMA_BASELINE_524_V1](contracts/CONSOLIDATION_SCHEMA_BASELINE_524_V1.md) admits only the named AuditLinkedSchema baseline for exact524 history before local Square integration. Keep the ordinary empty-shadow failure and earlier scope boundaries intact. Pin genuine owned reset/prerequisites/CLI replay/no-op; require fresh verified read-only canonical ledger, full four-schema/raw definition comparison and exact security equality. No generated diff execution or production-write authority.
+
 # Fifteen GameStop maintenance adapter — November 24, 2026
 
 The [maintenance adapter checkpoint](checkpoints/identity/GAMESTOP_REGISTRY_FIFTEEN_MAINTENANCE_ADAPTER_20261124.md)
@@ -302,3 +326,8 @@ Before any L2/L3 audit or implementation:
 ---
 
 This rulebook is a living document. Future Codex tasks and onboarding should reference this file first, then the linked contracts for detail. Keep it updated as rules evolve.***
+
+
+## Local root dependency security continuity — December3,2026
+
+[CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1.md) is Active owner-approved local source/test implementation under qualification. Only its19named paths and exact dependency payloads are admitted;original guards and consumed receipts retain their behavior. Actual runtime and retained source-view fingerprints remain separate. No production SQL,publication,deployment or release admission.

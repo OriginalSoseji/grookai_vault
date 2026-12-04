@@ -1,5 +1,5 @@
 import { number, text } from "../../../../../supabase/functions/vault-import-collection-v2/source.ts";
-export const catalogConflictMessage = "Matching catalog records disagree about this card's identity. Grookai needs to resolve these records before this option can be imported.";
+export const catalogConflictMessage = "Matching catalog records disagree about this card's identity. grookai needs to resolve these records before this option can be imported.";
 
 type CatalogConflictCandidate = {
   cardId: string;

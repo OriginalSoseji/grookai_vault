@@ -1,71 +1,80 @@
-# Grookai Vault
+# grookai vault
 
-[![Prod Edge Probe](https://github.com/OriginalSoseji/grookai_vault/actions/workflows/prod-edge-probe.yml/badge.svg?branch=main)](https://github.com/OriginalSoseji/grookai_vault/actions/workflows/prod-edge-probe.yml)
+Flutter and Next.js clients with Supabase-backed collection, catalog and
+commerce services.
 
-Flutter + Supabase app for TCG collection management.
+## Start here
 
-## Start Here
+- [Operator playbook](docs/ops/GROOKAI_OPERATOR_PLAYBOOK_V1.md): existing accounts,
+  sessions, worktrees, devices, release state and operational boundaries.
+- [Engineering rulebook](docs/GROOKAI_RULEBOOK.md) and
+  [contract index](docs/CONTRACT_INDEX.md): binding engineering and safety rules.
+- [Documentation map](docs/INDEX.md): audits, contracts, checkpoints and runbooks.
+- [Backend architecture](docs/BACKEND_ARCHITECTURE.md) and
+  [worker guide](docs/WORKERS_GUIDE.md): server responsibilities and shared clients.
 
-- Operators and Codex: `docs/ops/GROOKAI_OPERATOR_PLAYBOOK_V1.md`
-- Engineering rules: `docs/GROOKAI_RULEBOOK.md`
-- Documentation map: `docs/INDEX.md`
+Preserve existing worktrees, unfinished work and release artifacts. Use the
+authoritative integration register and launch manifest identified by the
+operator handoff to establish current release state. Dated checkpoints describe
+their recorded source and observations; they are not current deployment proof.
 
-The operator playbook records how to find existing accounts, browser sessions,
-worktrees, devices, store apps, remote Mac access, release state, pricing
-operations, and database safety boundaries before asking for setup again.
+## Local development
 
-## Start Here: Engineering Rules
-Before making any backend, schema, ingestion, pricing, or Supabase changes, read:
-- docs/GROOKAI_RULEBOOK.md
-This is the master rulebook for Grookai Vault engineering.
+Inspect the existing checkout and configured environment before running the app.
+Use an isolated local or staging environment; development builds must not target
+production. Do not copy or edit `lib/main.dart` to insert credentials.
 
-## Quick start
-1. Copy \lib/main.dart\ and set your Supabase URL/Publishable key.
-2. Run:
-   \\\powershell
-   flutter clean
-   flutter pub get
-   flutter run -d emulator-5554
-   \\\
+Flutter startup reads `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` through
+[lib/secrets.dart](lib/secrets.dart). It supports build-time `--dart-define`
+values and local development dotenv configuration. Verify the selected target
+before launching. Server secrets must never enter client defines or bundles.
+Follow the [secrets contract](docs/contracts/GV_SECRETS_CONTRACT_v1.md) for the
+complete configuration and legacy compatibility rules.
 
-## Backend
-- Tables: \card_catalog\, \ault_items\
-- View: \_vault_items\ (coalesces catalog → name/set/photo)
-- RPCs: \catalog_search\, \ault_add_from_catalog\, \ault_inc_qty\
+The [Flutter CI workflow](.github/workflows/flutter-ci.yml) records the pinned
+Flutter version and analysis/test commands. From the repository root, dependency
+resolution and source analysis use:
 
-## Roadmap
-- Phase 1: Vault polish (images from catalog, search/sort, edit/delete)
-- Phase 2: Market pricing + alerts
-- Phase 3: Camera → condition grading + AI signals
+```powershell
+flutter pub get
+flutter analyze
+```
 
-## CI Status
-[![Flutter CI](https://github.com/OriginalSoseji/grookai_vault/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/OriginalSoseji/grookai_vault/actions/workflows/flutter-ci.yml)
+These commands do not qualify a release. Existing
+[pre-commit](scripts/git/pre-commit) and [pre-push](scripts/git/pre-push) hooks
+run the required shipcheck; preserve their controls. Check the relevant package
+scripts and governed qualification process before running tests or workers.
 
-![Bridge Status](https://img.shields.io/badge/bridge-clean-brightgreen)
+## Imports and database work
 
-[![Auto-Align Import-Prices](https://img.shields.io/badge/CI-Auto--Align%20Import--Prices-blue)](../../actions/workflows/auto-align-import-prices.yml)
+Use the [ingestion contract](docs/contracts/INGESTION_PIPELINE_CONTRACT_V1.md)
+and the applicable workflow contract, including
+[native import recovery](docs/contracts/NATIVE_IMPORT_RECOVERY_V1.md) and
+[web import recovery](docs/contracts/WEB_IMPORT_RECOVERY_V1.md). Source presence
+does not establish current schema, data or runtime acceptance.
 
-## Auto-Align Import-Prices (proofs loop)
-- One-click: Terminal → Run Task → "GV: Align until proofs (LOOP)"
-- Or manual: `pwsh -NoProfile -File scripts/ci/align_until_proofs.ps1`
-- The loop ends when both files exist:
-  - reports/ci_logs/latest/sixline.txt
-  - reports/ci_logs/latest/attempts.txt
+Follow the [migration maintenance contract](docs/contracts/GV_MIGRATION_MAINTENANCE_CONTRACT.md)
+for schema inspection, local replay and exact pre-apply gates. Production
+inspection, migration application, import execution and price publication need
+their applicable authorization; no operational loop is a general setup step.
 
-## Environment Variables
+## Release qualification
 
-Use only these keys in this repo:
+Keep separate code, schema, data, runtime and production acceptance gates. Bind
+the launch manifest to the exact source, migration ledger, website deployment,
+scheduled/backend runtimes, pricing publication, Android/iOS binaries, feature
+flags, blockers, rollback targets and acceptance evidence. Passing checks or
+building a package alone does not establish commercial launch readiness.
 
-- `SUPABASE_PUBLISHABLE_KEY` — sb_publishable_… (safe for client and Edge calls)
-- `SUPABASE_SECRET_KEY` — sb_secret_… (server-only; never sent to Edge functions)
-- `BRIDGE_IMPORT_TOKEN` — shared token for protected Edge Function routes
+Native packaging, TestFlight delivery, physical-device acceptance and public
+store release are separate outcomes. Use the current governed release handoff;
+do not replay a consumed operation from an older checklist.
 
-Do not use legacy anon or service-role key env names. Edge Functions are invoked with `apikey` and `x-bridge-token` headers only — no `Authorization: Bearer`.
+## Historical pointers
 
-## Recent Engineering Milestones
-- 2026-02-18 — Pricing Surfaces Unified (Raw-only V1): Grookai Value V1 is live; vault pricing surfaces now read from unified GV pricing; ghost-row source/ts honesty enforced; vault backfill verified to 15/15 priced.
-
-## Pricing System
-- Pricing surface contract: `docs/contracts/PRICING_SURFACE_CONTRACT_V1.md`
-- Pricing freshness contract: `docs/contracts/PRICING_FRESHNESS_CONTRACT_V1.md`
-- Pricing scheduler contract: `docs/contracts/PRICING_SCHEDULER_CONTRACT_V1.md`
+The 2026-02-18 pricing-surface milestone remains historical context. Current
+pricing rules are defined by the [pricing surface](docs/contracts/PRICING_SURFACE_CONTRACT_V1.md),
+[freshness](docs/contracts/PRICING_FRESHNESS_CONTRACT_V1.md) and
+[scheduler](docs/contracts/PRICING_SCHEDULER_CONTRACT_V1.md) contracts. The retained
+[import-prices pipeline notes](docs/IMPORT_PRICES_PIPELINE.md) preserve the older
+workflow's context; they do not grant execution authority.

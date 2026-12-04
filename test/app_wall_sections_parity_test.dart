@@ -33,11 +33,14 @@ void main() {
   ).readAsStringSync();
 
   test(
-    'app public collector service loads Wall and sections from parity views',
+    'app public collector service loads Wall and explicitly public sections',
     () {
       expect(collectorService, contains('class CollectorWallView'));
       expect(collectorService, contains("from('v_wall_cards_v1')"));
-      expect(collectorService, contains("from('v_wall_sections_v1')"));
+      expect(collectorService, contains("from('wall_sections')"));
+      expect(collectorService, contains(".eq('is_public', true)"));
+      expect(collectorService, contains('_loadPublicSectionOwnerId'));
+      expect(collectorService, isNot(contains("from('v_wall_sections_v1')")));
       expect(collectorService, contains("from('v_section_cards_v1')"));
       expect(collectorService, contains('loadSectionCardsBySlug'));
       expect(collectorService, contains('display_image_url'));

@@ -1,3 +1,31 @@
+| CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1 | Active | [Exact532 PrePush-only qualification](contracts/CONSOLIDATION_FINAL_SOURCE_532_RELEASE_V1.md): separately approved one-use read-only PrePush; preserve old gates/hooks/payloads/receipts; no application,publication or release authority. |
+
+| CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1 | Active | [Final-source 532 read-only continuity](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md): separately approved one-time named entry; original gates/counters preserved; no PrePush, application or release authority. |
+
+# Distinct consolidation schema scope
+
+| Contract | Status | Description |
+|---|---|---|
+| CONSOLIDATION_SCHEMA_525_TO_532_V1 | Active | [Exact 532 read-only scope](contracts/CONSOLIDATION_SCHEMA_525_TO_532_V1.md): separate AuditLinkedSchema entry only; original gates preserved; no PrePush, production application or release authority. |
+
+# Wall532privacy consolidation local scope — December2,2026
+
+[WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1](contracts/WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1.md) is Active owner-approved local implementation under qualification. It admits the exact privacy migration,distinct test/source continuity evidence and one new owned local ordering exception. Every original531gate/helper/manifest and consumed receipt remains unchanged;no production or release admission is granted.
+
+# iOS beta release governance — November28,2026
+
+| Contract | Status | Description |
+| --- | --- | --- |
+| IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1 | Active | [docs/contracts/IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1.md](contracts/IOS_TESTFLIGHT_BETA_RELEASE_CONTRACT_V1.md) — Fail-closed iOS beta release workflow: validate App Store Connect auth, exact app/bundle, fresh build number, and unlocked Mac signing identity before archive; verify processing and TestFlight group assignment without submitting the App Store version |
+
+# Current525-to531 consolidation scope — November27,2026
+
+[CONSOLIDATION_RELEASE_525_TO_531_V1](contracts/CONSOLIDATION_RELEASE_525_TO_531_V1.md) is Active, explicitly owner-approved implementation under qualification. Only its separately named strict-entry AuditLinkedSchema and exact-six PrePush are admitted after all pinned local/transport/source prerequisites actually qualify. Preserve every older/default gate and migration byte; no production application or release authority.
+
+# Current consolidation schema baseline — November26,2026
+
+[CONSOLIDATION_SCHEMA_BASELINE_524_V1](contracts/CONSOLIDATION_SCHEMA_BASELINE_524_V1.md) is Active and owner-approved. Only the separately named exact524 AuditLinkedSchema route is admitted; immutable history, owned genuine replay/prerequisites/no-op, fresh verified read-only four-schema/security equality and negative qualification remain mandatory. Default and all earlier scopes retain their original behavior and failures. No production write or release authority.
+
 # 📜 GROOKAI VAULT — CONTRACT INDEX (AUTHORITATIVE)
 
 This document is the **single source of truth** for all Grookai Vault contracts.
@@ -62,6 +90,12 @@ decision after full qualification. Earlier indexed contracts remain binding.
 | BEST_OF_GAME_DISCOVERY_READ_REPAIR_V3 | Superseded scalar-only qualification; retained unchanged | docs/contracts/BEST_OF_GAME_DISCOVERY_READ_REPAIR_V3.md — Forward scalar preparation; realistic catalog timeout remains failed and source/labs stay retained |
 | BEST_OF_GAME_DISCOVERY_READ_REPAIR_V2 | Active bounded512-to513 implementation | docs/contracts/BEST_OF_GAME_DISCOVERY_READ_REPAIR_V2.md — Same immutable nine-alias SQL after independently applied pricing512; separate strict baseline/release gates and new retained qualification labs |
 | BEST_OF_GAME_DISCOVERY_READ_REPAIR_V1 | Superseded deployment qualification; retained unchanged | docs/contracts/BEST_OF_GAME_DISCOVERY_READ_REPAIR_V1.md — Original511-to512 nine-alias qualification and immutable SQL; preserve all source, failed proof and laboratories |
+| SQUARE_MAIN1050_PRODUCER_CONTINUITY_V1 | Active; source-only exact composition | [Accepted producer continuity](contracts/SQUARE_MAIN1050_PRODUCER_CONTINUITY_V1.md) — Preserves both original Japanese producer fingerprints and all600 bytes; admits only six exact additional Square SQL files, no execution authority |
+| SQUARE_MAIN1055_PRODUCER_CONTINUITY_V1 | Active; source-only exact composition | [Current-source producer continuity](contracts/SQUARE_MAIN1055_PRODUCER_CONTINUITY_V1.md) — Reconciles all609 accepted original bytes, two explicit test-only adaptations and six unchanged Square SQL files; no execution authority |
+| SQUARE_DURABLE_RECOVERY_V1 | Active implementation candidate; default off and unqualified | [Square durable recovery V1](contracts/SQUARE_DURABLE_RECOVERY_V1.md) — Stored merchant due times, fenced queue admission, bounded cross-merchant workers and durable aggregate receipts; existing commerce authorities unchanged |
+| SQUARE_PRICE_BATCH_RELEASE_V1 | Active prepared read-only524-to530 scope; no apply authority | docs/contracts/SQUARE_PRICE_BATCH_RELEASE_V1.md — Exact six payloads, full source/local/hosted and fresh market dependency, current524 audit and read-only official CLI dry run |
+| SQUARE_PRICE_BATCH_AUTHORITY_V1 | Active implementation candidate; default off and unqualified for production | [Square durable price batch authority V1](contracts/SQUARE_PRICE_BATCH_AUTHORITY_V1.md) — Immutable whole requests, writer barrier, pause policy and scheduled/focused recovery; bounded local clock/SDK proof only, no stock or sale authority |
+| SQUARE_RECOVERY_TARGET_WINDOW_V1 | Active implementation candidate; default off and unqualified | [Square recovery target window V1](contracts/SQUARE_RECOVERY_TARGET_WINDOW_V1.md) — Bounded automatic live/sold lanes; immutable first candidate plus forward correction for sold-pending starvation, unchanged fenced authorities and separate qualification gates |
 | PLAY_STAMP_MARKET_MAPPING_V1 | Active bounded implementation; exact production approval required | docs/contracts/PLAY_STAMP_MARKET_MAPPING_V1.md — Separate exact43 insert-only TCGplayer parent links after actual reviewed Normal children; original provenance, zero canonical/owner/Market writes and unchanged generic mapper |
 | PLAY_STAMP_NORMAL_RECOVERY_MARKET_MAPPING_V2 | Active bounded candidate under qualification; exact production approval required | docs/contracts/PLAY_STAMP_NORMAL_RECOVERY_MARKET_MAPPING_V2.md — Separate 28 recovered Normal product links, preserved two Holofoil holds and strict existing-parent-link exclusion; no original V1 widening or publication authority |
 | PLAY_STAMP_SERIES5_NORMAL_MARKET_MAPPING_V1 | Active bounded candidate under qualification; exact production approval required | docs/contracts/PLAY_STAMP_SERIES5_NORMAL_MARKET_MAPPING_V1.md — Separate four exact Temporal Forces product links after actual reviewed children, immutable provenance, sequence preservation and independent write gates |
@@ -247,6 +281,8 @@ decision after full qualification. Earlier indexed contracts remain binding.
 
 ---
 
+Bounded Square provider evidence: [real Sandbox/native acceptance](audits/SQUARE_REAL_SANDBOX_NATIVE_20261124.md). Local synthetic market publications do not establish live daily refresh, hosted clocks, production capacity or reader acceptance.
+
 ## 💰 PRICING & MARKETPLACE CONTRACTS
 
 | Contract | Status | Description |
@@ -326,3 +362,8 @@ Rules:
 - Silent edits are prohibited
 
 This index exists to prevent rule sprawl, ambiguity, and drift.
+
+
+## Local root dependency security continuity — December3,2026
+
+[CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1.md) is Active owner-approved local source/test implementation under qualification. Only its19named paths and exact dependency payloads are admitted;original guards and consumed receipts retain their behavior. Actual runtime and retained source-view fingerprints remain separate. No production SQL,publication,deployment or release admission.

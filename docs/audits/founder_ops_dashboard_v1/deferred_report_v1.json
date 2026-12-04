@@ -1,11 +1,11 @@
 {
-  "collected_at": "2026-11-24T23:04:48.687Z",
+  "collected_at": "2026-11-26T19:09:49.920662+00:00",
   "summary": {
-    "total": 7,
-    "canon_affecting": 3,
-    "ownership_or_trust_affecting": 6,
+    "total": 8,
+    "canon_affecting": 4,
+    "ownership_or_trust_affecting": 7,
     "intentionally_deferred": 0,
-    "architecture_blocked": 2,
+    "architecture_blocked": 3,
     "not_yet_audited": 0,
     "should_be_blocked_from_use": 5
   },
@@ -42,6 +42,21 @@
     },
     {
       "surface_class": "canon",
+      "path_name": "gamestop_registry_fifteen_repair_v1",
+      "source_files": "backend/identity/gamestop_registry_fifteen_repair_v1.mjs, backend/catalog/gamestop_registry_*_v1.mjs",
+      "canon_affecting": true,
+      "ownership_affecting": false,
+      "public_trust_affecting": true,
+      "runtime_status": "contained_maintenance_authority",
+      "transaction_mode": "transactional_authoritative",
+      "post_write_proof": true,
+      "risk_level": "high",
+      "next_action": "Locally qualified; production unapproved. Only the frozen fifteen standard-v1 registry entries and one terminal audit row per approved run. Existing identity launcher/query boundary, default dry-run, exact owner/source/plan/run scope, pricing exclusion locks, fresh rollback, durable failure/uncertainty and original-row preservation are mandatory. Finish final-source release gates before production.",
+      "blocker_type": "architecture_blocked",
+      "reason": "Locally qualified; production unapproved. Only the frozen fifteen standard-v1 registry entries and one terminal audit row per approved run. Existing identity launcher/query boundary, default dry-run, exact owner/source/plan/run scope, pricing exclusion locks, fresh rollback, durable failure/uncertainty and original-row preservation are mandatory. Finish final-source release gates before production."
+    },
+    {
+      "surface_class": "canon",
       "path_name": "canon_maintenance_replay_and_migration_helpers",
       "source_files": "backend/domain/domain_baseline_*.mjs, backend/ingestion/justtcg_*apply*.mjs, backend/infra/backfill_print_identity_worker.mjs, backend/pricing/{ba_promote_v1,ba_phase9_ba_canon_promote_v2,ba_phase9a_parent_verify_v1,promote_justtcg_direct_structure_mapping_v1,promote_tcgdex_bridge_to_justtcg_mapping_v1,promote_tcgplayer_to_justtcg_mapping_v1,justtcg_variant_prices_latest_refresh_v1,justtcg_variant_prices_latest_repair_v1}.mjs, supabase/migrations/*.sql, backend/maintenance/*.mjs",
       "canon_affecting": true,
@@ -71,6 +86,21 @@
       "next_action": "Keep behind the explicit identity maintenance boundary. These replay/repair scripts now require explicit maintenance mode, the dedicated entrypoint, and dry-run-by-default execution until a dedicated replay architecture exists.",
       "blocker_type": "architecture_blocked",
       "reason": "Keep behind the explicit identity maintenance boundary. These replay/repair scripts now require explicit maintenance mode, the dedicated entrypoint, and dry-run-by-default execution until a dedicated replay architecture exists."
+    },
+    {
+      "surface_class": "canon",
+      "path_name": "gamestop_registry_fifteen_repair_v1",
+      "source_files": "backend/identity/gamestop_registry_fifteen_repair_v1.mjs, backend/catalog/gamestop_registry_*_v1.mjs",
+      "canon_affecting": true,
+      "ownership_affecting": false,
+      "public_trust_affecting": true,
+      "runtime_status": "contained_maintenance_authority",
+      "transaction_mode": "transactional_authoritative",
+      "post_write_proof": true,
+      "risk_level": "high",
+      "next_action": "Locally qualified; production unapproved. Only the frozen fifteen standard-v1 registry entries and one terminal audit row per approved run. Existing identity launcher/query boundary, default dry-run, exact owner/source/plan/run scope, pricing exclusion locks, fresh rollback, durable failure/uncertainty and original-row preservation are mandatory. Finish final-source release gates before production.",
+      "blocker_type": "architecture_blocked",
+      "reason": "Locally qualified; production unapproved. Only the frozen fifteen standard-v1 registry entries and one terminal audit row per approved run. Existing identity launcher/query boundary, default dry-run, exact owner/source/plan/run scope, pricing exclusion locks, fresh rollback, durable failure/uncertainty and original-row preservation are mandatory. Finish final-source release gates before production."
     },
     {
       "surface_class": "canon",
@@ -178,6 +208,21 @@
       "next_action": "Keep behind the explicit identity maintenance boundary. These replay/repair scripts now require explicit maintenance mode, the dedicated entrypoint, and dry-run-by-default execution until a dedicated replay architecture exists.",
       "blocker_type": "architecture_blocked",
       "reason": "Keep behind the explicit identity maintenance boundary. These replay/repair scripts now require explicit maintenance mode, the dedicated entrypoint, and dry-run-by-default execution until a dedicated replay architecture exists."
+    },
+    {
+      "surface_class": "canon",
+      "path_name": "gamestop_registry_fifteen_repair_v1",
+      "source_files": "backend/identity/gamestop_registry_fifteen_repair_v1.mjs, backend/catalog/gamestop_registry_*_v1.mjs",
+      "canon_affecting": true,
+      "ownership_affecting": false,
+      "public_trust_affecting": true,
+      "runtime_status": "contained_maintenance_authority",
+      "transaction_mode": "transactional_authoritative",
+      "post_write_proof": true,
+      "risk_level": "high",
+      "next_action": "Locally qualified; production unapproved. Only the frozen fifteen standard-v1 registry entries and one terminal audit row per approved run. Existing identity launcher/query boundary, default dry-run, exact owner/source/plan/run scope, pricing exclusion locks, fresh rollback, durable failure/uncertainty and original-row preservation are mandatory. Finish final-source release gates before production.",
+      "blocker_type": "architecture_blocked",
+      "reason": "Locally qualified; production unapproved. Only the frozen fifteen standard-v1 registry entries and one terminal audit row per approved run. Existing identity launcher/query boundary, default dry-run, exact owner/source/plan/run scope, pricing exclusion locks, fresh rollback, durable failure/uncertainty and original-row preservation are mandatory. Finish final-source release gates before production."
     },
     {
       "surface_class": "canon",

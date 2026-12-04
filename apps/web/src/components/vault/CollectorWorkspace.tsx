@@ -49,13 +49,22 @@ function sumAmounts(values: string[]) {
   }
 }
 
-export default function CollectorWorkspace(
-  { items, ownerId, initialInstanceId, initialCardPrintId }: {
-    items: VaultCardData[];
-    ownerId: string;
-    initialInstanceId?: string;
-    initialCardPrintId?: string;
-  },
+type CollectorWorkspaceProps = {
+  items: VaultCardData[];
+  ownerId: string;
+  initialInstanceId?: string;
+  initialCardPrintId?: string;
+};
+
+export default function CollectorWorkspace(props: CollectorWorkspaceProps) {
+  // Owner replacement must create fresh private UI state, including dialogs,
+  // unsaved negotiations and the incoming-card search. Same-owner refreshes
+  // retain edits; saved drafts remain under their original owner key.
+  return <OwnerCollectorWorkspace key={props.ownerId} {...props} />;
+}
+
+function OwnerCollectorWorkspace(
+  { items, ownerId, initialInstanceId, initialCardPrintId }: CollectorWorkspaceProps,
 ) {
   const router = useRouter();
   const [mode, setMode] = useState<"select" | "trade">("select");
