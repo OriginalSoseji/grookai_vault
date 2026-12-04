@@ -11,9 +11,19 @@ class OfflineAssetHttp
   def initialize(host, port)
     @host, @port = host, port
   end
+  def put(path, body, headers)
+    request = Net::HTTP::Put.new(path, headers)
+    request.body = body
+    self.request(request)
+  end
+  def post(path, body, headers)
+    request = Net::HTTP::Post.new(path, headers)
+    request.body = body
+    self.request(request)
+  end
   def request(request)
     $requests << {'host' => @host, 'port' => @port, 'ssl' => use_ssl,
-      'authority' => request['Host'], 'method' => request.method,
+      'authority' => request['Host'], 'method' => request.method, 'path' => request.path,
       'content_type' => request['Content-Type'], 'storage_header' => request['x-amz-meta-fixture'],
       'authorization' => request['Authorization'], 'body' => request.body}
     Net::HTTPOK.new('1.1', '200', 'OK')
@@ -38,7 +48,7 @@ accept = lambda do |name, operation|
   raise name unless $requests.length == before + 1
   request = $requests.last
   uri = URI.parse(operation.fetch('url'))
-  raise name unless request['host'] == uri.host && request['authority'] == uri.host && request['ssl'] && request['port'] == 443 && request['body'] == 'AT' && request['method'] == operation['method']
+  raise name unless request['host'] == uri.host && request['authority'] == uri.host && request['ssl'] && request['port'] == 443 && request['body'] == 'AT' && request['method'] == operation['method'] && request['path'] == uri.request_uri
   cases << name
 end
 deny = lambda do |name, operation|
@@ -80,6 +90,17 @@ end
 ['http://owned-fixture.blobstore.apple.com/asset', 'https://attacker.invalid/asset', 'https://owned-fixture.blobstore.apple.com:444/asset', 'https://user@owned-fixture.blobstore.apple.com/asset', 'https://owned-fixture.blobstore.apple.com.attacker.invalid/asset'].each_with_index do |url, i|
   deny.call("original URL boundary preserved #{i}", clone.call.merge('url' => url))
 end
+operation = clone.call
+operation['url'] = 'https://owned-fixture.blobstore.apple.com/a%2Fb%20c?x=one%2Ftwo&signature=keep%2Bexact'
+accept.call('encoded path and signed query preserved exactly', operation)
+operation = clone.call
+operation['requestHeaders'] << {'name' => 'content-type', 'value' => 'image/jpeg'}
+accept.call('case-insensitive duplicate header keeps last value', operation)
+raise 'DUPLICATE_HEADER_REGRESSION' unless $requests.last['content_type'] == 'image/jpeg'
+operation = clone.call
+operation['requestHeaders'] << {'name' => 'x-amz-meta-fixture', 'value' => 'https://metadata.invalid/ordinary-text'}
+accept.call('URL-shaped metadata stays header data only', operation)
+raise 'HEADER_DATA_LOST' unless $requests.last['storage_header'] == 'https://metadata.invalid/ordinary-text'
 deny.call('unsupported HTTP method still refused', clone.call.merge('method' => 'GET'))
 puts JSON.generate({'pass' => true, 'cases' => cases, 'case_count' => cases.length,
   'source_sha256' => Digest::SHA256.file(source).hexdigest, 'Ruby' => RUBY_VERSION,

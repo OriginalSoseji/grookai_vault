@@ -1104,14 +1104,11 @@ class IosReleaseAutomation
     length = operation.fetch("length").to_i
     body = bytes.byteslice(offset, length)
 
-    request_class = case method_name
-                    when "PUT" then Net::HTTP::Put
-                    when "POST" then Net::HTTP::Post
-                    else
-                      raise AppStoreConnectError, "Unsupported asset upload method: #{method_name}"
-                    end
+    unless ["PUT", "POST"].include?(method_name)
+      raise AppStoreConnectError, "Unsupported asset upload method: #{method_name}"
+    end
 
-    request = request_class.new(uri)
+    headers = {}
     (operation["requestHeaders"] || []).each do |header|
       name = header.fetch("name")
       value = header.fetch("value")
@@ -1125,16 +1122,21 @@ class IosReleaseAutomation
         end
         next
       end
-      request[name] = value
+      headers[name.downcase] = value
     end
     # Transport authority comes from the validated URL, never response headers.
-    request["Host"] = uri.host
-    request.body = body
+    headers["host"] = uri.host
 
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = uri.scheme == "https"
     http.read_timeout = 120
-    response = http.request(request)
+    # Keep the request target separate from body/header data. Both standard
+    # Net::HTTP entry points retain CodeQL's URL and transport modeling.
+    response = if method_name == "PUT"
+                 http.put(uri.request_uri, body, headers)
+               else
+                 http.post(uri.request_uri, body, headers)
+               end
     return if response.is_a?(Net::HTTPSuccess)
 
     raise AppStoreConnectError, "Asset upload failed: HTTP #{response.code} #{response.body}"
