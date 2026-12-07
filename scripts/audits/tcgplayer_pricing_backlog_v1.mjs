@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 import pg from "pg";
+import { tcgplayerPricingBacklogDatabaseConfigV1 } from "../../backend/pricing/tcgplayer_pricing_backlog_database_config_v1.mjs";
 
 import "../../backend/env.mjs";
 import {
@@ -33,11 +34,6 @@ function connectionString() {
     || "";
 }
 
-function sslConfig(url) {
-  if (/localhost|127\.0\.0\.1|\[::1\]/i.test(url)) return false;
-  const ca = process.env.SUPABASE_DB_CA_CERT?.trim();
-  return ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: true };
-}
 
 function stamp() {
   return new Date().toISOString().replace(/[:.]/g, "-");
@@ -307,14 +303,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const url = connectionString();
   if (!url) throw new Error("SUPABASE_DB_URL, DATABASE_URL, or POSTGRES_URL is required");
-  const client = new Client({
-    connectionString: url,
-    ssl: sslConfig(url),
-    connectionTimeoutMillis: 15_000,
-    statement_timeout: 120_000,
-    query_timeout: 125_000,
-    application_name: "tcgplayer_pricing_backlog_v1_read_only",
-  });
+  const client = new Client(tcgplayerPricingBacklogDatabaseConfigV1(url));
   await client.connect();
   try {
     await client.query("begin isolation level repeatable read read only");

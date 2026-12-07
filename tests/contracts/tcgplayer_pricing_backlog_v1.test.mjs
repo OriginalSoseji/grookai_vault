@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { tcgplayerPricingBacklogDatabaseConfigV1 } from "../../backend/pricing/tcgplayer_pricing_backlog_database_config_v1.mjs";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -18,10 +19,10 @@ const BACKLOG_SCRIPT = readFileSync(
   "utf8",
 );
 
-test("read-only pricing backlog audit requires verified remote database TLS", () => {
-  assert.match(BACKLOG_SCRIPT, /rejectUnauthorized:\s*true/);
-  assert.match(BACKLOG_SCRIPT, /SUPABASE_DB_CA_CERT/);
-  assert.doesNotMatch(BACKLOG_SCRIPT, /rejectUnauthorized:\s*false/);
+test("read-only pricing backlog audit delegates its actual Client to the canonical transport", () => {
+  assert.match(BACKLOG_SCRIPT, /new Client\(tcgplayerPricingBacklogDatabaseConfigV1\(url\)\)/);
+  assert.doesNotMatch(BACKLOG_SCRIPT, /function sslConfig/);
+  assert.match(BACKLOG_SCRIPT, /begin isolation level repeatable read read only/);
 });
 
 test("Pokemon coverage measures physical English cards separately from excluded domains", () => {
@@ -131,4 +132,71 @@ test("identity groups retain their source category for game-scoped routing", () 
   ], { expectedRowCount: 1 });
   assert.equal(worklist.groups[0].source_category_id, 3);
   assert.equal(worklist.groups[0].source_category_name, "Pokemon");
+});
+
+const BACKLOG_DIRECT_HOST = 'db.ycdxbpibncqcchqiihfz.supabase.co';
+const BACKLOG_TEST_CA = '-----BEGIN CERTIFICATE-----\nUNIT_TEST_ONLY\n-----END CERTIFICATE-----';
+const backlogEnv = { SUPABASE_DB_CA_CERT: BACKLOG_TEST_CA };
+const backlogUrl = (password = 'unit-only') => `postgresql://postgres:${password}@${BACKLOG_DIRECT_HOST}:5432/postgres`;
+
+test('backlog preserves all original timeouts and installs startup read-only', () => {
+  const config = tcgplayerPricingBacklogDatabaseConfigV1(backlogUrl(), backlogEnv);
+  assert.equal(config.connectionTimeoutMillis, 15000);
+  assert.equal(config.statement_timeout, 120000);
+  assert.equal(config.query_timeout, 125000);
+  assert.equal(config.application_name, 'tcgplayer_pricing_backlog_v1_read_only');
+  assert.equal(config.options, '-c default_transaction_read_only=on');
+  assert.equal(config.ssl.rejectUnauthorized, true);
+  assert.equal(config.ssl.servername, BACKLOG_DIRECT_HOST);
+  assert.equal(config.ssl.ca, BACKLOG_TEST_CA);
+});
+
+for (const password of ['unit-localhost-only', 'unit-127.0.0.1-only', 'unit-%5B%3A%3A1%5D-only']) {
+  test(`remote TLS survives loopback text in a credential: ${password}`, () => {
+    const config = tcgplayerPricingBacklogDatabaseConfigV1(backlogUrl(password), backlogEnv);
+    assert.equal(config.ssl.rejectUnauthorized, true);
+    assert.equal(config.ssl.servername, BACKLOG_DIRECT_HOST);
+  });
+}
+
+for (const mode of ['require', 'verify-ca', 'verify-full']) {
+  test(`pg URL ${mode} cannot replace the verified backlog TLS object`, () => {
+    const config = tcgplayerPricingBacklogDatabaseConfigV1(`${backlogUrl()}?sslmode=${mode}&sslrootcert=untrusted-file&application_name=localhost`, backlogEnv);
+    assert.equal(new URL(config.connectionString).search, '');
+    assert.equal(config.ssl.rejectUnauthorized, true);
+    assert.equal(config.ssl.ca, BACKLOG_TEST_CA);
+  });
+}
+
+for (const mode of ['disable', 'prefer', 'no-verify']) {
+  test(`backlog rejects insecure URL TLS mode ${mode}`, () => {
+    assert.throws(() => tcgplayerPricingBacklogDatabaseConfigV1(`${backlogUrl()}?sslmode=${mode}`, backlogEnv), /INSECURE_DATABASE_TLS_MODE/);
+  });
+}
+
+for (const url of [
+  'postgresql://postgres:unit@localhost.attacker.invalid:5432/postgres',
+  'postgresql://postgres:unit-localhost@db.otherproject.supabase.co:5432/postgres',
+  `postgresql://postgres:unit@${BACKLOG_DIRECT_HOST}:5433/postgres`,
+]) {
+  test(`backlog rejects a noncanonical remote route: ${new URL(url).hostname}:${new URL(url).port}`, () => {
+    assert.throws(() => tcgplayerPricingBacklogDatabaseConfigV1(url, backlogEnv), /DATABASE_PROJECT_MISMATCH/);
+  });
+}
+
+test('backlog rejects the global TLS bypass and never accepts it as local qualification', () => {
+  assert.throws(() => tcgplayerPricingBacklogDatabaseConfigV1(backlogUrl(), { NODE_TLS_REJECT_UNAUTHORIZED: '0' }), /INSECURE_DATABASE_TLS_ENVIRONMENT/);
+});
+
+for (const host of ['localhost', '127.0.0.1', '[::1]']) {
+  test(`only literal loopback stays available for owned local qualification: ${host}`, () => {
+    const config = tcgplayerPricingBacklogDatabaseConfigV1(`postgresql://postgres:unit@${host}:5432/local_fixture`, {});
+    assert.equal(config.ssl, false);
+    assert.equal(config.options, '-c default_transaction_read_only=on');
+  });
+}
+
+test('URL startup options cannot turn off backlog read-only mode', () => {
+  const config = tcgplayerPricingBacklogDatabaseConfigV1(`${backlogUrl()}?options=${encodeURIComponent('-c default_transaction_read_only=off')}`, backlogEnv);
+  assert.ok(config.options.endsWith('-c default_transaction_read_only=on'));
 });
