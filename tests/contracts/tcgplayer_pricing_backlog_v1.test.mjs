@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import vm from "node:vm";
 import { tcgplayerPricingBacklogDatabaseConfigV1 } from "../../backend/pricing/tcgplayer_pricing_backlog_database_config_v1.mjs";
 import { fileURLToPath } from "node:url";
 
@@ -18,6 +19,88 @@ const BACKLOG_SCRIPT = readFileSync(
   path.resolve(__dirname, "..", "..", "scripts", "audits", "tcgplayer_pricing_backlog_v1.mjs"),
   "utf8",
 );
+
+// Exercise the actual reader without starting the audit CLI or opening a database.
+const coverageReader = vm.runInNewContext(
+  BACKLOG_SCRIPT.slice(BACKLOG_SCRIPT.indexOf("function integer("), BACKLOG_SCRIPT.indexOf("function markdown("))
+    + "\nreadPokemonCatalogPriceCoverageV1;",
+);
+const coverageRow = {
+  parent_count: "10",
+  exact_printing_count: "12",
+  parents_with_exact_printing_count: "8",
+  regular_priced_parent_count: "5",
+  regular_priced_exact_printing_count: "6",
+  edition_sensitive_parent_count: "2",
+  edition_sensitive_exact_printing_count: "3",
+  japanese_parent_count: "7",
+  japanese_exact_printing_count: "9",
+  pocket_parent_count: "4",
+  pocket_exact_printing_count: "5",
+};
+
+test("coverage reader retains the complete conservative report and separate exclusions", async () => {
+  const calls = [];
+  const report = await coverageReader({ query: async (sql) => {
+    calls.push(sql);
+    return { rows: [coverageRow] };
+  } });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /^with current_publication as/);
+  assert.deepEqual(JSON.parse(JSON.stringify(report)), {
+    policy_version: "POKEMON_PHYSICAL_PRICE_COVERAGE_V1",
+    scope: {
+      game: "pokemon", identity_domain: "pokemon_eng_standard",
+      set_identity_domain: "pokemon_eng_standard", app_visibility: "public_or_signed_in",
+      price_basis: "TCGPLAYER_MARKET", currency: "USD",
+    },
+    physical_english: {
+      parent_count: 10, exact_printing_count: 12, parents_with_exact_printing_count: 8,
+      parents_without_exact_printing_count: 2, priced_parent_count: 5,
+      unpriced_parent_count: 5, priced_exact_printing_count: 6,
+      unpriced_exact_printing_count: 6, edition_sensitive_parent_count_held: 2,
+      edition_sensitive_exact_printing_count_held: 3, coverage_is_conservative: true,
+    },
+    excluded_from_tcgplayer_us: {
+      japanese_parent_count: 7, japanese_exact_printing_count: 9,
+      pocket_parent_count: 4, pocket_exact_printing_count: 5,
+    },
+  });
+});
+
+test("coverage reader rejects a missing aggregate row", async () => {
+  await assert.rejects(coverageReader({ query: async () => ({ rows: [] }) }), /returned no row/);
+});
+
+for (const key of Object.keys(coverageRow)) {
+  test(`coverage reader refuses an invalid ${key} instead of publishing misleading counts`, async () => {
+    await assert.rejects(coverageReader({ query: async () => ({ rows: [{ ...coverageRow, [key]: -1 }] }) }), /invalid non-negative integer/);
+  });
+}
+
+test("coverage reader propagates database failure without retrying", async () => {
+  let calls = 0;
+  await assert.rejects(coverageReader({ query: async () => {
+    calls++;
+    throw new Error("owned-fixture-timeout");
+  } }), /owned-fixture-timeout/);
+  assert.equal(calls, 1);
+});
+
+test("current history is bounded before pricing joins without dropping unqualified edition holds", async () => {
+  let query;
+  await coverageReader({ query: async (sql) => {
+    query = sql;
+    return { rows: [coverageRow] };
+  } });
+  const snapshots = query.slice(query.indexOf("current_snapshots as materialized"), query.indexOf("current_decisions as materialized"));
+  assert.match(snapshots, /snapshot\.publication_set_id = \(select publication_set_id from current_publication\)/);
+  assert.match(snapshots, /snapshot\.run_id = \(select run_id from current_publication\)/);
+  assert.doesNotMatch(snapshots, /eligible|= 'fresh'|= 'published'|36 hours/);
+  const holds = query.slice(query.indexOf("edition_sensitive_parents as materialized"), query.indexOf("edition_sensitive_printings as materialized"));
+  assert.match(holds, /join current_snapshots snapshot/);
+  assert.match(holds, /state in \('active', 'retired'\)/);
+});
 
 test("read-only pricing backlog audit delegates its actual Client to the canonical transport", () => {
   assert.match(BACKLOG_SCRIPT, /new Client\(tcgplayerPricingBacklogDatabaseConfigV1\(url\)\)/);

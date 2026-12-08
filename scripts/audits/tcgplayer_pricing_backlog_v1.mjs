@@ -64,18 +64,47 @@ async function readPokemonCatalogPriceCoverageV1(client) {
          from public.market_price_current_publication
         where singleton = true
      ),
+     current_snapshots as materialized (
+       select snapshot.publication_set_id, snapshot.run_id,
+              snapshot.card_print_id, snapshot.card_printing_id,
+              snapshot.qualification_decision_id, snapshot.source_mapping_id,
+              snapshot.gym_edition_assignment_id, snapshot.edition_assignment_id,
+              snapshot.publication_state, snapshot.freshness_state,
+              snapshot.source_sync_finished_at
+         from public.market_price_publication_snapshots snapshot
+        where snapshot.publication_set_id = (select publication_set_id from current_publication)
+          and snapshot.run_id = (select run_id from current_publication)
+     ),
+     current_decisions as materialized (
+       select decision.id, decision.run_id
+         from public.market_price_qualification_decisions decision
+        where decision.run_id = (select run_id from current_publication)
+          and decision.eligible = true
+          and decision.decision = 'publish'
+          and decision.publication_lane = 'current'
+     ),
+     current_qualified_snapshots as materialized (
+       select snapshot.*
+         from current_snapshots snapshot
+         join current_decisions decision
+           on decision.id = snapshot.qualification_decision_id
+          and decision.run_id = snapshot.run_id
+     ),
      physical_parents as materialized (
        select card.id
          from public.card_prints card
          join public.games game on game.id = card.game_id
          join public.sets catalog_set on catalog_set.id = card.set_id
-         left join public.catalog_set_release_controls release_control
-           on release_control.set_id = catalog_set.id
         where game.code = 'pokemon'
           and card.identity_domain = 'pokemon_eng_standard'
           and catalog_set.identity_domain_default = 'pokemon_eng_standard'
           and coalesce(card.data_quality_flags #>> '{app_visibility_v1,status}', 'visible') <> 'suppressed'
-          and coalesce(release_control.release_status, 'public') in ('public', 'signed_in')
+          and not exists (
+            select 1
+              from public.catalog_set_release_controls release_control
+             where release_control.set_id = catalog_set.id
+               and coalesce(release_control.release_status, 'public') not in ('public', 'signed_in')
+          )
      ),
      physical_printings as materialized (
        select printing.id, printing.card_print_id
@@ -95,7 +124,7 @@ async function readPokemonCatalogPriceCoverageV1(client) {
      edition_sensitive_parents as materialized (
        select snapshot.card_print_id
          from current_publication current_state
-         join public.market_price_publication_snapshots snapshot
+         join current_snapshots snapshot
            on snapshot.publication_set_id = current_state.publication_set_id
           and snapshot.run_id = current_state.run_id
          join physical_parents parent on parent.id = snapshot.card_print_id
@@ -130,15 +159,9 @@ async function readPokemonCatalogPriceCoverageV1(client) {
            on pipeline_run.id = current_state.run_id
           and pipeline_run.reconciliation_state = 'reconciled'
           and pipeline_run.state in ('published', 'verified')
-         join public.market_price_publication_snapshots snapshot
+         join current_qualified_snapshots snapshot
            on snapshot.publication_set_id = current_state.publication_set_id
           and snapshot.run_id = current_state.run_id
-         join public.market_price_qualification_decisions decision
-           on decision.id = snapshot.qualification_decision_id
-          and decision.run_id = snapshot.run_id
-          and decision.eligible = true
-          and decision.decision = 'publish'
-          and decision.publication_lane = 'current'
          join physical_printings printing
            on printing.id = snapshot.card_printing_id
           and printing.card_print_id = snapshot.card_print_id
