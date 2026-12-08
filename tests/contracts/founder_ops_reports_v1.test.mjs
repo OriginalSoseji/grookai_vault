@@ -73,6 +73,14 @@ test('founder ops dashboard has a report registry for launch, catalog, ingestion
   assert.match(workflow, /SUPABASE_DB_URL:\s*\${{\s*secrets\.SUPABASE_DB_URL\s*}}/);
   assert.match(workflow, /npm run founder:ops:collect/);
   assert.match(workflow, /docs\/audits\/founder_ops_dashboard_v1/);
+  assert.match(workflow, /contents:\s*read/);
+  assert.doesNotMatch(workflow, /contents:\s*write/);
+  assert.match(workflow, /persist-credentials:\s*false/);
+  assert.match(workflow, /uses:\s*actions\/upload-artifact@v4/);
+  assert.match(workflow, /if:\s*\$\{\{\s*always\(\)\s*\}\}/);
+  assert.match(workflow, /founder-ops-\$\{\{ github\.sha \}\}-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
+  assert.doesNotMatch(workflow, /git\s+(?:add|commit|push)\b/);
+
 });
 
 test('founder ops runtime snapshots and trend history are clean parseable JSON artifacts', () => {

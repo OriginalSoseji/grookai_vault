@@ -1,3 +1,49 @@
+# Consolidation worker and report evidence — December8,2026
+
+The authoritative integration register and launch manifest under
+`C:/grookai_vault_operator_artifacts/final_integration_release_20261125/`
+record the current runtime state. The earlier December2 source-feed entry below
+is historical. On December8 the separately authorized exact192-file legacy MEE
+archive relocation recovered both15GB worker disk floors; the original archive
+path remains a link to the verified preserved payload. That operation is consumed.
+
+At21:13:50UTC the exact qualified diagnostic publisher was installed at the fixed
+`/var/lib/grookai-pricing-completion-operator-v1/publish_source_feed_v2.py`
+pathname. Its bytes are source V3 SHA256
+`0f2baae8385748a5a414b8ce6788d695aca9bc7fc3ffb9bcc95a3b4b4c13e642`.
+Original V2 bytes521b863 remain in
+`diagnostic-v3-backup-20261208-v1/original.py` under that operator directory.
+Collector91eeb5,service unit8fbfea and permanent publisher-lock inode296788
+were preserved. No service restart,extra collector or manual query was run.
+
+The first natural21:17:55–21:19:13UTC invocation emitted the finite `source_stale`
+guard. This verifies safe failure diagnostics and a freshness refusal;it does not
+qualify capture or pricing recovery. Do not infer all older generic failures had
+this cause,lower freshness/Japanese continuity guards,or waive the separate2GiB
+manual full-capture prerequisite. No extra manual capture is needed to repeat
+this known diagnosis. Current source-feed safety coverage comprises15isolated
+Python cases under its existing Node contract;the December2 count below is
+historical. Follow the register's exact consumed installation/observation receipts.
+
+The founder-report workflow source now proposes repository-read permission,
+checkout without persisted credentials and immutable per-run Actions artifacts
+instead of source commits. Failed-job artifacts are diagnostic evidence,not
+qualified reports. A report is qualified only when collection and all contract
+checks pass for the exact source/run and its collected_at values. Preserve and
+inspect the report timestamps;uploading an artifact does not refresh the baked
+website reports or establish a deployed website/runtime/customer gate.
+
+The deployed/default-main workflow remains a separate authority until the normal
+governed source release. Never enable or dispatch the old direct-main writer to
+make a status green. The retained December8 default-main failure expected7
+deferred items while its collected report contained8;the exact8-item assertion
+and stronger containment checks already exist in candidate8312. That particular
+failure does not prove a new candidate failure. Preserve all assertions and
+diagnose any other failure rather than editing expected health to force success.
+
+This local source proposal grants no push,workflow dispatch,main merge,SQL,
+pricing activation,deployment or additional installation authority.
+
 # Native Nearby session boundary — December2,2026
 
 The Nearby service binds its result to the authenticated user at request start.
