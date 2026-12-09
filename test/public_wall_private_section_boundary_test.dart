@@ -119,7 +119,32 @@ void main() {
         slug: ' Collector ',
       );
       expect(rows.map((v) => v.name), ['Public']);
-      expect(rows.single.itemCount, 0);
+      expect(rows.single.itemCount, isNull);
+      expect(
+        f.requests.any((v) => v.url.path.endsWith('v_wall_sections_v1')),
+        false,
+      );
+    },
+  );
+  test(
+    'a populated public section never claims an unloaded zero count',
+    () async {
+      final f = Fixture();
+      addTearDown(f.client.dispose);
+      final summaries =
+          await PublicCollectorService.loadPublicWallSectionsBySlug(
+            client: f.client,
+            slug: 'collector',
+          );
+      expect(f.projectionReads, 0);
+      final cards = await PublicCollectorService.loadSectionCardsBySlug(
+        client: f.client,
+        slug: 'collector',
+        sectionId: section,
+      );
+      expect(cards, hasLength(1));
+      expect(summaries.single.itemCount, isNull);
+      expect(f.projectionReads, 1);
       expect(
         f.requests.any((v) => v.url.path.endsWith('v_wall_sections_v1')),
         false,

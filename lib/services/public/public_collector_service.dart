@@ -151,7 +151,9 @@ class PublicCollectorSectionSummary {
   final String id;
   final String name;
   final int position;
-  final int itemCount;
+
+  /// Null when the public summary has not loaded a count.
+  final int? itemCount;
 }
 
 class CollectorWallView {
@@ -624,7 +626,7 @@ class PublicCollectorService {
             name: name,
             position: _toCount(row['position']),
             // Match the website rail: load the public card count on demand.
-            itemCount: 0,
+            itemCount: null,
           );
         })
         .whereType<PublicCollectorSectionSummary>()
