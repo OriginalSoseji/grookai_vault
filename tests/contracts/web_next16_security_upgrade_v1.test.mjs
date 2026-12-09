@@ -35,10 +35,10 @@ test("web dependency overrides retain the audited transitive security floor", ()
   assert.equal(packageLock.packages["node_modules/source-map-js"].version, "1.2.2");
   assert.equal(packageJson.overrides["brace-expansion"], "5.0.12");
   assert.equal(packageLock.packages["node_modules/brace-expansion"].version, "5.0.12");
-  assert.equal(packageJson.overrides.minimatch, "11.0.8");
-  assert.equal(packageLock.packages["node_modules/minimatch"].version, "11.0.8");
-  assert.equal(packageJson.overrides["cross-spawn"], "7.1.0");
-  assert.equal(packageLock.packages["node_modules/cross-spawn"].version, "7.1.0");
+  assert.equal(packageJson.overrides.minimatch, "11.0.10");
+  assert.equal(packageLock.packages["node_modules/minimatch"].version, "11.0.10");
+  assert.equal(packageJson.overrides["cross-spawn"], "7.1.2");
+  assert.equal(packageLock.packages["node_modules/cross-spawn"].version, "7.1.2");
   assert.equal(packageJson.overrides["zod"], "4.6.6");
   assert.equal(packageLock.packages["node_modules/zod"].version, "4.6.6");
   for (const prefix of ["", "backend/"]) {
