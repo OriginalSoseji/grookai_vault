@@ -6906,3 +6906,27 @@ Public navigation and share readers require both active state and explicit secti
 The matching forward-only backend component restores private-section gates in public policies/projections and retains exact-copy intent and catalog publication eligibility. It has a separate532recovery scope; do not append it to the protected exact-six Square release, rewrite applied history, or infer production privacy acceptance from client guards or local fixtures. Preserve stored section flags,IDs,memberships,canonical identities,ownership/GVVI,costs and history. The completed current1995 read-only schema audit is local-entry evidence only.
 
 Public native collector readers omit pricing RPCs while signed out. Signed-in exact-printing pricing still uses the existing authorized service. This prevents a public-card load failure without granting anonymous pricing access or inventing values. The real owned GoTrue/PostgREST native consumer qualifies both visitor card visibility and owner pricing access separately from physical-device acceptance.
+
+
+## Catalog supervision diagnostic recovery — consolidation batch
+
+The Japanese Master Index, One Piece and cross-TCG sealed read-only worker
+retains `CATALOG_AUDIT_FAILED` for compatibility and adds only fixed
+`failure_stage` / `diagnostic_code` values. No provider exception text,
+credentials, connection strings or arbitrary error codes enter receipts.
+Historical generic failures remain unresolved; this change cannot reconstruct
+their discarded inner errors.
+
+The worker preserves shadow-only mode, the 15 GB capacity floor, fresh healthy
+launch prerequisites, pinned canonical session-pooler endpoint, verified TLS,
+startup and transaction read-only state, repeatable-read isolation, the
+60-second statement / 3-second lock deadlines and rollback. Existing catalog
+queries and evidence classification remain unchanged.
+
+Pure endpoint/TLS and capacity guards are recovered into dedicated operations
+modules. Do not replace the newer MTG supervisor or its parent-coverage logic
+with an older runtime implementation. The catalog component requires its own
+qualified source/version in the launch manifest. Local component tests do not
+authorize runtime replacement, service restart, forced audit or production SQL.
+Use the separately approved operational batch and preserve the old worker and
+its receipts before any installation.
