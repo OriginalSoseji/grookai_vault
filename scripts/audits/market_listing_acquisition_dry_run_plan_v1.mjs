@@ -207,7 +207,7 @@ function renderMarkdown(report) {
     "",
     "| # | GV ID | Strategy | Query |",
     "| ---: | --- | --- | --- |",
-    ...sampleRequests.map((request) => `| ${request.ordinal} | ${request.gv_id} | ${request.strategy} | ${request.query_text.replace(/\|/g, "\\|")} |`),
+    ...sampleRequests.map((request) => `| ${request.ordinal} | ${request.gv_id} | ${request.strategy} | ${request.query_text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|")} |`),
     "",
     "## Findings",
     "",
