@@ -64,12 +64,7 @@ class ScannerV5IdentityService {
       }
       if (decoded['ok'] != true ||
           decoded['candidates'] is! List ||
-          !const {
-            'ocr_exact',
-            'fused',
-            'embedding_only',
-            'unreadable',
-          }.contains(decoded['mode'])) {
+          !const {'embedding_only', 'unreadable'}.contains(decoded['mode'])) {
         throw const FormatException('scanner_v5_invalid_result');
       }
       final candidates = decoded['candidates'] as List;
