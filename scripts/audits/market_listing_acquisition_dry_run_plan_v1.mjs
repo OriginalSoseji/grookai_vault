@@ -1,3 +1,5 @@
+import { marketPipelineDatabaseConfigV1 } from "../../backend/pricing/market_pipeline_database_config_v1.mjs";
+import { meeArtifactReferenceV1, resolveMeeAuditRootV1, resolveMeeRuntimePathV1, meeArtifactReadCandidatesV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -14,11 +16,11 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const AUDIT_DIR = "docs/audits/market_evidence_engine_v1";
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
 const { Client } = pg;
 
 function rel(filePath) {
-  return path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+  return meeArtifactReferenceV1(REPO_ROOT, filePath);
 }
 
 function parseArgs(argv) {
@@ -41,12 +43,11 @@ function parseArgs(argv) {
 async function runSupabaseQuery(sql) {
   if (process.env.SUPABASE_DB_URL) {
     const client = new Client({
-      connectionString: process.env.SUPABASE_DB_URL,
-      connectionTimeoutMillis: 15_000,
-      query_timeout: 60_000,
-      statement_timeout: 60_000,
-      ssl: { rejectUnauthorized: false },
-    });
+    ...marketPipelineDatabaseConfigV1(process.env.SUPABASE_DB_URL, process.env, { readOnly: true, applicationName: "grookai_mee_transport" }),
+    connectionTimeoutMillis: 15_000,
+    query_timeout: 60_000,
+    statement_timeout: 60_000
+  });
     await client.connect();
     try {
       const result = await client.query(sql);
@@ -222,10 +223,10 @@ function renderMarkdown(report) {
 }
 
 function writeReport(report) {
-  mkdirSync(path.join(REPO_ROOT, AUDIT_DIR), { recursive: true });
+  mkdirSync(AUDIT_DIR, { recursive: true });
   const base = `mee_11d_market_listing_acquisition_dry_run_plan_${new Date().toISOString().replace(/[:.]/g, "-")}`;
-  const jsonPath = path.join(REPO_ROOT, AUDIT_DIR, `${base}.json`);
-  const mdPath = path.join(REPO_ROOT, AUDIT_DIR, `${base}.md`);
+  const jsonPath = path.join(AUDIT_DIR, `${base}.json`);
+  const mdPath = path.join(AUDIT_DIR, `${base}.md`);
   const output = {
     ...report,
     approval_prompt_for_next_step: approvalPrompt(report),

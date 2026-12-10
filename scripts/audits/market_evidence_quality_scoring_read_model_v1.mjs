@@ -1,3 +1,4 @@
+import { meeArtifactReferenceV1, resolveMeeAuditRootV1, resolveMeeRuntimePathV1, meeArtifactReadCandidatesV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -10,12 +11,12 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
 const PACKAGE_ID = "MEE-CORE-QUALITY-SCORING-READ-MODEL-V1";
-const AUDIT_DIR = path.join(REPO_ROOT, "docs", "audits", "market_evidence_engine_v1");
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
 const ARTIFACT_DIR = path.join(AUDIT_DIR, PACKAGE_ID);
-const SQL_DIR = path.join(REPO_ROOT, "docs", "sql");
-const CONTRACT_DIR = path.join(REPO_ROOT, "docs", "contracts");
-const PLAN_DIR = path.join(REPO_ROOT, "docs", "plans", "market_evidence_engine_v1");
-const CHECKPOINT_DIR = path.join(REPO_ROOT, "docs", "checkpoints", "market_evidence_engine");
+const SQL_DIR = resolveMeeRuntimePathV1(REPO_ROOT, "docs/sql");
+const CONTRACT_DIR = resolveMeeRuntimePathV1(REPO_ROOT, "docs/contracts");
+const PLAN_DIR = resolveMeeRuntimePathV1(REPO_ROOT, "docs/plans/market_evidence_engine_v1");
+const CHECKPOINT_DIR = resolveMeeRuntimePathV1(REPO_ROOT, "docs/checkpoints/market_evidence_engine");
 
 const TAXONOMY_REPORT =
   "docs/audits/market_evidence_engine_v1/MEE-CORE-QUALITY-FLAG-TAXONOMY-V1/report.json";
@@ -41,7 +42,8 @@ function sha256Json(value) {
 }
 
 function read(relativePath) {
-  return readFileSync(path.join(REPO_ROOT, relativePath), "utf8");
+  const candidates = meeArtifactReadCandidatesV1(REPO_ROOT, relativePath);
+  return readFileSync(candidates.find(existsSync) ?? candidates[0], "utf8");
 }
 
 function readJson(relativePath) {
