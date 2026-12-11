@@ -364,6 +364,6 @@ Rules:
 This index exists to prevent rule sprawl, ambiguity, and drift.
 
 
-## Local root dependency security continuity — December3,2026
+## Local dependency security continuity — December11,2026
 
-[CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1.md) is Active owner-approved local source/test implementation under qualification. Only its19named paths and exact dependency payloads are admitted;original guards and consumed receipts retain their behavior. Actual runtime and retained source-view fingerprints remain separate. No production SQL,publication,deployment or release admission.
+[CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1.md) retains its exact historical scope. [CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V2](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V2.md) is Active owner-approved local source/test implementation under qualification for the distinct20-path ws8.23.2/protobufjs7.6.6 recovery. Original guards,hashes and consumed receipts remain unchanged. No production or release authority.

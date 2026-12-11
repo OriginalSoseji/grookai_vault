@@ -1,4 +1,4 @@
-import {retainedSquareBindingForSecurityDependenciesV1 as retainedSquareBindingV1} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v1.mjs';
+import {retainedSquareBindingForSecurityDependenciesV1 as retainedSquareBindingV1} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v2.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {priceLinkCodeBindingV1} from '../../backend/pricing/japanese_reviewed_price_links_v1.mjs';

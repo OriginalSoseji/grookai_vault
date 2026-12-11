@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {printingManifestHash as hash} from '../../backend/catalog/printing_completeness_gate_v1.mjs';
 import * as m from '../../backend/pricing/japanese_reviewed_price_links_v1.mjs';
-import {assertSecurityDependenciesProducerContinuityV1 as assertSourceComposition} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v1.mjs';
+import {assertSecurityDependenciesProducerContinuityV1 as assertSourceComposition} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v2.mjs';
 
 const schema=JSON.parse(fs.readFileSync(new URL('../../docs/catalog/japanese_reviewed_price_links_v1/schema524.json',import.meta.url))),now=Date.parse(m.SNAPSHOT.source.run.finished_at)+18*3600000,time=new Date(now).toISOString();
 const fixture=()=>({...structuredClone(m.SNAPSHOT),parent_mappings:[],printing_mappings:[],raw:[],prerequisite:{regular29_correct:29,regular29_audit_present:true}});

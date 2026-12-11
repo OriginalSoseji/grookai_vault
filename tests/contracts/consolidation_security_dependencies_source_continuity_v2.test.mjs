@@ -1,0 +1,3 @@
+import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import{assertSecurityDependencyScopeActivatedV2 as admitted}from'../../scripts/lib/consolidation_security_dependencies_source_continuity_v2.mjs';
+const v=JSON.parse(fs.readFileSync(new URL('../../docs/audits/fixtures/consolidation_security_dependencies_producers_v2.json',import.meta.url)));
+test('new dependency source scope has actual owner admission rather than a proposed component fixture',()=>{assert.equal(v.componentProposalOnly,false);assert.deepEqual(admitted(),{productionExecutionAuthority:false,consumedAuthorityRenewed:false});assert.deepEqual(v.targetVersions,{ws:'8.23.2',protobufjs:'7.6.6'});});

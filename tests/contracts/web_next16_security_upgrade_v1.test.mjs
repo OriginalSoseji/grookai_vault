@@ -44,8 +44,8 @@ test("web dependency overrides retain the audited transitive security floor", ()
   for (const prefix of ["", "backend/"]) {
     const manifest = json(`${prefix}package.json`);
     const lock = json(`${prefix}package-lock.json`);
-    assert.equal(manifest.overrides.ws, "8.23.0");
-    assert.equal(lock.packages["node_modules/ws"].version, "8.23.0");
+    assert.equal(manifest.overrides.ws, "8.23.2");
+    assert.equal(lock.packages["node_modules/ws"].version, "8.23.2");
     if (prefix === "") {
       assert.equal(manifest.overrides.zod, "4.6.6");
       assert.equal(lock.packages["node_modules/zod"].version, "4.6.6");
@@ -75,4 +75,10 @@ test("strict production build deliberately retains the verified webpack engine",
   const buildWrapper = source("scripts/ci/run_next_build_with_system_ca.mjs");
 
   assert.match(buildWrapper, /"build",\s*"--webpack"/);
+});
+
+
+test("backend retains the patched protobuf7 recursion and wire-boundary floor", () => {
+  assert.equal(json("backend/package.json").overrides.protobufjs, "7.6.6");
+  assert.equal(json("backend/package-lock.json").packages["node_modules/protobufjs"].version, "7.6.6");
 });

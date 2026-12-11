@@ -1,4 +1,4 @@
-import {retainedSecurityDependenciesBindingV1} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v1.mjs';
+import {retainedSecurityDependenciesBindingV1} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v2.mjs';
 import {fileURLToPath} from 'node:url';
 import {assertWall532ForwardSourceV4 as assertSquareForwardSourceV4} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import test from 'node:test';

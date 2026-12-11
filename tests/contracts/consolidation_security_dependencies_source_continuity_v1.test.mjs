@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {printingManifestHash as hash} from '../../backend/catalog/printing_completeness_gate_v1.mjs';
-import {retainedSecurityDependenciesBindingV1 as retain} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v1.mjs';
+import {retainedSecurityDependenciesBindingV1 as retain} from '../../scripts/lib/consolidation_security_dependencies_source_continuity_v2.mjs';
 import {assertWall532ProducerContinuityV1 as oldWall} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
 import {priceLinkCodeBindingV1} from '../../backend/pricing/japanese_reviewed_price_links_v1.mjs';
 import {priceLinkCodeBindingV2} from '../../backend/pricing/japanese_reviewed_price_links_v2.mjs';
