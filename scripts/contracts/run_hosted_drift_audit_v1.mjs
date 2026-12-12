@@ -5,12 +5,13 @@ import {fileURLToPath} from 'node:url';
 import pg from 'pg';
 import {classifyDriftSeverityBucketV1,summarizeDriftAuditRowsV1} from './run_drift_audit_v1.mjs';
 import {contractsDriftDatabaseConfigV1,executeReadOnlyContractsDriftV1} from './drift_audit_database_config_v1.mjs';
+import {observeContractsDriftPhasesV1} from './observe_drift_phases_v1.mjs';
 
 export async function runHostedDriftAuditV1(connectionString=process.env.SUPABASE_DB_URL) {
   const config=contractsDriftDatabaseConfigV1(connectionString);
   console.log(JSON.stringify({target:'REMOTE',project_ref:'ycdxbpibncqcchqiihfz',supabase_url:'https://ycdxbpibncqcchqiihfz.supabase.co',database_host:config.host,database:config.database,verified_tls_required:true,read_only_required:true}));
   const sql=await fs.readFile(new URL('./drift_audit_v1.sql',import.meta.url),'utf8');
-  const {rows,transport}=await executeReadOnlyContractsDriftV1(new pg.Client(config),sql);
+  const {rows,transport}=await executeReadOnlyContractsDriftV1(observeContractsDriftPhasesV1(new pg.Client(config),sql),sql);
   return {summary:summarizeDriftAuditRowsV1(rows),transport,rows:rows.map(row=>({...row,gate_category:classifyDriftSeverityBucketV1(row.severity_bucket)}))};
 }
 
