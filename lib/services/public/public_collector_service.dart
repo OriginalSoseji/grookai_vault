@@ -151,7 +151,9 @@ class PublicCollectorSectionSummary {
   final String id;
   final String name;
   final int position;
-  final int itemCount;
+
+  /// Null when the public summary has not loaded a count.
+  final int? itemCount;
 }
 
 class CollectorWallView {
@@ -545,6 +547,40 @@ class PublicCollectorService {
     );
   }
 
+  static Future<Map<String, CardSurfacePricingData>>
+  _loadAuthorizedSurfacePricingByPrintingIds({
+    required SupabaseClient client,
+    required Iterable<String> cardPrintingIds,
+  }) async {
+    // Public catalog/card access does not authorize private pricing RPCs.
+    // Keep cards available to signed-out visitors without requesting prices.
+    if (client.auth.currentUser == null) {
+      return const <String, CardSurfacePricingData>{};
+    }
+    return CardSurfacePricingService.fetchByCardPrintingIds(
+      client: client,
+      cardPrintingIds: cardPrintingIds,
+    );
+  }
+
+  static Future<String?> _loadPublicSectionOwnerId({
+    required SupabaseClient client,
+    required String slug,
+  }) async {
+    final row = await client
+        .from('public_profiles')
+        .select('user_id,public_profile_enabled,vault_sharing_enabled')
+        .eq('slug', slug)
+        .maybeSingle();
+    if (row == null ||
+        row['public_profile_enabled'] != true ||
+        row['vault_sharing_enabled'] != true) {
+      return null;
+    }
+    final ownerId = _cleanText(row['user_id']);
+    return ownerId.isEmpty ? null : ownerId;
+  }
+
   static Future<List<PublicCollectorSectionSummary>>
   loadPublicWallSectionsBySlug({
     required SupabaseClient client,
@@ -555,13 +591,21 @@ class PublicCollectorService {
       return const <PublicCollectorSectionSummary>[];
     }
 
+    final ownerId = await _loadPublicSectionOwnerId(
+      client: client,
+      slug: normalizedSlug,
+    );
+    if (ownerId == null) {
+      return const <PublicCollectorSectionSummary>[];
+    }
     final rows = await client
-        .from('v_wall_sections_v1')
-        // LOCK: App public rail renders Wall first, then active custom sections only.
-        // LOCK: is_public is compatibility data, not a product visibility gate.
-        .select('id,name,position,item_count,is_active')
-        .eq('owner_slug', normalizedSlug)
+        .from('wall_sections')
+        // The anonymous rail reads the RLS-protected table; the aggregate view
+        // also touches private inventory. Owner management stays independent.
+        .select('id,name,position,is_active,is_public')
+        .eq('user_id', ownerId)
         .eq('is_active', true)
+        .eq('is_public', true)
         .order('position', ascending: true)
         .limit(20);
 
@@ -570,7 +614,10 @@ class PublicCollectorService {
         .map((row) {
           final id = _normalizeSectionId(row['id']);
           final name = _cleanText(row['name']);
-          if (id.isEmpty || name.isEmpty || row['is_active'] != true) {
+          if (id.isEmpty ||
+              name.isEmpty ||
+              row['is_active'] != true ||
+              row['is_public'] != true) {
             return null;
           }
 
@@ -578,7 +625,8 @@ class PublicCollectorService {
             id: id,
             name: name,
             position: _toCount(row['position']),
-            itemCount: _toCount(row['item_count']),
+            // Match the website rail: load the public card count on demand.
+            itemCount: null,
           );
         })
         .whereType<PublicCollectorSectionSummary>()
@@ -627,6 +675,27 @@ class PublicCollectorService {
       return const <PublicCollectorCard>[];
     }
 
+    final ownerId = await _loadPublicSectionOwnerId(
+      client: client,
+      slug: normalizedSlug,
+    );
+    if (ownerId == null) {
+      return const <PublicCollectorCard>[];
+    }
+    final section = await client
+        .from('wall_sections')
+        .select('id,is_active,is_public')
+        .eq('user_id', ownerId)
+        .eq('id', normalizedSectionId)
+        .eq('is_active', true)
+        .eq('is_public', true)
+        .maybeSingle();
+    if (section == null ||
+        _normalizeSectionId(section['id']) != normalizedSectionId ||
+        section['is_active'] != true ||
+        section['is_public'] != true) {
+      return const <PublicCollectorCard>[];
+    }
     final rows = await client
         .from('v_section_cards_v1')
         // LOCK: Section cards are exact-copy public rows and load on demand.
@@ -634,6 +703,7 @@ class PublicCollectorService {
           'section_id,section_name,section_position,instance_id,gv_vi_id,vault_item_id,card_print_id,intent,condition_label,is_graded,grade_company,grade_value,grade_label,section_added_at,instance_created_at,gv_id,name,set_code,set_name,number,image_url,representative_image_url,display_image_url,display_image_kind,image_status,image_note,image_display_mode,public_note,card_printing_id',
         )
         .eq('owner_slug', normalizedSlug)
+        .eq('owner_user_id', ownerId)
         .eq('section_id', normalizedSectionId)
         .order('section_added_at', ascending: false);
 
@@ -872,7 +942,7 @@ class PublicCollectorService {
         .toSet()
         .toList();
     final pricingByPrintingId =
-        await CardSurfacePricingService.fetchByCardPrintingIds(
+        await _loadAuthorizedSurfacePricingByPrintingIds(
           client: client,
           cardPrintingIds: cardPrintingIds,
         );
@@ -953,7 +1023,7 @@ class PublicCollectorService {
         .toSet()
         .toList();
     final pricingByPrintingId =
-        await CardSurfacePricingService.fetchByCardPrintingIds(
+        await _loadAuthorizedSurfacePricingByPrintingIds(
           client: client,
           cardPrintingIds: cardPrintingIds,
         );
@@ -1155,7 +1225,7 @@ class PublicCollectorService {
         .toSet()
         .toList();
     final pricingByPrintingId =
-        await CardSurfacePricingService.fetchByCardPrintingIds(
+        await _loadAuthorizedSurfacePricingByPrintingIds(
           client: client,
           cardPrintingIds: cardPrintingIds,
         );
@@ -1323,7 +1393,7 @@ class PublicCollectorService {
         .toSet()
         .toList();
     final pricingByPrintingId =
-        await CardSurfacePricingService.fetchByCardPrintingIds(
+        await _loadAuthorizedSurfacePricingByPrintingIds(
           client: client,
           cardPrintingIds: cardPrintingIds,
         );

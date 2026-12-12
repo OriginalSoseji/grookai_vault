@@ -2487,7 +2487,7 @@ class _GrookaiAppDrawer extends StatelessWidget {
           if (kLocalCommunityFeedV1Enabled)
             _GrookaiDrawerTile(
               icon: Icons.map_outlined,
-              label: 'Nearby Map',
+              label: 'Store Map',
               onTap: () => _closeThenAsync(context, onOpenNearbyMap),
             ),
           const Divider(indent: 20, endIndent: 20),

@@ -1,3 +1,4 @@
+import { marketPipelineDatabaseConfigV1 } from "../../backend/pricing/market_pipeline_database_config_v1.mjs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -415,7 +416,10 @@ let publicSurface = null;
 let packageReadbackOutput = "";
 
 if (dbUrl) {
-  const client = new Client({ connectionString: dbUrl, ssl: { rejectUnauthorized: false } });
+  const client = new Client({
+    ...marketPipelineDatabaseConfigV1(dbUrl, process.env, { readOnly: false, applicationName: "grookai_mee_transport" }),
+    
+  });
   try {
     await client.connect();
     await client.query("begin");

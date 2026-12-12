@@ -40,7 +40,7 @@ class SalesPaymentEditor extends StatelessWidget {
               ? 'Record how you paid the customer.'
               : balance == 0
               ? 'Even trade — no money exchanged.'
-              : 'Record amounts collected outside Grookai.',
+              : 'Record amounts collected outside grookai.',
         ),
         for (var i = 0; i < entries.length; i++)
           Card(

@@ -1,3 +1,4 @@
+import {receiptTypography} from './receiptTypography.mjs';
 import {validatePayments, paymentLines} from '../sales/salesPayments.mjs';
 import { validateTradeReceipt, tradeReceiptLines } from './tradeReceipt.mjs';
 import {isPurchaseReceipt,validatePurchaseReceipt,purchaseReceiptText} from '../sales/salesPurchase.mjs';
@@ -58,11 +59,11 @@ export function receiptText(r) {
     ...r.items.map(i=>`${i.quantity} × ${i.description} @ ${money(i.unitMinor)} — ${money(i.lineMinor)}`),
     `Subtotal: ${money(r.subtotalMinor)}`,`Discount: ${money(r.discountMinor)}`,`Tax recorded: ${money(r.taxMinor)}`,`TOTAL: ${money(r.totalMinor)}`,
     ...tradeReceiptLines(r,money), ...paymentLines(r,money),
-    `${r.tradeIn?'Payment / payout method':'Payment method'}: ${r.method}`,r.tradeIn?'Exchange completed and recorded by the vendor. Grookai did not move money.':'Payment received and recorded by the vendor. This is not a Grookai-processed payment.',r.note,'Thank you for your purchase!'].filter(Boolean).join('\n');
+    `${r.tradeIn?'Payment / payout method':'Payment method'}: ${r.method}`,r.tradeIn?'Exchange completed and recorded by the vendor. grookai did not move money.':'Payment received and recorded by the vendor. This is not a grookai-processed payment.',r.note,'Thank you for your purchase!'].filter(Boolean).join('\n');
 }
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function receiptHtml(r) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(r.number)}</title><style>body{font:16px system-ui;color:#172922;max-width:680px;margin:32px auto;padding:24px}h1{font-size:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7;border-top:3px solid #1e634b;padding-top:24px}@media print{body{margin:0;padding:12px}}</style></head><body><h1>${escapeHtml(r.storeName)}</h1><pre>${escapeHtml(receiptText(r))}</pre></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(r.number)}</title><style>${receiptTypography}body{font-size:16px;color:#172922;max-width:680px;margin:32px auto;padding:24px}h1{font-size:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7;border-top:3px solid #1e634b;padding-top:24px}@media print{body{margin:0;padding:12px}}</style></head><body><h1>${escapeHtml(r.storeName)}</h1><pre>${escapeHtml(receiptText(r))}</pre></body></html>`;
 }
 export function deliveryLink(channel,destination,r) {
   const c=customerInput({name:'',phone:channel==='sms'?destination:'',email:channel==='email'?destination:'',wants:'',notes:''});

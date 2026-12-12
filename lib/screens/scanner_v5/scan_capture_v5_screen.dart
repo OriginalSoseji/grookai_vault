@@ -430,6 +430,7 @@ class _ScanCaptureV5ScreenState extends State<ScanCaptureV5Screen>
         name: candidate.name,
         setName: candidate.setCode ?? '',
         imageUrl: candidate.imageUrl,
+        source: VaultAddReviewSource.scanner,
       );
       if (savedGvvi == null) return;
       await commitScannerVaultAdd<String>(

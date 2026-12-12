@@ -165,6 +165,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
   bool _printingOptionsLoading = true;
   int _cardContextRequestVersion = 0;
   bool _priceLoading = false;
+  int _pricingRequestVersion = 0;
   String? _priceError;
   OwnershipState? _ownershipState;
   bool _ownershipLoading = false;
@@ -558,7 +559,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
     return options;
   }
 
-  Future<_CardDetailPrintingOption> _resolvePrintingOptionForVaultAdd() async {
+  Future<_CardDetailPrintingOption?> _resolvePrintingOptionForVaultAdd() async {
     final selected = _selectedPrintingOption;
     if (selected != null && _hasExplicitPrintingContext) {
       return selected;
@@ -575,9 +576,13 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
       'card.detail.printings.add.resolve: $cardPrintId (${options.length})',
     );
     if (options.isEmpty) {
-      throw Exception(
-        'No verified variant is available. Try again before adding this card.',
-      );
+      if (_hasExplicitPrintingContext) {
+        throw StateError(
+          'The selected variant is unavailable. Choose it again.',
+        );
+      }
+      // Reviewed intake rechecks the successful empty lookup around explicit consent.
+      return null;
     }
     if (options.length > 1 && !_hasExplicitPrintingContext) {
       if (mounted) {
@@ -739,6 +744,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
   }
 
   Future<void> _loadPricing() async {
+    final version = ++_pricingRequestVersion;
     setState(() {
       _priceLoading = true;
       _priceError = null;
@@ -746,7 +752,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 
     try {
       final response = await _fetchPricingUi();
-      if (!mounted) {
+      if (!mounted || version != _pricingRequestVersion) {
         return;
       }
 
@@ -758,6 +764,9 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         '[pricing] _loadPricing data for ${widget.cardPrintId}: $_priceData',
       );
     } catch (e, st) {
+      if (!mounted || version != _pricingRequestVersion) {
+        return;
+      }
       // Log the full error so we can diagnose it
       // ignore: avoid_print
       print('[pricing] _loadPricing error: $e');
@@ -768,7 +777,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         _priceError = 'Failed to load pricing';
       });
     } finally {
-      if (mounted) {
+      if (mounted && version == _pricingRequestVersion) {
         setState(() {
           _priceLoading = false;
         });
@@ -1516,7 +1525,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    late final _CardDetailPrintingOption printingOption;
+    late final _CardDetailPrintingOption? printingOption;
     try {
       final edition = await getJungleEditionResolution(
         supabase,
@@ -1590,7 +1599,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         name: _displayName,
         setName: _resolvedSetName,
         imageUrl: widget.imageUrl,
-        printingId: printingOption.id,
+        printingId: printingOption?.id,
       );
       if (gvviId == null) return;
 

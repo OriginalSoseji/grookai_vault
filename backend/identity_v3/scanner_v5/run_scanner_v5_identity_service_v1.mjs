@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 
 import { rectifyCardStillBuffer } from './rectify_card_still_v1.mjs';
-import { ocrCardNumberBuffer } from './ocr_card_number_v1.mjs';
 import {
   embedAndSearchFullCard,
   loadScannerV5Artifact,
@@ -131,43 +130,17 @@ async function handleRequest(request, response, service) {
       const rectifyMs = roundMs(performance.now() - rectifyStartedAt);
       const debugPath = requestDebugDir ? path.join(requestDebugDir, 'rectified.png') : null;
       if (debugPath) await writeFile(debugPath, rectified.png);
-      const ocrDebugDir = requestDebugDir ? path.join(requestDebugDir, 'ocr') : null;
-
-      const ocrStartedAt = performance.now();
-      const ocr = await ocrCardNumberBuffer(rectified.png, {
-        artifact: service.artifact,
-        artifactDir: service.args.artifactDir,
-        debugDir: ocrDebugDir,
-        sourcePath: debugPath,
-      });
-      const ocrMs = roundMs(performance.now() - ocrStartedAt);
-
-      const exactCandidates = normalizeCandidates(ocr.matches);
-      let embedding = null;
-      let mode = 'ocr_miss';
-      let candidates = [];
-
-      if (exactCandidates.length === 1) {
-        mode = 'ocr_exact';
-        candidates = exactCandidates.slice(0, 1);
-      } else if (exactCandidates.length > 1) {
-        embedding = await runEmbeddingLane(rectified.png, service);
-        mode = 'fused';
-        candidates = rankOcrSiblingsByEmbedding(exactCandidates, embedding.candidates).slice(0, 3);
-      } else {
-        embedding = await runEmbeddingLane(rectified.png, service);
-        candidates = normalizeCandidates(embedding.candidates).slice(0, 3);
-        mode = candidates.length > 0 ? 'embedding_only' : 'unreadable';
-      }
-
-      if (mode === 'unreadable') {
-        candidates = [];
-      }
+      // Production identity is visual/canonical-reference driven. OCR helpers
+      // remain available to offline diagnostics and never select this result.
+      const ocrDebugDir = null;
+      const embedding = await runEmbeddingLane(rectified.png, service);
+      const candidates = normalizeCandidates(embedding.candidates).slice(0, 3);
+      const mode = candidates.length > 0 ? 'embedding_only' : 'unreadable';
 
       const latency = {
         read_ms: readMs,
         rectify_ms: rectifyMs,
-        ocr_ms: ocrMs,
+        ocr_ms: null,
         embedding_ms: embedding?.embedding_ms ?? null,
         total_ms: roundMs(performance.now() - startedAt),
       };
@@ -178,12 +151,12 @@ async function handleRequest(request, response, service) {
         candidates,
         latency_ms: latency,
         ocr: {
-          number: ocr.number,
-          set_total: ocr.set_total,
-          set_code_guess: ocr.set_code_guess,
-          confidence: ocr.ocr_confidence,
-          available: ocr.ocr_available,
-          parser_source: ocr.parser_source,
+          number: null,
+          set_total: null,
+          set_code_guess: null,
+          confidence: null,
+          available: false,
+          parser_source: 'disabled_for_identity',
         },
         rectification: rectified.sidecar,
         upload_debug_path: uploadDebugPath,

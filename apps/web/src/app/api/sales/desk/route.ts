@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
             const { data, error } = await client.rpc('vendor_receipt_book_read_v1');
             if (error)
                 throw error;
-            return json(data);
+            return json({ ...data, ownerId: user.id });
         }
         if (action === 'recover') {
             if (!uuid(p.get('id')))

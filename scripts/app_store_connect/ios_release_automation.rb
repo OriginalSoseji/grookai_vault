@@ -6,8 +6,11 @@ require "digest"
 require "fileutils"
 require "json"
 require "net/http"
+require "open3"
 require "openssl"
 require "optparse"
+require "rexml/document"
+require "tmpdir"
 require "time"
 require "uri"
 
@@ -175,7 +178,17 @@ class IosReleaseAutomation
     @client = client
   end
 
+  def preflight(check_build_number: true)
+    require_client!
+    verify_app_store_connect_access!
+    verify_signing_identity!
+    verify_build_number_available! if check_build_number
+    puts "iOS TestFlight preflight passed for #{version_string}+#{build_number}."
+  end
+
   def archive
+    preflight
+
     puts "Generating ignored iOS secret xcconfig files..."
     run(
       ["ruby", "scripts/write_ios_xcode_secrets.rb"],
@@ -211,6 +224,8 @@ class IosReleaseAutomation
 
   def upload_archive
     raise AppStoreConnectError, "Archive does not exist: #{archive_path}" unless File.exist?(archive_path)
+
+    preflight(check_build_number: false)
 
     FileUtils.rm_rf(export_path)
     FileUtils.mkdir_p(export_path)
@@ -284,8 +299,39 @@ class IosReleaseAutomation
     if build
       build_attrs = build.fetch("attributes", {})
       puts "Matching build: #{build_attrs["version"]} processingState=#{build_attrs["processingState"]}"
+      groups = @client.get(
+        "/v1/apps/#{app_id}/betaGroups",
+        "fields[betaGroups]" => "name,isInternalGroup",
+        "limit" => "200"
+      ).fetch("data", []).select do |group|
+        group_builds = @client.get(
+          "/v1/betaGroups/#{group.fetch("id")}/builds",
+          "limit" => "200"
+        ).fetch("data", [])
+        group_builds.any? { |group_build| group_build.fetch("id") == build.fetch("id") }
+      end
+      if groups.empty?
+        puts "TestFlight groups: none"
+        if build_attrs["processingState"] == "VALID"
+          raise AppStoreConnectError,
+                "Build #{build_attrs["version"]} is VALID but is not assigned to a TestFlight group."
+        end
+      else
+        puts "TestFlight groups:"
+        groups.each do |group|
+          attributes = group.fetch("attributes", {})
+          kind = attributes["isInternalGroup"] ? "internal" : "external"
+          puts "  #{attributes["name"]} (#{kind})"
+        end
+      end
+      unless build_attrs["processingState"] == "VALID"
+        raise AppStoreConnectError,
+              "Build #{build_attrs["version"]} is still processing; wait for processingState=VALID before treating the beta as ready."
+      end
     else
       puts "Matching build: not found"
+      raise AppStoreConnectError,
+            "Build #{version_string}+#{build_number} is not visible in App Store Connect yet; upload or processing is incomplete."
     end
 
     info = find_app_info(required: false)
@@ -371,6 +417,134 @@ class IosReleaseAutomation
   end
 
   private
+
+  def verify_app_store_connect_access!
+    app = @client.get(
+      "/v1/apps/#{app_id}",
+      "fields[apps]" => "bundleId,name"
+    ).fetch("data")
+    actual_bundle_id = app.dig("attributes", "bundleId")
+    expected_bundle_id = @config.fetch("bundle_id")
+    unless actual_bundle_id == expected_bundle_id
+      raise AppStoreConnectError,
+            "App Store Connect app bundle ID mismatch: expected #{expected_bundle_id}, received #{actual_bundle_id || "missing"}."
+    end
+
+    puts "App Store Connect access verified for #{expected_bundle_id}."
+  end
+
+  def verify_signing_identity!
+    team_id = export_team_id
+    output, status = Open3.capture2e("security", "find-identity", "-v", "-p", "codesigning")
+    identity_line = output.lines.find do |line|
+      line.match?(/(?:Apple|iPhone) Distribution:[^\n]*\(#{Regexp.escape(team_id)}\)/)
+    end
+    identity_hash = identity_line&.match(/^\s*\d+\)\s+([A-F0-9]{40})\s+"/i)&.captures&.first
+    unless status.success? && identity_hash
+      detail = output.lines.grep(/valid identities found|keychain|CSSMERR|errSec/i).last&.strip
+      detail = "no valid Apple Distribution identity for team #{team_id}" if blank?(detail)
+      raise AppStoreConnectError,
+            "Signing preflight failed: #{detail}. Unlock the Mac login keychain in the logged-in GUI session, then rerun preflight."
+    end
+
+    Dir.mktmpdir("grookai-codesign-preflight-") do |directory|
+      probe_path = File.join(directory, "SigningProbe")
+      FileUtils.cp("/usr/bin/true", probe_path)
+      signed_output, signed_status = Open3.capture2e(
+        "codesign", "--force", "--sign", identity_hash, "--timestamp=none", probe_path
+      )
+      unless signed_status.success?
+        detail = signed_output.lines.last&.strip || "codesign could not use the signing identity"
+        raise AppStoreConnectError,
+              "Signing preflight failed: #{detail}. Unlock the Mac login keychain in the logged-in GUI session, then rerun preflight."
+      end
+
+      verify_output, verify_status = Open3.capture2e("codesign", "--verify", "--strict", probe_path)
+      unless verify_status.success?
+        detail = verify_output.lines.last&.strip || "temporary signature verification failed"
+        raise AppStoreConnectError, "Signing preflight failed: #{detail}."
+      end
+    end
+
+    puts "Apple Distribution signing identity and private key are usable."
+  rescue Errno::ENOENT
+    raise AppStoreConnectError, "Signing preflight requires macOS security/codesign; run this command from the Mac release checkout."
+  end
+
+  def export_team_id
+    unless File.file?(export_options_plist)
+      raise AppStoreConnectError, "Export options not found: #{export_options_plist}"
+    end
+
+    document = REXML::Document.new(File.read(export_options_plist))
+    elements = document.elements["plist/dict"]&.elements
+    team_id = nil
+    if elements
+      elements.each do |element|
+        next unless element.name == "key" && element.text == "teamID"
+
+        team_id = element.next_element&.text
+        break
+      end
+    end
+    raise AppStoreConnectError, "Export options must define teamID." if blank?(team_id)
+
+    team_id
+  rescue REXML::ParseException => error
+    raise AppStoreConnectError, "Could not parse #{export_options_plist}: #{error.message}"
+  end
+
+  def verify_build_number_available!
+    unless build_number.match?(/\A[0-9]+\z/)
+      raise AppStoreConnectError, "ASC_BUILD_NUMBER must be a positive integer for this app's monotonic build sequence."
+    end
+    proposed = Integer(build_number, 10)
+    raise AppStoreConnectError, "ASC_BUILD_NUMBER must be positive." unless proposed.positive?
+
+    path = "/v1/builds"
+    query = { "filter[app]" => app_id, "fields[builds]" => "version,processingState", "limit" => "200" }
+    highest = 0
+    seen = {}
+    20.times do
+      request_key = [path, query.sort].inspect
+      raise AppStoreConnectError, "Repeated App Store Connect build page; monotonicity is unproven." if seen[request_key]
+      seen[request_key] = true
+      response = @client.get(path, query)
+      response.fetch("data").each do |build|
+        value = build.dig("attributes", "version").to_s
+        unless value.match?(/\A[0-9]+\z/)
+          raise AppStoreConnectError, "Existing App Store Connect build number is not comparable with the app's integer sequence."
+        end
+        current = Integer(value, 10)
+        if current == proposed
+          raise AppStoreConnectError, "Build number #{build_number} already exists in App Store Connect. Choose a new monotonically increasing ASC_BUILD_NUMBER before archiving."
+        end
+        highest = [highest, current].max
+      end
+      next_link = response.dig("links", "next")
+      if blank?(next_link)
+        unless proposed > highest
+          raise AppStoreConnectError, "Build number #{build_number} must exceed the current highest App Store Connect build #{highest}."
+        end
+        return
+      end
+      uri = URI.parse(next_link.to_s)
+      unless uri.is_a?(URI::HTTPS) && uri.host == "api.appstoreconnect.apple.com" && uri.port == 443 &&
+             uri.userinfo.nil? && uri.fragment.nil? && uri.path == "/v1/builds"
+        raise AppStoreConnectError, "Untrusted App Store Connect build pagination URL."
+      end
+      pairs = URI.decode_www_form(uri.query.to_s)
+      unless pairs.map(&:first).uniq.length == pairs.length && pairs.to_h["filter[app]"] == app_id &&
+             (pairs.map(&:first) - ["filter[app]", "fields[builds]", "limit", "cursor"]).empty?
+        raise AppStoreConnectError, "Build pagination changed or duplicated the configured app filter."
+      end
+      path = uri.path
+      query = pairs.to_h
+    end
+    raise AppStoreConnectError, "Build pagination exceeded the bounded preflight; monotonicity is unproven."
+  rescue URI::InvalidURIError, ArgumentError => error
+    raise AppStoreConnectError, "Invalid build-number preflight input: #{error.message}"
+  end
 
   def app_id
     @config.fetch("app_id")
@@ -930,23 +1104,39 @@ class IosReleaseAutomation
     length = operation.fetch("length").to_i
     body = bytes.byteslice(offset, length)
 
-    request_class = case method_name
-                    when "PUT" then Net::HTTP::Put
-                    when "POST" then Net::HTTP::Post
-                    else
-                      raise AppStoreConnectError, "Unsupported asset upload method: #{method_name}"
-                    end
-
-    request = request_class.new(uri)
-    (operation["requestHeaders"] || []).each do |header|
-      request[header.fetch("name")] = header.fetch("value")
+    unless ["PUT", "POST"].include?(method_name)
+      raise AppStoreConnectError, "Unsupported asset upload method: #{method_name}"
     end
-    request.body = body
+
+    headers = {}
+    (operation["requestHeaders"] || []).each do |header|
+      name = header.fetch("name")
+      value = header.fetch("value")
+      unless name.is_a?(String) && name.match?(/\A[!#$%&'*+\-.^_`|~0-9A-Za-z]+\z/) &&
+             value.is_a?(String) && !value.match?(/[\r\n\0]/)
+        raise AppStoreConnectError, "Apple returned an invalid asset upload header"
+      end
+      if name.casecmp?("Host")
+        unless [uri.host.downcase, "#{uri.host.downcase}:443"].include?(value.downcase)
+          raise AppStoreConnectError, "Apple returned an asset upload Host inconsistent with its trusted URL"
+        end
+        next
+      end
+      headers[name.downcase] = value
+    end
+    # Transport authority comes from the validated URL, never response headers.
+    headers["host"] = uri.host
 
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = uri.scheme == "https"
     http.read_timeout = 120
-    response = http.request(request)
+    # Keep the request target separate from body/header data. Both standard
+    # Net::HTTP entry points retain CodeQL's URL and transport modeling.
+    response = if method_name == "PUT"
+                 http.put(uri.request_uri, body, headers)
+               else
+                 http.post(uri.request_uri, body, headers)
+               end
     return if response.is_a?(Net::HTTPSuccess)
 
     raise AppStoreConnectError, "Asset upload failed: HTTP #{response.code} #{response.body}"
@@ -987,6 +1177,7 @@ end
 def usage
   <<~TEXT
     Usage:
+      ruby scripts/app_store_connect/ios_release_automation.rb preflight [options]
       ruby scripts/app_store_connect/ios_release_automation.rb archive [options]
       ruby scripts/app_store_connect/ios_release_automation.rb upload [options]
       ruby scripts/app_store_connect/ios_release_automation.rb apply [options]
@@ -995,6 +1186,7 @@ def usage
       ruby scripts/app_store_connect/ios_release_automation.rb status [options]
 
     Commands:
+      preflight Run fail-closed App Store Connect, build-number, and signing checks before a release build.
       archive   Generate iOS config, build Flutter release, and create an .xcarchive.
       upload    Upload the configured archive to App Store Connect via xcodebuild.
       apply     Update App Store metadata/review/TestFlight info and attach the build.
@@ -1047,8 +1239,13 @@ begin
   automation = IosReleaseAutomation.new(config)
 
   case command
+  when "preflight"
+    load_env_file(DEFAULT_ENV, only: RELEASE_BUILD_ENV_KEYS)
+    load_env_file(DEFAULT_ENV, only: APP_STORE_CONNECT_AUTH_ENV_KEYS)
+    automation.preflight
   when "archive"
     load_env_file(DEFAULT_ENV, only: RELEASE_BUILD_ENV_KEYS)
+    load_env_file(DEFAULT_ENV, only: APP_STORE_CONNECT_AUTH_ENV_KEYS)
     automation.archive
   when "upload"
     load_env_file(DEFAULT_ENV)
@@ -1067,6 +1264,8 @@ begin
     automation.upload_screenshots(replace: options.fetch(:replace_screenshots, true))
   when "release"
     load_env_file(DEFAULT_ENV, only: RELEASE_BUILD_ENV_KEYS)
+    load_env_file(DEFAULT_ENV, only: APP_STORE_CONNECT_AUTH_ENV_KEYS)
+    automation.preflight
     automation.archive
     load_env_file(DEFAULT_ENV)
     automation.upload_archive

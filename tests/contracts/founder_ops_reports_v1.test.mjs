@@ -73,6 +73,14 @@ test('founder ops dashboard has a report registry for launch, catalog, ingestion
   assert.match(workflow, /SUPABASE_DB_URL:\s*\${{\s*secrets\.SUPABASE_DB_URL\s*}}/);
   assert.match(workflow, /npm run founder:ops:collect/);
   assert.match(workflow, /docs\/audits\/founder_ops_dashboard_v1/);
+  assert.match(workflow, /contents:\s*read/);
+  assert.doesNotMatch(workflow, /contents:\s*write/);
+  assert.match(workflow, /persist-credentials:\s*false/);
+  assert.match(workflow, /uses:\s*actions\/upload-artifact@v4/);
+  assert.match(workflow, /if:\s*\$\{\{\s*always\(\)\s*\}\}/);
+  assert.match(workflow, /founder-ops-\$\{\{ github\.sha \}\}-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
+  assert.doesNotMatch(workflow, /git\s+(?:add|commit|push)\b/);
+
 });
 
 test('founder ops runtime snapshots and trend history are clean parseable JSON artifacts', () => {
@@ -89,7 +97,13 @@ test('founder ops runtime snapshots and trend history are clean parseable JSON a
   assert.equal(json('docs/audits/founder_ops_dashboard_v1/runtime_preflight_v1.json').summary.critical_fail_checks, 0);
   assert.equal(json('docs/audits/founder_ops_dashboard_v1/runtime_health_v1.json').ok, true);
   assert.equal(json('docs/audits/founder_ops_dashboard_v1/quarantine_report_v1.json').summary.unresolved_count, 0);
-  assert.equal(json('docs/audits/founder_ops_dashboard_v1/deferred_report_v1.json').summary.total, 7);
+  const deferred = json('docs/audits/founder_ops_dashboard_v1/deferred_report_v1.json');
+  assert.deepEqual(deferred.summary, {"total": 8, "canon_affecting": 4, "ownership_or_trust_affecting": 7, "intentionally_deferred": 0, "architecture_blocked": 3, "not_yet_audited": 0, "should_be_blocked_from_use": 5});
+  assert.deepEqual(deferred.gaps.map((row) => row.path_name).sort(), ["canon_maintenance_replay_and_migration_helpers", "gamestop_registry_fifteen_repair_v1", "legacy_identity_apply_scripts", "saveSharedCardPublicNoteAction", "saveSharedCardWallCategoryAction", "saveVaultItemIntentAction", "staging_reconciliation_v1", "toggleSharedCardAction"]);
+  const gamestop = deferred.gaps.find((row) => row.path_name === 'gamestop_registry_fifteen_repair_v1');
+  assert.equal(gamestop.runtime_status, 'contained_maintenance_authority');
+  assert.equal(gamestop.blocker_type, 'architecture_blocked');
+  assert.match(gamestop.next_action, /production unapproved/);
 
   const trend = json('docs/audits/founder_ops_dashboard_v1/trend_history_v1.json');
   assert.equal(trend.schema_version, 1);

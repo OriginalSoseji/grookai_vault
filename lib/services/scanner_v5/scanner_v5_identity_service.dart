@@ -25,16 +25,21 @@ class ScannerV5IdentityService {
 
   Future<ScannerV5IdentifyResult> identify(Uint8List imageBytes) async {
     final uri = Uri.parse(endpoint);
+    final abort = Completer<void>();
+    final request =
+        http.AbortableRequest('POST', uri, abortTrigger: abort.future)
+          ..headers['content-type'] = 'image/jpeg'
+          ..bodyBytes = imageBytes;
     late final http.Response response;
     try {
       response = await _client
-          .post(
-            uri,
-            headers: const <String, String>{'content-type': 'image/jpeg'},
-            body: imageBytes,
-          )
+          .send(request)
+          .then(http.Response.fromStream)
           .timeout(const Duration(seconds: 18));
     } on TimeoutException {
+      // Future.timeout alone leaves the upload or response stream running.
+      // Abort this request without closing a shared client or affecting a retry.
+      abort.complete();
       rethrow;
     } on HandshakeException catch (error) {
       throw ScannerV5SecureConnectionException(endpoint, cause: error);
@@ -59,12 +64,7 @@ class ScannerV5IdentityService {
       }
       if (decoded['ok'] != true ||
           decoded['candidates'] is! List ||
-          !const {
-            'ocr_exact',
-            'fused',
-            'embedding_only',
-            'unreadable',
-          }.contains(decoded['mode'])) {
+          !const {'embedding_only', 'unreadable'}.contains(decoded['mode'])) {
         throw const FormatException('scanner_v5_invalid_result');
       }
       final candidates = decoded['candidates'] as List;

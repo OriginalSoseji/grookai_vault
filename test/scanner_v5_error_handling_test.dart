@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -32,6 +33,56 @@ void main() {
   );
 
   group('Scanner V5 identity service failures', () {
+    for (final stallBody in [false, true]) {
+      testWidgets(
+        '18-second scanner timeout aborts ${stallBody ? 'response body' : 'upload'} and permits a fresh retry',
+        (tester) async {
+          final client = _AbortRecordingScannerClient(stallBody: stallBody);
+          final service = ScannerV5IdentityService(
+            client: client,
+            endpoint: 'https://scanner.example.com/scanner-v5/identify',
+          );
+          addTearDown(client.close);
+          addTearDown(service.dispose);
+          final bytes = Uint8List.fromList([1, 2, 3]);
+          final timedOut = expectLater(
+            service.identify(bytes),
+            throwsA(isA<TimeoutException>()),
+          );
+          await tester.pump();
+          expect(client.requests, hasLength(1));
+          expect(client.requests.single.method, 'POST');
+          expect(client.requests.single.headers['content-type'], 'image/jpeg');
+          expect((client.requests.single as http.Request).bodyBytes, bytes);
+          await tester.pump(const Duration(seconds: 17));
+          expect(client.aborts, 0);
+          await tester.pump(const Duration(seconds: 1));
+          await timedOut;
+          expect(
+            client.aborts,
+            1,
+            reason: 'Timeout must cancel the underlying request',
+          );
+          expect(
+            client.closed,
+            isFalse,
+            reason: 'Do not close a borrowed client',
+          );
+          final retry = service.identify(bytes);
+          await tester.pump();
+          expect((await retry).mode, 'unreadable');
+          expect(client.requests, hasLength(2));
+          expect(
+            client.aborts,
+            1,
+            reason: 'The old timeout cannot cancel the retry',
+          );
+          service.dispose();
+          expect(client.closed, isFalse);
+        },
+      );
+    }
+
     test(
       'TLS rejection stays strict and exposes safe recovery guidance',
       () async {
@@ -212,4 +263,51 @@ void main() {
       expect(prepared.height, 800);
     });
   });
+}
+
+class _AbortRecordingScannerClient extends http.BaseClient {
+  _AbortRecordingScannerClient({required this.stallBody});
+
+  final bool stallBody;
+  final requests = <http.BaseRequest>[];
+  final _headers = Completer<http.StreamedResponse>();
+  final _body = StreamController<List<int>>();
+  var aborts = 0;
+  var closed = false;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    requests.add(request);
+    if (requests.length > 1) {
+      return Future.value(
+        http.StreamedResponse(
+          Stream.value(
+            utf8.encode('{"ok":true,"mode":"unreadable","candidates":[]}'),
+          ),
+          200,
+        ),
+      );
+    }
+    if (request is http.Abortable) {
+      request.abortTrigger?.then((_) {
+        aborts++;
+        final error = http.RequestAbortedException(request.url);
+        if (stallBody) {
+          _body.addError(error);
+          unawaited(_body.close());
+        } else {
+          _headers.completeError(error);
+        }
+      });
+    }
+    return stallBody
+        ? Future.value(http.StreamedResponse(_body.stream, 200))
+        : _headers.future;
+  }
+
+  @override
+  void close() {
+    closed = true;
+    if (stallBody && !_body.isClosed) unawaited(_body.close());
+  }
 }

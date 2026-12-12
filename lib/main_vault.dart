@@ -442,7 +442,7 @@ class _VaultGridTile extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                printingIdentity.label,
+                '${vaultOwnedCopyCountLabel(_ownedCountForRow(row))} · ${printingIdentity.label}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(
@@ -959,7 +959,7 @@ class VaultPageState extends State<VaultPage> {
     final duplicateRows = searchedRows
         .where((row) => _ownedCountForRow(row) > 1)
         .toList(growable: false);
-    final recentRows = _sortRowsByNewest(searchedRows);
+    final recentRows = VaultRecentRows.withinLast30Days(searchedRows);
     final onWallRows = _filterOnWallRows(searchedRows);
     final pokemonRows = _buildPokemonRows(_applyPricingFilter(sortedRows));
     final pokemonSuggestions = _pokemonSuggestions(sortedRows);
@@ -1990,6 +1990,18 @@ class VaultPageState extends State<VaultPage> {
       title: name,
       subtitle: setName.isEmpty ? null : setName,
       actions: [
+        if ((row['card_id'] ?? '').toString().trim().isNotEmpty)
+          VaultQuickAction(
+            icon: Icons.playlist_add_check_rounded,
+            label: 'Select for eBay lot',
+            onPressed: () {
+              if (_bulkArchiveBusy) return;
+              setState(() {
+                _selectionMode = true;
+                _selectedCardPrintIds.add(row['card_id'].toString().trim());
+              });
+            },
+          ),
         VaultQuickAction(
           icon: Icons.visibility_outlined,
           label: 'View',

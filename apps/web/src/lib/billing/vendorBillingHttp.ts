@@ -29,13 +29,13 @@ export function billingErrorResponse(error: unknown): Response {
   const cases:Record<string,[number,string]>={
     billing_body_too_large:[413,"Request is too large."],billing_body_invalid:[400,"Invalid billing request."],billing_plan_invalid:[400,"Choose a listed package."],
     billing_busy:[409,"Another billing update is running. Try again shortly."],
-    billing_account_closing:[409,"Account closure is being processed. Contact Grookai support for billing assistance."],
-    billing_entitlement_binding_required:[409,"Your account needs an access review before subscribing. Contact Grookai support."],
+    billing_account_closing:[409,"Account closure is being processed. Contact grookai support for billing assistance."],
+    billing_entitlement_binding_required:[409,"Your account needs an access review before subscribing. Contact grookai support."],
     billing_entitlement_inactive:[409,"Subscriptions are unavailable while this account is suspended."],
     billing_existing_subscription:[409,"Use Manage billing to change your existing subscription."],
     billing_checkout_already_pending:[409,"Resume your pending checkout before choosing a different package."],
     billing_checkout_pending:[409,"Payment verification is pending. Check again shortly."],
-    billing_recovery_required:[409,"Your earlier checkout needs review before another attempt. Contact Grookai support."],
+    billing_recovery_required:[409,"Your earlier checkout needs review before another attempt. Contact grookai support."],
     billing_checkout_disabled:[503,"New subscriptions are not available right now."],
     billing_store_unavailable:[503,"This store package is not available yet."],
   };

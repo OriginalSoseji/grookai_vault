@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { formatVaultEvidenceDate } from "@/lib/vault/formatVaultEvidenceDate";
 import { PokemonCardGridBadge } from "@/components/cards/PokemonCardGridTile";
 import type { VaultCardData } from "@/components/vault/VaultCardTile";
 import {
@@ -161,20 +162,7 @@ export function VaultEvidenceDisclosure({
 }
 
 export function formatVaultCopyDate(value: string | null) {
-  if (!value) {
-    return null;
-  }
-
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-
-  return parsed.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return formatVaultEvidenceDate(value);
 }
 
 export function formatVaultMixedOwnershipSummary(

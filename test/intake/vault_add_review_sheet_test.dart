@@ -43,16 +43,32 @@ class _Service extends IntakeService {
           authOptions: const AuthClientOptions(autoRefreshToken: false),
         ),
       );
+  String actor = 'review-owner';
+  int writes = 0;
+  @override
+  String get userId => actor;
   @override
   Future<List<PurchaseLot>> lots() async => [];
+  @override
+  Future<dynamic> call(
+    String action, [
+    Map<String, dynamic> payload = const {},
+  ]) async {
+    writes++;
+    throw StateError('Unexpected fixture write');
+  }
 }
 
 Future<void> _renderReview(
   WidgetTester tester,
   Brightness brightness, {
   ConditionPriceReaderFactory? conditionPriceReader,
+  String? printingId = 'holo',
+  String? finish = 'Holofoil',
+  _Service? intakeService,
+  String? expectedUserId,
 }) async {
-  final service = _Service();
+  final service = intakeService ?? _Service();
   tester.view.physicalSize = const Size(384, 824);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -76,13 +92,14 @@ Future<void> _renderReview(
               child: VaultAddReviewSheet(
                 conditionPriceReader: conditionPriceReader,
                 service: service,
+                expectedUserId: expectedUserId,
                 initialAcquiredOn: DateTime(2026, 10, 27),
                 cardPrintId: 'card',
                 gvId: 'GV-PK-SVP-173',
                 name: 'Eevee',
                 setName: 'Scarlet & Violet Promos · 173',
-                printingId: 'holo',
-                finish: 'Holofoil',
+                printingId: printingId,
+                finish: finish,
               ),
             ),
           ),
@@ -94,6 +111,53 @@ Future<void> _renderReview(
 }
 
 void main() {
+  testWidgets(
+    'account change blocks reviewed unassigned save before any write',
+    (tester) async {
+      final service = _Service();
+      await _renderReview(
+        tester,
+        Brightness.dark,
+        printingId: null,
+        finish: null,
+        intakeService: service,
+        expectedUserId: 'review-owner',
+      );
+      await tester.ensureVisible(find.byType(CheckboxListTile));
+      await tester.tap(find.byType(CheckboxListTile));
+      await tester.pumpAndSettle();
+      service.actor = 'different-owner';
+      await tester.ensureVisible(find.text('Add 1 copy'));
+      await tester.tap(find.text('Add 1 copy'));
+      await tester.pumpAndSettle();
+      expect(service.writes, 0);
+      expect(find.textContaining('Account changed.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('unassigned review never creates an exact price reader', (
+    tester,
+  ) async {
+    var readers = 0;
+    await _renderReview(
+      tester,
+      Brightness.dark,
+      printingId: null,
+      finish: null,
+      conditionPriceReader: () {
+        readers++;
+        return _Prices([]);
+      },
+    );
+    expect(find.textContaining('Printing unassigned'), findsWidgets);
+    await tester.ensureVisible(find.text('NM'));
+    await tester.tap(find.text('NM'));
+    await tester.pumpAndSettle();
+    expect(readers, 0);
+    expect(find.text('TCGplayer via TCGTracking'), findsNothing);
+    expect(find.text('Not recorded · optional'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets(
     'actual add controls switch exact condition references without saving a copy',
     (tester) async {

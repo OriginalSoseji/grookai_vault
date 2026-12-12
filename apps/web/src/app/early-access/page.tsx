@@ -54,10 +54,10 @@ const intelligenceLayers = [
   },
 ];
 
-const proofStats = [
-  { value: "38k+", label: "verified printings" },
-  { value: "21k+", label: "verified cards" },
-  { value: "0", label: "open conflicts" },
+const collectorDetails = [
+  { value: "Card", label: "Print and finish" },
+  { value: "Copy", label: "Quantity and cost" },
+  { value: "Info", label: "Source context" },
 ];
 
 export default async function EarlyAccessPage(props: EarlyAccessPageProps) {
@@ -102,7 +102,7 @@ export default async function EarlyAccessPage(props: EarlyAccessPageProps) {
               maxLength={320}
               autoComplete="email"
               placeholder="Email address"
-              className="min-h-[3.35rem] min-w-0 flex-1 rounded-full border border-transparent bg-transparent px-5 text-base text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-blue-200 focus:bg-white/75 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-400/40 dark:focus:bg-white/10"
+              className="min-h-[3.35rem] min-w-0 flex-1 rounded-full border border-transparent bg-transparent px-5 text-base text-slate-950 outline-none transition placeholder:text-slate-600 focus:border-blue-200 focus:bg-white/75 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-400/40 dark:focus:bg-white/10"
             />
             <button type="submit" className="gv-primary-button shrink-0 px-7">
               Request access
@@ -116,23 +116,23 @@ export default async function EarlyAccessPage(props: EarlyAccessPageProps) {
             </div>
           ) : null}
 
-          <div className="mt-4 flex flex-col items-center gap-2 text-sm text-slate-500 dark:text-slate-400 sm:flex-row sm:gap-3">
+          <div className="mt-4 flex flex-col items-center gap-2 text-sm text-slate-500 dark:text-slate-600 sm:flex-row sm:gap-3">
             <span>Follow us here for all updates.</span>
             <a
               href="https://discord.gg/UwxmxX2FGH"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center rounded-full border border-slate-200/80 bg-white/72 px-4 py-2 font-semibold text-slate-800 shadow-[0_16px_40px_-34px_rgba(15,23,42,0.72)] transition hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-600 dark:border-white/10 dark:bg-white/8 dark:text-white dark:hover:border-blue-300/30 dark:hover:text-blue-200"
+              className="inline-flex items-center rounded-full border border-slate-200/80 bg-white/72 px-4 py-2 font-semibold text-slate-800 shadow-[0_16px_40px_-34px_rgba(15,23,42,0.72)] transition hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-600 dark:border-white/10 dark:bg-white/8 dark:text-white dark:hover:border-blue-300/30 dark:hover:text-sky-700"
             >
               Join the Discord
             </a>
           </div>
 
           <div className="mt-10 grid w-full max-w-3xl grid-cols-3 gap-3">
-            {proofStats.map((stat) => (
+            {collectorDetails.map((stat) => (
               <div key={stat.label} className="rounded-[1.4rem] bg-slate-50/80 px-3 py-4 dark:bg-white/6">
                 <p className="text-2xl font-black tracking-normal text-slate-950 md:text-3xl dark:text-white">{stat.value}</p>
-                <p className="mt-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{stat.label}</p>
+                <p className="mt-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-600">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -152,21 +152,21 @@ export default async function EarlyAccessPage(props: EarlyAccessPageProps) {
       <section className="grid gap-5 md:grid-cols-3">
         {intelligenceLayers.map((item) => (
           <article key={item.title} className="rounded-[2rem] border border-slate-200/70 bg-white/76 px-6 py-7 shadow-[0_38px_100px_-78px_rgba(15,23,42,0.56)] backdrop-blur dark:border-white/10 dark:bg-white/6">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-blue-500 dark:text-blue-300">{item.label}</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-300">{item.label}</p>
             <h3 className="mt-5 text-2xl font-black leading-tight tracking-normal text-slate-950 dark:text-white">{item.title}</h3>
             <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.detail}</p>
           </article>
         ))}
       </section>
 
-      <section className="overflow-hidden rounded-[2.5rem] bg-slate-950 px-6 py-10 text-white shadow-[0_90px_180px_-120px_rgba(0,0,0,0.95)] md:px-10 md:py-14">
+      <section className="overflow-hidden rounded-[2.5rem] bg-slate-50 px-6 py-10 text-slate-950 shadow-[0_90px_180px_-120px_rgba(0,0,0,0.95)] md:px-10 md:py-14">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
           <div className="space-y-5">
-            <p className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-blue-200">A different kind of card database</p>
+            <p className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-sky-700">A different kind of card database</p>
             <h2 className="text-4xl font-black leading-[0.98] tracking-normal md:text-6xl">
               Search should feel like collection intelligence.
             </h2>
-            <p className="text-base leading-8 text-slate-300">
+            <p className="text-base leading-8 text-slate-600">
               grookai is designed to answer collector questions: what exists, what you own, what you are missing, and why one version matters.
             </p>
             <Link href="/explore" className="gv-secondary-button bg-white text-slate-950 hover:bg-slate-100">
@@ -175,23 +175,23 @@ export default async function EarlyAccessPage(props: EarlyAccessPageProps) {
           </div>
 
           <div className="rounded-[2rem] border border-white/10 bg-white/8 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-            <div className="rounded-[1.55rem] bg-black/38 p-4">
-              <p className="text-sm text-slate-400">Try asking</p>
-              <p className="mt-3 text-2xl font-semibold leading-tight tracking-normal text-white md:text-3xl">
+            <div className="rounded-[1.55rem] bg-slate-100 p-4">
+              <p className="text-sm text-slate-600">Try asking</p>
+              <p className="mt-3 text-2xl font-semibold leading-tight tracking-normal text-slate-950 md:text-3xl">
                 Show me every Pikachu reverse holo from 2014 to 2026.
               </p>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl bg-white/8 px-4 py-4">
                   <p className="text-lg font-bold">Pokemon</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-400">Pikachu</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-600">Pikachu</p>
                 </div>
                 <div className="rounded-2xl bg-white/8 px-4 py-4">
                   <p className="text-lg font-bold">Finish</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-400">Reverse holo</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-600">Reverse holo</p>
                 </div>
                 <div className="rounded-2xl bg-white/8 px-4 py-4">
                   <p className="text-lg font-bold">Years</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-400">2014-2026</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-600">2014-2026</p>
                 </div>
               </div>
             </div>

@@ -184,6 +184,7 @@ jobs:
             build/app/outputs/flutter-apk/mobile-release-manifest.json
 
   golden-windows:
+    name: Signed APK golden-windows
     runs-on: windows-latest
 
     steps:
