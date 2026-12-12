@@ -2,6 +2,16 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
 export const VERSION = 'POKEMON_WAREHOUSE_COVERAGE_V1';
+// Preserve the existing JSON row fingerprint without a whole-report allocation.
+export function coverageRowsHash(rows) {
+  const hash = createHash('sha256').update('[');
+  for (let i = 0; i < rows.length; i++) {
+    if (i) hash.update(',');
+    hash.update(JSON.stringify(rows[i]) ?? 'null');
+  }
+  return hash.update(']').digest('hex');
+}
+
 export function pokemonCoverageDatabaseTarget(connectionString) {
   const url = new URL(connectionString);
   assert.ok(['postgres:', 'postgresql:'].includes(url.protocol), 'Invalid database protocol');
@@ -132,7 +142,7 @@ export function reconcilePokemonWarehouse({ products, parents, mappings, discove
     catalog_completeness_proven: false,
     scope: 'All preserved Pokemon and Pokemon Japan TCGCSV warehouse products, including inactive rows. Mapped relationships do not prove printing completeness.',
     summary, rows,
-    fingerprint: createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
+    fingerprint: coverageRowsHash(rows),
   };
 }
 
