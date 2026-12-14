@@ -1,3 +1,42 @@
+# Japanese333 mapping preparation — December14,2026
+
+The separate `work/japanese-review-333-links-20261214` branch in
+`C:/grookai_japanese_333_20261214` prepares333 missing exact product links to
+existing verified Japanese printings. Follow
+[the bounded V5 contract](../contracts/JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5.md).
+It preserves main's worker34 and all original427/4916 programme bytes. The CLI
+`scripts/audits/japanese_existing_review_price_links_v5.mjs` accepts only prepare,
+preflight and readback, using an explicit env-file and new output pathname.
+The separate `japanese_existing_review_price_links_execute_v5.mjs` command admits
+explicit rollback/apply/diagnostic readback. Writes require an actual released
+source admission, original exact owner decision, scoped ACK and independent
+read-only session; apply also requires a fresh actual same-plan production
+rollback. Missing admission refuses before connection. Use a new output directory
+outside source for the durable SQLite journal and immutable JSON receipt.
+Do not interpret a generated plan as price publication or a production decision.
+Diagnostic readback supports old frozen plans after source refresh and never
+automatically retries inserts following an uncertain COMMIT.
+
+New local transaction evidence is in operator artifact
+`pricing_100_completion_20261214/batch_005`; its original owned database is
+`grookai_mapping_authority_japanese_333_525_v5_1` at127.0.0.1:60443 in Docker
+container `grookai-japanese-333-v5-20261214`. Original laboratories are retained.
+The fixture contains scoped public catalog/source rows, no Auth users or owners,
+and proves only bounded transaction behavior. Full normal release, applicable
+schema/security/closure proofs, exact new owner decision, genuine production
+rollback and guarded publication/consumer verification remain separate.
+
+Current full-schema qualification uses only postgres at127.0.0.1:60447,
+database `grookai_mapping_authority_japanese_333_525_v5_1`, owned container
+`grookai-japanese-333-full525-20261214-v4`. Batch008 binds its PostgreSQL17.4,
+all12 canonical extension versions/owners, disabled workers, zero Auth users and
+zero vault owners. Binary schema-only transport preserves function-body bytes.
+The four-schema definition differences are zero and all2911 raw security objects
+match before and after the16 transaction cases, which conserve510 tables and
+sequences. The original60443 fixture and all setup prototypes stay retained.
+This is full-schema/bounded-writer qualification, not migration replay, normal
+source release, production execution or published price coverage.
+
 # Consolidation worker and report evidence — December8,2026
 
 The authoritative integration register and launch manifest under

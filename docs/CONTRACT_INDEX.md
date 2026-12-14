@@ -2,6 +2,8 @@
 
 | CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1 | Active | [Final-source 532 read-only continuity](contracts/CONSOLIDATION_FINAL_SOURCE_SCHEMA_525_TO_532_V1.md): separately approved one-time named entry; original gates/counters preserved; no PrePush, application or release authority. |
 
+| JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5 | Bounded writer and gated execution adapter candidate under qualification; production admission closed | [333 existing reviewed Japanese links](contracts/JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5.md): separate immutable scope, exact current-source plan, insert-only transaction, durable operator journal and independent readback; no production price or publication authority. |
+
 # Distinct consolidation schema scope
 
 | Contract | Status | Description |
