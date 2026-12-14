@@ -1,0 +1,52 @@
+{
+  "version": "JAPANESE_EXISTING_REVIEW_HOLOFOIL_LINKS_V1",
+  "created_at": "2026-12-14T16:06:04.633Z",
+  "immutable_registry_fingerprint": "013f70ea71fe0ff9175204cfee062e09b2e93fd8be40ba625798fce1ebef4ac5",
+  "immutable_registry_gzip_sha256": "bbb4168a62cd33cb68a5d33750f558d762bd23a910c99cf1ede7d7793c2778eb",
+  "original_packet": "C:/grookai_vault_operator_artifacts/pricing_100_completion_20261214/batch_006/japanese_holofoil_150_scoped_packet_v1.json.gz",
+  "original_packet_sha256": "f983a00cb1cd370be9b9ac0b3a38856ce40e5b982518fb4c0fc811c80a7c6209",
+  "targets": 150,
+  "physical_finish": "holo",
+  "source_subtype": "Holofoil",
+  "source_subtype_normalized": "holofoil",
+  "normalization_meaning": "Lower-trim warehouse source label; it is distinct from the physical finish.",
+  "current_quote_fields_in_registry": false,
+  "archived_quote_evidence_retained": true,
+  "scope_comparison": [
+    {
+      "version": "JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5",
+      "targets": 333,
+      "products": 0,
+      "parents": 0,
+      "printings": 0
+    },
+    {
+      "version": "JAPANESE_REVIEWED_PRICE_LINK_REGISTRY_V1",
+      "targets": 427,
+      "products": 0,
+      "parents": 0,
+      "printings": 0
+    },
+    {
+      "version": "JAPANESE_REVIEWED_PRICE_LINK_REGISTRY_V2",
+      "targets": 4916,
+      "products": 0,
+      "parents": 0,
+      "printings": 0
+    }
+  ],
+  "implementation_source_base": "8e1e0fa7d5f79a78b2a7dbf905d69613b0cc939c",
+  "execution_adapter_prepared": false,
+  "local_transaction_qualified": false,
+  "production_connections": 0,
+  "production_writes": 0,
+  "execution_authorized": false,
+  "publication_authorized": false,
+  "remaining_gates": [
+    "Separate typed execution implementation and producer binding",
+    "Separate complete owned schema/security fixture and actual transaction/fault/readback checks",
+    "Unchanged normal source/hosted release and fresh current closure/control proof",
+    "Exact new owner decision, actual production rollback and guarded one-time apply",
+    "Actual guarded full shadow/publication, consumers and natural refresh"
+  ]
+}

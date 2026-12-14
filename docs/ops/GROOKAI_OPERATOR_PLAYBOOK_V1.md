@@ -6969,3 +6969,27 @@ qualified source/version in the launch manifest. Local component tests do not
 authorize runtime replacement, service restart, forced audit or production SQL.
 Use the separately approved operational batch and preserve the old worker and
 its receipts before any installation.
+
+## Separate150 existing Japanese Holofoil links
+
+The separate `JAPANESE_EXISTING_REVIEW_HOLOFOIL_LINKS_V1` candidate covers150
+existing physically reviewed Holo children with exact Holofoil provider quotes.
+Its registry preserves warehouse source label `holofoil` separately from physical
+finish `holo`. Product, parent and printing overlap with427,4916 and333 is zero.
+The inherited333 source, qualification, decisions and original laboratories stay
+unchanged. The new local route is60448 with its own named database.
+
+Read-only preparation uses
+`scripts/audits/japanese_existing_review_holofoil_links_v1.mjs` with explicit
+`--mode prepare --env-file <canonical-env-file> --output <new-outside-source-file>`.
+It verifies canonical routing, mature counts, pinned TLS, read-only transaction,
+exact schema and current physical/source facts. It grants no execution authority.
+
+The separate execution entry is
+`scripts/audits/japanese_existing_review_holofoil_links_execute_v1.mjs`. Preserve
+full source/hosted/local schema and security qualification, fresh current closure,
+the exact new owner decision and scoped ACK, actual same-plan production rollback,
+durable journal and separate independent readback. Never reuse the333 decision
+or receipts, automatically retry an uncertain commit, or count mapping insertion
+as a published price. Complete the guarded publisher and consumer/refresh proof
+separately. Preparation evidence is retained under pricing100 batch_010.
