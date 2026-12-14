@@ -6,6 +6,8 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {DatabaseSync} from 'node:sqlite';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {printingManifestHash as hash} from '../../backend/catalog/printing_completeness_gate_v1.mjs';
 import {freezeJapaneseHolofoilLinkPlanV1,assertJapaneseHolofoilLinkPlanV1,assertJapaneseHolofoilLinkOutcomePlanV1,
   readJapaneseHolofoilLinkOutcomeV1,executeJapaneseHolofoilLinksV1,VERSION,PROJECT}
@@ -128,4 +130,22 @@ test('failure detail redacts credentials before truncation, including short pass
   const secret='s3cr3t',e=priceLinkExecutionErrorV1(Error('postgres://postgres:password@host/db '+secret+' eyJhbGci.fake '+ 'x'.repeat(5000)),[secret]);
   assert.ok(!e.error_detail.includes(secret)&&!e.error_detail.includes('password')&&!e.error_detail.includes('eyJhbGci'));
   assert.ok(e.error_detail.length<=4000);
+});
+
+test('Holofoil execution CLI refuses a source-directed junction before opening plan, env or journal',t=>{
+  const base=fs.realpathSync(os.tmpdir()),root=fs.mkdtempSync(path.join(base,'grookai-holo-output-boundary-'));
+  t.after(()=>{
+    assert.equal(path.dirname(fs.realpathSync(root)),base);
+    assert.ok(path.basename(root).startsWith('grookai-holo-output-boundary-'));
+    fs.rmSync(root,{recursive:true,force:true});
+  });
+  const repo=fileURLToPath(new URL('../../',import.meta.url)),alias=path.join(root,'source-alias'),name='refused-output-'+randomUUID();
+  fs.symlinkSync(repo,alias,process.platform==='win32'?'junction':'dir');
+  const result=spawnSync(process.execPath,['--',fileURLToPath(new URL('../../scripts/audits/japanese_existing_review_holofoil_links_execute_v1.mjs',import.meta.url)),
+    '--mode','readback','--plan',path.join(root,'absent-plan'),'--env-file',path.join(root,'absent-env'),
+    '--output-dir',path.join(alias,name)],{encoding:'utf8',timeout:15000,
+    env:Object.fromEntries(['PATH','SystemRoot','TEMP','TMP'].filter(k=>process.env[k]).map(k=>[k,process.env[k]]))});
+  assert.equal(result.error,undefined);assert.notEqual(result.status,0);
+  assert.match(result.stderr,/Keep execution artifacts outside released source/);assert.equal(result.stdout,'');
+  assert.equal(fs.existsSync(path.join(repo,name)),false);
 });

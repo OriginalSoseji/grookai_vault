@@ -13,6 +13,11 @@ source admission, original exact owner decision, scoped ACK and independent
 read-only session; apply also requires a fresh actual same-plan production
 rollback. Missing admission refuses before connection. Use a new output directory
 outside source for the durable SQLite journal and immutable JSON receipt.
+The output parent must already exist. The output boundary correction resolves
+physical parents, including Windows junctions, before any directory or journal
+write; see [its qualification checkpoint](../checkpoints/pricing/PRICE_LINK_OUTPUT_BOUNDARY_20261214.md).
+Invoke these operator scripts as `node -- <script> <operator-options>` so the
+operator's `--env-file` is passed to the script rather than consumed by Node.
 Do not interpret a generated plan as price publication or a production decision.
 Diagnostic readback supports old frozen plans after source refresh and never
 automatically retries inserts following an uncertain COMMIT.

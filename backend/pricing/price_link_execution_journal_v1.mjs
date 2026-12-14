@@ -6,6 +6,25 @@ import {printingManifestHash as hash} from '../catalog/printing_completeness_gat
 const journals=new WeakSet();
 export function assertPriceLinkExecutionJournalV1(journal){assert.ok(journals.has(journal),'Durable operator journal required');}
 
+// Resolve existing ancestors before creating an attempt: a lexical outside path
+// can enter released source through a symlink or Windows junction.
+export function priceLinkExecutionOutputDirectoryV1(file,{repo}) {
+  assert.ok(typeof file==='string'&&file.length>0,'Output directory required');
+  const requested=path.resolve(file),lexical=path.relative(path.resolve(repo),requested);
+  assert.ok(lexical==='..'||lexical.startsWith('..'+path.sep)||path.isAbsolute(lexical),'Keep execution artifacts outside released source');
+  const source=fs.realpathSync.native(repo);
+  const parent=fs.realpathSync.native(path.dirname(requested));
+  assert.ok(fs.statSync(source).isDirectory()&&fs.statSync(parent).isDirectory(),'Source and output parent must be directories');
+  const output=path.join(parent,path.basename(requested));
+  const relative=path.relative(path.toNamespacedPath(source),path.toNamespacedPath(output));
+  assert.ok(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative),'Keep execution artifacts outside released source');
+  // lstat also refuses a dangling final link; existsSync would miss it.
+  let existing=false;
+  try{fs.lstatSync(output);existing=true;}catch(error){if(error.code!=='ENOENT')throw error;}
+  assert.ok(!existing,'Execution output must be a new directory');
+  return output;
+}
+
 export function priceLinkExecutionErrorV1(error,secrets=[]) {
   let detail=String(error?.message??error);
   for(const secret of secrets.filter(v=>typeof v==='string'&&v.length>0).sort((a,b)=>b.length-a.length))detail=detail.split(secret).join('[redacted]');

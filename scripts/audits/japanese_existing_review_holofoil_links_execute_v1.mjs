@@ -12,16 +12,15 @@ import {VERSION,PROJECT,assertJapaneseHolofoilLinkPlanV1,assertJapaneseHolofoilL
 import {japaneseHolofoilPriceLinkProductionConfigV1,readJapaneseHolofoilPriceLinkAdmissionV1,
   readJapaneseHolofoilPriceLinkAuthorityV1,assertJapaneseHolofoilPriceLinkRollbackV1,assertJapaneseHolofoilPriceLinkClientV1}
   from '../../backend/pricing/japanese_holofoil_price_link_execution_guard_v1.mjs';
-import {createPriceLinkExecutionJournalV1,priceLinkExecutionErrorV1}
+import {createPriceLinkExecutionJournalV1,priceLinkExecutionErrorV1,priceLinkExecutionOutputDirectoryV1}
   from '../../backend/pricing/price_link_execution_journal_v1.mjs';
 
 const {values:v}=parseArgs({options:Object.fromEntries(
   ['mode','env-file','plan','admission','authority','rollback-receipt','output-dir'].map(k=>[k,{type:'string'}]))});
 assert.ok(['rollback','apply','readback'].includes(v.mode),'Explicit rollback, apply or readback mode required');
 assert.ok(v.plan&&v['env-file']&&v['output-dir'],'Plan, env file and new output directory required');
-const output=path.resolve(v['output-dir']),repo=fileURLToPath(new URL('../../',import.meta.url));
-const relative=path.relative(repo,output);
-assert.ok(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative),'Keep execution artifacts outside released source');
+const repo=fileURLToPath(new URL('../../',import.meta.url));
+const output=priceLinkExecutionOutputDirectoryV1(v['output-dir'],{repo});
 fs.mkdirSync(output,{recursive:false}); // Never overwrite or append an old attempt.
 const runId=randomUUID(),started_at=new Date().toISOString();
 const journal=createPriceLinkExecutionJournalV1(path.join(output,'execution.sqlite'),{

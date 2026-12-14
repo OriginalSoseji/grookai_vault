@@ -6,6 +6,8 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {DatabaseSync} from 'node:sqlite';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {printingManifestHash as hash} from '../../backend/catalog/printing_completeness_gate_v1.mjs';
 import {freezeJapaneseLinkPlanV5,assertJapaneseLinkPlanV5,assertJapaneseLinkOutcomePlanV5,
   readJapaneseLinkOutcomeV5,executeJapaneseLinksV5,VERSION,PROJECT}
@@ -14,7 +16,7 @@ import {japanesePriceLinkProductionConfigV5,assertJapanesePriceLinkAuthorityV5,
   assertJapanesePriceLinkRollbackV5,readJapanesePriceLinkAdmissionV5,revalidateJapanesePriceLinkFilesV5,
   JAPANESE_LINK_REQUIRED_CHECKS_V5} from '../../backend/pricing/japanese_price_link_execution_guard_v5.mjs';
 import {createPriceLinkExecutionJournalV1,readPriceLinkExecutionJournalV1,
-  assertPriceLinkExecutionJournalV1,priceLinkExecutionErrorV1} from '../../backend/pricing/price_link_execution_journal_v1.mjs';
+  assertPriceLinkExecutionJournalV1,priceLinkExecutionErrorV1,priceLinkExecutionOutputDirectoryV1} from '../../backend/pricing/price_link_execution_journal_v1.mjs';
 
 const fixture=JSON.parse(gunzipSync(fs.readFileSync(new URL('../fixtures/japanese_existing_review_333_public_v5.json.gz',import.meta.url))));
 const schema=JSON.parse(fs.readFileSync(new URL('../../docs/catalog/japanese_existing_review_price_links_v5/schema525.json',import.meta.url)));
@@ -128,4 +130,72 @@ test('failure detail redacts credentials before truncation, including short pass
   const secret='s3cr3t',e=priceLinkExecutionErrorV1(Error('postgres://postgres:password@host/db '+secret+' eyJhbGci.fake '+ 'x'.repeat(5000)),[secret]);
   assert.ok(!e.error_detail.includes(secret)&&!e.error_detail.includes('password')&&!e.error_detail.includes('eyJhbGci'));
   assert.ok(e.error_detail.length<=4000);
+});
+
+function outputFixture(t) {
+  const base=fs.realpathSync(os.tmpdir()),root=fs.mkdtempSync(path.join(base,'grookai-output-boundary-'));
+  t.after(()=>{
+    assert.equal(path.dirname(fs.realpathSync(root)),base);
+    assert.ok(path.basename(root).startsWith('grookai-output-boundary-'));
+    fs.rmSync(root,{recursive:true,force:true});
+  });
+  const repo=path.join(root,'source'),outside=path.join(root,'operator');
+  fs.mkdirSync(repo);fs.mkdirSync(outside);
+  return {root,repo,outside};
+}
+const directoryLink=(target,link)=>fs.symlinkSync(target,link,process.platform==='win32'?'junction':'dir');
+test('output guard permits a fresh external directory without creating it',t=>{
+  const {repo,outside}=outputFixture(t),output=path.join(outside,'attempt');
+  assert.equal(priceLinkExecutionOutputDirectoryV1(path.relative(process.cwd(),output),{repo}),output);
+  assert.equal(fs.existsSync(output),false);
+});
+test('output guard refuses source root and direct descendants before creating artifacts',t=>{
+  const {repo}=outputFixture(t);
+  for(const output of [repo,path.join(repo,'attempt'),path.toNamespacedPath(path.join(repo,'attempt'))])
+    assert.throws(()=>priceLinkExecutionOutputDirectoryV1(output,{repo}),/outside released source/);
+  assert.deepEqual(fs.readdirSync(repo),[]);
+});
+test('output guard refuses an external directory junction into source, including chained links',t=>{
+  const {repo,outside}=outputFixture(t),first=path.join(outside,'redirect'),second=path.join(outside,'chained');
+  directoryLink(repo,first);directoryLink(first,second);
+  for(const parent of [first,second,path.toNamespacedPath(first)])
+    assert.throws(()=>priceLinkExecutionOutputDirectoryV1(path.join(parent,'attempt'),{repo}),/outside released source/);
+  assert.deepEqual(fs.readdirSync(repo),[]);
+});
+test('output guard resolves the released source root through its own alias',t=>{
+  const {repo,outside}=outputFixture(t),alias=path.join(outside,'source-alias');directoryLink(repo,alias);
+  assert.throws(()=>priceLinkExecutionOutputDirectoryV1(path.join(repo,'attempt'),{repo:alias}),/outside released source/);
+});
+test('output guard preserves lexical source exclusion when an internal junction points outside',t=>{
+  const {repo,outside}=outputFixture(t),alias=path.join(repo,'external-alias');directoryLink(outside,alias);
+  assert.throws(()=>priceLinkExecutionOutputDirectoryV1(path.join(alias,'attempt'),{repo}),/outside released source/);
+  assert.deepEqual(fs.readdirSync(outside),[]);
+});
+test('output guard returns the physical external parent instead of retaining an input junction',t=>{
+  const {repo,outside,root}=outputFixture(t),alias=path.join(root,'operator-alias');directoryLink(outside,alias);
+  assert.equal(priceLinkExecutionOutputDirectoryV1(path.join(alias,'attempt'),{repo}),path.join(outside,'attempt'));
+  assert.deepEqual(fs.readdirSync(outside),[]);
+});
+test('output guard refuses existing files, directories and dangling directory links',t=>{
+  const {repo,outside}=outputFixture(t),file=path.join(outside,'file'),dir=path.join(outside,'dir'),link=path.join(outside,'dangling');
+  fs.writeFileSync(file,'preserve');fs.mkdirSync(dir);directoryLink(path.join(outside,'missing'),link);
+  for(const output of [file,dir,link])assert.throws(()=>priceLinkExecutionOutputDirectoryV1(output,{repo}),/new directory/);
+  assert.equal(fs.readFileSync(file,'utf8'),'preserve');assert.ok(fs.lstatSync(link).isSymbolicLink());
+});
+test('output guard refuses absent or non-directory parents without creating ancestors',t=>{
+  const {repo,outside}=outputFixture(t),file=path.join(outside,'file');fs.writeFileSync(file,'preserve');
+  for(const output of [path.join(outside,'missing','attempt'),path.join(file,'attempt')])
+    assert.throws(()=>priceLinkExecutionOutputDirectoryV1(output,{repo}));
+  assert.equal(fs.existsSync(path.join(outside,'missing')),false);
+});
+test('333 execution CLI refuses a source-directed junction before opening plan, env or journal',t=>{
+  const {outside}=outputFixture(t),repo=fileURLToPath(new URL('../../',import.meta.url));
+  const alias=path.join(outside,'source-alias'),name='refused-output-'+randomUUID();directoryLink(repo,alias);
+  const result=spawnSync(process.execPath,['--',fileURLToPath(new URL('../../scripts/audits/japanese_existing_review_price_links_execute_v5.mjs',import.meta.url)),
+    '--mode','readback','--plan',path.join(outside,'absent-plan'),'--env-file',path.join(outside,'absent-env'),
+    '--output-dir',path.join(alias,name)],{encoding:'utf8',timeout:15000,
+    env:Object.fromEntries(['PATH','SystemRoot','TEMP','TMP'].filter(k=>process.env[k]).map(k=>[k,process.env[k]]))});
+  assert.equal(result.error,undefined);assert.notEqual(result.status,0);
+  assert.match(result.stderr,/Keep execution artifacts outside released source/);assert.equal(result.stdout,'');
+  assert.equal(fs.existsSync(path.join(repo,name)),false);
 });
