@@ -56,7 +56,7 @@ class _NetworkNearbyMapScreenState extends State<NetworkNearbyMapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nearby Map')),
+      appBar: AppBar(title: const Text('Store Map')),
       body: SafeArea(
         child: FutureBuilder<LocalCommunityFeedPage>(
           future: _future,
@@ -64,7 +64,7 @@ class _NetworkNearbyMapScreenState extends State<NetworkNearbyMapScreen> {
             if (!kLocalCommunityFeedV1Enabled) {
               return const _NearbyMapMessageState(
                 icon: Icons.map_outlined,
-                title: 'Nearby Map is not enabled yet',
+                title: 'Store Map is not enabled yet',
                 body: 'Local collector discovery is gated for internal review.',
               );
             }
@@ -76,7 +76,7 @@ class _NetworkNearbyMapScreenState extends State<NetworkNearbyMapScreen> {
             if (snapshot.hasError) {
               return _NearbyMapMessageState(
                 icon: Icons.sync_problem_rounded,
-                title: 'Nearby Map could not load',
+                title: 'Store Map could not load',
                 body: 'Check your connection and try again.',
                 action: OutlinedButton(
                   onPressed: () => unawaited(_refresh()),
@@ -322,14 +322,14 @@ class _NearbyStoreMapPreview extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Verified store map',
+                            'Store Map preview',
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w900,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Reserved for shops that opt in.',
+                            'Store locations are not available yet.',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: colorScheme.onSurface.withValues(
                                 alpha: 0.62,

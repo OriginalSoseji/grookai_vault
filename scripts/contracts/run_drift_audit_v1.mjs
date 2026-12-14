@@ -69,6 +69,12 @@ export async function runDriftAuditV1(connectionString = process.env.SUPABASE_DB
 }
 
 async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--hosted')) {
+    if (args.length !== 1) throw new Error('DRIFT_HOSTED_ARGUMENTS_REJECTED');
+    const { runHostedDriftAuditCliV1 } = await import('./run_hosted_drift_audit_v1.mjs');
+    return runHostedDriftAuditCliV1();
+  }
   const result = await runDriftAuditV1();
   console.log(JSON.stringify(result, null, 2));
   if (result.summary.critical_fail_checks > 0) {

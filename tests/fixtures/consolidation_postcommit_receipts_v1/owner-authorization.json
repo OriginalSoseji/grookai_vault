@@ -1,0 +1,13 @@
+{
+  "version": "CONSOLIDATION_POSTCOMMIT_RECEIPT_BINDING_REVIEW_V1_OWNER_AUTHORIZATION",
+  "at": "2026-11-28T17:35:03.341733+00:00",
+  "approved": true,
+  "actual_owner_message": "**APPROVED \u2014 CONSOLIDATION_POSTCOMMIT_RECEIPT_BINDING_REVIEW_V1**",
+  "proposalVersion": "CONSOLIDATION_POSTCOMMIT_RECEIPT_BINDING_REVIEW_V1",
+  "proposalSha256": "101c58e0bfc98a4a7e6959f4fd412948278a8ed39667246c19c12de2637c765e",
+  "startingTree": "eef64d6b498e0970bb05aa36096808051d8bf268",
+  "scope": "Scoped local post-commit receipt binding correction with every existing check retained and exact successor source requalified.",
+  "production_application_activation_deployment_remote_control_authority": false,
+  "new_feature_scope": false,
+  "guards_waived": false
+}

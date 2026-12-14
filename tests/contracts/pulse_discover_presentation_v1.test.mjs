@@ -102,11 +102,12 @@ test("Discover is an explicit Pulse tab; every section exposes its active route"
   }
 });
 
-test("Nearby still respects default-off, staging enablement and explicit disable precedence", () => {
+test("Nearby defaults off across environments and requires explicit opt-in", () => {
   for (const [env, enabled] of [
     [{}, false],
-    [{ APP_ENV: "staging" }, true],
-    [{ VERCEL_ENV: "preview" }, true],
+    [{ APP_ENV: "staging" }, false],
+    [{ VERCEL_ENV: "preview" }, false],
+    [{ LOCAL_COMMUNITY_FEED_V1_ENABLED: "true" }, true],
     [{ NEXT_PUBLIC_LOCAL_COMMUNITY_FEED_V1_ENABLED: "true" }, true],
     [{ APP_ENV: "staging", LOCAL_COMMUNITY_FEED_V1_ENABLED: "false" }, false],
     [{ LOCAL_COMMUNITY_FEED_V1_ENABLED: "true", NEXT_PUBLIC_LOCAL_COMMUNITY_FEED_V1_ENABLED: "false" }, false],
@@ -181,7 +182,8 @@ test("Discover forwards only its bounded reader results and preserves follow/log
 });
 
 test("Discover GET search is labeled, safely renders query text and offers a real reset route", async () => {
-  const html = await harness().render("discover", { q: '<script>alert("x")</script>' });
+  for (const query of ['<script>alert("x")</script>', '<SCRIPT>alert("x")</SCRIPT>', '<ScRiPt data-test="x">alert("x")</ScRiPt>']) {
+  const html = await harness().render("discover", { q: query });
   const form = html.match(/<form\b[^>]*>/)?.[0] ?? "";
   for (const attribute of ['action="/network/discover"', 'method="get"', 'role="search"', 'aria-label="Collector search"']) {
     assert.ok(form.includes(attribute), `Search form must retain ${attribute}`);
@@ -190,9 +192,10 @@ test("Discover GET search is labeled, safely renders query text and offers a rea
   assert.match(html, /id="collector-query" type="search"/);
   assert.match(html, /aria-label="Search collectors"/);
   assert.match(html, /href="\/network\/discover" aria-label="Clear collector search"/);
-  assert.match(html, /&lt;script&gt;/);
-  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;script\b/i);
+  assert.doesNotMatch(html, /<\/?script\b/i);
   assert.match(html, /No collectors found/);
+  }
 });
 
 test("Blank Discover search retains the unfiltered empty state and does not offer a redundant reset", async () => {

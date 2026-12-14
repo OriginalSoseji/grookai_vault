@@ -1,0 +1,43 @@
+{
+  "version": "CONSOLIDATION_531_PRODUCER_SOURCE_CONTINUITY_V1",
+  "productionExecutionAuthority": false,
+  "priceSql": {
+    "file": "supabase/migrations/20261126193000_jungle_scoped_price_lineage_recovery_v1.sql",
+    "sha256": "d9a47669b66d38d34df9735e3bb92a4dd86b1115f89d357af1d39ac65e131c81"
+  },
+  "retainedSquareManifests": [
+    "078208136583f4ce424874bf5fddf35086bf8cd8f73d4a40f3b8ab453878d7de",
+    "06b7ce113cb43bf904a8360e602d66056548adc04fed6f8c0a70597f19faab16"
+  ],
+  "testOnlyTransformations": [
+    {
+      "file": "tests/contracts/japanese_reviewed_price_links_v3.test.mjs",
+      "beforeSha256": "1761cb39cee0d67a20db4608f3ebae5c9dcdb69c17e13a3d1c30cea88bdc93ee",
+      "afterSha256": "65ab900fd9e033af31b88f0f9c582a72972d77c26aae328649916e16fee14894"
+    },
+    {
+      "file": "tests/contracts/japanese_reviewed_price_links_v4.test.mjs",
+      "beforeSha256": "56ee7b30bd754a5ebf8537802df0bf24ff8537cf1a11f32246df7ceb8abee0dd",
+      "afterSha256": "e96da7f65c8cd4551d716516a3bab1b7baf2861c1e7326b31c987e4c59a18442"
+    }
+  ],
+  "programmes": {
+    "japaneseV1": {
+      "fileCount": 601,
+      "fingerprint": "ca40fa045cdcbd960dab2fa85ba2694a9a852300fc3f411b22ca63ffad6a3548"
+    },
+    "japaneseV2": {
+      "fileCount": 607,
+      "fingerprint": "33712f60f9bdd0b3cdee032830dfb655dc0c7f72b7a606af6c0974d6eea583ff"
+    },
+    "japaneseV3": {
+      "fileCount": 612,
+      "fingerprint": "91516117404abee7dd9fab94210f5f9c795c9f11036369afc85146611ebc070e"
+    },
+    "japaneseV4": {
+      "fileCount": 616,
+      "fingerprint": "c7f508c8ba3fab67497f0766288685a063c26e2263e386e9732fd945ebf3b51e"
+    }
+  },
+  "fingerprint": "ba9e2092c29d169a9e98ab5f4fa0f8eee2a90704c4955cade05e6aaffbd30f9d"
+}

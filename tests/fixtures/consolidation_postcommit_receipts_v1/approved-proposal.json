@@ -1,0 +1,22 @@
+{
+  "version": "CONSOLIDATION_POSTCOMMIT_RECEIPT_BINDING_REVIEW_V1",
+  "at": "2026-11-28T16:55:31.963834+00:00",
+  "state": "PROPOSED_NOT_APPROVED_NOT_IMPLEMENTED",
+  "source_tree": "eef64d6b498e0970bb05aa36096808051d8bf268",
+  "diagnosis": {
+    "path": "C:\\grookai_vault_operator_artifacts\\final_integration_release_20261125\\qualification\\prepush-postcommit-receipt-binding-diagnosis-v1\\diagnosis.json",
+    "sha256": "f722e8437e85d8014a81ce67653413a495e6dfd2d4b7ed6de20864fca0a64e40"
+  },
+  "requested_scope": "Correct only the construction of post-commit receipt bindings. No product feature, migration payload, applied history, default gate, production operation or remote control change.",
+  "proposed_design": [
+    "Keep static migration/history, owner authorization, local lab, CLI/TLS and repository-input pins in the tracked binding.",
+    "After a normally committed/pushed candidate and real hosted/independent/consumer/runtime/natural/control checks exist, create one immutable external release receipt-set manifest with exact commit/tree, provenance and all receipt SHA256 pins.",
+    "Bind that receipt-set through the existing authoritative integration register/source seal rather than storing its hash inside the same candidate tree it attests to. Treat missing, changed, wrong-source, stale or unapproved bindings as a pre-credential failure.",
+    "Retain every actual existing releaseDependencies/assertSquareReleaseSource/assertSquareReleaseMarket assertion, clean-source/main/remote-branch checks, hook log/source pins, independent review, all required hosted checks, 30-minute receipt age, pricing freshness/natural refresh and release-control acceptance.",
+    "Add meaningful acceptance and rejection tests for the real post-commit construction sequence; missing/altered/wrong-head/wrong-tree/stale receipt set, non-independent review, skipped hosted checks, wrong main, dirty source and changed control/market acceptance must fail before credentials.",
+    "Reconstruct and requalify any resulting successor source, including full original suite, named audit, affected website/native artifacts and source seal. Never relabel R7 results as a changed-tree full pass."
+  ],
+  "required_before_change": "Review this concrete design against the existing owner instruction not to weaken, bypass or rewrite governance controls to achieve completion and the active exact-source contract. No change to the governed gate is included in this diagnosis.",
+  "production_application_activation_deployment_remote_control_authority": false,
+  "new_feature_scope": false
+}

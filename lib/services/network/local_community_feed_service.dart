@@ -6,7 +6,7 @@ import '../../utils/display_image_contract.dart';
 
 const bool kLocalCommunityFeedV1Enabled = bool.fromEnvironment(
   'LOCAL_COMMUNITY_FEED_V1_ENABLED',
-  defaultValue: true,
+  defaultValue: false,
 );
 
 class LocalCommunityFeedPage {
@@ -147,7 +147,8 @@ class LocalCommunityFeedService {
   final SupabaseClient _client;
 
   Future<LocalCommunityFeedPage> fetchNearby({int limit = 40}) async {
-    if (_client.auth.currentUser == null) {
+    final viewerId = _client.auth.currentUser?.id;
+    if (viewerId == null) {
       return const LocalCommunityFeedPage.unauthenticated();
     }
 
@@ -156,6 +157,10 @@ class LocalCommunityFeedService {
       'local_community_feed_v2',
       params: <String, dynamic>{'p_limit': normalizedLimit},
     );
+
+    if (_client.auth.currentUser?.id != viewerId) {
+      return const LocalCommunityFeedPage.unauthenticated();
+    }
 
     if (response is! List) {
       return const LocalCommunityFeedPage(rows: [], isAuthenticated: true);
@@ -166,6 +171,9 @@ class LocalCommunityFeedService {
         .map((row) => Map<String, dynamic>.from(row))
         .toList(growable: false);
     final identityByGvId = await _loadIdentityByGvId(rawRows);
+    if (_client.auth.currentUser?.id != viewerId) {
+      return const LocalCommunityFeedPage.unauthenticated();
+    }
     final rows = rawRows
         .map((row) {
           final gvId = _text(row['gv_id']);

@@ -6,7 +6,7 @@ on:
     - cron: "17 13 * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   collect-founder-ops:
@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -33,16 +35,11 @@ jobs:
       - name: Verify founder ops dashboard contract
         run: node --test tests/contracts/founder_ops_reports_v1.test.mjs
 
-      - name: Commit updated founder ops artifacts
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/audits/founder_ops_dashboard_v1
-          if git diff --cached --quiet; then
-            echo "No founder ops artifact changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: update founder ops dashboard snapshots"
-          git push
+      - name: Preserve founder ops evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: founder-ops-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: docs/audits/founder_ops_dashboard_v1/*.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { supabase } from "@/lib/supabaseClient";
 
 type RouteFamily = "discovery" | "collections" | "account" | "utility";
 
@@ -99,6 +101,29 @@ export function RouteSurface({
   const pathname = usePathname() || "/";
   const family = getFamily(pathname);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [sessionChanged, setSessionChanged] = useState(false);
+  const sessionOwner = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    const { data: subscription } = supabase.auth.onAuthStateChange((_, session) => {
+      const owner = session?.user.id ?? null;
+      const previousOwner = sessionOwner.current;
+      sessionOwner.current = owner;
+      setIsAuthenticated(Boolean(owner));
+      if (previousOwner === undefined || previousOwner === owner) return;
+
+      // These flows already navigate after completing their Auth operation.
+      const currentPath = window.location.pathname;
+      if (currentPath === "/login" || currentPath.startsWith("/auth/")) return;
+
+      // Server-rendered children and client drafts belong to the previous
+      // identity. Clear them before navigation; router.refresh alone retains
+      // client state and can leave private content visible in another tab.
+      flushSync(() => setSessionChanged(true));
+      window.location.replace(window.location.href);
+    });
+    return () => subscription.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -127,6 +152,8 @@ export function RouteSurface({
     });
   }, [bindersEnabled, dexEnabled, family, isAuthenticated]);
   const canonicalRouteHref = family ? getCanonicalRouteHref(pathname, family.key) : null;
+
+  if (sessionChanged) return null;
 
   return (
     <div className="gv-route-surface" data-route-family={family?.key ?? "none"}>

@@ -35,7 +35,7 @@ test('email uses a fixed endpoint, one recipient, escaped HTML and stable idempo
   const j=job(),providerId=randomUUID();let calls=0;
   const sender=receiptSender({env,fetchImpl:async(url,options)=>{
     calls++;assert.equal(url,'https://api.resend.com/emails');assert.equal(options.redirect,'error');assert.equal(options.headers['Idempotency-Key'],'receipt-v1/'+j.id);
-    const body=JSON.parse(options.body);assert.deepEqual(body.to,[j.destination]);assert.equal(body.from,env.RECEIPT_EMAIL_FROM);assert.match(body.html,/&lt;Shop&gt;/);assert.match(body.text,/12\.34/);assert.match(body.text,/not a Grookai-processed payment/);assert.ok(!Object.hasOwn(body,'bcc'));return Response.json({id:providerId});
+    const body=JSON.parse(options.body);assert.deepEqual(body.to,[j.destination]);assert.equal(body.from,env.RECEIPT_EMAIL_FROM);assert.match(body.html,/&lt;Shop&gt;/);assert.match(body.text,/12\.34/);assert.match(body.text,/not a grookai-processed payment/);assert.ok(!Object.hasOwn(body,'bcc'));return Response.json({id:providerId});
   }});
   assert.deepEqual(await sender.send(j),{status:'accepted',providerId});assert.equal(calls,1);
 });

@@ -589,6 +589,13 @@ class _AccountScreenState extends State<AccountScreen> {
                         onTap: () => openEbaySeller(context),
                       ),
                       _AccountLinkTile(
+                        icon: Icons.inventory_2_outlined,
+                        title: 'View or remove eBay drafts',
+                        subtitle:
+                            'Review unpublished drafts and continue editing',
+                        onTap: () => openEbaySeller(context),
+                      ),
+                      _AccountLinkTile(
                         icon: Icons.point_of_sale_outlined,
                         title: 'Square',
                         subtitle: 'Sync sale cards, QR codes and Square sales',

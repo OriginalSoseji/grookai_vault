@@ -1,0 +1,13 @@
+# WALL_PRIVATE_SECTION_532_CONSOLIDATION_SCOPE_V1
+
+Status: Active owner-approved local implementation under qualification, December2,2026.
+
+Bound to CONSOLIDATION_DISTINCT_WALL532_SOURCE_CONTINUITY_AND_LOCAL_ORDER_SCOPE_REVIEW_V1, review SHA-2568136766facacb1a91e4332effb2b42d1e07f39465a7d098e7c2eadd0399484a7 and explicit local owner authorization SHA-2568ce8d52bbe2265a0dfeb73fe840cf64dc4149296dad2962560f7d89f308a3dbd.
+
+Admit only the existing Wall privacy correction20261202195500_wall_private_section_read_boundary_v1.sql, SHA-2566f0055a88d99e7fdc599b26d48a6f4afc374f8a874312496902455859de4ff90, in the final local source. All531older migration bytes,original strict/default/named gates,original531continuity helpers/manifests,canonical identities,ownership,GVVI,costs,inventory,pricing and commerce remain preserved.
+
+The separately named source/test evidence adapter admits exactly this known file plus declared exact-hash test-import/input adaptations. It reconstructs the unchanged retained531binding only to run the original strict continuity assertions. Actual runtime fingerprints stay actual; original531guards continue to reject532source. No consumed Japanese mapping,publication,worker32shadow or other operation gains authority or may be replayed. Runtime producer code and frozen manifests remain unchanged.
+
+Exactly one additional local-only older-six application is allowed in the new synthetic projectconsol-wall532-orders-20261202-v1,after genuinely empty-prefix reset,original hash-bound prerequisites,official524history,price525and exact Wall526qualification. Require original six pending IDs/hashes only,zero Auth users/Vault copies,disabled workers,owned internal network/loopback transport,resource floors and a durable one-use reservation before official CLI --local --include-all --yes. Follow with official no-op and exact retained-data/ledger proof;never reset populated or retained labs. This is separate from the consumed originalr1exception. Qualify both532orders with full four-schema and raw-security equality;generated comparison/export SQL is never executed.
+
+Complete unchanged normal source qualification and a clean matching qualified commit remain mandatory. This local scope adds no production AuditLinkedSchema/PrePush admission,production SQL read/write/application,source publication,merge,remote control,provider/pricing activation,deployment,store/device operation,payment retry or product feature. Future final-source production release qualification and exact execution authority remain separate. The owner is the sole human approver;do not invite or send to another person.

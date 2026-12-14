@@ -7,7 +7,8 @@ import '../../services/binders/binder_repository.dart';
 enum BinderLoadStatus { initial, loading, ready, failed }
 
 class BinderLibraryController extends ChangeNotifier {
-  BinderLibraryController({required this.repository});
+  BinderLibraryController({required this.repository})
+    : _pageUserId = repository.currentUserId;
 
   final BinderRepository repository;
 
@@ -18,11 +19,56 @@ class BinderLibraryController extends ChangeNotifier {
   bool loadingMore = false;
   bool loadingMoreInvitations = false;
   bool loadingMoreSuspended = false;
+  bool _disposed = false;
+  int _loadGeneration = 0;
+  String? _pageUserId;
+
+  void _synchronizeAccount() {
+    final current = repository.currentUserId;
+    if (_pageUserId == current) return;
+    _pageUserId = current;
+    _loadGeneration++;
+    page = const BinderLibraryPage(binders: <BinderSummary>[]);
+    status = BinderLoadStatus.initial;
+    error = null;
+    isStale = false;
+    loadingMore = false;
+    loadingMoreInvitations = false;
+    loadingMoreSuspended = false;
+  }
+
+  bool _isCurrent(String? userId, int generation) =>
+      !_disposed &&
+      repository.currentUserId == userId &&
+      _pageUserId == userId &&
+      _loadGeneration == generation;
+
+  bool _acceptResult(String? userId, int generation) {
+    if (_disposed) return false;
+    if (_pageUserId != repository.currentUserId) {
+      _synchronizeAccount();
+      notifyListeners();
+    }
+    return _isCurrent(userId, generation);
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _loadGeneration++;
+    super.dispose();
+  }
 
   bool get hasSafeContent => page.binders.isNotEmpty;
 
   Future<void> load({bool refresh = false}) async {
+    if (_disposed) return;
+    _synchronizeAccount();
     final userId = repository.currentUserId;
+    final generation = ++_loadGeneration;
+    loadingMore = false;
+    loadingMoreInvitations = false;
+    loadingMoreSuspended = false;
     if (userId == null) {
       status = BinderLoadStatus.failed;
       error = const BinderException(
@@ -34,7 +80,11 @@ class BinderLibraryController extends ChangeNotifier {
     }
 
     if (!refresh && status == BinderLoadStatus.initial) {
-      final cached = await BinderPrivateCache.readLibrary(userId);
+      final cached = await BinderPrivateCache.readLibrary(
+        userId,
+        isCurrent: () => _isCurrent(userId, generation),
+      );
+      if (!_acceptResult(userId, generation)) return;
       if (cached != null) {
         page = cached;
         isStale = true;
@@ -71,6 +121,7 @@ class BinderLibraryController extends ChangeNotifier {
         invitationPageSafe(),
         suspendedPageSafe(),
       ]);
+      if (!_acceptResult(userId, generation)) return;
       final dashboard = results[0] as BinderLibraryPage;
       final invitationPage = results[1] as BinderPage<BinderInvitation>?;
       final suspendedPage = results[2] as BinderPage<BinderSuspendedAccess>?;
@@ -90,11 +141,19 @@ class BinderLibraryController extends ChangeNotifier {
       status = BinderLoadStatus.ready;
       isStale = false;
       error = null;
-      await BinderPrivateCache.writeLibrary(userId, page);
+      await BinderPrivateCache.writeLibrary(
+        userId,
+        page,
+        isCurrent: () => _isCurrent(userId, generation),
+      );
     } on BinderException catch (failure) {
+      if (!_acceptResult(userId, generation)) return;
       error = failure;
-      if (failure.kind == BinderFailureKind.noAccess) {
+      if (failure.kind == BinderFailureKind.noAccess ||
+          failure.kind == BinderFailureKind.revoked ||
+          failure.kind == BinderFailureKind.authentication) {
         await BinderPrivateCache.purgeUser(userId);
+        if (!_acceptResult(userId, generation)) return;
         page = const BinderLibraryPage(binders: <BinderSummary>[]);
       }
       isStale = hasSafeContent;
@@ -102,17 +161,23 @@ class BinderLibraryController extends ChangeNotifier {
           ? BinderLoadStatus.ready
           : BinderLoadStatus.failed;
     } finally {
-      notifyListeners();
+      if (_acceptResult(userId, generation)) notifyListeners();
     }
   }
 
   Future<void> loadMore() async {
+    if (_disposed) return;
+    _synchronizeAccount();
+    final userId = repository.currentUserId;
+    final generation = _loadGeneration;
+    if (userId == null) return;
     final cursor = page.nextCursor;
     if (cursor == null || loadingMore) return;
     loadingMore = true;
     notifyListeners();
     try {
       final next = await repository.loadLibrary(cursor: cursor);
+      if (!_acceptResult(userId, generation)) return;
       final byId = <String, BinderSummary>{
         for (final binder in page.binders) binder.id: binder,
         for (final binder in next.binders) binder.id: binder,
@@ -137,20 +202,29 @@ class BinderLibraryController extends ChangeNotifier {
       );
       error = null;
     } on BinderException catch (failure) {
+      if (!_acceptResult(userId, generation)) return;
       error = failure;
     } finally {
-      loadingMore = false;
-      notifyListeners();
+      if (_acceptResult(userId, generation)) {
+        loadingMore = false;
+        notifyListeners();
+      }
     }
   }
 
   Future<void> loadMoreInvitations() async {
+    if (_disposed) return;
+    _synchronizeAccount();
+    final userId = repository.currentUserId;
+    final generation = _loadGeneration;
+    if (userId == null) return;
     final cursor = page.invitationNextCursor;
     if (cursor == null || loadingMoreInvitations) return;
     loadingMoreInvitations = true;
     notifyListeners();
     try {
       final next = await repository.loadInvitationInbox(cursor: cursor);
+      if (!_acceptResult(userId, generation)) return;
       final byId = <String, BinderInvitation>{
         for (final item in page.invitations) item.id: item,
         for (final item in next.items) item.id: item,
@@ -170,20 +244,29 @@ class BinderLibraryController extends ChangeNotifier {
       );
       error = null;
     } on BinderException catch (failure) {
+      if (!_acceptResult(userId, generation)) return;
       error = failure;
     } finally {
-      loadingMoreInvitations = false;
-      notifyListeners();
+      if (_acceptResult(userId, generation)) {
+        loadingMoreInvitations = false;
+        notifyListeners();
+      }
     }
   }
 
   Future<void> loadMoreSuspended() async {
+    if (_disposed) return;
+    _synchronizeAccount();
+    final userId = repository.currentUserId;
+    final generation = _loadGeneration;
+    if (userId == null) return;
     final cursor = page.suspendedNextCursor;
     if (cursor == null || loadingMoreSuspended) return;
     loadingMoreSuspended = true;
     notifyListeners();
     try {
       final next = await repository.loadSuspendedBinders(cursor: cursor);
+      if (!_acceptResult(userId, generation)) return;
       final byId = <String, BinderSuspendedAccess>{
         for (final item in page.suspendedBinders) item.publicId: item,
         for (final item in next.items) item.publicId: item,
@@ -203,10 +286,13 @@ class BinderLibraryController extends ChangeNotifier {
       );
       error = null;
     } on BinderException catch (failure) {
+      if (!_acceptResult(userId, generation)) return;
       error = failure;
     } finally {
-      loadingMoreSuspended = false;
-      notifyListeners();
+      if (_acceptResult(userId, generation)) {
+        loadingMoreSuspended = false;
+        notifyListeners();
+      }
     }
   }
 }
@@ -216,7 +302,7 @@ class BinderDetailController extends ChangeNotifier {
     required this.publicId,
     required this.repository,
     this.external = false,
-  });
+  }) : _actor = repository.currentUserId;
 
   final String publicId;
   final BinderRepository repository;
@@ -239,28 +325,95 @@ class BinderDetailController extends ChangeNotifier {
   bool loadingMoreActivity = false;
   bool loadingMoreMembers = false;
   bool _realtimeRefreshBusy = false;
+  final String? _actor;
+  bool _disposed = false;
+  bool _accountInvalidated = false;
+  int _loadGeneration = 0;
+  int _checklistGeneration = 0;
+
+  void _clearPrivateContent(BinderException failure) {
+    _loadGeneration++;
+    _checklistGeneration++;
+    detail = null;
+    checklist = const BinderChecklistPage(items: <BinderChecklistItem>[]);
+    activity = const BinderPage(items: <BinderActivityEvent>[]);
+    members = const BinderPage(items: <BinderMember>[]);
+    activityLoaded = false;
+    membersLoaded = false;
+    loadingMoreActivity = false;
+    loadingMoreMembers = false;
+    mutationBusy = false;
+    status = BinderLoadStatus.failed;
+    error = failure;
+    notifyListeners();
+  }
+
+  bool _acceptResult(int generation) {
+    if (_disposed) return false;
+    if (!external && repository.currentUserId != _actor) {
+      if (!_accountInvalidated) {
+        _accountInvalidated = true;
+        _clearPrivateContent(
+          const BinderException(
+            BinderFailureKind.authentication,
+            'Sign in again to view this Binder.',
+          ),
+        );
+      }
+      return false;
+    }
+    return !_accountInvalidated && generation == _loadGeneration;
+  }
+
+  void _recordFailure(BinderException failure) {
+    if (failure.kind == BinderFailureKind.noAccess ||
+        failure.kind == BinderFailureKind.revoked ||
+        failure.kind == BinderFailureKind.authentication) {
+      _clearPrivateContent(failure);
+    } else {
+      error = failure;
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _loadGeneration++;
+    super.dispose();
+  }
 
   Future<void> load({bool preserveContent = false}) async {
+    if (!_acceptResult(_loadGeneration)) return;
+    final generation = ++_loadGeneration;
+    final checklistGeneration = ++_checklistGeneration;
+    loadingMoreActivity = false;
+    loadingMoreMembers = false;
     if (!preserveContent || detail == null) {
       status = BinderLoadStatus.loading;
       notifyListeners();
     }
     try {
       if (external) {
-        detail = await repository.loadPublicDetail(publicId);
+        final response = await repository.loadPublicDetail(publicId);
+        if (!_acceptResult(generation)) return;
+        detail = response;
         checklist = detail!.externalChecklist;
       } else {
         final results = await Future.wait<Object>([
           repository.loadDetail(publicId),
           repository.loadChecklist(publicId: publicId, filter: checklistFilter),
         ]);
+        if (!_acceptResult(generation)) return;
         detail = results[0] as BinderDetail;
-        checklist = results[1] as BinderChecklistPage;
+        if (checklistGeneration == _checklistGeneration) {
+          checklist = results[1] as BinderChecklistPage;
+        }
       }
       status = BinderLoadStatus.ready;
       error = null;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation)) return;
+      _recordFailure(failure);
       if (detail == null || failure.kind == BinderFailureKind.noAccess) {
         status = BinderLoadStatus.failed;
         if (failure.kind == BinderFailureKind.noAccess) {
@@ -271,29 +424,44 @@ class BinderDetailController extends ChangeNotifier {
         status = BinderLoadStatus.ready;
       }
     } finally {
-      notifyListeners();
+      if (_acceptResult(generation)) notifyListeners();
     }
   }
 
   Future<void> setChecklistFilter(BinderChecklistFilter filter) async {
+    final generation = _loadGeneration;
+    if (!_acceptResult(generation)) return;
     if (external) return;
     if (filter == checklistFilter) return;
     checklistFilter = filter;
+    final checklistGeneration = ++_checklistGeneration;
     notifyListeners();
     try {
-      checklist = await repository.loadChecklist(
+      final response = await repository.loadChecklist(
         publicId: publicId,
         filter: filter,
       );
+      if (!_acceptResult(generation) ||
+          checklistGeneration != _checklistGeneration) {
+        return;
+      }
+      checklist = response;
       error = null;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation) ||
+          checklistGeneration != _checklistGeneration) {
+        return;
+      }
+      _recordFailure(failure);
     } finally {
-      notifyListeners();
+      if (_acceptResult(generation)) notifyListeners();
     }
   }
 
   Future<void> loadMoreChecklist() async {
+    final generation = _loadGeneration;
+    final checklistGeneration = _checklistGeneration;
+    if (!_acceptResult(generation)) return;
     if (external) return;
     final cursor = checklist.nextCursor;
     if (cursor == null) return;
@@ -303,6 +471,10 @@ class BinderDetailController extends ChangeNotifier {
         filter: checklistFilter,
         cursor: cursor,
       );
+      if (!_acceptResult(generation) ||
+          checklistGeneration != _checklistGeneration) {
+        return;
+      }
       checklist = BinderChecklistPage(
         items: <BinderChecklistItem>[...checklist.items, ...next.items],
         nextCursor: next.nextCursor,
@@ -313,41 +485,57 @@ class BinderDetailController extends ChangeNotifier {
             next.externalCompletedSlots ?? checklist.externalCompletedSlots,
       );
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation) ||
+          checklistGeneration != _checklistGeneration) {
+        return;
+      }
+      _recordFailure(failure);
     } finally {
-      notifyListeners();
+      if (_acceptResult(generation)) notifyListeners();
     }
   }
 
   Future<void> loadActivity({bool refresh = false}) async {
+    final generation = _loadGeneration;
+    if (!_acceptResult(generation)) return;
     if (external) return;
     if (activityLoaded && !refresh) return;
     try {
-      activity = await repository.loadActivity(publicId: publicId);
+      final response = await repository.loadActivity(publicId: publicId);
+      if (!_acceptResult(generation)) return;
+      activity = response;
       activityLoaded = true;
       error = null;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation)) return;
+      _recordFailure(failure);
     } finally {
-      notifyListeners();
+      if (_acceptResult(generation)) notifyListeners();
     }
   }
 
   Future<void> loadMembers({bool refresh = false}) async {
+    final generation = _loadGeneration;
+    if (!_acceptResult(generation)) return;
     if (external) return;
     if (membersLoaded && !refresh) return;
     try {
-      members = await repository.loadMembers(publicId: publicId);
+      final response = await repository.loadMembers(publicId: publicId);
+      if (!_acceptResult(generation)) return;
+      members = response;
       membersLoaded = true;
       error = null;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation)) return;
+      _recordFailure(failure);
     } finally {
-      notifyListeners();
+      if (_acceptResult(generation)) notifyListeners();
     }
   }
 
   Future<void> loadMoreActivity() async {
+    final generation = _loadGeneration;
+    if (!_acceptResult(generation)) return;
     final cursor = activity.nextCursor;
     if (external || cursor == null || loadingMoreActivity) return;
     loadingMoreActivity = true;
@@ -357,6 +545,7 @@ class BinderDetailController extends ChangeNotifier {
         publicId: publicId,
         cursor: cursor,
       );
+      if (!_acceptResult(generation)) return;
       final ids = activity.items.map((item) => item.id).toSet();
       activity = BinderPage<BinderActivityEvent>(
         items: <BinderActivityEvent>[
@@ -368,14 +557,19 @@ class BinderDetailController extends ChangeNotifier {
       );
       error = null;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation)) return;
+      _recordFailure(failure);
     } finally {
-      loadingMoreActivity = false;
-      notifyListeners();
+      if (_acceptResult(generation)) {
+        loadingMoreActivity = false;
+        notifyListeners();
+      }
     }
   }
 
   Future<void> loadMoreMembers() async {
+    final generation = _loadGeneration;
+    if (!_acceptResult(generation)) return;
     final cursor = members.nextCursor;
     if (external || cursor == null || loadingMoreMembers) return;
     loadingMoreMembers = true;
@@ -385,6 +579,7 @@ class BinderDetailController extends ChangeNotifier {
         publicId: publicId,
         cursor: cursor,
       );
+      if (!_acceptResult(generation)) return;
       final ids = members.items.map((item) => item.membershipId).toSet();
       members = BinderPage<BinderMember>(
         items: <BinderMember>[
@@ -396,10 +591,13 @@ class BinderDetailController extends ChangeNotifier {
       );
       error = null;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation)) return;
+      _recordFailure(failure);
     } finally {
-      loadingMoreMembers = false;
-      notifyListeners();
+      if (_acceptResult(generation)) {
+        loadingMoreMembers = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -407,6 +605,7 @@ class BinderDetailController extends ChangeNotifier {
   ///
   /// Returns false when access disappeared so the subscription can stop.
   Future<bool> refreshFromSignal() async {
+    if (!_acceptResult(_loadGeneration)) return false;
     if (external || _realtimeRefreshBusy) return detail != null;
     _realtimeRefreshBusy = true;
     try {
@@ -425,20 +624,26 @@ class BinderDetailController extends ChangeNotifier {
   }
 
   Future<bool> mutate(Future<void> Function() action) async {
+    if (!_acceptResult(_loadGeneration)) return false;
+    final generation = _loadGeneration;
     if (mutationBusy) return false;
     mutationBusy = true;
     notifyListeners();
     try {
       await action();
+      if (!_acceptResult(generation)) return false;
       error = null;
       await load(preserveContent: true);
       return true;
     } on BinderException catch (failure) {
-      error = failure;
+      if (!_acceptResult(generation)) return false;
+      _recordFailure(failure);
       return false;
     } finally {
-      mutationBusy = false;
-      notifyListeners();
+      if (_acceptResult(_loadGeneration)) {
+        mutationBusy = false;
+        notifyListeners();
+      }
     }
   }
 }

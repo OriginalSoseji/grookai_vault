@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 import pg from "pg";
 
 import "../../backend/env.mjs";
+import { classifySameDayListingIngestReuseV1, utcDayBoundsV1 } from "../../backend/pricing/mee_same_day_listing_ingest_reuse_v1.mjs";
+import { marketPipelineDatabaseConfigV1 } from "../../backend/pricing/market_pipeline_database_config_v1.mjs";
+import { resolveMeeAuditRootV1, resolveMeeRuntimePathV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,7 +17,10 @@ const { Client } = pg;
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
 const PACKAGE_ID = "MEE-NIGHTLY-DROPLET-WORKER-V1";
-const AUDIT_DIR = path.join(REPO_ROOT, "docs", "audits", "market_evidence_engine_v1");
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
+const QUALITY_GATE_PREFLIGHT_SQL = resolveMeeRuntimePathV1(REPO_ROOT, "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_preflight.sql");
+const QUALITY_GATE_APPLY_SQL = resolveMeeRuntimePathV1(REPO_ROOT, "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_apply_candidate.sql");
+const QUALITY_GATE_READBACK_SQL = resolveMeeRuntimePathV1(REPO_ROOT, "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_readback.sql");
 const DEFAULT_CALL_CEILING = 4000;
 const LOCK_KEY = "grookai_mee_nightly_worker_v1";
 const LOCAL_BIN_DIR = path.join(REPO_ROOT, "node_modules", ".bin");
@@ -33,6 +39,7 @@ if (!Number.isFinite(PREFLIGHT_READBACK_TIMEOUT_MS) || PREFLIGHT_READBACK_TIMEOU
   throw new Error("MEE_PREFLIGHT_READBACK_TIMEOUT_MS must be a positive integer when set.");
 }
 const REQUIRED_FILES = [
+  "scripts/workers/market_listing_nightly_pipeline_v2.mjs",
   "scripts/audits/market_listing_nightly_ingest_run_v1.mjs",
   "scripts/audits/market_evidence_normalization_only_runner_v1.mjs",
   "scripts/audits/market_evidence_normalization_gvid_assignment_audit_v1.mjs",
@@ -62,14 +69,15 @@ const PHASES = [
     key: "listing_ingest",
     command: [
       "node",
-      "scripts/audits/market_listing_nightly_ingest_run_v1.mjs",
+      "scripts/workers/market_listing_nightly_pipeline_v2.mjs",
       "--run",
       "--call-ceiling={callCeiling}",
       "--run-key={runKey}",
     ],
     dryRunCommand: [
       "node",
-      "scripts/audits/market_listing_nightly_ingest_run_v1.mjs",
+      "scripts/workers/market_listing_nightly_pipeline_v2.mjs",
+      "--dry-run",
       "--call-ceiling={callCeiling}",
       "--run-key={runKey}",
     ],
@@ -137,14 +145,14 @@ const PHASES = [
   },
   {
     key: "quality_gate_action_preflight",
-    command: ["supabase", "db", "query", "--linked", "-f", "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_preflight.sql"],
-    dryRunCommand: ["supabase", "db", "query", "--linked", "-f", "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_preflight.sql"],
+    command: ["supabase", "db", "query", "--linked", "-f", QUALITY_GATE_PREFLIGHT_SQL],
+    dryRunCommand: ["supabase", "db", "query", "--linked", "-f", QUALITY_GATE_PREFLIGHT_SQL],
     providerCalls: false,
     dbWrites: false,
   },
   {
     key: "quality_gate_action_apply",
-    command: ["supabase", "db", "query", "--linked", "-f", "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_apply_candidate.sql"],
+    command: ["supabase", "db", "query", "--linked", "-f", QUALITY_GATE_APPLY_SQL],
     dryRunCommand: null,
     providerCalls: false,
     dbWrites: true,
@@ -152,8 +160,8 @@ const PHASES = [
   },
   {
     key: "quality_gate_action_readback",
-    command: ["supabase", "db", "query", "--linked", "-f", "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_readback.sql"],
-    dryRunCommand: ["supabase", "db", "query", "--linked", "-f", "docs/sql/mee_core_quality_gate_remaining_candidate_actions_v1_readback.sql"],
+    command: ["supabase", "db", "query", "--linked", "-f", QUALITY_GATE_READBACK_SQL],
+    dryRunCommand: ["supabase", "db", "query", "--linked", "-f", QUALITY_GATE_READBACK_SQL],
     providerCalls: false,
     dbWrites: false,
   },
@@ -376,10 +384,7 @@ function directDbUrl() {
   return process.env.SUPABASE_DB_URL ?? process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? null;
 }
 
-function pgSslConfig(connectionString) {
-  if (/localhost|127\.0\.0\.1|\[::1\]/i.test(connectionString)) return false;
-  return { rejectUnauthorized: false };
-}
+
 
 function parseJsonTail(text) {
   if (!text || typeof text !== "string") return null;
@@ -486,11 +491,10 @@ async function appendPhaseRunLedger({ args, phase, result, phaseStartedAt, skipp
         ? "warning"
         : "failed";
   const client = new Client({
-    connectionString: directDbUrl(),
+    ...marketPipelineDatabaseConfigV1(directDbUrl(), process.env, { applicationName: "grookai_mee_nightly_ledger" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: 30_000,
     statement_timeout: 30_000,
-    ssl: pgSslConfig(directDbUrl()),
   });
   await client.connect();
   try {
@@ -561,17 +565,36 @@ async function appendPhaseRunLedger({ args, phase, result, phaseStartedAt, skipp
   }
 }
 
+async function findReusableSameDayListingIngest(lock, workerStartedAt) {
+  if (!lock?.acquired || !lock.lock_client) throw new Error("held advisory lock required for acquisition lookup");
+  const bounds = utcDayBoundsV1(workerStartedAt);
+  const result = await lock.lock_client.query(
+    `select id, pipeline, phase, run_key, status, failed_count, started_at, finished_at, payload
+       from public.market_pricing_pipeline_phase_runs
+      where pipeline = 'mee_nightly' and phase = 'listing_ingest'
+        and started_at >= $1::timestamptz and started_at < $2::timestamptz
+      order by finished_at desc nulls last limit 11`,
+    [bounds.start, new Date(bounds.end).toISOString()],
+  );
+  if (!Array.isArray(result.rows) || result.rows.length > 10) throw new Error("acquisition lookup incomplete");
+  for (const row of result.rows) {
+    const decision = classifySameDayListingIngestReuseV1(row, workerStartedAt);
+    if (decision.reusable) return decision.evidence;
+  }
+  if (result.rows.length) throw new Error("same-day acquisition evidence requires explicit recovery");
+  return null;
+}
+
 async function acquireLock(args) {
   const connectionString = directDbUrl();
   if (!connectionString) {
     throw new Error("SUPABASE_DB_URL/DATABASE_URL/POSTGRES_URL is required to hold the nightly DB advisory lock.");
   }
   const client = new Client({
-    connectionString,
+    ...marketPipelineDatabaseConfigV1(connectionString, process.env, { applicationName: "grookai_mee_nightly_lock" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: 30_000,
     statement_timeout: 30_000,
-    ssl: pgSslConfig(connectionString),
   });
   await client.connect();
   try {
@@ -580,6 +603,7 @@ async function acquireLock(args) {
       [LOCK_KEY, args.runKey],
     );
     const acquired = result.rows?.[0]?.acquired === true;
+    if (!acquired) await client.end();
     return {
       command: "pg_try_advisory_lock(hashtext($1))",
       actual_command: "node-pg held session advisory lock",
@@ -747,7 +771,7 @@ try {
           reason: skipped.reason,
         });
         execution.push({ ...skipped, ledger });
-        if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+        if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
         continue;
       }
       if (phase.lifecycleDrain && !args.enableLifecycleDrain) {
@@ -761,7 +785,7 @@ try {
           reason: skipped.reason,
         });
         execution.push({ ...skipped, ledger });
-        if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+        if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
         continue;
       }
       if (phase.runOnly && !args.enableRunOnlyMaintenance) {
@@ -775,7 +799,7 @@ try {
           reason: skipped.reason,
         });
         execution.push({ ...skipped, ledger });
-        if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+        if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
         continue;
       }
       if (args.normalizationOnly && phase.providerCalls) {
@@ -789,7 +813,7 @@ try {
           reason: skipped.reason,
         });
         execution.push({ ...skipped, ledger });
-        if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+        if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
         continue;
       }
       if (!args.run && !phase.dryRunCommand) {
@@ -807,7 +831,7 @@ try {
           reason: skipped.reason,
         });
         execution.push({ ...skipped, ledger });
-        if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+        if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
         continue;
       }
       if (args.skipApply && phase.dbWrites) {
@@ -821,15 +845,33 @@ try {
           reason: skipped.reason,
         });
         execution.push({ ...skipped, ledger });
-        if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+        if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
         continue;
+      }
+      if (args.run && phase.key === "listing_ingest") {
+        let evidence;
+        try {
+          evidence = await findReusableSameDayListingIngest(lock, startedAt);
+        } catch {
+          findings.push("same_day_listing_ingest_state_unqualified");
+          execution.push({ phase: phase.key, status: 1, reason: "acquisition_lookup_requires_explicit_recovery", provider_calls: false, db_writes: false });
+          break;
+        }
+        if (evidence) {
+          const reason = "same_utc_day_successful_listing_ingest_reused";
+          const skipped = { phase: phase.key, skipped: true, status: 0, reason, provider_calls: false, db_writes: false, reused_evidence: evidence };
+          const ledger = await appendPhaseRunLedger({ args, phase, result: { ...skipped, command: null, actual_command: null, stdout_tail: JSON.stringify({ reused_evidence: evidence }), stderr_tail: "" }, phaseStartedAt: new Date().toISOString(), skipped: true, reason });
+          execution.push({ ...skipped, ledger });
+          if (ledger?.status !== 0) { findings.push("phase_ledger_write_failed:listing_ingest_reuse"); break; }
+          continue;
+        }
       }
       const command = fillCommand(args.run ? phase.command : phase.dryRunCommand, args);
       const phaseStartedAt = new Date().toISOString();
       const result = runCommand(command, phase.timeoutMs);
       const ledger = await appendPhaseRunLedger({ args, phase, result, phaseStartedAt });
       execution.push({ phase: phase.key, provider_calls: phase.providerCalls, db_writes: phase.dbWrites, ...result, ledger });
-      if (ledger?.status === 1) findings.push(`phase_ledger_write_failed:${phase.key}`);
+      if (ledger?.status === 1) { findings.push(`phase_ledger_write_failed:${phase.key}`); break; }
       if (result.status !== 0) {
         if (phase.nonBlocking) {
           execution.push({
@@ -840,13 +882,13 @@ try {
           continue;
         }
         findings.push(`phase_failed:${phase.key}`);
-        if (phase.key === "listing_ingest" || REFERENCE_PHASE_KEYS.has(phase.key)) {
-          continue;
-        }
         break;
       }
     }
   }
+} catch {
+  findings.push("nightly_worker_execution_failed");
+  execution.push({ phase: "nightly_worker_failure", status: 1, reason: "MEE_EXECUTION_FAILED" });
 } finally {
   if (args.run && lock?.acquired) {
     lockRelease = await releaseLock(lock, args);

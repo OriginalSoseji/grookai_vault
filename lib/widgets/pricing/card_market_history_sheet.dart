@@ -217,6 +217,14 @@ class _CardMarketHistorySheetState extends State<CardMarketHistorySheet> {
       ? _money(value)
       : '$currency ${value.toStringAsFixed(2)}';
 
+  Map<String, List<CardPersonalSaleRecord>> get _personalSalesByCurrency {
+    final grouped = <String, List<CardPersonalSaleRecord>>{};
+    for (final sale in _personalSales) {
+      grouped.putIfAbsent(sale.currency, () => []).add(sale);
+    }
+    return grouped;
+  }
+
   String _periodLabel(int days) => switch (days) {
     365 => '1y',
     3650 => 'All',
@@ -484,7 +492,20 @@ class _CardMarketHistorySheetState extends State<CardMarketHistorySheet> {
                 )
               else if (_personalSales.isEmpty)
                 const Text('No recorded sales for this exact variant yet.')
-              else
+              else ...[
+                for (final entry in _personalSalesByCurrency.entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      'Your average realized sale: '
+                      '${_saleMoney(entry.value.fold<double>(0, (sum, sale) => sum + sale.price) / entry.value.length, entry.key)} '
+                      '· ${entry.value.length} sale${entry.value.length == 1 ? '' : 's'}'
+                      '${_personalSales.length == 20 ? ' (from the 20 most recent records)' : ''}',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 for (final sale in _personalSales)
                   ListTile(
                     key: Key('personal_sale_${sale.id}'),
@@ -506,6 +527,7 @@ class _CardMarketHistorySheetState extends State<CardMarketHistorySheet> {
                       ),
                     ),
                   ),
+              ],
             ],
             if (widget.loadSoldComps != null) ...[
               const SizedBox(height: 16),

@@ -1,3 +1,5 @@
+import { marketPipelineDatabaseConfigV1 } from "../../backend/pricing/market_pipeline_database_config_v1.mjs";
+import { meeArtifactReferenceV1, resolveMeeAuditRootV1, resolveMeeRuntimePathV1, meeArtifactReadCandidatesV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 import { createReadStream } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -21,7 +23,7 @@ export const EXPECTED_SCHEMA_MIGRATION_HASH = "2ee4623c3e22e5d67cba9016113e9e9f9
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const AUDIT_DIR = "docs/audits/market_evidence_engine_v1";
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
 const PLAN_PREFIX = "mee_11m_market_listing_acquisition_daily_batch_backfill_plan_";
 const { Client } = pg;
 
@@ -207,7 +209,7 @@ function parseArgs(argv) {
 }
 
 function rel(filePath) {
-  return path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+  return meeArtifactReferenceV1(REPO_ROOT, filePath);
 }
 
 function sleep(ms) {
@@ -249,10 +251,7 @@ function directDbUrl() {
   return process.env.SUPABASE_DB_URL || process.env.DATABASE_URL || process.env.POSTGRES_URL;
 }
 
-function pgSslConfig(connectionString) {
-  if (/localhost|127\.0\.0\.1|\[::1\]/i.test(connectionString)) return false;
-  return { rejectUnauthorized: false };
-}
+
 
 async function connectApplyPgClient() {
   const connectionString = directDbUrl();
@@ -260,11 +259,10 @@ async function connectApplyPgClient() {
     throw new Error("[market-listing-daily-backfill-apply] SUPABASE_DB_URL is required for idempotent apply");
   }
   const client = new Client({
-    connectionString,
+    ...marketPipelineDatabaseConfigV1(connectionString, process.env, { readOnly: false, applicationName: "grookai_mee_transport" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: 120_000,
-    statement_timeout: 120_000,
-    ssl: pgSslConfig(connectionString),
+    statement_timeout: 120_000
   });
   await client.connect();
   return client;
@@ -335,7 +333,7 @@ async function applyChunkRows(pgClient, table, rows) {
 }
 
 async function latestPlanPath() {
-  const dir = path.join(REPO_ROOT, AUDIT_DIR);
+  const dir = AUDIT_DIR;
   const files = await fs.readdir(dir);
   const candidates = files
     .filter((fileName) => fileName.startsWith(PLAN_PREFIX) && fileName.endsWith(".json"))
@@ -499,11 +497,10 @@ async function firstRowValue(filePath, getValue) {
 async function queryPgRows(sql, params) {
   const connectionString = directDbUrl();
   const client = new Client({
-    connectionString,
+    ...marketPipelineDatabaseConfigV1(connectionString, process.env, { readOnly: true, applicationName: "grookai_mee_transport" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: 120_000,
-    statement_timeout: 120_000,
-    ssl: pgSslConfig(connectionString),
+    statement_timeout: 120_000
   });
   await client.connect();
   try {
@@ -961,11 +958,10 @@ async function readbackCountsWithPg(plan) {
   const runId = acquisitionRun?.id;
   const connectionString = directDbUrl();
   const client = new Client({
-    connectionString,
+    ...marketPipelineDatabaseConfigV1(connectionString, process.env, { readOnly: true, applicationName: "grookai_mee_transport" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: 60_000,
-    statement_timeout: 60_000,
-    ssl: pgSslConfig(connectionString),
+    statement_timeout: 60_000
   });
   await client.connect();
   try {
@@ -1009,11 +1005,10 @@ async function readbackCountsWithPg(plan) {
 
 async function readbackCountsByPlannedIdsWithPg(plan) {
   const client = new Client({
-    connectionString: directDbUrl(),
+    ...marketPipelineDatabaseConfigV1(directDbUrl(), process.env, { readOnly: true, applicationName: "grookai_mee_transport" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: 120_000,
-    statement_timeout: 120_000,
-    ssl: pgSslConfig(directDbUrl()),
+    statement_timeout: 120_000
   });
   await client.connect();
   try {
@@ -1178,8 +1173,8 @@ async function main() {
     readback_counts: readback,
   };
 
-  const jsonPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_11n_market_listing_acquisition_daily_batch_backfill_apply_${stamp}.json`);
-  const mdPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_11n_market_listing_acquisition_daily_batch_backfill_apply_${stamp}.md`);
+  const jsonPath = path.join(AUDIT_DIR, `mee_11n_market_listing_acquisition_daily_batch_backfill_apply_${stamp}.json`);
+  const mdPath = path.join(AUDIT_DIR, `mee_11n_market_listing_acquisition_daily_batch_backfill_apply_${stamp}.md`);
   await fs.writeFile(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
   await fs.writeFile(mdPath, renderMarkdown(report));
 

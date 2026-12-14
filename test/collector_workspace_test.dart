@@ -104,4 +104,39 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('trade draft has a clear save action and persists locally', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(384, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(home: CollectorWorkspaceScreen(service: _Service())),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Trade workspace'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, '10.50');
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -520));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const Key('collector_save_trade_draft')),
+    );
+    await tester.tap(find.byKey(const Key('collector_save_trade_draft')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Private draft saved on this device.'), findsOneWidget);
+    final raw = (await SharedPreferences.getInstance()).getString(
+      'collector_trade_v1:',
+    );
+    expect(raw, contains('instance'));
+    expect(raw, contains('10.50'));
+    expect(find.text('Saved on this device only.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -2,24 +2,6 @@ name: Mobile web native parity
 
 on:
   pull_request:
-    paths:
-      - ".github/workflows/mobile-web-parity.yml"
-      - "apps/web/package-lock.json"
-      - "apps/web/package.json"
-      - "apps/web/playwright*.config.ts"
-      - "apps/web/src/app/**"
-      - "apps/web/src/components/**"
-      - "apps/web/src/lib/**"
-      - "apps/web/tests/parity/**"
-      - "docs/audits/mobile_web_native_parity_v1/**"
-      - "docs/checkpoints/MOBILE_WEB_NATIVE_PARITY_FOUNDATION_V1.md"
-      - "docs/contracts/COLLABORATIVE_BINDERS_SYSTEM_CONTRACT_V1.md"
-      - "docs/contracts/MOBILE_JAKOBS_LAW_UX_CONTRACT_V1.md"
-      - "docs/contracts/MOBILE_WEB_NATIVE_VISUAL_PARITY_CONTRACT_V1.md"
-      - "docs/contracts/PULSE_WALL_VAULT_PRODUCT_ARCHITECTURE_V1.md"
-      - "lib/main_shell.dart"
-      - "tests/contracts/mobile_web_native_visual_parity_v1.test.mjs"
-      - "tests/contracts/pulse_wall_vault_shell_v1.test.mjs"
   workflow_dispatch:
 
 permissions:

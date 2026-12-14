@@ -122,7 +122,7 @@ class _ReceiptDeliveryPanelState extends State<ReceiptDeliveryPanel> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Send directly from Grookai',
+            'Send directly from grookai',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           if (loading)

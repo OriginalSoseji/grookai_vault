@@ -116,6 +116,9 @@ class SalesDeskData {
         .toList(),
     receipts: (book['receipts'] as List)
         .map((r) => Map<String, dynamic>.from(r['receipt'] as Map))
+        // This desk's reports and receipt sharing consume sales-only shapes.
+        // Purchases remain in the original cloud book and inventory ledger.
+        .where((r) => !(r['version'] == 2 && r['kind'] == 'purchase'))
         .toList(),
     tradesAvailable: tradesAvailable,
     paymentsAvailable: paymentsAvailable,

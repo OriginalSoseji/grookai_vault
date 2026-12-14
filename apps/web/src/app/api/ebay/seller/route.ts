@@ -16,7 +16,8 @@ export async function GET(request: NextRequest) {
       : await owner.client.rpc('ebay_seller_workspace_v1', {
         p_instance_id: request.nextUrl.searchParams.has('instanceId')
           ? sellerId(request.nextUrl.searchParams.get('instanceId')) : null });
-    if (error) throw new Error('seller_state_unavailable');
+    if (error) throw new Error(error.message === 'seller_draft_not_owned'
+      ? error.message : 'seller_state_unavailable');
     return sellerReply(draftId ? { draft: data } : data);
   } catch (error) { return sellerFailure(error); }
 }

@@ -1,3 +1,4 @@
+import { meeArtifactReferenceV1, resolveMeeAuditRootV1, resolveMeeRuntimePathV1, meeArtifactReadCandidatesV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -15,7 +16,7 @@ export const EXPECTED_ROLLUP_COUNT = 2243;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const AUDIT_DIR = "docs/audits/market_evidence_engine_v1";
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
 const PLAN_PREFIX = "mee_11y_market_listing_strict_filtered_rollup_plan_";
 
 const BASE_ROLLUP_VERSION_BY_EVIDENCE_CLASS = {
@@ -46,7 +47,7 @@ function deterministicUuid(input) {
 }
 
 function rel(filePath) {
-  return path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+  return meeArtifactReferenceV1(REPO_ROOT, filePath);
 }
 
 function parseArgs(argv) {
@@ -85,7 +86,7 @@ function rollupVersionMap(args) {
 }
 
 async function latestPlanPath() {
-  const dir = path.join(REPO_ROOT, AUDIT_DIR);
+  const dir = AUDIT_DIR;
   const files = await fs.readdir(dir);
   const candidates = files
     .filter((fileName) => fileName.startsWith(PLAN_PREFIX) && fileName.endsWith(".json"))
@@ -334,11 +335,11 @@ async function main() {
   };
   const packageFingerprint = sha256(packagePayload);
 
-  mkdirSync(path.join(REPO_ROOT, AUDIT_DIR), { recursive: true });
+  mkdirSync(AUDIT_DIR, { recursive: true });
   const stamp = generatedAt.replace(/[:.]/g, "-");
   const rowPath = approved
     ? source.rowPath
-    : path.join(REPO_ROOT, AUDIT_DIR, `mee_12b_market_listing_strict_filtered_rollup_apply_rows_${stamp}.jsonl`);
+    : path.join(AUDIT_DIR, `mee_12b_market_listing_strict_filtered_rollup_apply_rows_${stamp}.jsonl`);
   if (!approved) writeFileSync(rowPath, `${dbRows.map((row) => JSON.stringify(row)).join("\n")}\n`);
 
   const supabase = createBackendClient();
@@ -403,8 +404,8 @@ async function main() {
   };
   report.approval_prompt_for_next_step = approvalPrompt(report);
 
-  const jsonPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_12b_market_listing_strict_filtered_rollup_apply_${stamp}.json`);
-  const mdPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_12b_market_listing_strict_filtered_rollup_apply_${stamp}.md`);
+  const jsonPath = path.join(AUDIT_DIR, `mee_12b_market_listing_strict_filtered_rollup_apply_${stamp}.json`);
+  const mdPath = path.join(AUDIT_DIR, `mee_12b_market_listing_strict_filtered_rollup_apply_${stamp}.md`);
   writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
   writeFileSync(mdPath, renderMarkdown(report));
 

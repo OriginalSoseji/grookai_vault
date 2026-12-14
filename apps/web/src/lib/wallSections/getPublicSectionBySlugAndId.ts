@@ -23,10 +23,11 @@ type PublicSectionRow = {
   name: string | null;
   position: number | null;
   is_active: boolean | null;
+  is_public: boolean | null;
 };
 
 function toPublicSection(row: PublicSectionRow): PublicSectionShareModel["section"] | null {
-  if (!row.id || !row.name || row.is_active !== true) {
+  if (!row.id || !row.name || row.is_active !== true || row.is_public !== true) {
     return null;
   }
 
@@ -55,12 +56,13 @@ export const getPublicSectionBySlugAndId = cache(async (
     // closed. Do not bypass either gate with a server-admin client.
     // LOCK: The security-invoker aggregate view cannot be queried anonymously
     // because its count joins private vault_item_instances.
-    // LOCK: Section share routes expose active custom sections automatically.
+    // LOCK: Share routes require an active, explicitly public section.
     // LOCK: Do not leak inactive or unrelated sections through share rendering.
-    .select("id,name,position,is_active")
+    .select("id,name,position,is_active,is_public")
     .eq("user_id", profile.user_id)
     .eq("id", normalizedSectionId)
     .eq("is_active", true)
+    .eq("is_public", true)
     .maybeSingle();
 
   if (error || !data) {

@@ -137,7 +137,9 @@ void main() {
         resolverBlock,
         contains('_fetchPrintingOptions(cardPrintId, swallowErrors: false)'),
       );
-      expect(resolverBlock, contains('No verified variant is available.'));
+      expect(resolverBlock, contains('if (_hasExplicitPrintingContext)'));
+      expect(resolverBlock, contains('The selected variant is unavailable.'));
+      expect(resolverBlock, contains('return null;'));
       expect(
         resolverBlock,
         contains('Choose the exact variant before adding this card.'),
@@ -145,7 +147,7 @@ void main() {
       expect(resolverBlock, contains('_selectedCardPrintingId = resolved.id'));
       expect(
         addBlock,
-        contains('late final _CardDetailPrintingOption printingOption'),
+        contains('late final _CardDetailPrintingOption? printingOption'),
       );
       expect(
         addBlock,
@@ -158,7 +160,7 @@ void main() {
         lessThan(addBlock.indexOf('final userId = supabase.auth.currentUser')),
       );
       expect(addBlock, contains('pendingPrinting: printingOption'));
-      expect(addBlock, contains('printingId: printingOption.id'));
+      expect(addBlock, contains('printingId: printingOption?.id'));
       expect(detail, contains('_printingOptions.length == 1'));
     },
   );
@@ -181,10 +183,12 @@ void main() {
     expect(main, contains(r"return '${options.length} variants';"));
     expect(main, contains("'Choose the exact variant'"));
     expect(main, contains('ChoiceChip('));
-    expect(main, contains("'Variant unavailable'"));
+    expect(main, contains("'Review printing'"));
     expect(
       main,
-      contains('No verified variant is available. Try again before adding.'),
+      contains(
+        'Review the printing before adding. You can confirm an unassigned copy if no verified finishes are available.',
+      ),
     );
     expect(addBlock, contains('printingId: cardPrintingId'));
     expect(addBlock, contains('showVaultAddReview('));
@@ -193,13 +197,20 @@ void main() {
   });
 
   test(
-    'scanner add routes require an exact printing before the vault write',
+    'scanner and reviewed add routes retain governed choices and edition guards',
     () {
       final review = File(
         'lib/widgets/vault/vault_add_review_sheet.dart',
       ).readAsStringSync();
       expect(review, contains('await chooseVaultPrinting('));
-      expect(review, contains('assertSelection(cardPrintId, printing.id)'));
+      expect(
+        review,
+        contains('assertSelection(cardPrintId, printing.printingId)'),
+      );
+      expect(review, contains('await resolveVaultAddPrinting('));
+      expect(review, contains('assertActorUnchanged: assertActorUnchanged'));
+      expect(review, contains('preferredPrintingId: printingId'));
+      expect(review, contains('expectedUserId: actor'));
       for (final path in <String>[
         'lib/screens/scanner_v5/scan_capture_v5_screen.dart',
         'lib/screens/identity_scan/identity_scan_screen.dart',

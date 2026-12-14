@@ -1,3 +1,4 @@
+import { meeArtifactReferenceV1, resolveMeeAuditRootV1, resolveMeeRuntimePathV1, meeArtifactReadCandidatesV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -10,7 +11,7 @@ import { createBackendClient } from "../../backend/supabase_backend_client.mjs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const AUDIT_DIR = "docs/audits/market_evidence_engine_v1";
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
 
 const PACKAGE_ID = "MARKET-LISTING-STRICT-FILTERED-ROLLUP-PLAN-V1";
 const SOURCE_STRICT_TITLE_AUDIT_FINGERPRINT = "7f5e73c2c9504291194b6f7ff269a3145ad6c9c1e075ceb012a79d3fa1417eec";
@@ -46,7 +47,7 @@ function sha256(value) {
 }
 
 function rel(filePath) {
-  return path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+  return meeArtifactReferenceV1(REPO_ROOT, filePath);
 }
 
 function percentile(sortedValues, p) {
@@ -329,11 +330,11 @@ const reportPayloadForHash = {
   strict_title_exclusion_reason_counts: exclusionReasonCounts,
 };
 
-mkdirSync(path.join(REPO_ROOT, AUDIT_DIR), { recursive: true });
+mkdirSync(AUDIT_DIR, { recursive: true });
 const stamp = generatedAt.replace(/[:.]/g, "-");
-const rollupJsonPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_11y_market_listing_strict_filtered_rollups_${stamp}.json`);
-const reportJsonPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_11y_market_listing_strict_filtered_rollup_plan_${stamp}.json`);
-const reportMdPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_11y_market_listing_strict_filtered_rollup_plan_${stamp}.md`);
+const rollupJsonPath = path.join(AUDIT_DIR, `mee_11y_market_listing_strict_filtered_rollups_${stamp}.json`);
+const reportJsonPath = path.join(AUDIT_DIR, `mee_11y_market_listing_strict_filtered_rollup_plan_${stamp}.json`);
+const reportMdPath = path.join(AUDIT_DIR, `mee_11y_market_listing_strict_filtered_rollup_plan_${stamp}.md`);
 
 writeFileSync(rollupJsonPath, `${JSON.stringify({ generated_at: generatedAt, rows: rollups }, null, 2)}\n`);
 

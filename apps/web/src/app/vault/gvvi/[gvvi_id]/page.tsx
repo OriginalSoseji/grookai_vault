@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatVaultEvidenceDate } from "@/lib/vault/formatVaultEvidenceDate";
 import EbaySellerLink from "@/components/ebay/EbaySellerLink";
 import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
@@ -37,20 +38,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 function formatTimestamp(value: string | null) {
-  if (!value) {
-    return "Recently";
-  }
-
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    return "Recently";
-  }
-
-  return parsed.toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return formatVaultEvidenceDate(value) ?? "Recently";
 }
 
 function formatOutcomeTitle(outcome: VaultInstanceOutcome) {

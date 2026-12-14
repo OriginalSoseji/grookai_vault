@@ -1,3 +1,5 @@
+import { marketPipelineDatabaseConfigV1 } from "../../backend/pricing/market_pipeline_database_config_v1.mjs";
+import { meeArtifactReferenceV1, resolveMeeAuditRootV1, resolveMeeRuntimePathV1, meeArtifactReadCandidatesV1 } from "../../backend/pricing/mee_runtime_artifacts_v1.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -11,7 +13,7 @@ import "../../backend/env.mjs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const AUDIT_DIR = "docs/audits/market_evidence_engine_v1";
+const AUDIT_DIR = resolveMeeAuditRootV1(REPO_ROOT);
 const CONTRACT_PATH = "docs/contracts/MARKET_LISTING_NIGHTLY_INGEST_V1.json";
 
 const PACKAGE_ID = "MARKET-LISTING-NIGHTLY-INGEST-READBACK-V1";
@@ -37,18 +39,17 @@ function sha256(value) {
 }
 
 function rel(filePath) {
-  return path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+  return meeArtifactReferenceV1(REPO_ROOT, filePath);
 }
 
 async function runSql(sql) {
   if (process.env.SUPABASE_DB_URL) {
     const client = new Client({
-      connectionString: process.env.SUPABASE_DB_URL,
-      connectionTimeoutMillis: 15_000,
-      query_timeout: 180_000,
-      statement_timeout: 180_000,
-      ssl: { rejectUnauthorized: false },
-    });
+    ...marketPipelineDatabaseConfigV1(process.env.SUPABASE_DB_URL, process.env, { readOnly: true, applicationName: "grookai_mee_transport" }),
+    connectionTimeoutMillis: 15_000,
+    query_timeout: 180_000,
+    statement_timeout: 180_000
+  });
     await client.connect();
     try {
       const result = await client.query(sql);
@@ -418,10 +419,10 @@ const report = {
       : "Resolve readback findings before building or running the nightly wrapper.",
 };
 
-mkdirSync(path.join(REPO_ROOT, AUDIT_DIR), { recursive: true });
+mkdirSync(AUDIT_DIR, { recursive: true });
 const stamp = report.generated_at.replace(/[:.]/g, "-");
-const jsonPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_12c_market_listing_nightly_ingest_readback_${stamp}.json`);
-const mdPath = path.join(REPO_ROOT, AUDIT_DIR, `mee_12c_market_listing_nightly_ingest_readback_${stamp}.md`);
+const jsonPath = path.join(AUDIT_DIR, `mee_12c_market_listing_nightly_ingest_readback_${stamp}.json`);
+const mdPath = path.join(AUDIT_DIR, `mee_12c_market_listing_nightly_ingest_readback_${stamp}.md`);
 writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(mdPath, renderMarkdown(report));
 

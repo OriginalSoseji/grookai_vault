@@ -1,3 +1,4 @@
+import { marketPipelineDatabaseConfigV1 } from "../../backend/pricing/market_pipeline_database_config_v1.mjs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,11 +23,10 @@ export async function marketEvidenceQueryRows(sql) {
   }
 
   const client = new Client({
-    connectionString,
+    ...marketPipelineDatabaseConfigV1(connectionString, process.env, { readOnly: false, applicationName: "grookai_mee_transport" }),
     connectionTimeoutMillis: 15_000,
     query_timeout: timeoutMs,
-    statement_timeout: timeoutMs,
-    ssl: { rejectUnauthorized: false },
+    statement_timeout: timeoutMs
   });
 
   await client.connect();

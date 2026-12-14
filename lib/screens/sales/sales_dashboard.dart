@@ -67,7 +67,7 @@ class _SalesDashboardState extends State<SalesDashboard> {
             ),
           ],
           fileNameOverrides: [
-            'Grookai-sales-${DateTime.now().toIso8601String().substring(0, 10)}.csv',
+            'grookai-sales-${DateTime.now().toIso8601String().substring(0, 10)}.csv',
           ],
           sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
         ),

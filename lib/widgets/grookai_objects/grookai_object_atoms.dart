@@ -155,7 +155,7 @@ class CardFooterBrand extends StatelessWidget {
             fit: BoxFit.cover,
           ),
         ),
-        const SizedBox(width: 7),
+        const SizedBox(width: 8),
         Expanded(
           child: GrookaiBrandText(
             includeVault: true,

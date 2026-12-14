@@ -10,6 +10,7 @@ import {
 import { getSupabaseServerConfig } from "./lib/supabase/config";
 import { collectorPreview, previewRequestKind } from "./lib/collectorPreview";
 import { isLocalVisualParityFixtureMode } from "./lib/visualParity/fixtureMode";
+import { isLocalCommunityFeedEnabled } from "./lib/network/localCommunityFeatureFlag";
 import {
   isBinderSecretPath,
   redactBinderSecretPath,
@@ -270,7 +271,7 @@ function emitAbuseEvent(
   eventName: "abuse_signal" | "abuse_throttled",
   metadata: Record<string, unknown>,
 ) {
-  if (process.env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production" || process.env.GROOKAI_DISABLE_TELEMETRY === "1") {
     return;
   }
 
@@ -447,8 +448,25 @@ async function applyProtectedRouteAuth(request: NextRequest) {
   return response;
 }
 
+function unavailableNearbyResponse(request: NextRequest) {
+  const response = new NextResponse("Not found.", {
+    status: 404,
+    headers: {
+      "Cache-Control": "private, no-store, max-age=0",
+      "X-Robots-Tag": "noindex, nofollow, noarchive",
+    },
+  });
+  if (collectorPreview) response.headers.set("X-Grookai-Preview", "read-only");
+  return addSecurityHeaders(response, request);
+}
+
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  const isUnavailableNearby =
+    (request.nextUrl.pathname === "/network/nearby" ||
+      request.nextUrl.pathname.startsWith("/network/nearby/")) &&
+    !isLocalCommunityFeedEnabled();
   if (collectorPreview) {
+    if (isUnavailableNearby) return unavailableNearbyResponse(request);
     const kind = previewRequestKind(request.nextUrl.pathname, request.method);
     const headers = new Headers(request.headers);
     headers.delete("authorization");
@@ -476,13 +494,15 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     response.headers.set("X-Grookai-Preview", "read-only");
     return addSecurityHeaders(response, request);
   }
-  if (/^\/_next\/(static|image)(\/|$)/.test(request.nextUrl.pathname) || /\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|map)$/.test(request.nextUrl.pathname)) {
+  if (!isUnavailableNearby && (/^\/_next\/(static|image)(\/|$)/.test(request.nextUrl.pathname) || /\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|map)$/.test(request.nextUrl.pathname))) {
     return NextResponse.next();
   }
   const abuseResponse = await applyAbuseProtection(request, event);
   if (abuseResponse) {
     return abuseResponse;
   }
+
+  if (isUnavailableNearby) return unavailableNearbyResponse(request);
 
   if (isProtectedRoute(request.nextUrl.pathname)) {
     return addSecurityHeaders(await applyProtectedRouteAuth(request), request);

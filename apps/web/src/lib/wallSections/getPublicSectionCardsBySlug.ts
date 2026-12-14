@@ -38,13 +38,14 @@ const provePublicSectionRead = cache(
     const publicClient = createPublicServerClient();
     const { data, error } = await publicClient
       .from("wall_sections")
-      .select("id")
+      .select("id,is_active,is_public")
       .eq("user_id", profile.user_id)
       .eq("id", normalizedSectionId)
       .eq("is_active", true)
+      .eq("is_public", true)
       .maybeSingle();
 
-    if (error || !data?.id) {
+    if (error || !data?.id || data.is_active !== true || data.is_public !== true) {
       return null;
     }
 
@@ -58,7 +59,7 @@ const provePublicSectionRead = cache(
 
 export const getPublicSectionCardsBySlug = cache(
   async (slug: string, sectionId: string): Promise<PublicWallCard[]> => {
-    // LOCK: Prove the public profile, sharing gate, owner, active section, and
+    // LOCK: Prove the public profile, sharing gate, owner, active public section, and
     // slug/section relationship through the anonymous RLS path before creating
     // a service-role client. The admin client is server-only and is used solely
     // to read the already-proven public projection whose security-invoker view
@@ -71,7 +72,7 @@ export const getPublicSectionCardsBySlug = cache(
     const admin = createServerAdminClient();
     const { data, error } = await admin
       .from("v_section_cards_v1")
-      // LOCK: Section share routes expose active custom sections automatically.
+      // LOCK: Share routes require an active, explicitly public section.
       // LOCK: Do not leak inactive or unrelated sections through share rendering.
       // LOCK: The explicit proof above is mandatory; constrain the privileged
       // projection again by owner slug, owner id, and section id.
