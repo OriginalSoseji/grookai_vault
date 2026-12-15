@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createM6aCommitReceiptWriterV2} from '../../backend/catalog/m6a_transaction_preservation_v2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import pg from 'pg';
@@ -19,7 +20,7 @@ export function createM6aReleaseCompletionOutcomeHandlersV1({headSha,outDir,comm
   function save(name,value){fs.mkdirSync(outDir,{recursive:true});const file=path.join(outDir,name),fd=fs.openSync(file,'wx',0o600);try{fs.writeFileSync(fd,JSON.stringify(value,null,2)+'\n');fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
   async function execute(workflow,mode){
     const plan=validateM6aReleaseCompletionOutcomeWorkflowV1(workflow,{headSha}),c=await connect(mode==='preflight');let audit;
-    try{if(mode!=='preflight')audit=await connect(true);const result=await runM6aReleaseCompletionExecutionV1({client:c,independentClient:audit,plan,authority,mode,beforeCommit:async receipt=>save(mode+'-before-commit.json',receipt)});save(mode+'-result.json',result);return result;}
+    try{if(mode!=='preflight')audit=await connect(true);const result=await runM6aReleaseCompletionExecutionV1({client:c,independentClient:audit,plan,authority,mode,beforeCommit:createM6aCommitReceiptWriterV2({outDir,mode})});save(mode+'-result.json',result);return result;}
     catch(error){const execution=error.execution??{};
       if(audit&&((mode==='apply'&&(execution.commit_uncertain||execution.committed===true))||(mode==='rollback'&&execution.rollback_uncertain))){
         try{const recovered=await reconcileM6aReleaseCompletionExecutionFailureV1(audit,plan,error,{mode});save(mode+'-reconciled-without-writes.json',recovered);return recovered;}catch{/* Preserve the original uncertain outcome; never retry a write. */}

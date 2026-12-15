@@ -14,7 +14,7 @@ import {proposeM6aReleaseCompletionV1} from './m6a_release_completion_v1.mjs';
 const programme=proposeM6aReleaseCompletionV1();
 
 export const M6A_RELEASE_COMPLETION_EXECUTION_V1='M6A_RELEASE_COMPLETION_EXECUTION_V1';
-export const M6A_RELEASE_COMPLETION_QUALIFICATION_DATABASE_V1='grookai_m6a_release_authenticated_qualification_v2';
+export const M6A_RELEASE_COMPLETION_QUALIFICATION_DATABASE_V1='grookai_m6a_release_authenticated_qualification_v4';
 export const M6A_RELEASE_COMPLETION_STAGE_KEYS_V1=Object.freeze(['verify_m6a_release_completion_v1','rollback_m6a_release_completion_v1','apply_m6a_release_completion_v1']);
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -43,7 +43,7 @@ export function m6aReleaseCompletionCodeBindingV1(){
     'docs/catalog/m6a_parent_admission_v1/schema525.json','docs/CONTRACT_INDEX.md','docs/contracts/M6A_RELEASE_COMPLETION_V1.md',...R.captures.map(c=>'docs/catalog/m6a_parent_admission_v1/'+c.file),
     ...['manifest.json','artifacts.json','schema525.json',...JSON.parse(fs.readFileSync(path.join(root,'docs/catalog/m6a_physical_admission_v1/artifacts.json'))).map(b=>b.file)].map(f=>'docs/catalog/m6a_physical_admission_v1/'+f),
     ...['artifacts.json','schema525.json',...JSON.parse(fs.readFileSync(path.join(root,'docs/catalog/m6a_release_completion_v1/artifacts.json'))).map(b=>b.file)].map(f=>'docs/catalog/m6a_release_completion_v1/'+f),
-    'package-lock.json','backend/package-lock.json'])add(file);
+    'tests/contracts/m6a_transaction_preservation_v2.test.mjs','tests/contracts/m6a_release_completion_execution_v1.test.mjs','tests/fixtures/m6a_release_completion_v1/actual_owned_preservation_context_v3.json','package-lock.json','backend/package-lock.json'])add(file);
   const files=[...seen.values()].sort((a,b)=>a.file.localeCompare(b.file));return {files,fingerprint:hash(files)};
 }
 export function freezeM6aReleaseCompletionExecutionPlanV1(basePlan,{sourceCommitSha=git('rev-parse','HEAD'),qualificationOnly=false}={}){

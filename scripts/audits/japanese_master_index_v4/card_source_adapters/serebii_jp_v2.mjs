@@ -1,3 +1,4 @@
+import {decodeSerebiiHtmlAttributeV1 as decodeHtml,stripSerebiiHtmlTextV1 as stripHtml} from './serebii_html_text_v1.mjs';
 import {
   assertJapaneseCardAssertion,
   normalizeJapaneseCardAssertion,
@@ -8,32 +9,6 @@ export const SEREBII_JP_CARD_PARSER_VERSION =
 export const SEREBII_JP_SOURCE_ID = 'serebii_jp_cards';
 export const SEREBII_JP_SOURCE_FAMILY = 'serebii_jp';
 
-function decodeHtml(value) {
-  return String(value ?? '')
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      String.fromCodePoint(Number.parseInt(code, 16)),
-    )
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#039;', "'")
-    .replaceAll('&apos;', "'")
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&eacute;', 'é')
-    .replaceAll('&nbsp;', ' ');
-}
-
-function stripHtml(value) {
-  return decodeHtml(
-    String(value ?? '')
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim(),
-  );
-}
 
 function integerOrNull(value) {
   if (value === null || value === undefined || value === '') return null;

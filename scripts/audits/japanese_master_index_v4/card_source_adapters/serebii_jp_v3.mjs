@@ -1,3 +1,4 @@
+import {decodeSerebiiHtmlAttributeV1 as decodeHtml,stripSerebiiHtmlTextV1 as stripHtml} from './serebii_html_text_v1.mjs';
 import {
   assertJapaneseCardAssertion,
   normalizeJapaneseCardAssertion,
@@ -21,33 +22,6 @@ export function decodeSerebiiSourceTextV3(body, {contentType=null}={}) {
   // Older synthetic/offline captures may omit headers. Retain their historical
   // UTF-8 decoding, but refuse any damaged caption below instead of guessing.
   return {html:body.toString('utf8'),encoding:'utf-8_without_declared_charset'};
-}
-
-function decodeHtml(value) {
-  return String(value ?? '')
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      String.fromCodePoint(Number.parseInt(code, 16)),
-    )
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#039;', "'")
-    .replaceAll('&apos;', "'")
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&eacute;', 'é')
-    .replaceAll('&nbsp;', ' ');
-}
-
-function stripHtml(value) {
-  return decodeHtml(
-    String(value ?? '')
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim(),
-  );
 }
 
 // A card's name can be plain text, nested font/span text, or text followed by

@@ -40,11 +40,41 @@ before commit. Its own full-schema qualification remains required; no release
 or production success is implied by implementing the adapter. Public printing options, images, price publication and Vault
 readiness remain independently unfinished until actual delivery evidence.
 
-The prepare-time whole-public inventory is retained factual evidence. Each
-authenticated stage captures a new protected inventory after its actual
-command/lease validation; legitimate prior workflow receipts do not invalidate
-the card scope. Every write proof compares all prior public rows/sequences
-inside that serializable transaction. Its audit retains that exact transaction
-inventory. Later independent recovery proves every inserted row and the set
-outcome against the original durable context; it does not require unrelated
-public tables to remain frozen after commit. No recovery writes are allowed.
+The original whole-public row inventories remain retained qualification evidence.
+PlanV2 uses a typed native transaction-preservation context. It records every
+public table/storage identity and definition hash, every public sequence state
+and the backend's actual insert/update/delete counter baseline. Counters may
+include pending earlier activity; compare real before/after deltas rather than
+fabricating zero baselines. Require tracking on, a nonsuperuser and no permission
+to change track_counts. Altered tracking/role, unexpected DML, TRUNCATE storage
+changes, schema changes and any sequence change refuse the whole transaction.
+
+Exactly the admitted inserted rows and one existing set metadata update must
+account for every allowed mutation count. Full native inserted-row/set readback
+and exact before-state absence remain mandatory. Thus no counter budget remains
+for any other existing-row update, insertion or deletion. All other public-table
+mutation deltas must be zero. All original source, schema, identity, authority,
+rollback, source-release and no-retry checks remain required.
+
+Only the registered source-bound worker may execute production. Its precommit
+callback must be the module-private branded filesystem-only receipt writer;
+arbitrary code callbacks are rejected before database access. The raw audit
+binds the preservation method and structure/sequence/role fingerprints. The
+fsynced precommit receipt retains the actual native counter baseline and full
+admitted outcome. The same immutable code performs no statistics resets or
+role changes. PostgreSQL denies changing tracking under the admitted role.
+
+Keep independent full-row comparisons across all public objects in the owned
+qualification, including the16.5MB unrelated capacity fixture. Detect late
+unrelated updates, duplicate inserts, deletion, TRUNCATE and metadata changes.
+Use separately owned grookai_m6a_release_authenticated_qualification_v4; preserve
+all prior databases and receipts. The local full-row inventory hashes complete
+native rows before aggregating their fixed64-character SHA256 digests; counts
+and exact duplicate multiplicity remain preserved.
+
+Later independent recovery proves every inserted row and the set outcome
+against the original durable context. It does not require unrelated tables to
+remain frozen after commit. Recovery performs no writes. The real canonical
+read-only native context completed in995ms; no production admission is implied.
+
+Native statistics reference: https://www.postgresql.org/docs/17/monitoring-stats.html
