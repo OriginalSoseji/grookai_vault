@@ -2,6 +2,12 @@
 
 Status: Active audit support document
 
+The bounded `m6a_parent_qualification_v1` path enters the shared canon boundary
+only in its separately named owned loopback database. Exact source/native/schema
+and full-row outcome proofs cover176 parents,176 identities,179 evidence rows,
+176 deferred family reviews, one raw audit and the exact existing-release
+metadata correction. Production execution and collector readiness remain closed.
+
 The bounded `shadowless_completion_execution_v1` path is
 `transactional_authoritative` through the shared canon boundary, scoped to
 SHADOWLESS_COMPLETION_EXECUTION_V1. It inserts100 identities,100 parent-provider
@@ -34,6 +40,8 @@ Purpose: coverage-accountable inventory of canon-affecting and ownership-affecti
 
 | path_name | source_files | canon_affecting | ownership_affecting | public_trust_affecting | runtime_status | transaction_mode | post_write_proof | risk_level | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `m6a_parent_completion_execution_v1` | `backend/catalog/m6a_parent_completion_execution_v1.mjs`, `scripts/workers/m6a_parent_completion_outcome_handlers_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Fixed176 M6a parent/identity admissions,179 evidence,176 deferred family reviews and one raw-first audit plus exact release metadata correction. Require released committed source, actual authenticated complete outcome, whole rollback and independent readback; no physical, provider, image or price changes or automatic retry. |
+| `m6a_parent_qualification_v1` | `backend/catalog/m6a_parent_qualification_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Only176 fixed M6a parent/identity candidates,179 evidence,176 deferred family reviews, one raw-first audit and exact release metadata correction in a named owned loopback database. No production, physical, mapping, price or image execution. |
 | `shadowless_completion_execution_v1` | `backend/pricing/shadowless_completion_execution_v1.mjs`, `scripts/workers/shadowless_completion_outcome_handlers_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Exact100 existing targets,100 identities,100 provider links and one raw-first audit. Require released committed source, actual authenticated complete outcome, whole rollback and independent readback; no physical or price changes or automatic write retry. |
 | `shadowless_completion_qualification_v1` | `backend/pricing/shadowless_completion_qualification_v1.mjs`, `backend/pricing/shadowless_completion_state_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Literal-loopback named owned database only;100 identities,100 provider links and one raw-first audit. Preserve all existing physical/source/owner/price rows. Production execution and price policy admission unsupported. |
 | `wcd_completion_execution_v1` | `backend/pricing/wcd_completion_execution_v1.mjs`, `scripts/workers/wcd_completion_outcome_handlers_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Only1920 existing replica identity backfills,1617 exact reviewed provider links and one RAW-first operational receipt. Require the actual authenticated complete outcome, qualified exact source, full rollback and independent readback. No existing parent/printing/review/image/owner/price/schema mutation or automatic retry. |

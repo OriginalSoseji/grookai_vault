@@ -1,0 +1,2 @@
+# Captured evidence is immutable source data. Preserve original bytes and EOLs.
+* -text -diff

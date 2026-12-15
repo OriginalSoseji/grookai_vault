@@ -1,0 +1,58 @@
+{
+  "version": "M6A_EMPTY_RELEASE_METADATA_DISCREPANCY_V1",
+  "production_writes": 0,
+  "existing_set": {
+    "id": "02f58482-8111-5ce6-a536-dfa7f109c216",
+    "code": "jpn-release-092086b106771722",
+    "game": "pokemon",
+    "name": "30th Celebration Japan",
+    "source": {
+      "package_id": "JPN-MASTER-INDEX-PAYLOAD-PREFLIGHT-V1",
+      "source_ids": [
+        "serebii_jp_sets"
+      ],
+      "era_evidence": [],
+      "release_kind": "expansion_or_subset",
+      "source_aliases": [
+        "30th Celebration Japan"
+      ],
+      "canonical_name_ja": "30th Celebration Japan",
+      "registry_entry_kind": "japanese_card_release",
+      "release_date_evidence": [
+        "September 18th 2026"
+      ],
+      "official_code_evidence": [],
+      "dependent_novel_card_count": 0
+    },
+    "logo_url": null,
+    "set_role": "expansion",
+    "created_at": "2026-08-05T16:47:11.564763+00:00",
+    "symbol_url": null,
+    "updated_at": "2026-08-05T16:47:11.564763+00:00",
+    "release_date": null,
+    "printed_total": 190,
+    "hero_image_url": null,
+    "identity_model": "standard",
+    "last_synced_at": null,
+    "hero_image_source": null,
+    "search_code_lower": "jpn-release-092086b106771722",
+    "printed_set_abbrev": "RELEASE-092086B106771722",
+    "identity_domain_default": "pokemon_jpn"
+  },
+  "new_set_proposed": false,
+  "current_parent_count": 0,
+  "proposed_factual_fields": {
+    "printed_total": 103,
+    "printed_set_abbrev": "M6a",
+    "release_date": "2026-09-16"
+  },
+  "evidence": {
+    "release_date_source": "OFFICIAL_M6A_PRODUCT.html",
+    "printed_number_denominator_source": "official_fronts/001.webp",
+    "letter_energy_identifier_source": "official_fronts/gra.webp",
+    "official_primary_card_list": "OFFICIAL_M6A_CARD_LIST.json"
+  },
+  "retained_original_evidence_is_not_rewritten": true,
+  "canonical_update_authorized": false,
+  "reason": "The empty August5 placeholder retains190 and September18 source claims. Current primary evidence prints M6a001/103 and GRA and names September16 as product release. Source reveal dates are not the release date."
+}

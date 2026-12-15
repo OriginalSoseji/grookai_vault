@@ -1,0 +1,53 @@
+[
+  {
+    "color": "R",
+    "source_page_url": "https://snkrdunk.com/apparels/898625",
+    "source_page_sha256": "3a06571514a81b30fc9e25e9cb4db5779a9b656c208f039a1fb3a4e592627228",
+    "url": "https://cdn.snkrdunk.com/upload_bg_removed/398db73b-e8f1-49e7-9746-c5eec62c2a41.webp",
+    "binding": "Exact named Product JSON-LD image on the retained matching product URL; generic image alt text is not identity evidence.",
+    "product_name": "Mew [M6a R/RGB](Expansion Pack \"30th CELEBRATION\")",
+    "file": "rgb_independent_fronts_v2/R.webp",
+    "started_at": "2026-12-15T19:17:16.865Z",
+    "production_writes": 0,
+    "price_source_authority_granted": false,
+    "status": 200,
+    "bytes": 124832,
+    "sha256": "f1c68826d6d22d2c3f9414eeec765e6e1f4873a83bee61ee487ad41055c160fc",
+    "passed": true,
+    "finished_at": "2026-12-15T19:17:17.258Z"
+  },
+  {
+    "color": "G",
+    "source_page_url": "https://snkrdunk.com/apparels/898626",
+    "source_page_sha256": "77548bbff82a2d4cc941b0fd6c42987efa62c118dda969760a35f1d3b316f2c0",
+    "url": "https://cdn.snkrdunk.com/upload_bg_removed/0346cf90-9fcc-4f0f-a0d7-7d0667f57808.webp",
+    "binding": "Exact named Product JSON-LD image on the retained matching product URL; generic image alt text is not identity evidence.",
+    "product_name": "Mew [M6a G/RGB](Expansion Pack \"30th CELEBRATION\")",
+    "file": "rgb_independent_fronts_v2/G.webp",
+    "started_at": "2026-12-15T19:17:17.273Z",
+    "production_writes": 0,
+    "price_source_authority_granted": false,
+    "status": 200,
+    "bytes": 141834,
+    "sha256": "101f1cd26989658be73aa8cacd7875c6b90d8b75395fb14185607e480f98819e",
+    "passed": true,
+    "finished_at": "2026-12-15T19:17:17.573Z"
+  },
+  {
+    "color": "B",
+    "source_page_url": "https://snkrdunk.com/apparels/898627",
+    "source_page_sha256": "a5f91c791d76b6fd6082983751f7a7740f6597a2f06da02d5e1950c9796040f8",
+    "url": "https://cdn.snkrdunk.com/upload_bg_removed/afaea0fb-7e50-439a-9cfb-a35a70e8dcf2.webp",
+    "binding": "Exact named Product JSON-LD image on the retained matching product URL; generic image alt text is not identity evidence.",
+    "product_name": "Mew [M6a B/RGB](Expansion Pack \"30th CELEBRATION\")",
+    "file": "rgb_independent_fronts_v2/B.webp",
+    "started_at": "2026-12-15T19:17:17.584Z",
+    "production_writes": 0,
+    "price_source_authority_granted": false,
+    "status": 200,
+    "bytes": 142250,
+    "sha256": "95c322603b90663c372f817cc3afbc7a78bc7370c4e01d46b2e2a600959fa548",
+    "passed": true,
+    "finished_at": "2026-12-15T19:17:17.696Z"
+  }
+]

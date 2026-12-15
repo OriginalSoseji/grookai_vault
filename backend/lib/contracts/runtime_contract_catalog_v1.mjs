@@ -22,6 +22,26 @@ export const CONTRACT_RUNTIME_DRIFT_REFERENCES_V1 = [
 ];
 
 export const CONTRACT_RUNTIME_CATALOG_V1 = {
+  M6A_PARENT_COMPLETION_EXECUTION_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Only176 pinned Japanese M6a identities and the bound existing-release metadata correction; no physical, provider, image or price mutation.',
+    enforcement_points:{worker:['backend/catalog/m6a_parent_completion_execution_v1.mjs'],
+      audit:['tests/contracts/m6a_parent_completion_execution_v1.test.mjs'],checkpoint:['docs/contracts/M6A_PARENT_COMPLETION_EXECUTION_V1.md'],
+      quarantine_behavior:'Refuse source, schema, native identity, full-row, code, release, actual owner decision or lease drift. Never automatically retry a write.',
+      post_write_proof_query:'Exact176 parents,176 identities,179 evidence,176 deferred family reviews and one raw audit, plus the four bound release metadata/time fields; independent full-row readback.'},
+    current_enforcement_status:'enforced',gaps:'Normal/source/hosted release and actual authenticated outcome remain required. Physical and collector readiness remain incomplete.',
+    next_action:'Qualify the complete authenticated execution adapter on the separate owned database before release.',
+  },
+  M6A_PARENT_ADMISSION_CANDIDATES_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Only176 pinned M6a identity candidates may qualify locally; preserve the existing release UUID and all physical, price and ownership boundaries.',
+    enforcement_points:{worker:['backend/catalog/m6a_parent_qualification_v1.mjs'],
+      audit:['tests/contracts/m6a_parent_admission_v1.test.mjs'],checkpoint:['docs/contracts/M6A_PARENT_ADMISSION_CANDIDATES_V1.md'],
+      quarantine_behavior:'Refuse source, schema, native hash, collision, release metadata or exact full-row outcome drift.',
+      post_write_proof_query:'Exact176 parents,176 identities,179 evidence,176 deferred family reviews and one raw audit; only three release metadata values and its genuine audit timestamp may change.'},
+    current_enforcement_status:'enforced',gaps:'Production execution, physical printing admission, mapping, images and price publication remain separate.',
+    next_action:'Qualify the complete owned transaction and independent durable readback before implementing authenticated production execution.',
+  },
   SHADOWLESS_COMPLETION_EXECUTION_V1: {
     status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
     conflict_behavior:'Only100 pinned existing verified Shadowless targets may receive100 identity records and100 exact provider links.',

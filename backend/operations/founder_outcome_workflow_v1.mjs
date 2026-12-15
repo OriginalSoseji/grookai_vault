@@ -30,6 +30,12 @@ const STOP_REASONS = new Set([
 // plan payloads cannot add executable behavior.
 export const FOUNDER_OUTCOME_WORKFLOW_RECIPE_REGISTRY_V1 = Object.freeze([
   Object.freeze({
+    workflow_key: 'pokemon_m6a_parent_completion_v1',
+    stage_handlers: Object.freeze(['verify_m6a_parent_completion_v1','rollback_m6a_parent_completion_v1','apply_m6a_parent_completion_v1']),
+    max_stages: 3,
+    allowed_modes: Object.freeze(['read_only','canonical_write']),
+  }),
+  Object.freeze({
     workflow_key: 'pokemon_shadowless_completion_v1',
     stage_handlers: Object.freeze(['verify_shadowless_completion_v1','rollback_shadowless_completion_v1','apply_shadowless_completion_v1']),
     max_stages: 3,
