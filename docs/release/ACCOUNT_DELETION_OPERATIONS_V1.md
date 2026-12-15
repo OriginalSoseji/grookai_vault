@@ -63,3 +63,26 @@ If the live target state changes after planning, the worker refuses the apply. N
 ## Incident Handling
 
 If Storage cleanup or Auth deletion fails, stop automatic processing. Preserve the sanitized failure artifact, keep the support ticket open, and rerun a fresh dry-run inventory. Do not delete unrelated objects, alter foreign-key constraints, or use direct destructive SQL against an unverified collector.
+
+
+## Storage admission before confirming account deletion
+
+Auth deletion alone does not revoke every already-issued access token. The
+qualified deletion flow must include the live-subject Storage boundary from
+`20261215190000_storage_live_auth_subject_boundary_v2.sql` before completing an
+account case. Its restrictive predicates preserve existing bucket/path rules,
+require an existing non-soft-deleted Auth subject, and serialize authenticated
+object writes with Auth deletion. Read-only object reads retain a stable check.
+Service operations and public anonymous reads retain their existing boundaries.
+
+Remove only the reviewed target's exact Storage objects through the Storage
+API. Independently verify Auth absence, attributed-object absence and the
+reviewed retained-data outcome after all writes settle. An Auth acknowledgement,
+request ticket or missing public profile is not sufficient completion evidence.
+Keep the confirmation pending until actual delivery has its own receipt.
+
+The migration's local service proof is not production application or strict
+schema-replay admission. The exact release schema ledger, source, compatible
+runtime, Storage configuration and real disposable-account/device acceptance
+must qualify through the existing release process. Established-account retention
+and financial/audit transformations still require their reviewed decision.

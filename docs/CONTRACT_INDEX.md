@@ -370,3 +370,5 @@ This index exists to prevent rule sprawl, ambiguity, and drift.
 ## Local dependency security continuity — December11,2026
 
 [CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V1.md) retains its exact historical scope. [CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V2](contracts/CONSOLIDATION_SECURITY_DEPENDENCIES_SOURCE_CONTINUITY_V2.md) is Active owner-approved local source/test implementation under qualification for the distinct20-path ws8.23.2/protobufjs7.6.6 recovery. Original guards,hashes and consumed receipts remain unchanged. No production or release authority.
+
+[STORAGE_LIVE_AUTH_533_TEST_CONTINUITY_V1](contracts/STORAGE_LIVE_AUTH_533_TEST_CONTINUITY_V1.md) is a distinct local source/test qualification scope under standing controlled consolidation and necessary structural-correction authority. Exact migration and declared test views only; original guards, actual fingerprints and consumed receipts remain unchanged. No operational, canonical-schema, publication or production admission.
