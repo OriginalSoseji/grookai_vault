@@ -22,6 +22,17 @@ export const CONTRACT_RUNTIME_DRIFT_REFERENCES_V1 = [
 ];
 
 export const CONTRACT_RUNTIME_CATALOG_V1 = {
+  WCD_COMPLETION_EXECUTION_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Only the pinned1920 existing replica identities and1617 reviewed provider links may be inserted.',
+    enforcement_points:{worker:['backend/pricing/wcd_completion_execution_v1.mjs'],
+      audit:['tests/contracts/wcd_completion_execution_v1.test.mjs'],
+      checkpoint:['docs/contracts/WCD_COMPLETION_EXECUTION_V1.md'],
+      quarantine_behavior:'Any identity, source, schema, approval, release or rollback drift stops without automatic retry.',
+      post_write_proof_query:'Exact inserted identities/mappings/audit and unchanged parents, physical children, reviews, source, pilot rows and sequences.'},
+    current_enforcement_status:'enforced',gaps:'Source release and actual authenticated complete-outcome approval remain required.',
+    next_action:'Complete normal source qualification, whole rollback and independent production readback under the actual outcome.',
+  },
   REVIEWED_STAMPED_IMAGE_PUBLICATION_V1: {
     status:'Active',authority_class:'ingestion',domain:'warehouse',canon_affecting:true,
     conflict_behavior:'Only the exact33 reviewed existing image targets may proceed under the real frozen Founder Operations outcome.',

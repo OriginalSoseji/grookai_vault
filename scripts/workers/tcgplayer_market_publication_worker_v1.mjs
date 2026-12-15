@@ -1,6 +1,7 @@
 import {marketPipelineDatabaseConfigV1} from '../../backend/pricing/market_pipeline_database_config_v1.mjs';
 import {CROSS_TCG_MARKET_SCOPE_V2,readCrossTcgMarketBootstrapV3,assertCrossTcgMarketActivationV3} from '../../backend/pricing/cross_tcg_market_activation_guard_v3.mjs';
-import {TCGPLAYER_MARKET_PUBLICATION_POLICY_V3, evaluateTcgplayerMarketQualificationV3_5 as evaluateTcgplayerMarketQualificationV3} from '../../backend/pricing/tcgplayer_market_publication_policy_v3_5.mjs';
+import {TCGPLAYER_MARKET_PUBLICATION_POLICY_V3, evaluateTcgplayerMarketQualificationWcdCompletionV1 as evaluateTcgplayerMarketQualificationV3} from '../../backend/pricing/tcgplayer_market_publication_policy_wcd_completion_v1.mjs';
+import {WCD_COMPLETION_CANDIDATE_COLUMNS_V1,WCD_COMPLETION_CANDIDATE_JOINS_V1,hydrateWcdCompletionCandidateV1} from '../../backend/pricing/wcd_completion_candidate_evidence_v1.mjs';
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
@@ -63,7 +64,7 @@ const DEFAULT_OUT_ROOT = path.join(
   "artifacts",
   "market_pricing_product_v1",
 );
-const WORKER_VERSION = "TCGPLAYER_MARKET_PUBLICATION_WORKER_V1_34";
+const WORKER_VERSION = "TCGPLAYER_MARKET_PUBLICATION_WORKER_V1_35";
 const PIPELINE_VERSION = "TCGPLAYER_MARKET_PIPELINE_V1";
 const SCHEMA_VERSION = "TCGPLAYER_MARKET_PUBLICATION_SCHEMA_V1";
 const SNAPSHOT_SCHEMA_VERSION = "MARKET_PRICE_PUBLICATION_SNAPSHOT_V1";
@@ -410,11 +411,13 @@ async function candidateRows(client, {
       `select
          candidate.*,
          source_group.name as source_group_name,
-         ${REVIEWED_SPECIAL_CANDIDATE_COLUMNS_V2}
+         ${REVIEWED_SPECIAL_CANDIDATE_COLUMNS_V2},
+         ${WCD_COMPLETION_CANDIDATE_COLUMNS_V1}
        from public.v_tcgplayer_market_qualification_candidates_v8 candidate
        left join public.tcgcsv_source_groups source_group
          on source_group.group_id = candidate.group_id
        ${REVIEWED_SPECIAL_CANDIDATE_JOINS_V2}
+       ${WCD_COMPLETION_CANDIDATE_JOINS_V1}
        where candidate.card_printing_id = any($1::uuid[])
          and candidate.source_sync_run_id = $2
          and candidate.source_product_id = any($3::integer[])
@@ -423,7 +426,7 @@ async function candidateRows(client, {
                 candidate.source_observation_id`,
       [printingIds, sourceRun.id, [...new Set(canaryDefinition.printings.map(printing => Number(printing.source_product_id)))]],
     );
-    result.rows = result.rows.map(hydrateTcgplayerEditionCandidateV1);
+    result.rows = result.rows.map(row=>hydrateWcdCompletionCandidateV1(hydrateTcgplayerEditionCandidateV1(row)));
     assertCandidateScopeEvidence(result.rows);
     const rowsBySourceKey = new Map();
     for (const row of result.rows) {
@@ -497,11 +500,13 @@ async function candidateRows(client, {
       `select
          candidate.*,
          source_group.name as source_group_name,
-         ${REVIEWED_SPECIAL_CANDIDATE_COLUMNS_V2}
+         ${REVIEWED_SPECIAL_CANDIDATE_COLUMNS_V2},
+         ${WCD_COMPLETION_CANDIDATE_COLUMNS_V1}
        from public.v_tcgplayer_market_qualification_candidates_v8 candidate
        left join public.tcgcsv_source_groups source_group
          on source_group.group_id = candidate.group_id
        ${REVIEWED_SPECIAL_CANDIDATE_JOINS_V2}
+       ${WCD_COMPLETION_CANDIDATE_JOINS_V1}
        where candidate.source_sync_run_id = $1
          and candidate.source_product_id = any($2::integer[])
        order by candidate.source_product_id,
@@ -509,7 +514,7 @@ async function candidateRows(client, {
                 candidate.source_observation_id`,
       [sourceRun.id, productIds],
     );
-    result.rows = result.rows.map(hydrateTcgplayerEditionCandidateV1);
+    result.rows = result.rows.map(row=>hydrateWcdCompletionCandidateV1(hydrateTcgplayerEditionCandidateV1(row)));
     const batch = limit === null ? result.rows : result.rows.slice(0, limit - selectedCount);
     tracker.accept(batch);
     assertCandidateScopeEvidence(batch);
@@ -2115,7 +2120,7 @@ async function main() {
 
 // Importing the pipeline for isolated database tests must not start a CLI run.
 // The CLI retains its clean-tree, source-run and production activation guards.
-export { candidateRows, runDryRun, runDurable, latestSourceRun, parseArgs, buildDecision };
+export { candidateRows, runDryRun, runDurable, latestSourceRun, parseArgs, buildCandidate, buildDecision, evaluateTcgplayerMarketQualificationV3 as evaluateCandidate };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) main().catch(async (error) => {
   await persistMtgProductionWorkerFailure(error).catch((artifactError) => {
