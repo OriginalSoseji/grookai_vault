@@ -29,7 +29,7 @@ import {
   parseSerebiiJapaneseCardChecklist,
   SEREBII_JP_CARD_PARSER_VERSION,
   serebiiContainerHealth,
-} from './card_source_adapters/serebii_jp_v2.mjs';
+} from './card_source_adapters/serebii_jp_v3.mjs';
 import {
   buildOfficialJapaneseCardAssertion,
   officialContainerHealth,
@@ -941,6 +941,7 @@ async function harvestSerebiiContainer({
   const checklist = parseSerebiiJapaneseCardChecklist(
     checklistSnapshot.body,
     workItem.source_container_id,
+    {contentType:checklistSnapshot.metadata.response_headers?.['content-type'] ?? null},
   );
   const selectedCards =
     options.maxCardsPerContainer === null

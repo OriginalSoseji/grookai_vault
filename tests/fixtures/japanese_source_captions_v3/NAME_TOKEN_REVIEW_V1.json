@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-15T22:19:26.043144+00:00",
+  "production_writes": 0,
+  "image_edits": 0,
+  "reviewer": "assistant_direct_visual_observation",
+  "founder_review": false,
+  "observed_image_tokens": [
+    {
+      "source_url": "https://www.serebii.net/card/image/g.png",
+      "file": "name_tokens/g.png",
+      "started_at": "2026-12-15T22:10:54.859Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 356,
+      "sha256": "76aee5293c6321ccaa0aef403bfc47f6e631c58784e98c6190c7b8a7becdbee9",
+      "finished_at": "2026-12-15T22:10:55.113Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/prism.png",
+      "file": "name_tokens/prism.png",
+      "started_at": "2026-12-15T22:10:55.114Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1540,
+      "sha256": "b40ffe987662b263e1737494faca6a8bc7d88554f2debb976a60c1e3a469435f",
+      "finished_at": "2026-12-15T22:10:55.267Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/c.png",
+      "file": "name_tokens/c.png",
+      "started_at": "2026-12-15T22:10:55.267Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 424,
+      "sha256": "d60edb3cc086a12c73387dca0738d1b870e662d68cc7d2b4e74ab791c9eb650e",
+      "finished_at": "2026-12-15T22:10:55.316Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/fb.png",
+      "file": "name_tokens/fb.png",
+      "started_at": "2026-12-15T22:10:55.317Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 592,
+      "sha256": "eadda915e87aabdce2dd845997a18ad204bab30e4b05710f54aa31b7654a7458",
+      "finished_at": "2026-12-15T22:10:55.378Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/fighting.png",
+      "alt": "Fighting",
+      "file": "name_tokens/fighting.png",
+      "started_at": "2026-12-15T22:15:28.922Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1199,
+      "sha256": "a3963f296a882f4dcae57d6c796321c031ef7ef710db7c85ee7ce0341d33ca47",
+      "finished_at": "2026-12-15T22:15:29.148Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/darkness.png",
+      "alt": "Darkness",
+      "file": "name_tokens/darkness.png",
+      "started_at": "2026-12-15T22:15:29.148Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1203,
+      "sha256": "ddf32269ca7d8507ea5e82532e22dd959da21fd70ee19f1524148b49447a6573",
+      "finished_at": "2026-12-15T22:15:29.332Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/fairy.png",
+      "alt": "Fairy",
+      "file": "name_tokens/fairy.png",
+      "started_at": "2026-12-15T22:15:29.333Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1392,
+      "sha256": "e0dd1d6ca2484bf77c4aa4c5206f60aee8b8370de2ba6845718cfb825c00bb36",
+      "finished_at": "2026-12-15T22:15:29.385Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/grass.png",
+      "alt": "Grass",
+      "file": "name_tokens/grass.png",
+      "started_at": "2026-12-15T22:15:29.386Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1424,
+      "sha256": "c0bc6faca69d8b4176b83331a02fd8ad57adc8c62a67b2726ae3397cd7f3c670",
+      "finished_at": "2026-12-15T22:15:29.443Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/fire.png",
+      "alt": "Fire",
+      "file": "name_tokens/fire.png",
+      "started_at": "2026-12-15T22:15:29.444Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1340,
+      "sha256": "54d3321496c815b101f16a2414e5a08c3bc05b3562fa7a0f6043bbb34f512913",
+      "finished_at": "2026-12-15T22:15:29.493Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/water.png",
+      "alt": "Water",
+      "file": "name_tokens/water.png",
+      "started_at": "2026-12-15T22:15:29.494Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1162,
+      "sha256": "cbbbd1d5dda0d8a7f452c33db9c5e804833e7e40fda296ab9aade58abc3b335c",
+      "finished_at": "2026-12-15T22:15:29.556Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/electric.png",
+      "alt": "Electric",
+      "file": "name_tokens/electric.png",
+      "started_at": "2026-12-15T22:15:29.556Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1293,
+      "sha256": "aabecf004e44634ca901395190651b0eae23a33a3062ab55d7806143e5230959",
+      "finished_at": "2026-12-15T22:15:29.607Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/metal.png",
+      "alt": "Metal",
+      "file": "name_tokens/metal.png",
+      "started_at": "2026-12-15T22:15:29.607Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1418,
+      "sha256": "334a6ff540ef8a21f607d3e3f95fa205c456189cc4beaee5c5ecbc6f22009970",
+      "finished_at": "2026-12-15T22:15:29.656Z"
+    },
+    {
+      "source_url": "https://www.serebii.net/card/image/psychic.png",
+      "alt": "Psychic",
+      "file": "name_tokens/psychic.png",
+      "started_at": "2026-12-15T22:15:29.656Z",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1450,
+      "sha256": "cb934d862e0cc2fa63b95127192c4a7b9519b2b21dca1b43ad71c14abfb9294b",
+      "finished_at": "2026-12-15T22:15:29.706Z"
+    }
+  ],
+  "normalized_badges": {
+    "g|Galactic": "G",
+    "c|Champion": "C",
+    "fb|Frontier Brain": "FB",
+    "prism|Prism": "◇"
+  },
+  "type_symbol_policy": "Preserve the exact observed English alt label in source captions; no game type, finish, rarity or canonical authority is inferred. Electric remains the source label Electric.",
+  "prism_nomenclature": {
+    "existing_repository_reference": "backend/pricing/tcgplayer_prism_star_alias_product_identity_authority_v1.mjs",
+    "official_rulebook_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/rulebook/ssp_rulebook_en.pdf",
+    "indexed_primary_excerpt_supports_symbol": true,
+    "live_native_PDF_capture_qualified": false,
+    "live_capture_failure_receipt": "C:/grookai_vault_operator_artifacts/pokemon_100_synq_reconciliation_20261214/batch_007/serebii_name_token_sources_v1/PRISM_PRIMARY_RULEBOOK_RECEIPT_V1.json",
+    "note": "The indexed primary excerpt identifies the diamond symbol. Direct live access returned a security challenge, preserved as failed evidence; no bypass was attempted. Existing repository names already use the same symbol. This is source caption notation only and does not extend any pricing programme."
+  }
+}
