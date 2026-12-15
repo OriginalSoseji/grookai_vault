@@ -1,0 +1,14 @@
+{
+  "version": "M6A_BOUNDED_PRINTING_EVIDENCE_REVIEW_V1",
+  "status": "verified_scope",
+  "master_index_sha256": "3f40b032b69c17d1ee218ace855b6e21259b0007fdb7012a8110664209e53ab2",
+  "game": "pokemon",
+  "language": "ja",
+  "set_code": "jpn-release-092086b106771722",
+  "scope": "verified_parent_families",
+  "reviewer": "Codex, explicit named source and retained direct front evidence review",
+  "reviewed_at": "2026-12-15T20:22:20.020Z",
+  "projection_sha256": "6702870d72a05c9beb678018612bfd80787aee84123889a564a832af24984fc2",
+  "review_scope": "Bounded176 proven parent identities and one explicit holo finish each. This is evidence review only, not owner approval, source release, canonical production admission, image storage, mapping, price authority or complete set/private-catalog parity.",
+  "production_authorized": false
+}

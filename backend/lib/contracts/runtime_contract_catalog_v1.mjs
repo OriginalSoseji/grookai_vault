@@ -22,6 +22,16 @@ export const CONTRACT_RUNTIME_DRIFT_REFERENCES_V1 = [
 ];
 
 export const CONTRACT_RUNTIME_CATALOG_V1 = {
+  M6A_PHYSICAL_CANDIDATES_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Only176 fixed Japanese M6a holo children and reviews in the separately owned local database; no production execution.',
+    enforcement_points:{worker:['backend/catalog/m6a_physical_admission_v1.mjs'],
+      audit:['tests/contracts/m6a_physical_admission_v1.test.mjs'],checkpoint:['docs/contracts/M6A_PHYSICAL_CANDIDATES_V1.md'],
+      quarantine_behavior:'Refuse source, parent, schema, full-row, prior-row or sequence drift; never retry an uncertain write.',
+      post_write_proof_query:'Full353-row atomic outcome and independent readback; all prior public rows and sequences conserved.'},
+    current_enforcement_status:'enforced',gaps:'Local, normal, source and release qualification remain open. No production route.',
+    next_action:'Qualify atomic rollback, durable readback, exact repeat and public options in the new owned database.',
+  },
   M6A_PARENT_COMPLETION_EXECUTION_V1: {
     status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
     conflict_behavior:'Only176 pinned Japanese M6a identities and the bound existing-release metadata correction; no physical, provider, image or price mutation.',
