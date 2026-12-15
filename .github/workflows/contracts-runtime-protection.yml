@@ -16,6 +16,8 @@ on:
       - 'docs/runbooks/**'
       - 'scripts/contracts/**'
       - 'scripts/ops/**'
+      - 'scripts/ruflo/**'
+      - 'config/ruflo/**'
       - 'tests/contracts/**'
       - 'test/binders/**'
       - 'package.json'
@@ -36,6 +38,8 @@ on:
       - 'docs/runbooks/**'
       - 'scripts/contracts/**'
       - 'scripts/ops/**'
+      - 'scripts/ruflo/**'
+      - 'config/ruflo/**'
       - 'tests/contracts/**'
       - 'test/binders/**'
       - 'package.json'
@@ -53,6 +57,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Ruflo envelopes verify inputs at their declared immutable commit.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
