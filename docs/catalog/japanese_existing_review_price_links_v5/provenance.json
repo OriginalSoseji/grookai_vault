@@ -1,0 +1,18 @@
+{
+  "version": "JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5",
+  "original_packet_sha256": "17f1dd7c891356ae0ffc6d6b48f323d93439ffa10fd44acb66dd37c95bef25a7",
+  "registry_fingerprint": "f7b0e6ed85d610aaf339eb1c961a9b07258ef4cfe79b40cd936a437c6f14bbc5",
+  "registry_gzip_sha256": "21870ad1d0e79b6a643290ae20a7e5a238de44f4f57087737416819f245ceb24",
+  "scope": 333,
+  "source_quote_fields_in_registry": false,
+  "execution_authorized": false,
+  "production_writes": 0,
+  "provenance": {
+    "full_context_sha256": "e291cb6a0146b6d441a7ae6ad68ef044e64f14cc471aaabe313964e2a2e8f5d8",
+    "physical_preflight_sha256": "7f80e421fafb2282b8ef04cb41726fe6390724e9ad2ab85dc02c73751d66f03f",
+    "source_frame_sha256": "47166f14053d2474857c374ec8c28a5a4d7bb9bba37dd6db7f2ad66d388a328e",
+    "upstream_verification_sha256": "55bcd138a275d38d765e9e790b3ca7693cb8903068d908b340e4171c05ea437c",
+    "prospective_replay_sha256": "b161074302352ec169a4ca96110e8917112c0f78232cc4b20fbc701219cf8927",
+    "frozen_programmes_comparison_sha256": "963747dd598cd1a1249c7afd6246587822f2510da062175bdf88e3fac8d0e26f"
+  }
+}

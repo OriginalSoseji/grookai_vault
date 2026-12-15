@@ -1,3 +1,47 @@
+# Japanese333 mapping preparation — December14,2026
+
+The separate `work/japanese-review-333-links-20261214` branch in
+`C:/grookai_japanese_333_20261214` prepares333 missing exact product links to
+existing verified Japanese printings. Follow
+[the bounded V5 contract](../contracts/JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5.md).
+It preserves main's worker34 and all original427/4916 programme bytes. The CLI
+`scripts/audits/japanese_existing_review_price_links_v5.mjs` accepts only prepare,
+preflight and readback, using an explicit env-file and new output pathname.
+The separate `japanese_existing_review_price_links_execute_v5.mjs` command admits
+explicit rollback/apply/diagnostic readback. Writes require an actual released
+source admission, original exact owner decision, scoped ACK and independent
+read-only session; apply also requires a fresh actual same-plan production
+rollback. Missing admission refuses before connection. Use a new output directory
+outside source for the durable SQLite journal and immutable JSON receipt.
+The output parent must already exist. The output boundary correction resolves
+physical parents, including Windows junctions, before any directory or journal
+write; see [its qualification checkpoint](../checkpoints/pricing/PRICE_LINK_OUTPUT_BOUNDARY_20261214.md).
+Invoke these operator scripts as `node -- <script> <operator-options>` so the
+operator's `--env-file` is passed to the script rather than consumed by Node.
+Do not interpret a generated plan as price publication or a production decision.
+Diagnostic readback supports old frozen plans after source refresh and never
+automatically retries inserts following an uncertain COMMIT.
+
+New local transaction evidence is in operator artifact
+`pricing_100_completion_20261214/batch_005`; its original owned database is
+`grookai_mapping_authority_japanese_333_525_v5_1` at127.0.0.1:60443 in Docker
+container `grookai-japanese-333-v5-20261214`. Original laboratories are retained.
+The fixture contains scoped public catalog/source rows, no Auth users or owners,
+and proves only bounded transaction behavior. Full normal release, applicable
+schema/security/closure proofs, exact new owner decision, genuine production
+rollback and guarded publication/consumer verification remain separate.
+
+Current full-schema qualification uses only postgres at127.0.0.1:60447,
+database `grookai_mapping_authority_japanese_333_525_v5_1`, owned container
+`grookai-japanese-333-full525-20261214-v4`. Batch008 binds its PostgreSQL17.4,
+all12 canonical extension versions/owners, disabled workers, zero Auth users and
+zero vault owners. Binary schema-only transport preserves function-body bytes.
+The four-schema definition differences are zero and all2911 raw security objects
+match before and after the16 transaction cases, which conserve510 tables and
+sequences. The original60443 fixture and all setup prototypes stay retained.
+This is full-schema/bounded-writer qualification, not migration replay, normal
+source release, production execution or published price coverage.
+
 # Consolidation worker and report evidence — December8,2026
 
 The authoritative integration register and launch manifest under
@@ -6930,3 +6974,27 @@ qualified source/version in the launch manifest. Local component tests do not
 authorize runtime replacement, service restart, forced audit or production SQL.
 Use the separately approved operational batch and preserve the old worker and
 its receipts before any installation.
+
+## Separate150 existing Japanese Holofoil links
+
+The separate `JAPANESE_EXISTING_REVIEW_HOLOFOIL_LINKS_V1` candidate covers150
+existing physically reviewed Holo children with exact Holofoil provider quotes.
+Its registry preserves warehouse source label `holofoil` separately from physical
+finish `holo`. Product, parent and printing overlap with427,4916 and333 is zero.
+The inherited333 source, qualification, decisions and original laboratories stay
+unchanged. The new local route is60448 with its own named database.
+
+Read-only preparation uses
+`scripts/audits/japanese_existing_review_holofoil_links_v1.mjs` with explicit
+`--mode prepare --env-file <canonical-env-file> --output <new-outside-source-file>`.
+It verifies canonical routing, mature counts, pinned TLS, read-only transaction,
+exact schema and current physical/source facts. It grants no execution authority.
+
+The separate execution entry is
+`scripts/audits/japanese_existing_review_holofoil_links_execute_v1.mjs`. Preserve
+full source/hosted/local schema and security qualification, fresh current closure,
+the exact new owner decision and scoped ACK, actual same-plan production rollback,
+durable journal and separate independent readback. Never reuse the333 decision
+or receipts, automatically retry an uncertain commit, or count mapping insertion
+as a published price. Complete the guarded publisher and consumer/refresh proof
+separately. Preparation evidence is retained under pricing100 batch_010.
