@@ -22,6 +22,16 @@ export const CONTRACT_RUNTIME_DRIFT_REFERENCES_V1 = [
 ];
 
 export const CONTRACT_RUNTIME_CATALOG_V1 = {
+  M6A_RELEASE_COMPLETION_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Exactly176 M6a identities,176 proven holo children and176 provider links, including3 unquoted RGB identities. No fabricated price or automatic retry.',
+    enforcement_points:{worker:['backend/catalog/m6a_release_completion_v1.mjs','backend/catalog/m6a_release_completion_execution_v1.mjs'],
+      audit:['tests/contracts/m6a_release_completion_v1.test.mjs','tests/contracts/m6a_release_completion_execution_v1.test.mjs'],checkpoint:['docs/contracts/M6A_RELEASE_COMPLETION_V1.md'],
+      quarantine_behavior:'Refuse source, native hash, schema, collision, complete-row, prior-row or sequence drift.',
+      post_write_proof_query:'Full1236-row atomic outcome plus one bounded set metadata update, independent durable readback and prior-row conservation.'},
+    current_enforcement_status:'enforced',gaps:'Combined authenticated source is under qualification. Original source release, actual owner decision and production execution remain required.',
+    next_action:'Qualify the complete transaction and actual publisher candidates on the owned database, then qualify authenticated execution.',
+  },
   M6A_PHYSICAL_CANDIDATES_V1: {
     status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
     conflict_behavior:'Only176 fixed Japanese M6a holo children and reviews in the separately owned local database; no production execution.',

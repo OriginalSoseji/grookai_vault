@@ -12,6 +12,8 @@ import {
 // LOCK: No shared executor coverage means no implicit canon write coverage.
 
 export const CANON_WRITE_EXECUTION_POLICIES_V1 = {
+  m6a_release_completion_execution_v1: { transaction_mode: 'transactional_authoritative' },
+  m6a_release_qualification_v1: { transaction_mode: 'transactional_authoritative' },
   m6a_parent_completion_execution_v1: { transaction_mode: 'transactional_authoritative' },
   m6a_physical_qualification_v1: { transaction_mode: 'transactional_authoritative' },
   m6a_parent_qualification_v1: { transaction_mode: 'transactional_authoritative' },

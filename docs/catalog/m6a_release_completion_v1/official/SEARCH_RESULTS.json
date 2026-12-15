@@ -1,0 +1,1779 @@
+{
+  "at": "2026-12-15T20:39:47.384Z",
+  "published_pg": "961",
+  "cards": [
+    {
+      "card": {
+        "cardID": "50613",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050613_P_TAMATAMA.jpg",
+        "cardNameAltText": "タマタマ",
+        "cardNameViewText": "タマタマ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50614",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050614_P_ARORANASSHI.jpg",
+        "cardNameAltText": "アローラ ナッシー",
+        "cardNameViewText": "アローラ ナッシー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50615",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050615_P_BARUBITO.jpg",
+        "cardNameAltText": "バルビート",
+        "cardNameViewText": "バルビート"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50616",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050616_P_IRUMIZE.jpg",
+        "cardNameAltText": "イルミーゼ",
+        "cardNameViewText": "イルミーゼ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50617",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050617_P_BIBIYON.jpg",
+        "cardNameAltText": "ビビヨン",
+        "cardNameViewText": "ビビヨン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50618",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050618_P_FUAIYA.jpg",
+        "cardNameAltText": "ファイヤー",
+        "cardNameViewText": "ファイヤー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50619",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050619_P_HOUOU.jpg",
+        "cardNameAltText": "ホウオウ",
+        "cardNameViewText": "ホウオウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50620",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050620_P_RESHIRAMU.jpg",
+        "cardNameAltText": "レシラム",
+        "cardNameViewText": "レシラム"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50621",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050621_P_HOGETAIEKKUSU.jpg",
+        "cardNameAltText": "ホゲータex",
+        "cardNameViewText": "ホゲータex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50622",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050622_P_YADON.jpg",
+        "cardNameAltText": "ヤドン",
+        "cardNameViewText": "ヤドン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50623",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050623_P_RAPURASU.jpg",
+        "cardNameAltText": "ラプラス",
+        "cardNameViewText": "ラプラス"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50624",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050624_P_FURIZA.jpg",
+        "cardNameAltText": "フリーザー",
+        "cardNameViewText": "フリーザー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50625",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050625_P_KAIOGA.jpg",
+        "cardNameAltText": "カイオーガ",
+        "cardNameViewText": "カイオーガ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50626",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050626_P_PARUKIA.jpg",
+        "cardNameAltText": "パルキア",
+        "cardNameViewText": "パルキア"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50627",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050627_P_GEKKOUGAIEKKUSU.jpg",
+        "cardNameAltText": "ゲッコウガex",
+        "cardNameViewText": "ゲッコウガex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50628",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050628_P_YOWASHI.jpg",
+        "cardNameAltText": "ヨワシ",
+        "cardNameViewText": "ヨワシ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50629",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050629_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50630",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050630_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50631",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050631_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50632",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050632_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50633",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050633_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50634",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050634_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50635",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050635_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50636",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050636_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50637",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050637_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50638",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050638_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50639",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050639_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50640",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050640_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50641",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050641_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50642",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050642_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50643",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050643_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50644",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050644_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50645",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050645_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50646",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050646_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50647",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050647_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50648",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050648_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50649",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050649_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50650",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050650_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50651",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050651_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_1.json",
+      "source_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a"
+    },
+    {
+      "card": {
+        "cardID": "50652",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050652_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50653",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050653_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50654",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050654_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50655",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050655_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50656",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050656_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50657",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050657_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50658",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050658_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50659",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050659_P_PIKACHIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ピカチュウex",
+        "cardNameViewText": "ピカチュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50660",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050660_P_PIKACHIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ピカチュウex",
+        "cardNameViewText": "ピカチュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50661",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050661_P_SANDA.jpg",
+        "cardNameAltText": "サンダー",
+        "cardNameViewText": "サンダー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50662",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050662_P_ZEKUROMU.jpg",
+        "cardNameAltText": "ゼクロム",
+        "cardNameViewText": "ゼクロム"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50663",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050663_P_SUTORINDA.jpg",
+        "cardNameAltText": "ストリンダー",
+        "cardNameViewText": "ストリンダー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50664",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050664_P_MORUPEKO.jpg",
+        "cardNameAltText": "モルペコ",
+        "cardNameViewText": "モルペコ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50665",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050665_P_MIRAIDON.jpg",
+        "cardNameAltText": "ミライドン",
+        "cardNameViewText": "ミライドン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50666",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050666_P_MIXYUUTSU.jpg",
+        "cardNameAltText": "ミュウツー",
+        "cardNameViewText": "ミュウツー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50667",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050667_P_MIXYUUTSUIEKKUSU.jpg",
+        "cardNameAltText": "ミュウツーex",
+        "cardNameViewText": "ミュウツーex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50668",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050668_P_MIXYUU.jpg",
+        "cardNameAltText": "ミュウ",
+        "cardNameViewText": "ミュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50669",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050669_P_MIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ミュウex",
+        "cardNameViewText": "ミュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50670",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050670_P_EFUI.jpg",
+        "cardNameAltText": "エーフィ",
+        "cardNameViewText": "エーフィ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50671",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050671_P_NINFUIAIEKKUSU.jpg",
+        "cardNameAltText": "ニンフィアex",
+        "cardNameViewText": "ニンフィアex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50672",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050672_P_ANNON.jpg",
+        "cardNameAltText": "アンノーン",
+        "cardNameViewText": "アンノーン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50673",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050673_P_FUWANTE.jpg",
+        "cardNameAltText": "フワンテ",
+        "cardNameViewText": "フワンテ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50674",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050674_P_SHIXYANDERA.jpg",
+        "cardNameAltText": "シャンデラ",
+        "cardNameViewText": "シャンデラ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50675",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050675_P_ZERUNEASU.jpg",
+        "cardNameAltText": "ゼルネアス",
+        "cardNameViewText": "ゼルネアス"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50676",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050676_P_KOSUMOGGU.jpg",
+        "cardNameAltText": "コスモッグ",
+        "cardNameViewText": "コスモッグ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50677",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050677_P_KOSUMOUMU.jpg",
+        "cardNameAltText": "コスモウム",
+        "cardNameViewText": "コスモウム"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50678",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050678_P_RUNAARA.jpg",
+        "cardNameAltText": "ルナアーラ",
+        "cardNameViewText": "ルナアーラ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50679",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050679_P_KOREKURE.jpg",
+        "cardNameAltText": "コレクレー",
+        "cardNameViewText": "コレクレー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50680",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050680_P_GURADON.jpg",
+        "cardNameAltText": "グラードン",
+        "cardNameViewText": "グラードン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50681",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050681_P_RUKARIO.jpg",
+        "cardNameAltText": "ルカリオ",
+        "cardNameViewText": "ルカリオ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50682",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050682_P_GAMAGEROGE.jpg",
+        "cardNameAltText": "ガマゲロゲ",
+        "cardNameViewText": "ガマゲロゲ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50683",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050683_P_RUGARUGAN.jpg",
+        "cardNameAltText": "ルガルガン",
+        "cardNameViewText": "ルガルガン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50684",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050684_P_KORAIDON.jpg",
+        "cardNameAltText": "コライドン",
+        "cardNameViewText": "コライドン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50685",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050685_P_NIDORAN.jpg",
+        "cardNameAltText": "ニドラン♀",
+        "cardNameViewText": "ニドラン♀"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50686",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050686_P_NIDORINA.jpg",
+        "cardNameAltText": "ニドリーナ",
+        "cardNameViewText": "ニドリーナ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50687",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050687_P_ARORANIXYASU.jpg",
+        "cardNameAltText": "アローラ ニャース",
+        "cardNameViewText": "アローラ ニャース"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50688",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050688_P_GENGAIEKKUSU.jpg",
+        "cardNameAltText": "ゲンガーex",
+        "cardNameViewText": "ゲンガーex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50689",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050689_P_BURAKKI.jpg",
+        "cardNameAltText": "ブラッキー",
+        "cardNameViewText": "ブラッキー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50690",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050690_P_ZURUGGU.jpg",
+        "cardNameAltText": "ズルッグ",
+        "cardNameViewText": "ズルッグ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_2.json",
+      "source_sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec"
+    },
+    {
+      "card": {
+        "cardID": "50691",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050691_P_IBERUTARU.jpg",
+        "cardNameAltText": "イベルタル",
+        "cardNameViewText": "イベルタル"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50692",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050692_P_GARARU.jpg",
+        "cardNameAltText": "ガラル ニャース",
+        "cardNameViewText": "ガラル ニャース"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50693",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050693_P_JIRACHIIEKKUSU.jpg",
+        "cardNameAltText": "ジラーチex",
+        "cardNameViewText": "ジラーチex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50694",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050694_P_DEIARUGA.jpg",
+        "cardNameAltText": "ディアルガ",
+        "cardNameViewText": "ディアルガ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50695",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050695_P_NATTOREI.jpg",
+        "cardNameAltText": "ナットレイ",
+        "cardNameViewText": "ナットレイ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50696",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050696_P_SORUGAREO.jpg",
+        "cardNameAltText": "ソルガレオ",
+        "cardNameViewText": "ソルガレオ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50697",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050697_P_ZASHIAN.jpg",
+        "cardNameAltText": "ザシアン",
+        "cardNameViewText": "ザシアン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50698",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050698_P_ZAMAZENTA.jpg",
+        "cardNameAltText": "ザマゼンタ",
+        "cardNameViewText": "ザマゼンタ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50699",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050699_P_SAFUGO.jpg",
+        "cardNameAltText": "サーフゴー",
+        "cardNameViewText": "サーフゴー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50700",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050700_P_BOMANDAIEKKUSU.jpg",
+        "cardNameAltText": "ボーマンダex",
+        "cardNameViewText": "ボーマンダex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50701",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050701_P_JIXYARAKO.jpg",
+        "cardNameAltText": "ジャラコ",
+        "cardNameViewText": "ジャラコ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50702",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050702_P_JIXYARANGO.jpg",
+        "cardNameAltText": "ジャランゴ",
+        "cardNameViewText": "ジャランゴ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50703",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050703_P_JIXYARARANGA.jpg",
+        "cardNameAltText": "ジャラランガ",
+        "cardNameViewText": "ジャラランガ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50704",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050704_P_NIXYASU.jpg",
+        "cardNameAltText": "ニャース",
+        "cardNameViewText": "ニャース"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50705",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050705_P_METAMON.jpg",
+        "cardNameAltText": "メタモン",
+        "cardNameViewText": "メタモン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50706",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050706_P_IBUI.jpg",
+        "cardNameAltText": "イーブイ",
+        "cardNameViewText": "イーブイ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50707",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050707_P_KABIGON.jpg",
+        "cardNameAltText": "カビゴン",
+        "cardNameViewText": "カビゴン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50708",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050708_P_PUPURIN.jpg",
+        "cardNameAltText": "ププリン",
+        "cardNameViewText": "ププリン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50709",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050709_P_RUGIA.jpg",
+        "cardNameAltText": "ルギア",
+        "cardNameViewText": "ルギア"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50710",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050710_P_HISUI.jpg",
+        "cardNameAltText": "ヒスイ ゾロア",
+        "cardNameViewText": "ヒスイ ゾロア"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50711",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050711_P_HISUI.jpg",
+        "cardNameAltText": "ヒスイ ゾロアーク",
+        "cardNameViewText": "ヒスイ ゾロアーク"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50712",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050712_P_IKKANEZUMI.jpg",
+        "cardNameAltText": "イッカネズミ",
+        "cardNameViewText": "イッカネズミ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50934",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050934_P_ARORANASSHI.jpg",
+        "cardNameAltText": "アローラ ナッシー",
+        "cardNameViewText": "アローラ ナッシー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50935",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050935_P_FUAIYA.jpg",
+        "cardNameAltText": "ファイヤー",
+        "cardNameViewText": "ファイヤー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50936",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050936_P_RAPURASU.jpg",
+        "cardNameAltText": "ラプラス",
+        "cardNameViewText": "ラプラス"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50937",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050937_P_FURIZA.jpg",
+        "cardNameAltText": "フリーザー",
+        "cardNameViewText": "フリーザー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50938",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050938_P_SANDA.jpg",
+        "cardNameAltText": "サンダー",
+        "cardNameViewText": "サンダー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50939",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050939_P_SUTORINDA.jpg",
+        "cardNameAltText": "ストリンダー",
+        "cardNameViewText": "ストリンダー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50940",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050940_P_MORUPEKO.jpg",
+        "cardNameAltText": "モルペコ",
+        "cardNameViewText": "モルペコ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50941",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050941_P_FUWANTE.jpg",
+        "cardNameAltText": "フワンテ",
+        "cardNameViewText": "フワンテ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50942",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050942_P_SHIXYANDERA.jpg",
+        "cardNameAltText": "シャンデラ",
+        "cardNameViewText": "シャンデラ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50943",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050943_P_RUGARUGAN.jpg",
+        "cardNameAltText": "ルガルガン",
+        "cardNameViewText": "ルガルガン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50944",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050944_P_NIDORINA.jpg",
+        "cardNameAltText": "ニドリーナ",
+        "cardNameViewText": "ニドリーナ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50945",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050945_P_ARORANIXYASU.jpg",
+        "cardNameAltText": "アローラ ニャース",
+        "cardNameViewText": "アローラ ニャース"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50946",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050946_P_ZURUGGU.jpg",
+        "cardNameAltText": "ズルッグ",
+        "cardNameViewText": "ズルッグ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50947",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050947_P_GARARU.jpg",
+        "cardNameAltText": "ガラル ニャース",
+        "cardNameViewText": "ガラル ニャース"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50948",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050948_P_SAFUGO.jpg",
+        "cardNameAltText": "サーフゴー",
+        "cardNameViewText": "サーフゴー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50949",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050949_P_JIXYARARANGA.jpg",
+        "cardNameAltText": "ジャラランガ",
+        "cardNameViewText": "ジャラランガ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50950",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050950_P_NIXYASU.jpg",
+        "cardNameAltText": "ニャース",
+        "cardNameViewText": "ニャース"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_3.json",
+      "source_sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418"
+    },
+    {
+      "card": {
+        "cardID": "50951",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050951_P_METAMON.jpg",
+        "cardNameAltText": "メタモン",
+        "cardNameViewText": "メタモン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50952",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050952_P_HISUI.jpg",
+        "cardNameAltText": "ヒスイ ゾロア",
+        "cardNameViewText": "ヒスイ ゾロア"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50953",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050953_P_IKKANEZUMI.jpg",
+        "cardNameAltText": "イッカネズミ",
+        "cardNameViewText": "イッカネズミ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50954",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050954_P_HOGETAIEKKUSU.jpg",
+        "cardNameAltText": "ホゲータex",
+        "cardNameViewText": "ホゲータex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50955",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050955_P_GEKKOUGAIEKKUSU.jpg",
+        "cardNameAltText": "ゲッコウガex",
+        "cardNameViewText": "ゲッコウガex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50956",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050956_P_PIKACHIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ピカチュウex",
+        "cardNameViewText": "ピカチュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50957",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050957_P_PIKACHIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ピカチュウex",
+        "cardNameViewText": "ピカチュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50958",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050958_P_MIXYUUTSUIEKKUSU.jpg",
+        "cardNameAltText": "ミュウツーex",
+        "cardNameViewText": "ミュウツーex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50959",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050959_P_MIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ミュウex",
+        "cardNameViewText": "ミュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50960",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050960_P_NINFUIAIEKKUSU.jpg",
+        "cardNameAltText": "ニンフィアex",
+        "cardNameViewText": "ニンフィアex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50961",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050961_P_GENGAIEKKUSU.jpg",
+        "cardNameAltText": "ゲンガーex",
+        "cardNameViewText": "ゲンガーex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50962",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050962_P_JIRACHIIEKKUSU.jpg",
+        "cardNameAltText": "ジラーチex",
+        "cardNameViewText": "ジラーチex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50963",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050963_P_BOMANDAIEKKUSU.jpg",
+        "cardNameAltText": "ボーマンダex",
+        "cardNameViewText": "ボーマンダex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50964",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050964_P_MIXYUUTSUIEKKUSU.jpg",
+        "cardNameAltText": "ミュウツーex",
+        "cardNameViewText": "ミュウツーex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50965",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050965_P_MIXYUUIEKKUSU.jpg",
+        "cardNameAltText": "ミュウex",
+        "cardNameViewText": "ミュウex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50713",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050713_P_PIKACHIXYUU.jpg",
+        "cardNameAltText": "ピカチュウ",
+        "cardNameViewText": "ピカチュウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50714",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050714_P_RIZADON.jpg",
+        "cardNameAltText": "リザードン",
+        "cardNameViewText": "リザードン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50716",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050716_P_ERIKANOPURIN.jpg",
+        "cardNameAltText": "エリカのプリン",
+        "cardNameViewText": "エリカのプリン"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50717",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050717_P_NIXYURA.jpg",
+        "cardNameAltText": "ニューラ",
+        "cardNameViewText": "ニューラ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50718",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050718_P_HIKARUSEREBII.jpg",
+        "cardNameAltText": "ひかるセレビィ",
+        "cardNameViewText": "ひかるセレビィ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50719",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050719_P_RUGIA.jpg",
+        "cardNameAltText": "ルギア",
+        "cardNameViewText": "ルギア"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50720",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050720_P_ENEKORORO.jpg",
+        "cardNameAltText": "エネコロロ",
+        "cardNameViewText": "エネコロロ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50721",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050721_P_WARUIBANGIRASU.jpg",
+        "cardNameAltText": "わるいバンギラス",
+        "cardNameViewText": "わるいバンギラス"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50722",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050722_P_HASSAMUIEKKUSU.jpg",
+        "cardNameAltText": "ハッサムex",
+        "cardNameViewText": "ハッサムex"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50723",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050723_P_METAGUROSU.jpg",
+        "cardNameAltText": "メタグロス",
+        "cardNameViewText": "メタグロス"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50724",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050724_P_PARUKIA.jpg",
+        "cardNameAltText": "パルキア",
+        "cardNameViewText": "パルキア"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50725",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050725_P_YUKUSHI.jpg",
+        "cardNameAltText": "ユクシー",
+        "cardNameViewText": "ユクシー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50726",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050726_P_KUROBATTOGINGA.jpg",
+        "cardNameAltText": "クロバットG",
+        "cardNameViewText": "クロバットG"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50727",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050727_P_GENGA.jpg",
+        "cardNameAltText": "ゲンガー",
+        "cardNameViewText": "ゲンガー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50728",
+        "cardThumbFile": "/assets/images/card_images/legend/M6a/050728_P_DAKURAIANDOKURESERIAREJIENDO.jpg",
+        "cardNameAltText": "ダークライ＆クレセリアLEGEND",
+        "cardNameViewText": "ダークライ＆クレセリアLEGEND"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50730",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050730_P_REKKUUZAIEKKUSU.jpg",
+        "cardNameAltText": "レックウザEX",
+        "cardNameViewText": "レックウザEX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50731",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050731_P_GENOSEKUTOIEKKUSU.jpg",
+        "cardNameAltText": "ゲノセクトEX",
+        "cardNameViewText": "ゲノセクトEX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50732",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050732_P_MSANAITOIEKKUSU.jpg",
+        "cardNameAltText": "メガサーナイトEX",
+        "cardNameViewText": "<span class=\"pcg pcg-megamark\"></span>サーナイトEX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50733",
+        "cardThumbFile": "/assets/images/card_images/legend/M6a/050733_P_GEKKOUGABUREIKU.jpg",
+        "cardNameAltText": "ゲッコウガBREAK",
+        "cardNameViewText": "ゲッコウガBREAK"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50734",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050734_P_SORUGAREOJIEKKUSU.jpg",
+        "cardNameAltText": "ソルガレオGX",
+        "cardNameViewText": "ソルガレオGX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50735",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050735_P_MASSHIBUNJIEKKUSU.jpg",
+        "cardNameAltText": "マッシブーンGX",
+        "cardNameViewText": "マッシブーンGX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50736",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050736_P_PIKACHIXYUUANDOZEKUROMUJIEKKUSU.jpg",
+        "cardNameAltText": "ピカチュウ&amp;ゼクロムGX",
+        "cardNameViewText": "ピカチュウ&amp;ゼクロムGX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50737",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050737_P_ZASHIANBUI.jpg",
+        "cardNameAltText": "ザシアンV",
+        "cardNameViewText": "ザシアンV"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50738",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050738_P_RAIKOU.jpg",
+        "cardNameAltText": "ライコウ",
+        "cardNameViewText": "ライコウ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_4.json",
+      "source_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe"
+    },
+    {
+      "card": {
+        "cardID": "50739",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050739_P_MIXYUUBUIMAKKUSU.jpg",
+        "cardNameAltText": "ミュウVMAX",
+        "cardNameViewText": "ミュウVMAX"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50740",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050740_P_ARUSEUSUBUISUTA.jpg",
+        "cardNameAltText": "アルセウスVSTAR",
+        "cardNameViewText": "アルセウスVSTAR"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50741",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050741_P_KOIKINGU.jpg",
+        "cardNameAltText": "コイキング",
+        "cardNameViewText": "コイキング"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50742",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050742_T_HAIPABORU.jpg",
+        "cardNameAltText": "ハイパーボール",
+        "cardNameViewText": "ハイパーボール"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50743",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050743_T_POKEPADDO.jpg",
+        "cardNameAltText": "ポケパッド",
+        "cardNameViewText": "ポケパッド"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50744",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050744_T_POKEMONIREKAE.jpg",
+        "cardNameAltText": "ポケモンいれかえ",
+        "cardNameViewText": "ポケモンいれかえ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50715",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050715_T_KASUMI.jpg",
+        "cardNameAltText": "カスミ",
+        "cardNameViewText": "カスミ"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50729",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050729_T_ENU.jpg",
+        "cardNameAltText": "N",
+        "cardNameViewText": "N"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50745",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050745_E_KIHONKUSAENERUGI.jpg",
+        "cardNameAltText": "基本草エネルギー",
+        "cardNameViewText": "基本草エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50746",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050746_E_KIHONHONOOENERUGI.jpg",
+        "cardNameAltText": "基本炎エネルギー",
+        "cardNameViewText": "基本炎エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50747",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050747_E_KIHONMIZUENERUGI.jpg",
+        "cardNameAltText": "基本水エネルギー",
+        "cardNameViewText": "基本水エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50748",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050748_E_KIHONKAMINARIENERUGI.jpg",
+        "cardNameAltText": "基本雷エネルギー",
+        "cardNameViewText": "基本雷エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50749",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050749_E_KIHONCHIXYOUENERUGI.jpg",
+        "cardNameAltText": "基本超エネルギー",
+        "cardNameViewText": "基本超エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50750",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050750_E_KIHONTOUENERUGI.jpg",
+        "cardNameAltText": "基本闘エネルギー",
+        "cardNameViewText": "基本闘エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50751",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050751_E_KIHONAKUENERUGI.jpg",
+        "cardNameAltText": "基本悪エネルギー",
+        "cardNameViewText": "基本悪エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    },
+    {
+      "card": {
+        "cardID": "50752",
+        "cardThumbFile": "/assets/images/card_images/large/M6a/050752_E_KIHONHAGANEENERUGI.jpg",
+        "cardNameAltText": "基本鋼エネルギー",
+        "cardNameViewText": "基本鋼エネルギー"
+      },
+      "source_file": "OFFICIAL_PG961_PAGE_5.json",
+      "source_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712"
+    }
+  ],
+  "receipts": [
+    {
+      "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=1",
+      "file": "OFFICIAL_PG961_PAGE_1.json",
+      "started_at": "2026-12-15T20:39:44.207Z",
+      "production_writes": 0,
+      "status": 200,
+      "bytes": 9829,
+      "sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a",
+      "finished_at": "2026-12-15T20:39:45.086Z"
+    },
+    {
+      "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=2",
+      "file": "OFFICIAL_PG961_PAGE_2.json",
+      "started_at": "2026-12-15T20:39:45.086Z",
+      "production_writes": 0,
+      "status": 200,
+      "bytes": 9837,
+      "sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec",
+      "finished_at": "2026-12-15T20:39:45.836Z"
+    },
+    {
+      "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=3",
+      "file": "OFFICIAL_PG961_PAGE_3.json",
+      "started_at": "2026-12-15T20:39:45.836Z",
+      "production_writes": 0,
+      "status": 200,
+      "bytes": 9836,
+      "sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418",
+      "finished_at": "2026-12-15T20:39:46.107Z"
+    },
+    {
+      "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=4",
+      "file": "OFFICIAL_PG961_PAGE_4.json",
+      "started_at": "2026-12-15T20:39:46.107Z",
+      "production_writes": 0,
+      "status": 200,
+      "bytes": 10173,
+      "sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe",
+      "finished_at": "2026-12-15T20:39:46.810Z"
+    },
+    {
+      "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=5",
+      "file": "OFFICIAL_PG961_PAGE_5.json",
+      "started_at": "2026-12-15T20:39:46.810Z",
+      "production_writes": 0,
+      "status": 200,
+      "bytes": 4439,
+      "sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712",
+      "finished_at": "2026-12-15T20:39:47.384Z"
+    }
+  ],
+  "production_writes": 0
+}

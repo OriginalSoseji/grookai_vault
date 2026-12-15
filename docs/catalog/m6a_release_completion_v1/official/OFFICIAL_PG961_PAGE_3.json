@@ -1,0 +1,250 @@
+{
+    "result": 1,
+    "errMsg": "",
+    "thisPage": 3,
+    "maxPage": 5,
+    "hitCnt": 172,
+    "cardStart": 79,
+    "cardEnd": 117,
+    "searchCondition": [
+        "拡張パック「30th CELEBRATION」",
+        "レギュレーション：すべてのカード"
+    ],
+    "regulation": "all",
+    "cardList": [
+        {
+            "cardID": "50691",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050691_P_IBERUTARU.jpg",
+            "cardNameAltText": "イベルタル",
+            "cardNameViewText": "イベルタル"
+        },
+        {
+            "cardID": "50692",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050692_P_GARARU.jpg",
+            "cardNameAltText": "ガラル ニャース",
+            "cardNameViewText": "ガラル ニャース"
+        },
+        {
+            "cardID": "50693",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050693_P_JIRACHIIEKKUSU.jpg",
+            "cardNameAltText": "ジラーチex",
+            "cardNameViewText": "ジラーチex"
+        },
+        {
+            "cardID": "50694",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050694_P_DEIARUGA.jpg",
+            "cardNameAltText": "ディアルガ",
+            "cardNameViewText": "ディアルガ"
+        },
+        {
+            "cardID": "50695",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050695_P_NATTOREI.jpg",
+            "cardNameAltText": "ナットレイ",
+            "cardNameViewText": "ナットレイ"
+        },
+        {
+            "cardID": "50696",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050696_P_SORUGAREO.jpg",
+            "cardNameAltText": "ソルガレオ",
+            "cardNameViewText": "ソルガレオ"
+        },
+        {
+            "cardID": "50697",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050697_P_ZASHIAN.jpg",
+            "cardNameAltText": "ザシアン",
+            "cardNameViewText": "ザシアン"
+        },
+        {
+            "cardID": "50698",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050698_P_ZAMAZENTA.jpg",
+            "cardNameAltText": "ザマゼンタ",
+            "cardNameViewText": "ザマゼンタ"
+        },
+        {
+            "cardID": "50699",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050699_P_SAFUGO.jpg",
+            "cardNameAltText": "サーフゴー",
+            "cardNameViewText": "サーフゴー"
+        },
+        {
+            "cardID": "50700",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050700_P_BOMANDAIEKKUSU.jpg",
+            "cardNameAltText": "ボーマンダex",
+            "cardNameViewText": "ボーマンダex"
+        },
+        {
+            "cardID": "50701",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050701_P_JIXYARAKO.jpg",
+            "cardNameAltText": "ジャラコ",
+            "cardNameViewText": "ジャラコ"
+        },
+        {
+            "cardID": "50702",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050702_P_JIXYARANGO.jpg",
+            "cardNameAltText": "ジャランゴ",
+            "cardNameViewText": "ジャランゴ"
+        },
+        {
+            "cardID": "50703",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050703_P_JIXYARARANGA.jpg",
+            "cardNameAltText": "ジャラランガ",
+            "cardNameViewText": "ジャラランガ"
+        },
+        {
+            "cardID": "50704",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050704_P_NIXYASU.jpg",
+            "cardNameAltText": "ニャース",
+            "cardNameViewText": "ニャース"
+        },
+        {
+            "cardID": "50705",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050705_P_METAMON.jpg",
+            "cardNameAltText": "メタモン",
+            "cardNameViewText": "メタモン"
+        },
+        {
+            "cardID": "50706",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050706_P_IBUI.jpg",
+            "cardNameAltText": "イーブイ",
+            "cardNameViewText": "イーブイ"
+        },
+        {
+            "cardID": "50707",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050707_P_KABIGON.jpg",
+            "cardNameAltText": "カビゴン",
+            "cardNameViewText": "カビゴン"
+        },
+        {
+            "cardID": "50708",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050708_P_PUPURIN.jpg",
+            "cardNameAltText": "ププリン",
+            "cardNameViewText": "ププリン"
+        },
+        {
+            "cardID": "50709",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050709_P_RUGIA.jpg",
+            "cardNameAltText": "ルギア",
+            "cardNameViewText": "ルギア"
+        },
+        {
+            "cardID": "50710",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050710_P_HISUI.jpg",
+            "cardNameAltText": "ヒスイ ゾロア",
+            "cardNameViewText": "ヒスイ ゾロア"
+        },
+        {
+            "cardID": "50711",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050711_P_HISUI.jpg",
+            "cardNameAltText": "ヒスイ ゾロアーク",
+            "cardNameViewText": "ヒスイ ゾロアーク"
+        },
+        {
+            "cardID": "50712",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050712_P_IKKANEZUMI.jpg",
+            "cardNameAltText": "イッカネズミ",
+            "cardNameViewText": "イッカネズミ"
+        },
+        {
+            "cardID": "50934",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050934_P_ARORANASSHI.jpg",
+            "cardNameAltText": "アローラ ナッシー",
+            "cardNameViewText": "アローラ ナッシー"
+        },
+        {
+            "cardID": "50935",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050935_P_FUAIYA.jpg",
+            "cardNameAltText": "ファイヤー",
+            "cardNameViewText": "ファイヤー"
+        },
+        {
+            "cardID": "50936",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050936_P_RAPURASU.jpg",
+            "cardNameAltText": "ラプラス",
+            "cardNameViewText": "ラプラス"
+        },
+        {
+            "cardID": "50937",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050937_P_FURIZA.jpg",
+            "cardNameAltText": "フリーザー",
+            "cardNameViewText": "フリーザー"
+        },
+        {
+            "cardID": "50938",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050938_P_SANDA.jpg",
+            "cardNameAltText": "サンダー",
+            "cardNameViewText": "サンダー"
+        },
+        {
+            "cardID": "50939",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050939_P_SUTORINDA.jpg",
+            "cardNameAltText": "ストリンダー",
+            "cardNameViewText": "ストリンダー"
+        },
+        {
+            "cardID": "50940",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050940_P_MORUPEKO.jpg",
+            "cardNameAltText": "モルペコ",
+            "cardNameViewText": "モルペコ"
+        },
+        {
+            "cardID": "50941",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050941_P_FUWANTE.jpg",
+            "cardNameAltText": "フワンテ",
+            "cardNameViewText": "フワンテ"
+        },
+        {
+            "cardID": "50942",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050942_P_SHIXYANDERA.jpg",
+            "cardNameAltText": "シャンデラ",
+            "cardNameViewText": "シャンデラ"
+        },
+        {
+            "cardID": "50943",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050943_P_RUGARUGAN.jpg",
+            "cardNameAltText": "ルガルガン",
+            "cardNameViewText": "ルガルガン"
+        },
+        {
+            "cardID": "50944",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050944_P_NIDORINA.jpg",
+            "cardNameAltText": "ニドリーナ",
+            "cardNameViewText": "ニドリーナ"
+        },
+        {
+            "cardID": "50945",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050945_P_ARORANIXYASU.jpg",
+            "cardNameAltText": "アローラ ニャース",
+            "cardNameViewText": "アローラ ニャース"
+        },
+        {
+            "cardID": "50946",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050946_P_ZURUGGU.jpg",
+            "cardNameAltText": "ズルッグ",
+            "cardNameViewText": "ズルッグ"
+        },
+        {
+            "cardID": "50947",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050947_P_GARARU.jpg",
+            "cardNameAltText": "ガラル ニャース",
+            "cardNameViewText": "ガラル ニャース"
+        },
+        {
+            "cardID": "50948",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050948_P_SAFUGO.jpg",
+            "cardNameAltText": "サーフゴー",
+            "cardNameViewText": "サーフゴー"
+        },
+        {
+            "cardID": "50949",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050949_P_JIXYARARANGA.jpg",
+            "cardNameAltText": "ジャラランガ",
+            "cardNameViewText": "ジャラランガ"
+        },
+        {
+            "cardID": "50950",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050950_P_NIXYASU.jpg",
+            "cardNameAltText": "ニャース",
+            "cardNameViewText": "ニャース"
+        }
+    ]
+}

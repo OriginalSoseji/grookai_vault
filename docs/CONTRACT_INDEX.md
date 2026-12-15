@@ -47,6 +47,7 @@ decision after full qualification. Earlier indexed contracts remain binding.
 
 | Contract | Status | Description |
 |--------|--------|-------------|
+| M6A_RELEASE_COMPLETION_V1 | Active | [M6a bounded complete transaction](contracts/M6A_RELEASE_COMPLETION_V1.md) —176 identities,176 verified holo printings/reviews and176 provider links, including3 explicitly unquoted RGB cards; complete authenticated outcome under qualification. |
 | M6A_PHYSICAL_CANDIDATES_V1 | Active | [M6a physical candidates](contracts/M6A_PHYSICAL_CANDIDATES_V1.md) —176 exact reviewed holo children,176 truth reviews and one raw-first audit in a separately owned database; preserve every parent and all other public rows/sequences. |
 | SHADOWLESS_COMPLETION_EXECUTION_V1 | Active | [Shadowless execution](contracts/SHADOWLESS_COMPLETION_EXECUTION_V1.md) —100 existing verified targets,100 identity records and100 exact provider links through the authenticated complete-outcome path, whole rollback and independent readback. Implementation under qualification; no release or execution authority. |
 | SHADOWLESS_COMPLETION_CANDIDATES_V1 | Active | [Existing Shadowless completion](contracts/SHADOWLESS_COMPLETION_CANDIDATES_V1.md) —100 existing verified physical targets, exact native identities/Unlimited quotes and bounded local qualification. No production, physical mutation or price publication authority. |
