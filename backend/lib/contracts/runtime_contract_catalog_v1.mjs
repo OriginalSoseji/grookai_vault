@@ -22,6 +22,26 @@ export const CONTRACT_RUNTIME_DRIFT_REFERENCES_V1 = [
 ];
 
 export const CONTRACT_RUNTIME_CATALOG_V1 = {
+  SHADOWLESS_COMPLETION_EXECUTION_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Only100 pinned existing verified Shadowless targets may receive100 identity records and100 exact provider links.',
+    enforcement_points:{worker:['backend/pricing/shadowless_completion_execution_v1.mjs'],
+      audit:['tests/contracts/shadowless_completion_execution_v1.test.mjs'],checkpoint:['docs/contracts/SHADOWLESS_COMPLETION_EXECUTION_V1.md'],
+      quarantine_behavior:'Refuse source, physical, schema, code, approval, lease, release or readback drift; never retry a write automatically.',
+      post_write_proof_query:'Exact100 identities,100 parent links and one raw audit; all existing rows, original quotes, protected printings and reviews remain exact.'},
+    current_enforcement_status:'enforced',gaps:'Source release and actual authenticated complete-outcome authority remain required; price admission is separate.',
+    next_action:'Qualify the full execution path, source release, whole rollback and independent durable readback.',
+  },
+  SHADOWLESS_COMPLETION_CANDIDATES_V1: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Only100 existing verified Shadowless targets; exact native identities, source lineage and matching Unlimited quotes.',
+    enforcement_points:{worker:['backend/pricing/shadowless_completion_v1.mjs','backend/pricing/shadowless_completion_qualification_v1.mjs'],
+      audit:['tests/contracts/shadowless_completion_v1.test.mjs'],checkpoint:['docs/contracts/SHADOWLESS_COMPLETION_CANDIDATES_V1.md'],
+      quarantine_behavior:'Refuse source, edition, physical, schema, collision or durable-readback drift without automatic retry.',
+      post_write_proof_query:'Exact100 identity/100 provider/one raw inserts; original parents, printings, reviews, source and amounts remain exact.'},
+    current_enforcement_status:'enforced',gaps:'Production complete-outcome execution, source release and policy/worker admission remain unsupported.',
+    next_action:'Qualify the separately owned local whole transaction and independent durable readback.',
+  },
   WCD_COMPLETION_EXECUTION_V1: {
     status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
     conflict_behavior:'Only the pinned1920 existing replica identities and1617 reviewed provider links may be inserted.',

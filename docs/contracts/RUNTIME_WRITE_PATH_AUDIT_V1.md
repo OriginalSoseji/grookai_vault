@@ -2,6 +2,15 @@
 
 Status: Active audit support document
 
+The bounded `shadowless_completion_execution_v1` path is
+`transactional_authoritative` through the shared canon boundary, scoped to
+SHADOWLESS_COMPLETION_EXECUTION_V1. It inserts100 identities,100 parent-provider
+links and one raw-first audit for existing verified targets. Full target/source
+and schema proofs run again after the receipt callback. The authenticated
+complete-outcome command, exact released source and independent readback are
+mandatory in production. Local qualification is restricted to the distinct
+owned loopback database; it grants no execution or price-publication authority.
+
 Purpose: coverage-accountable inventory of canon-affecting and ownership-affecting write paths before additional enforcement changes.
 
 ## Classification Key
@@ -25,6 +34,8 @@ Purpose: coverage-accountable inventory of canon-affecting and ownership-affecti
 
 | path_name | source_files | canon_affecting | ownership_affecting | public_trust_affecting | runtime_status | transaction_mode | post_write_proof | risk_level | next_action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `shadowless_completion_execution_v1` | `backend/pricing/shadowless_completion_execution_v1.mjs`, `scripts/workers/shadowless_completion_outcome_handlers_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Exact100 existing targets,100 identities,100 provider links and one raw-first audit. Require released committed source, actual authenticated complete outcome, whole rollback and independent readback; no physical or price changes or automatic write retry. |
+| `shadowless_completion_qualification_v1` | `backend/pricing/shadowless_completion_qualification_v1.mjs`, `backend/pricing/shadowless_completion_state_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Literal-loopback named owned database only;100 identities,100 provider links and one raw-first audit. Preserve all existing physical/source/owner/price rows. Production execution and price policy admission unsupported. |
 | `wcd_completion_execution_v1` | `backend/pricing/wcd_completion_execution_v1.mjs`, `scripts/workers/wcd_completion_outcome_handlers_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | high | Only1920 existing replica identity backfills,1617 exact reviewed provider links and one RAW-first operational receipt. Require the actual authenticated complete outcome, qualified exact source, full rollback and independent readback. No existing parent/printing/review/image/owner/price/schema mutation or automatic retry. |
 | `reviewed_stamped_image_publication_v1` | `backend/warehouse/reviewed_stamped_image_publication_v1.mjs`, `scripts/workers/reviewed_stamped_image_outcome_handlers_v1.mjs` | yes | no | yes | enforced | transactional_authoritative | yes | high | Exact33 existing image targets only. Separate runtime scope/policy/proofs own actual command-backed candidate approvals, metadata and the durable receipt; shared staging/executor own canonical image updates. Source release, real founder entitlement/decision, immutable byte readback, fresh complete rollback and independent receipt/public verification are mandatory. All identities, owners, prices and holds remain exact. |
 | `catalog_swsh301_promo_rarity_apply_v1` | `backend/catalog/swsh301_promo_rarity_apply_v1.mjs` | yes | no | no | enforced | transactional_authoritative | yes | medium | Keep the exact SWSH301 None-to-Promo parent correction behind source, representative-image, identity, protected-state and same-writer rollback proofs. |

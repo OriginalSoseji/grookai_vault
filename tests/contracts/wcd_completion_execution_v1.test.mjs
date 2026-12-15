@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test,{mock} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gzipSync} from 'node:zlib';
@@ -8,6 +8,9 @@ import {WCD_COMPLETION_REGISTRY_V1 as R,freezeWcdCompletionPlanV1} from '../../b
 import {freezeWcdCompletionExecutionPlanV1,assertWcdCompletionExecutionPlanV1,assertWcdCompletionDatabaseV1,runWcdCompletionExecutionV1} from '../../backend/pricing/wcd_completion_execution_v1.mjs';
 import {buildWcdCompletionOutcomeWorkflowV1,validateWcdCompletionOutcomeWorkflowV1,decodeWcdCompletionExecutionPlanV1,buildWcdCompletionOutcomeWorkItemV1} from '../../backend/operations/wcd_completion_outcome_v1.mjs';
 import {operationsSha256V1} from '../../backend/operations/operations_control_plane_v1.mjs';
+// The retained factual fixture has its own source date. Confine the clock to
+// this test process; production freshness and original timestamps stay exact.
+mock.timers.enable({apis:['Date'],now:Date.parse(fixture.source_run.finished_at)+3600000});
 const ids=new Set(R.targets.map(t=>t.product_id)),schema=JSON.parse(fs.readFileSync(new URL('../../docs/catalog/wcd_completion_v1/schema525.json',import.meta.url))),at=new Date().toISOString();
 const state={...fixture,global_identity_hash_matches:[],audit:[],source_products:fixture.source_products.filter(p=>ids.has(p.product_id)).sort((a,b)=>a.product_id-b.product_id),source_quotes:fixture.source_quotes.filter(q=>ids.has(q.product_id)).sort((a,b)=>a.id.localeCompare(b.id))};
 delete state.fixture_scope;delete state.source_group;

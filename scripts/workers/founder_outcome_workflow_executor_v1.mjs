@@ -25,6 +25,7 @@ import {
 } from "../../backend/operations/pokemon_tcgplayer_mapping_outcome_v1.mjs";
 import { createReviewedStampedImageOutcomeHandlersV1 } from "./reviewed_stamped_image_outcome_handlers_v1.mjs";
 import { createWcdCompletionOutcomeHandlersV1 } from './wcd_completion_outcome_handlers_v1.mjs';
+import { createShadowlessCompletionOutcomeHandlersV1 } from './shadowless_completion_outcome_handlers_v1.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -70,6 +71,7 @@ function buildStageHandlers({ headSha, outDir, command, leaseToken }) {
   return Object.freeze({
     ...createReviewedStampedImageOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
     ...createWcdCompletionOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
+    ...createShadowlessCompletionOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
     async verify_frozen_scope_v1({ stage, workflow }) {
       return {
         reconciled: true,
