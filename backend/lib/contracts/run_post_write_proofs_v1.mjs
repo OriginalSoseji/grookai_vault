@@ -10,6 +10,7 @@ export const POST_WRITE_PROOF_MODES_V1 = {
   m6a_parent_qualification_v1: 'transactional_authoritative',
   m6a_parent_completion_execution_v1: 'transactional_authoritative',
   shadowless_completion_qualification_v1: 'transactional_authoritative',
+  wcd_identity_completion_execution_v2: 'transactional_authoritative',
   wcd_completion_execution_v1: 'transactional_authoritative',
   shadowless_completion_execution_v1: 'transactional_authoritative',
   reviewed_stamped_image_publication_v1: 'transactional_authoritative',

@@ -18,6 +18,7 @@ export const CANON_WRITE_EXECUTION_POLICIES_V1 = {
   m6a_physical_qualification_v1: { transaction_mode: 'transactional_authoritative' },
   m6a_parent_qualification_v1: { transaction_mode: 'transactional_authoritative' },
   shadowless_completion_qualification_v1: { transaction_mode: 'transactional_authoritative' },
+  wcd_identity_completion_execution_v2: { transaction_mode: 'transactional_authoritative' },
   wcd_completion_execution_v1: { transaction_mode: 'transactional_authoritative' },
   shadowless_completion_execution_v1: { transaction_mode: 'transactional_authoritative' },
   reviewed_stamped_image_publication_v1: { transaction_mode: 'transactional_authoritative' },

@@ -82,6 +82,17 @@ export const CONTRACT_RUNTIME_CATALOG_V1 = {
     current_enforcement_status:'enforced',gaps:'Production complete-outcome execution, source release and policy/worker admission remain unsupported.',
     next_action:'Qualify the separately owned local whole transaction and independent durable readback.',
   },
+  WCD_IDENTITY_COMPLETION_EXECUTION_V2: {
+    status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
+    conflict_behavior:'Allow only the pinned 1,920 existing identities, 1,617 reviewed provider links and one audit. Three registered products may lack quotes when verified against the original responses.',
+    enforcement_points:{worker:['backend/pricing/wcd_identity_completion_execution_v2.mjs'],
+      audit:['tests/contracts/wcd_identity_completion_execution_v2.test.mjs','tests/contracts/wcd_identity_quote_scope_v2.test.mjs'],
+      checkpoint:['docs/contracts/WCD_IDENTITY_COMPLETION_EXECUTION_V2.md'],
+      quarantine_behavior:'Reject any drift in source, prior pilot or outcome, identity, schema, release, authority or rollback. Never retry a write automatically.',
+      post_write_proof_query:'Verify all admitted rows and original source evidence, exact transaction counts and preservation of the existing public objects and sequences.'},
+    current_enforcement_status:'enforced',gaps:'Source release and a genuine authenticated Founder outcome are required.',
+    next_action:'Qualify full rollback and independent durable readback. No price publication authority.',
+  },
   WCD_COMPLETION_EXECUTION_V1: {
     status:'Active',authority_class:'ingestion',domain:'pokemon',canon_affecting:true,
     conflict_behavior:'Only the pinned1920 existing replica identities and1617 reviewed provider links may be inserted.',

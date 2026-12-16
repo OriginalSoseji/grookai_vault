@@ -25,6 +25,7 @@ import {
 } from "../../backend/operations/pokemon_tcgplayer_mapping_outcome_v1.mjs";
 import { createReviewedStampedImageOutcomeHandlersV1 } from "./reviewed_stamped_image_outcome_handlers_v1.mjs";
 import { createWcdCompletionOutcomeHandlersV1 } from './wcd_completion_outcome_handlers_v1.mjs';
+import { createWcdIdentityCompletionOutcomeHandlersV2 } from './wcd_identity_completion_outcome_handlers_v2.mjs';
 import { createShadowlessCompletionOutcomeHandlersV1 } from './shadowless_completion_outcome_handlers_v1.mjs';
 import { createM6aParentCompletionOutcomeHandlersV1 } from './m6a_parent_completion_outcome_handlers_v1.mjs';
 import { createM6aReleaseCompletionOutcomeHandlersV1 } from './m6a_release_completion_outcome_handlers_v1.mjs';
@@ -73,6 +74,7 @@ function buildStageHandlers({ headSha, outDir, command, leaseToken }) {
   return Object.freeze({
     ...createReviewedStampedImageOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
     ...createWcdCompletionOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
+    ...createWcdIdentityCompletionOutcomeHandlersV2({ headSha, outDir, command, leaseToken }),
     ...createShadowlessCompletionOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
     ...createM6aParentCompletionOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),
     ...createM6aReleaseCompletionOutcomeHandlersV1({ headSha, outDir, command, leaseToken }),

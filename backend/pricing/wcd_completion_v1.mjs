@@ -46,6 +46,19 @@ export async function readWcdCompletionStateV1(c){
  const audit=await jsonRows(c,"select (to_jsonb(t)-'id')||jsonb_build_object('id',id::text) row from public.raw_imports t where id=$1::bigint",[WCD_COMPLETION_AUDIT_ID_V1]);
  return{sanity,parents,parent_projections,identities,global_identity_hash_matches,printings,reviews,identity_aliases,parent_mappings,printing_mappings,source_run,source_products,source_quotes,source_artifacts,audit};
 }
+// Canonical/physical facts are shared by the separately qualified V2 proposal.
+// This helper supplies no source, quote, execution or publication authority.
+export function assertWcdCompletionProtectedFactsV1(s,{phase='before'}={}){
+ assert.ok(['before','after'].includes(phase),'WCD canonical phase required');
+ assert.ok(s.sanity.card_prints>=40000&&s.sanity.sets>=150&&s.sanity.traits>=5000,'Canonical maturity gate');
+ rowsSame(s.parents,R.protected_parents,'Existing parent drift');rowsSame(s.parent_projections,R.expected_parent_projections,'Deployed identity projection drift');rowsSame(s.printings,R.protected_printings,'Physical printing drift');rowsSame(s.reviews,R.protected_reviews,'Printing review drift');rowsSame(s.identity_aliases,R.protected_identity_aliases,'Identity alias drift');assert.equal(s.printing_mappings.length,0,'Competing printing mappings');
+ const expectedIdentities=phase==='after'?[...R.protected_pilot_identity_rows,...R.identities]:R.protected_pilot_identity_rows;
+ rowsSame(s.identities.map(projectIdentity),expectedIdentities.map(projectIdentity),'Identity missing, partial, extra or conflicting');
+ rowsSame(s.identities.filter(i=>!byIdentity.has(i.id)),R.protected_pilot_identity_rows,'Pilot identity changed');
+ rowsSame(s.global_identity_hash_matches.map(projectIdentity),phase==='after'?R.identities:[],'Global identity hash collision');
+ rowsSame(s.parent_mappings,phase==='after'?[...R.protected_pilot_mapping_rows,...R.targets.map(t=>t.mapping)]:R.protected_pilot_mapping_rows,'Mapping missing, partial, inactive, extra or colliding');
+ return {registry_fingerprint:R.fingerprint,phase,execution_authorized:false};
+}
 export function assertWcdCompletionFactsV1(s,{now=Date.now(),phase='before'}={}){
  assert.ok(s.sanity.card_prints>=40000&&s.sanity.sets>=150&&s.sanity.traits>=5000,'Canonical maturity gate');
  rowsSame(s.parents,R.protected_parents,'Existing parent drift');rowsSame(s.parent_projections,R.expected_parent_projections,'Deployed identity projection drift');rowsSame(s.printings,R.protected_printings,'Physical printing drift');rowsSame(s.reviews,R.protected_reviews,'Printing review drift');rowsSame(s.identity_aliases,R.protected_identity_aliases,'Identity alias drift');assert.equal(s.printing_mappings.length,0,'Competing printing mappings');
@@ -54,11 +67,7 @@ export function assertWcdCompletionFactsV1(s,{now=Date.now(),phase='before'}={})
  const products=new Map(s.source_products.map(p=>[p.product_id,p])),quotes=new Map(s.source_quotes.map(q=>[q.product_id,q]));
  for(const p of s.source_products){assert.ok(Array.isArray(p.raw_payload.extendedData),'Source raw extended fields required');same(p.extended_data,p.raw_payload.extendedData,'Warehouse extended fields differ from original source');}
  for(const t of R.targets){const p=products.get(t.product_id),q=quotes.get(t.product_id);assert.ok(p&&q);assert.equal(p.name,t.source_name);assert.equal(p.category_id,3);assert.equal(p.group_id,2282);assert.equal(wcdCompletionSourceNumberV1(p.extended_data),t.source_number);assert.equal(p.payload_hash,t.source_payload_hash);assert.equal(hash(p.raw_payload),p.payload_hash);assert.equal(p.source_active,true);assert.equal(p.catalog_metadata_status,'current');assert.equal(p.last_seen_run_id,run.id);assert.equal(q.category_id,3);assert.equal(q.group_id,2282);assert.equal(q.currency,'USD');assert.equal(q.subtype_name,'Normal');assert.equal(q.observed_on,run.observed_on);assert.equal(q.last_seen_run_id,run.id);assert.equal(hash(q.raw_payload),q.payload_hash);assert.equal(q.raw_payload.productId,t.product_id);assert.equal(q.raw_payload.subTypeName,'Normal');assert.ok(typeof q.raw_payload.marketPrice==='number'&&q.raw_payload.marketPrice>0);assert.equal(q.market_price,q.raw_payload.marketPrice);const a=s.source_artifacts.find(a=>a.id===q.source_artifact_id);assert.ok(a);assert.equal(a.sync_run_id,run.id);assert.equal(a.category_id,3);assert.equal(a.group_id,2282);assert.equal(a.artifact_kind,'prices');assert.equal(a.http_status,200);assert.ok(Number(a.byte_size)>0);assert.match(a.sha256,/^[a-f0-9]{64}$/);}
- const expectedIdentities=phase==='after'?[...R.protected_pilot_identity_rows,...R.identities]:R.protected_pilot_identity_rows;
- rowsSame(s.identities.map(projectIdentity),expectedIdentities.map(projectIdentity),'Identity missing, partial, extra or conflicting');
- rowsSame(s.identities.filter(i=>!byIdentity.has(i.id)),R.protected_pilot_identity_rows,'Pilot identity changed');
- rowsSame(s.global_identity_hash_matches.map(projectIdentity),phase==='after'?R.identities:[],'Global identity hash collision');
- rowsSame(s.parent_mappings,phase==='after'?[...R.protected_pilot_mapping_rows,...R.targets.map(t=>t.mapping)]:R.protected_pilot_mapping_rows,'Mapping missing, partial, inactive, extra or colliding');
+ assertWcdCompletionProtectedFactsV1(s,{phase});
  return{identity_inserts:1920,parent_mapping_inserts:1617,raw_inserts:1,existing_parent_printing_owner_price_updates:0,source_run_id:run.id,phase};
 }
 export function freezeWcdCompletionPlanV1({schema,state,observedAt=new Date().toISOString()}){

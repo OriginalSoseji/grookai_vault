@@ -1,0 +1,55 @@
+{
+  "version": "WCD_IDENTITY_QUOTE_SCOPE_V2_SOURCE_V1",
+  "prepared_at": "2026-12-16T02:34:31.929653+00:00",
+  "status": "source_under_qualification_no_execution_authority",
+  "production_writes": 0,
+  "original_archive_sha256": "2b33604d15c57f30744e2a221964601a09137d745efee524b58c5f51fd33d47e",
+  "original_Actions_run_id": 49492794459,
+  "source_generation_id": "9d758fff-b039-434e-819e-83c3094763e8",
+  "original_source_observed_on": "2026-12-15",
+  "original_source_finished_at": "2026-12-15T08:59:27.589+00:00",
+  "scope": {
+    "products": 1617,
+    "positive_quote_rows": 1614,
+    "absent_quote_product_ids": [
+      477903,
+      480072,
+      480624
+    ],
+    "price_values_added": 0
+  },
+  "all_source_bytes_and_dates_preserved": true,
+  "V1_guard_unchanged": true,
+  "files": [
+    {
+      "file": "prices.original.json.gz",
+      "compressed_sha256": "952d48e783d6c936359a701a0911300a47d37bff21c0406ccd402b0252dd5d61",
+      "raw_sha256": "095138b4c88ed815020b511d1d2f5c21c23d86a61e3c29e8969e04915f4c71ba",
+      "raw_bytes": 290296,
+      "source_artifact_id": "a89f3249-e69e-4b1b-a6fa-80a8e23cabe8",
+      "source_request_url": "https://tcgcsv.com/tcgplayer/3/2282/prices",
+      "original_fetched_at": "2026-12-15T08:17:18.747+00:00",
+      "original_archive_entry": "tcgplayer-market-continuity-49492794459/TCGPLAYER-MARKET-CONTINUITY-PRODUCTION-49492794459-1/pipeline/TCGPLAYER-MARKET-CONTINUITY-PRODUCTION-49492794459-1/warehouse/TCGPLAYER-MARKET-CONTINUITY-PRODUCTION-49492794459-1-warehouse/current/3/2282/prices.json",
+      "original_response_rows": 1955
+    },
+    {
+      "file": "products.original.json.gz",
+      "compressed_sha256": "ac3564e5c9c8162115355d604d062fbbbda272197f9e38c584849365bd342f0f",
+      "raw_sha256": "79484516fbc41750cef1e9e2730a10a4ca0a4fe7b5e7b3b38735c19011c3b80d",
+      "raw_bytes": 2275486,
+      "source_artifact_id": "4d01aede-3b3d-4e9d-af66-0882ad45ced4",
+      "source_request_url": "https://tcgcsv.com/tcgplayer/3/2282/products",
+      "original_fetched_at": "2026-12-15T08:17:17.011+00:00",
+      "original_archive_entry": "tcgplayer-market-continuity-49492794459/TCGPLAYER-MARKET-CONTINUITY-PRODUCTION-49492794459-1/pipeline/TCGPLAYER-MARKET-CONTINUITY-PRODUCTION-49492794459-1/warehouse/TCGPLAYER-MARKET-CONTINUITY-PRODUCTION-49492794459-1-warehouse/current/3/2282/products.json",
+      "original_response_rows": 2002
+    },
+    {
+      "file": "captured_source_scope.json.gz",
+      "compressed_sha256": "c4dc5bd5ebcfc6a69f48c71445bffc635942961f626ef96f3d9f9fd645e1ab4e",
+      "capture_started_at": "2026-12-16T02:32:44.049Z",
+      "capture_finished_at": "2026-12-16T02:33:08.782Z",
+      "capture_is_read_only": true,
+      "source_timestamps_preserved": true
+    }
+  ]
+}
