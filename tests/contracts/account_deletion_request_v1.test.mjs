@@ -1,4 +1,6 @@
 import test from 'node:test';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
@@ -7,6 +9,7 @@ import os from 'node:os';
 import { createDeletionRequestHandler, requestIdForSubject, requestRow, publicRequest, REQUEST_NAME } from '../../backend/account_deletion/account_deletion_request_v1.mjs';
 import { createDeletionRequestStore, FAILURE_NAME, FAILURE_STATUS, failureAttemptRow } from '../../backend/account_deletion/account_deletion_request_store_v1.mjs';
 
+const ts = createRequire(import.meta.url)('typescript');
 const A='11111111-1111-4111-8111-111111111111', B='22222222-2222-4222-8222-222222222222';
 const NOW='2026-12-14T18:00:00.000Z';
 function fixture(filename=':memory:'){
@@ -38,7 +41,7 @@ function fixture(filename=':memory:'){
  };}};
  const handle=createDeletionRequestHandler({authenticate:async()=>{trace.auth++;if(!subject)throw Error('fixture_missing_auth');return subject;},createStore:()=>{trace.clients++;return createDeletionRequestStore(client);},recordFailure:event=>createDeletionRequestStore(client).recordFailure(event),reportFailure:()=>{trace.fallbacks=(trace.fallbacks??0)+1;},clock:()=>NOW});
  const request=(method='POST',body={confirmation:'DELETE'},origin)=>new Request('https://fixture.invalid/account-deletion-request',{method,headers:{...(method==='POST'?{'content-type':'application/json'}:{}),...(origin?{origin}:{})},...(method==='POST'?{body:JSON.stringify(body)}:{})});
- return {db,trace,handle,request,setSubject:x=>subject=x,setLost:()=>lost=true,setUnavailable:x=>unavailable=x,setRequestUnavailable:x=>requestUnavailable=x,setFailureUnavailable:x=>failureUnavailable=x,setLostFailure:()=>lostFailure=true,setWrongFailureAck:()=>wrongFailureAck=true,setNormalizedFailureTime:()=>normalizeFailureTime=true,count:()=>db.prepare("SELECT count(*) AS n FROM jobs WHERE json_extract(document,'$.name')=?").get(REQUEST_NAME).n,rows:()=>db.prepare('SELECT document FROM jobs ORDER BY id').all().map(x=>JSON.parse(x.document))};
+ return {db,trace,handle,request,client,setSubject:x=>subject=x,setLost:()=>lost=true,setUnavailable:x=>unavailable=x,setRequestUnavailable:x=>requestUnavailable=x,setFailureUnavailable:x=>failureUnavailable=x,setLostFailure:()=>lostFailure=true,setWrongFailureAck:()=>wrongFailureAck=true,setNormalizedFailureTime:()=>normalizeFailureTime=true,count:()=>db.prepare("SELECT count(*) AS n FROM jobs WHERE json_extract(document,'$.name')=?").get(REQUEST_NAME).n,rows:()=>db.prepare('SELECT document FROM jobs ORDER BY id').all().map(x=>JSON.parse(x.document))};
 }
 
 test('server-assigned UUID is stable, subject-bound and does not expose the user UUID',async()=>{
@@ -150,3 +153,86 @@ test('failure receipts themselves survive closing and reopening the actual isola
  const before=JSON.stringify(f.rows());f.db.close();const reopened=fixture(filename);assert.equal(JSON.stringify(reopened.rows()),before);
  assert.equal(reopened.count(),0);const status=await(await reopened.handle(reopened.request('GET'))).json();assert.equal(status.request,null);reopened.db.close();
 });
+
+// Keep the Edge entry, key selection and authentication real. Only the runtime
+// environment and the SDK boundary are supplied by this isolated fixture.
+function edgeFixture(f, configuration) {
+  const env = { SUPABASE_URL: 'https://fixture.invalid', ...configuration };
+  let handle;
+  const clients = [];
+  const sdk = {
+    createClient(url, key, options) {
+      clients.push({ url, key, options });
+      if (options?.auth) return f.client;
+      return { auth: { getUser: async token => ({
+        data: { user: token === 'fixture-user' ? { id: A } : null }, error: null,
+      }) } };
+    },
+  };
+  const deno = { env: { get: name => env[name] }, serve: callback => { handle = callback; } };
+  function load(file, imports) {
+    const source = fs.readFileSync(new URL('../../supabase/functions/' + file, import.meta.url), 'utf8');
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    const exports = {};
+    vm.runInNewContext(outputText, {
+      exports, Deno: deno,
+      require(name) {
+        assert.ok(Object.hasOwn(imports, name), 'Unexpected Edge import ' + name);
+        return imports[name];
+      },
+    }, { filename: file });
+    return exports;
+  }
+  const sdkModule = 'https://esm.sh/@supabase/supabase-js@2.81.1';
+  const auth = load('_shared/auth.ts', {
+    [sdkModule]: sdk,
+    './key_resolver.ts': load('_shared/key_resolver.ts', {}),
+  });
+  load('account-deletion-request/index.ts', {
+    [sdkModule]: sdk,
+    '../_shared/auth.ts': auth,
+    '../../../backend/account_deletion/account_deletion_request_v1.mjs': { createDeletionRequestHandler },
+    '../../../backend/account_deletion/account_deletion_request_store_v1.mjs': { createDeletionRequestStore },
+  });
+  return {
+    clients,
+    send(method) {
+      const req = f.request(method);
+      req.headers.set('Authorization', 'Bearer fixture-user');
+      return handle(req);
+    },
+  };
+}
+
+for (const [label, configuration, expected] of [
+  ['hosted default', { SUPABASE_SECRET_KEYS: '{"default":"named-fixture"}' }, 'named-fixture'],
+  ['selected key takes precedence', {
+    SUPABASE_SECRET_KEYS: '{"default":"other-fixture","active":"selected-fixture"}',
+    SUPABASE_SECRET_KEY_NAME: 'active', SUPABASE_SECRET_KEY: 'local-fixture',
+  }, 'selected-fixture'],
+  ['local key', { SUPABASE_SECRET_KEY: 'local-fixture' }, 'local-fixture'],
+]) {
+  test('deletion request auth and private storage use the same configuration - ' + label, async t => {
+    const f = fixture();
+    t.after(() => f.db.close());
+    const edge = edgeFixture(f, configuration);
+    assert.equal((await edge.send('GET')).status, 200);
+    f.setRequestUnavailable(true);
+    const failed = await edge.send('POST');
+    assert.equal(failed.status, 503);
+    assert.equal((await failed.json()).failureRecorded, true);
+    assert.equal(f.count(), 0);
+    f.setRequestUnavailable(false);
+    assert.equal((await edge.send('POST')).status, 202);
+    assert.equal((await (await edge.send('GET')).json()).request.status, 'requested');
+    assert.equal(f.count(), 1);
+    assert.ok(edge.clients.every(client => client.url === 'https://fixture.invalid' && client.key === expected));
+    for (const { options } of edge.clients.filter(client => client.options?.auth)) {
+      assert.equal(options.global, undefined);
+      assert.equal(options.auth.persistSession, false);
+      assert.equal(options.auth.autoRefreshToken, false);
+    }
+  });
+}
