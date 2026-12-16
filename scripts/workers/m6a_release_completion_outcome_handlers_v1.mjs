@@ -1,3 +1,4 @@
+import {completionCanonicalProductionUrlV1} from '../../backend/operations/completion_execution_protocol_v1.mjs';
 import assert from 'node:assert/strict';
 import {createM6aCommitReceiptWriterV2} from '../../backend/catalog/m6a_transaction_preservation_v2.mjs';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import {assertM6aReleaseCompletionDatabaseV1,runM6aReleaseCompletionExecutionV1,
 export function createM6aReleaseCompletionOutcomeHandlersV1({headSha,outDir,command,leaseToken}){
   const authority={headSha,commandId:command.id,leaseToken};
   async function connect(readOnly){
-    assert.equal(process.env.SUPABASE_URL,'https://ycdxbpibncqcchqiihfz.supabase.co');
+    completionCanonicalProductionUrlV1(process.env);
     const ca=fs.readFileSync(new URL('../contracts/certs/supabase-prod-ca-2021.crt',import.meta.url));assert.equal(createHash('sha256').update(ca).digest('hex'),'700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7');const cert=new X509Certificate(ca);assert.ok(cert.ca&&Date.now()>=Date.parse(cert.validFrom)&&Date.now()<Date.parse(cert.validTo));
     const env={...process.env,SUPABASE_DB_CA_CERT:ca.toString()};
     const c=new pg.Client({...marketPipelineDatabaseConfigV1(env.SUPABASE_DB_URL,env,{readOnly,applicationName:'grookai_m6a_release_completion_outcome'}),connectionTimeoutMillis:15000,statement_timeout:120000,query_timeout:125000});

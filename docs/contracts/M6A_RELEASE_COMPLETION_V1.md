@@ -67,7 +67,7 @@ role changes. PostgreSQL denies changing tracking under the admitted role.
 Keep independent full-row comparisons across all public objects in the owned
 qualification, including the16.5MB unrelated capacity fixture. Detect late
 unrelated updates, duplicate inserts, deletion, TRUNCATE and metadata changes.
-Use separately owned grookai_m6a_release_authenticated_qualification_v4; preserve
+Use separately owned grookai_m6a_release_authenticated_qualification_v5; preserve
 all prior databases and receipts. The local full-row inventory hashes complete
 native rows before aggregating their fixed64-character SHA256 digests; counts
 and exact duplicate multiplicity remain preserved.

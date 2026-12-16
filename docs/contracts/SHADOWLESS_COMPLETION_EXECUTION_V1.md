@@ -27,7 +27,7 @@ inside the transaction and immediately before commit. No chat reply, release
 flag by itself or local qualification substitutes for these controls.
 
 Qualification uses only literal127.0.0.1 and the separately named owned database
-grookai_shadowless_execution_qualification_v1 with zero auth users and canonical
+grookai_shadowless_execution_qualification_v2 with zero auth users and canonical
 maturity floors. The older qualification prototype and its durable rows remain
 separate. Historical independent readback can reconcile an expired or refreshed
 source after a lost acknowledgement; it proves persisted201 rows and protected

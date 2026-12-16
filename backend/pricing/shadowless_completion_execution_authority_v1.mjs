@@ -1,3 +1,4 @@
+import {assertCompletionStageReceiptsV1} from '../operations/completion_execution_protocol_v1.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,7 @@ import {assertShadowlessCompletionPlanV1} from './shadowless_completion_plan_v1.
 import {SHADOWLESS_COMPLETION_REGISTRY_V1 as R} from './shadowless_completion_v1.mjs';
 
 export const SHADOWLESS_COMPLETION_EXECUTION_V1='SHADOWLESS_COMPLETION_EXECUTION_V1';
-export const SHADOWLESS_COMPLETION_QUALIFICATION_DATABASE_V1='grookai_shadowless_execution_qualification_v1';
+export const SHADOWLESS_COMPLETION_QUALIFICATION_DATABASE_V1='grookai_shadowless_execution_qualification_v2';
 export const SHADOWLESS_COMPLETION_STAGE_KEYS_V1=Object.freeze(['verify_shadowless_completion_v1','rollback_shadowless_completion_v1','apply_shadowless_completion_v1']);
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -100,7 +101,7 @@ export async function assertShadowlessCompletionCommandV1(c,plan,authority,{stag
   assert.ok(Date.parse(command.lease_expires_at)>Date.now()&&Date.parse(command.execution_deadline_at)>Date.now());
   assert.ok(Date.parse(decision.created_at)>=Date.parse(plan.prepared_at)&&Date.parse(decision.created_at)<=Date.now()+300000);assert.ok(Date.parse(command.execution_deadline_at)<=Date.parse(plan.expires_at));
   const founders=await rows(c,"select distinct u.id from auth.users u join public.user_entitlements e on e.user_id=u.id or(e.user_id is null and lower(e.email)=lower(u.email)) where e.is_active and e.role='founder'");assert.equal(founders.length,1);assert.equal(founders[0].id,decision.actor_user_id);
-  const receipts=await rows(c,'select to_jsonb(t) row from public.operations_outcome_workflow_stage_receipts t where command_id=$1 order by id',[command.id]);const all=receipts.map(r=>r.row),index=SHADOWLESS_COMPLETION_STAGE_KEYS_V1.indexOf(stageKey),active=all.filter(r=>r.stage_key===stageKey);assert.equal(active.length,1);assert.equal(active[0].status,'started');assert.equal(active[0].attempt_number,1);assert.equal(active[0].stage_index,index);assert.equal(active[0].stage_fingerprint,workflow.stages[index].stage_fingerprint);
-  for(const previous of workflow.stages.slice(0,index)){const done=all.filter(r=>r.stage_key===previous.stage_key);assert.equal(done.length,1);assert.equal(done[0].status,'succeeded');assert.equal(done[0].stage_fingerprint,previous.stage_fingerprint);assert.equal(done[0].result.reconciled,true);assert.equal(done[0].result.plan_fingerprint,plan.fingerprint);if(previous.stage_key==='rollback_shadowless_completion_v1'){assert.equal(done[0].result.rollback_proven,true);assert.ok(Date.now()-Date.parse(done[0].result.finished_at)<3600000);}}
+  const receipts=await rows(c,'select to_jsonb(t) row from public.operations_outcome_workflow_stage_receipts t where command_id=$1 order by id',[command.id]);
+  assertCompletionStageReceiptsV1({receipts:receipts.map(r=>r.row),workflow,stageKey,commandId:command.id,planFingerprint:plan.fingerprint,rollbackStageKey:'rollback_shadowless_completion_v1'});
   return {command_id:command.id,decision_id:decision.id,actor_user_id:decision.actor_user_id,qualification_only:false};
 }
