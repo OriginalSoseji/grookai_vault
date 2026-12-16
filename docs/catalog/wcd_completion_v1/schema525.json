@@ -1,0 +1,2286 @@
+{
+  "tables": {
+    "card_print_identity": {
+      "columns": [
+        {
+          "ordinal_position": 1,
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_schema": "pg_catalog",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 2,
+          "column_name": "card_print_id",
+          "data_type": "uuid",
+          "udt_schema": "pg_catalog",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 3,
+          "column_name": "identity_domain",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 4,
+          "column_name": "set_code_identity",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 5,
+          "column_name": "printed_number",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 6,
+          "column_name": "normalized_printed_name",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 7,
+          "column_name": "source_name_raw",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 8,
+          "column_name": "identity_payload",
+          "data_type": "jsonb",
+          "udt_schema": "pg_catalog",
+          "udt_name": "jsonb",
+          "is_nullable": "NO",
+          "column_default": "'{}'::jsonb",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 9,
+          "column_name": "identity_key_version",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 10,
+          "column_name": "identity_key_hash",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 11,
+          "column_name": "is_active",
+          "data_type": "boolean",
+          "udt_schema": "pg_catalog",
+          "udt_name": "bool",
+          "is_nullable": "NO",
+          "column_default": "true",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 12,
+          "column_name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 13,
+          "column_name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        }
+      ],
+      "constraints": [
+        {
+          "conname": "card_print_identity_card_print_id_fkey",
+          "contype": "f",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+        },
+        {
+          "conname": "card_print_identity_identity_domain_check",
+          "contype": "c",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "CHECK (identity_domain = ANY (ARRAY['pokemon_eng_standard'::text, 'pokemon_ba'::text, 'pokemon_eng_special_print'::text, 'pokemon_jpn'::text, 'mtg_eng_paper_print'::text, 'one_piece_eng_print'::text]))"
+        },
+        {
+          "conname": "card_print_identity_identity_payload_object_check",
+          "contype": "c",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "CHECK (jsonb_typeof(identity_payload) = 'object'::text)"
+        },
+        {
+          "conname": "card_print_identity_number_or_japanese_unnumbered_v2_check",
+          "contype": "c",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "CHECK (\nCASE\n    WHEN identity_key_version = 'pokemon_jpn:unnumbered_event:v1'::text THEN card_print_identity_is_japanese_unnumbered_event_v1(identity_domain, identity_key_version, printed_number, identity_payload)\n    WHEN identity_key_version = 'pokemon_jpn:unnumbered_basic_energy:v1'::text THEN card_print_identity_is_japanese_unnumbered_basic_energy_v1(identity_domain, identity_key_version, printed_number, identity_payload)\n    ELSE printed_number IS NOT NULL\nEND)"
+        },
+        {
+          "conname": "card_print_identity_pkey",
+          "contype": "p",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "indexes": [
+        {
+          "indexname": "card_print_identity_pkey",
+          "indexdef": "CREATE UNIQUE INDEX card_print_identity_pkey ON public.card_print_identity USING btree (id)"
+        },
+        {
+          "indexname": "idx_card_print_identity_card_print_id",
+          "indexdef": "CREATE INDEX idx_card_print_identity_card_print_id ON public.card_print_identity USING btree (card_print_id)"
+        },
+        {
+          "indexname": "idx_card_print_identity_domain_normalized_name_not_null",
+          "indexdef": "CREATE INDEX idx_card_print_identity_domain_normalized_name_not_null ON public.card_print_identity USING btree (identity_domain, normalized_printed_name) WHERE (normalized_printed_name IS NOT NULL)"
+        },
+        {
+          "indexname": "idx_card_print_identity_domain_set_code_number",
+          "indexdef": "CREATE INDEX idx_card_print_identity_domain_set_code_number ON public.card_print_identity USING btree (identity_domain, set_code_identity, printed_number)"
+        },
+        {
+          "indexname": "idx_card_print_identity_identity_domain",
+          "indexdef": "CREATE INDEX idx_card_print_identity_identity_domain ON public.card_print_identity USING btree (identity_domain)"
+        },
+        {
+          "indexname": "uq_card_print_identity_active_card_print_id",
+          "indexdef": "CREATE UNIQUE INDEX uq_card_print_identity_active_card_print_id ON public.card_print_identity USING btree (card_print_id) WHERE (is_active = true)"
+        },
+        {
+          "indexname": "uq_card_print_identity_active_domain_hash",
+          "indexdef": "CREATE UNIQUE INDEX uq_card_print_identity_active_domain_hash ON public.card_print_identity USING btree (identity_domain, identity_key_version, identity_key_hash) WHERE (is_active = true)"
+        }
+      ],
+      "security": [
+        {
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres}"
+        }
+      ],
+      "policies": [
+        {
+          "policyname": "card_print_identity_catalog_release_visibility_v1",
+          "permissive": "RESTRICTIVE",
+          "roles": "{public}",
+          "cmd": "SELECT",
+          "qual": "catalog_card_print_visible_to_request_v1(card_print_id)",
+          "with_check": null
+        },
+        {
+          "policyname": "card_print_identity_reference_read",
+          "permissive": "PERMISSIVE",
+          "roles": "{anon,authenticated}",
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        },
+        {
+          "policyname": "card_print_identity_service_role_all",
+          "permissive": "PERMISSIVE",
+          "roles": "{service_role}",
+          "cmd": "ALL",
+          "qual": "true",
+          "with_check": "true"
+        }
+      ],
+      "triggers": [
+        {
+          "tgname": "trg_card_print_identity_updated_at",
+          "definition": "CREATE TRIGGER trg_card_print_identity_updated_at BEFORE UPDATE ON card_print_identity FOR EACH ROW EXECUTE FUNCTION set_timestamp_updated_at()",
+          "function_definition": "CREATE OR REPLACE FUNCTION public.set_timestamp_updated_at()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'public'\nAS $function$\n    begin\n      new.updated_at = now();\n      return new;\n    end;\n    $function$\n"
+        }
+      ],
+      "rules": [],
+      "inbound": [
+        {
+          "schema": "public",
+          "relation": "card_print_family_review_queue",
+          "conname": "card_print_family_review_queue_card_print_identity_id_fkey",
+          "definition": "FOREIGN KEY (card_print_identity_id) REFERENCES card_print_identity(id) ON DELETE CASCADE"
+        },
+        {
+          "schema": "public",
+          "relation": "card_print_identity_source_evidence",
+          "conname": "card_print_identity_source_evidence_card_print_identity_id_fkey",
+          "definition": "FOREIGN KEY (card_print_identity_id) REFERENCES card_print_identity(id) ON DELETE CASCADE"
+        },
+        {
+          "schema": "public",
+          "relation": "pokemon_card_gameplay_details_v1",
+          "conname": "pokemon_card_gameplay_details_v1_identity_id_fkey",
+          "definition": "FOREIGN KEY (identity_id) REFERENCES card_print_identity(id) ON DELETE RESTRICT"
+        }
+      ]
+    },
+    "external_mappings": {
+      "columns": [
+        {
+          "ordinal_position": 1,
+          "column_name": "id",
+          "data_type": "bigint",
+          "udt_schema": "pg_catalog",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": "nextval('external_mappings_id_seq'::regclass)",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 2,
+          "column_name": "card_print_id",
+          "data_type": "uuid",
+          "udt_schema": "pg_catalog",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 3,
+          "column_name": "source",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 4,
+          "column_name": "external_id",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 5,
+          "column_name": "meta",
+          "data_type": "jsonb",
+          "udt_schema": "pg_catalog",
+          "udt_name": "jsonb",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 6,
+          "column_name": "synced_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 7,
+          "column_name": "active",
+          "data_type": "boolean",
+          "udt_schema": "pg_catalog",
+          "udt_name": "bool",
+          "is_nullable": "NO",
+          "column_default": "true",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        }
+      ],
+      "constraints": [
+        {
+          "conname": "external_mappings_card_print_id_fkey",
+          "contype": "f",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+        },
+        {
+          "conname": "external_mappings_pkey",
+          "contype": "p",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "conname": "external_mappings_source_external_id_key",
+          "contype": "u",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "UNIQUE (source, external_id)"
+        }
+      ],
+      "indexes": [
+        {
+          "indexname": "external_mappings_card_print_id_idx",
+          "indexdef": "CREATE INDEX external_mappings_card_print_id_idx ON public.external_mappings USING btree (card_print_id)"
+        },
+        {
+          "indexname": "external_mappings_pkey",
+          "indexdef": "CREATE UNIQUE INDEX external_mappings_pkey ON public.external_mappings USING btree (id)"
+        },
+        {
+          "indexname": "external_mappings_source_external_id_idx",
+          "indexdef": "CREATE INDEX external_mappings_source_external_id_idx ON public.external_mappings USING btree (source, external_id)"
+        },
+        {
+          "indexname": "external_mappings_source_external_id_key",
+          "indexdef": "CREATE UNIQUE INDEX external_mappings_source_external_id_key ON public.external_mappings USING btree (source, external_id)"
+        },
+        {
+          "indexname": "external_mappings_source_idx",
+          "indexdef": "CREATE INDEX external_mappings_source_idx ON public.external_mappings USING btree (source)"
+        }
+      ],
+      "security": [
+        {
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+        }
+      ],
+      "policies": [
+        {
+          "policyname": "service role all",
+          "permissive": "PERMISSIVE",
+          "roles": "{service_role}",
+          "cmd": "ALL",
+          "qual": "true",
+          "with_check": "true"
+        }
+      ],
+      "triggers": [],
+      "rules": [],
+      "inbound": [
+        {
+          "schema": "public",
+          "relation": "external_mapping_aliases",
+          "conname": "external_mapping_aliases_canonical_external_mapping_id_fkey",
+          "definition": "FOREIGN KEY (canonical_external_mapping_id) REFERENCES external_mappings(id) ON DELETE SET NULL"
+        },
+        {
+          "schema": "public",
+          "relation": "external_mapping_aliases",
+          "conname": "external_mapping_aliases_preserved_from_mapping_id_fkey",
+          "definition": "FOREIGN KEY (preserved_from_mapping_id) REFERENCES external_mappings(id) ON DELETE SET NULL"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_pipeline_candidates",
+          "conname": "market_price_pipeline_candidat_cross_tcg_source_mapping_id_fkey",
+          "definition": "FOREIGN KEY (cross_tcg_source_mapping_id) REFERENCES external_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_pipeline_candidates",
+          "conname": "market_price_pipeline_candidates_source_mapping_id_fkey",
+          "definition": "FOREIGN KEY (source_mapping_id) REFERENCES external_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_publication_snapshots",
+          "conname": "market_price_publication_snaps_cross_tcg_source_mapping_id_fkey",
+          "definition": "FOREIGN KEY (cross_tcg_source_mapping_id) REFERENCES external_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_publication_snapshots",
+          "conname": "market_price_publication_snapshots_source_mapping_id_fkey",
+          "definition": "FOREIGN KEY (source_mapping_id) REFERENCES external_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_qualification_decisions",
+          "conname": "market_price_qualification_dec_cross_tcg_source_mapping_id_fkey",
+          "definition": "FOREIGN KEY (cross_tcg_source_mapping_id) REFERENCES external_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_qualification_decisions",
+          "conname": "market_price_qualification_decisions_source_mapping_id_fkey",
+          "definition": "FOREIGN KEY (source_mapping_id) REFERENCES external_mappings(id) ON DELETE RESTRICT"
+        }
+      ]
+    },
+    "raw_imports": {
+      "columns": [
+        {
+          "ordinal_position": 1,
+          "column_name": "id",
+          "data_type": "bigint",
+          "udt_schema": "pg_catalog",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": "nextval('raw_imports_id_seq'::regclass)",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 2,
+          "column_name": "payload",
+          "data_type": "jsonb",
+          "udt_schema": "pg_catalog",
+          "udt_name": "jsonb",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 3,
+          "column_name": "source",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 4,
+          "column_name": "status",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "'pending'::text",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 5,
+          "column_name": "ingested_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 6,
+          "column_name": "processed_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 7,
+          "column_name": "notes",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        }
+      ],
+      "constraints": [
+        {
+          "conname": "raw_imports_pkey",
+          "contype": "p",
+          "condeferrable": false,
+          "condeferred": false,
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "indexes": [
+        {
+          "indexname": "raw_imports_ingested_at_idx",
+          "indexdef": "CREATE INDEX raw_imports_ingested_at_idx ON public.raw_imports USING btree (ingested_at)"
+        },
+        {
+          "indexname": "raw_imports_pkey",
+          "indexdef": "CREATE UNIQUE INDEX raw_imports_pkey ON public.raw_imports USING btree (id)"
+        },
+        {
+          "indexname": "raw_imports_status_idx",
+          "indexdef": "CREATE INDEX raw_imports_status_idx ON public.raw_imports USING btree (status)"
+        }
+      ],
+      "security": [
+        {
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+        }
+      ],
+      "policies": [
+        {
+          "policyname": "service role all",
+          "permissive": "PERMISSIVE",
+          "roles": "{service_role}",
+          "cmd": "ALL",
+          "qual": "true",
+          "with_check": "true"
+        }
+      ],
+      "triggers": [],
+      "rules": [],
+      "inbound": [
+        {
+          "schema": "public",
+          "relation": "ai_decision_logs",
+          "conname": "ai_decision_logs_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (raw_import_id) REFERENCES raw_imports(id) ON DELETE SET NULL"
+        },
+        {
+          "schema": "public",
+          "relation": "external_discovery_candidates",
+          "conname": "external_discovery_candidates_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (raw_import_id) REFERENCES raw_imports(id) ON DELETE CASCADE"
+        },
+        {
+          "schema": "public",
+          "relation": "mapping_conflicts",
+          "conname": "mapping_conflicts_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (raw_import_id) REFERENCES raw_imports(id) ON DELETE CASCADE"
+        },
+        {
+          "schema": "public",
+          "relation": "pokemon_card_gameplay_details_v1",
+          "conname": "pokemon_card_gameplay_details_v1_source_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (source_raw_import_id) REFERENCES raw_imports(id) ON DELETE RESTRICT"
+        }
+      ]
+    }
+  },
+  "ledger": [
+    {
+      "version": "20251127041609"
+    },
+    {
+      "version": "20251130090000"
+    },
+    {
+      "version": "20251130100000"
+    },
+    {
+      "version": "20251201000000"
+    },
+    {
+      "version": "20251201181124"
+    },
+    {
+      "version": "20251201184245"
+    },
+    {
+      "version": "20251202000000"
+    },
+    {
+      "version": "20251205090000"
+    },
+    {
+      "version": "20251206090000"
+    },
+    {
+      "version": "20251206110000"
+    },
+    {
+      "version": "20251206113000"
+    },
+    {
+      "version": "20251206120000"
+    },
+    {
+      "version": "20251206140000"
+    },
+    {
+      "version": "20251207150000"
+    },
+    {
+      "version": "20251207235901"
+    },
+    {
+      "version": "20251208000000"
+    },
+    {
+      "version": "20251208121500"
+    },
+    {
+      "version": "20251208123000"
+    },
+    {
+      "version": "20251208124500"
+    },
+    {
+      "version": "20251208133000"
+    },
+    {
+      "version": "20251208143000"
+    },
+    {
+      "version": "20251208150000"
+    },
+    {
+      "version": "20251208151000"
+    },
+    {
+      "version": "20251209120000"
+    },
+    {
+      "version": "20251213153624"
+    },
+    {
+      "version": "20251213153625"
+    },
+    {
+      "version": "20251213153626"
+    },
+    {
+      "version": "20251213153627"
+    },
+    {
+      "version": "20251213153628"
+    },
+    {
+      "version": "20251213153629"
+    },
+    {
+      "version": "20251213153630"
+    },
+    {
+      "version": "20251213153631"
+    },
+    {
+      "version": "20251213153632"
+    },
+    {
+      "version": "20251213153633"
+    },
+    {
+      "version": "20251213153634"
+    },
+    {
+      "version": "20251213153635"
+    },
+    {
+      "version": "20251213153636"
+    },
+    {
+      "version": "20251213153637"
+    },
+    {
+      "version": "20251213153648"
+    },
+    {
+      "version": "20251213223000"
+    },
+    {
+      "version": "20251213230000"
+    },
+    {
+      "version": "20251213231500"
+    },
+    {
+      "version": "20251215125604"
+    },
+    {
+      "version": "20251215131343"
+    },
+    {
+      "version": "20251215224741"
+    },
+    {
+      "version": "20251223"
+    },
+    {
+      "version": "20251227113728"
+    },
+    {
+      "version": "20251229214410"
+    },
+    {
+      "version": "20251229215511"
+    },
+    {
+      "version": "20251229221101"
+    },
+    {
+      "version": "20251230045041"
+    },
+    {
+      "version": "20251230060000"
+    },
+    {
+      "version": "20251230070000"
+    },
+    {
+      "version": "20251230070001"
+    },
+    {
+      "version": "20251230080000"
+    },
+    {
+      "version": "20251230080001"
+    },
+    {
+      "version": "20251231000000"
+    },
+    {
+      "version": "20260113233000"
+    },
+    {
+      "version": "20260113234500"
+    },
+    {
+      "version": "20260114001500"
+    },
+    {
+      "version": "20260117120000"
+    },
+    {
+      "version": "20260117123000"
+    },
+    {
+      "version": "20260121153000"
+    },
+    {
+      "version": "20260121170000"
+    },
+    {
+      "version": "20260121194000"
+    },
+    {
+      "version": "20260121212000"
+    },
+    {
+      "version": "20260205222100"
+    },
+    {
+      "version": "20260205232559"
+    },
+    {
+      "version": "20260206110803"
+    },
+    {
+      "version": "20260206143219"
+    },
+    {
+      "version": "20260206144232"
+    },
+    {
+      "version": "20260206155742"
+    },
+    {
+      "version": "20260210043204"
+    },
+    {
+      "version": "20260214"
+    },
+    {
+      "version": "20260217235900"
+    },
+    {
+      "version": "20260218093000"
+    },
+    {
+      "version": "20260218100000"
+    },
+    {
+      "version": "20260218194847"
+    },
+    {
+      "version": "20260218195500"
+    },
+    {
+      "version": "20260304070000"
+    },
+    {
+      "version": "20260304100000"
+    },
+    {
+      "version": "20260304113000"
+    },
+    {
+      "version": "20260304120000"
+    },
+    {
+      "version": "20260304143000"
+    },
+    {
+      "version": "20260304150000"
+    },
+    {
+      "version": "20260304162000"
+    },
+    {
+      "version": "20260304170000"
+    },
+    {
+      "version": "20260304173000"
+    },
+    {
+      "version": "20260304174000"
+    },
+    {
+      "version": "20260305090000"
+    },
+    {
+      "version": "20260305093000"
+    },
+    {
+      "version": "20260306172935"
+    },
+    {
+      "version": "20260307053045"
+    },
+    {
+      "version": "20260312052346"
+    },
+    {
+      "version": "20260312054313"
+    },
+    {
+      "version": "20260312181339"
+    },
+    {
+      "version": "20260312194208"
+    },
+    {
+      "version": "20260313000100"
+    },
+    {
+      "version": "20260313021000"
+    },
+    {
+      "version": "20260313153000"
+    },
+    {
+      "version": "20260313170000"
+    },
+    {
+      "version": "20260313171000"
+    },
+    {
+      "version": "20260314143000"
+    },
+    {
+      "version": "20260315223000"
+    },
+    {
+      "version": "20260315233000"
+    },
+    {
+      "version": "20260316090000"
+    },
+    {
+      "version": "20260316093000"
+    },
+    {
+      "version": "20260316094500"
+    },
+    {
+      "version": "20260316101500"
+    },
+    {
+      "version": "20260316104500"
+    },
+    {
+      "version": "20260316110000"
+    },
+    {
+      "version": "20260316113000"
+    },
+    {
+      "version": "20260316114500"
+    },
+    {
+      "version": "20260316120000"
+    },
+    {
+      "version": "20260316121500"
+    },
+    {
+      "version": "20260317101500"
+    },
+    {
+      "version": "20260317113000"
+    },
+    {
+      "version": "20260317193000"
+    },
+    {
+      "version": "20260317203000"
+    },
+    {
+      "version": "20260319090000"
+    },
+    {
+      "version": "20260319120000"
+    },
+    {
+      "version": "20260319123000"
+    },
+    {
+      "version": "20260319130000"
+    },
+    {
+      "version": "20260319150000"
+    },
+    {
+      "version": "20260320153000"
+    },
+    {
+      "version": "20260320160000"
+    },
+    {
+      "version": "20260321100000"
+    },
+    {
+      "version": "20260321113000"
+    },
+    {
+      "version": "20260321120000"
+    },
+    {
+      "version": "20260321123000"
+    },
+    {
+      "version": "20260321124500"
+    },
+    {
+      "version": "20260322193000"
+    },
+    {
+      "version": "20260324032421"
+    },
+    {
+      "version": "20260324091500"
+    },
+    {
+      "version": "20260324094500"
+    },
+    {
+      "version": "20260324103000"
+    },
+    {
+      "version": "20260324114500"
+    },
+    {
+      "version": "20260324143000"
+    },
+    {
+      "version": "20260324160000"
+    },
+    {
+      "version": "20260324162500"
+    },
+    {
+      "version": "20260324163500"
+    },
+    {
+      "version": "20260324170000"
+    },
+    {
+      "version": "20260324171000"
+    },
+    {
+      "version": "20260324172000"
+    },
+    {
+      "version": "20260324173000"
+    },
+    {
+      "version": "20260324174000"
+    },
+    {
+      "version": "20260324175000"
+    },
+    {
+      "version": "20260324183000"
+    },
+    {
+      "version": "20260325083000"
+    },
+    {
+      "version": "20260325113000"
+    },
+    {
+      "version": "20260325114500"
+    },
+    {
+      "version": "20260325133000"
+    },
+    {
+      "version": "20260325143000"
+    },
+    {
+      "version": "20260326100000"
+    },
+    {
+      "version": "20260327090000"
+    },
+    {
+      "version": "20260328034937"
+    },
+    {
+      "version": "20260328110000"
+    },
+    {
+      "version": "20260328110001"
+    },
+    {
+      "version": "20260328110002"
+    },
+    {
+      "version": "20260328110003"
+    },
+    {
+      "version": "20260328110004"
+    },
+    {
+      "version": "20260328110005"
+    },
+    {
+      "version": "20260328110006"
+    },
+    {
+      "version": "20260328110007"
+    },
+    {
+      "version": "20260328110008"
+    },
+    {
+      "version": "20260328120009"
+    },
+    {
+      "version": "20260330113000"
+    },
+    {
+      "version": "20260331103000"
+    },
+    {
+      "version": "20260331174500"
+    },
+    {
+      "version": "20260331190000"
+    },
+    {
+      "version": "20260402100000"
+    },
+    {
+      "version": "20260402100001"
+    },
+    {
+      "version": "20260402100002"
+    },
+    {
+      "version": "20260402100003"
+    },
+    {
+      "version": "20260402100004"
+    },
+    {
+      "version": "20260402100005"
+    },
+    {
+      "version": "20260402100006"
+    },
+    {
+      "version": "20260402100007"
+    },
+    {
+      "version": "20260402100008"
+    },
+    {
+      "version": "20260403133000"
+    },
+    {
+      "version": "20260408113000"
+    },
+    {
+      "version": "20260408191000"
+    },
+    {
+      "version": "20260411165000"
+    },
+    {
+      "version": "20260412011000"
+    },
+    {
+      "version": "20260413120000"
+    },
+    {
+      "version": "20260413143000"
+    },
+    {
+      "version": "20260414164857"
+    },
+    {
+      "version": "20260415173000"
+    },
+    {
+      "version": "20260415174500"
+    },
+    {
+      "version": "20260415203000"
+    },
+    {
+      "version": "20260416140605"
+    },
+    {
+      "version": "20260416160247"
+    },
+    {
+      "version": "20260416201500"
+    },
+    {
+      "version": "20260417100000"
+    },
+    {
+      "version": "20260422120000"
+    },
+    {
+      "version": "20260422133000"
+    },
+    {
+      "version": "20260423000000"
+    },
+    {
+      "version": "20260423150000"
+    },
+    {
+      "version": "20260427090000"
+    },
+    {
+      "version": "20260428234000"
+    },
+    {
+      "version": "20260429002000"
+    },
+    {
+      "version": "20260518120000"
+    },
+    {
+      "version": "20260518123000"
+    },
+    {
+      "version": "20260518180000"
+    },
+    {
+      "version": "20260519151000"
+    },
+    {
+      "version": "20260519163000"
+    },
+    {
+      "version": "20260519190000"
+    },
+    {
+      "version": "20260519193000"
+    },
+    {
+      "version": "20260520150000"
+    },
+    {
+      "version": "20260520160000"
+    },
+    {
+      "version": "20260520233000"
+    },
+    {
+      "version": "20260521120000"
+    },
+    {
+      "version": "20260521123000"
+    },
+    {
+      "version": "20260521124500"
+    },
+    {
+      "version": "20260521183000"
+    },
+    {
+      "version": "20260521203000"
+    },
+    {
+      "version": "20260521213000"
+    },
+    {
+      "version": "20260521223000"
+    },
+    {
+      "version": "20260521231500"
+    },
+    {
+      "version": "20260522001500"
+    },
+    {
+      "version": "20260522160000"
+    },
+    {
+      "version": "20260522161500"
+    },
+    {
+      "version": "20260522163000"
+    },
+    {
+      "version": "20260523170500"
+    },
+    {
+      "version": "20260523183000"
+    },
+    {
+      "version": "20260524051500"
+    },
+    {
+      "version": "20260616161500"
+    },
+    {
+      "version": "20260618120000"
+    },
+    {
+      "version": "20260624120000"
+    },
+    {
+      "version": "20260625000000"
+    },
+    {
+      "version": "20260625010000"
+    },
+    {
+      "version": "20260625020000"
+    },
+    {
+      "version": "20260625030000"
+    },
+    {
+      "version": "20260625040000"
+    },
+    {
+      "version": "20260625050000"
+    },
+    {
+      "version": "20260625060000"
+    },
+    {
+      "version": "20260625070000"
+    },
+    {
+      "version": "20260625080000"
+    },
+    {
+      "version": "20260625090000"
+    },
+    {
+      "version": "20260625100000"
+    },
+    {
+      "version": "20260625110000"
+    },
+    {
+      "version": "20260625120000"
+    },
+    {
+      "version": "20260625130000"
+    },
+    {
+      "version": "20260625140000"
+    },
+    {
+      "version": "20260625150000"
+    },
+    {
+      "version": "20260625160000"
+    },
+    {
+      "version": "20260625170000"
+    },
+    {
+      "version": "20260625180000"
+    },
+    {
+      "version": "20260629120000"
+    },
+    {
+      "version": "20260629130000"
+    },
+    {
+      "version": "20260629131000"
+    },
+    {
+      "version": "20260629190000"
+    },
+    {
+      "version": "20260703090000"
+    },
+    {
+      "version": "20260703170000"
+    },
+    {
+      "version": "20260703173000"
+    },
+    {
+      "version": "20260706100000"
+    },
+    {
+      "version": "20260706110000"
+    },
+    {
+      "version": "20260706120000"
+    },
+    {
+      "version": "20260706121000"
+    },
+    {
+      "version": "20260706122000"
+    },
+    {
+      "version": "20260706123000"
+    },
+    {
+      "version": "20260707173500"
+    },
+    {
+      "version": "20260707175500"
+    },
+    {
+      "version": "20260707182000"
+    },
+    {
+      "version": "20260708100000"
+    },
+    {
+      "version": "20260708110000"
+    },
+    {
+      "version": "20260708120000"
+    },
+    {
+      "version": "20260708130000"
+    },
+    {
+      "version": "20260708140000"
+    },
+    {
+      "version": "20260708150000"
+    },
+    {
+      "version": "20260708160000"
+    },
+    {
+      "version": "20260708170000"
+    },
+    {
+      "version": "20260708174000"
+    },
+    {
+      "version": "20260709100000"
+    },
+    {
+      "version": "20260709110000"
+    },
+    {
+      "version": "20260709120000"
+    },
+    {
+      "version": "20260709125000"
+    },
+    {
+      "version": "20260709130000"
+    },
+    {
+      "version": "20260709131000"
+    },
+    {
+      "version": "20260710100000"
+    },
+    {
+      "version": "20260711180000"
+    },
+    {
+      "version": "20260712090000"
+    },
+    {
+      "version": "20260713190000"
+    },
+    {
+      "version": "20260714203000"
+    },
+    {
+      "version": "20260715010000"
+    },
+    {
+      "version": "20260715100000"
+    },
+    {
+      "version": "20260715104500"
+    },
+    {
+      "version": "20260715110000"
+    },
+    {
+      "version": "20260715120000"
+    },
+    {
+      "version": "20260723100000"
+    },
+    {
+      "version": "20260723101000"
+    },
+    {
+      "version": "20260723102000"
+    },
+    {
+      "version": "20260723103000"
+    },
+    {
+      "version": "20260723104000"
+    },
+    {
+      "version": "20260728002603"
+    },
+    {
+      "version": "20260728010000"
+    },
+    {
+      "version": "20260728020000"
+    },
+    {
+      "version": "20260728030000"
+    },
+    {
+      "version": "20260728040000"
+    },
+    {
+      "version": "20260728050000"
+    },
+    {
+      "version": "20260728060000"
+    },
+    {
+      "version": "20260728130000"
+    },
+    {
+      "version": "20260728133000"
+    },
+    {
+      "version": "20260729190000"
+    },
+    {
+      "version": "20260730193000"
+    },
+    {
+      "version": "20260730194000"
+    },
+    {
+      "version": "20260731170000"
+    },
+    {
+      "version": "20260731210500"
+    },
+    {
+      "version": "20260731211500"
+    },
+    {
+      "version": "20260801153800"
+    },
+    {
+      "version": "20260801160000"
+    },
+    {
+      "version": "20260803010000"
+    },
+    {
+      "version": "20260803020000"
+    },
+    {
+      "version": "20260803021000"
+    },
+    {
+      "version": "20260803183000"
+    },
+    {
+      "version": "20260803190000"
+    },
+    {
+      "version": "20260803203000"
+    },
+    {
+      "version": "20260803210000"
+    },
+    {
+      "version": "20260803220000"
+    },
+    {
+      "version": "20260804203000"
+    },
+    {
+      "version": "20260804210000"
+    },
+    {
+      "version": "20260804220000"
+    },
+    {
+      "version": "20260805100000"
+    },
+    {
+      "version": "20260806143000"
+    },
+    {
+      "version": "20260806153000"
+    },
+    {
+      "version": "20260806170000"
+    },
+    {
+      "version": "20260806220000"
+    },
+    {
+      "version": "20260807023000"
+    },
+    {
+      "version": "20260807043000"
+    },
+    {
+      "version": "20260807133000"
+    },
+    {
+      "version": "20260811170000"
+    },
+    {
+      "version": "20260811213000"
+    },
+    {
+      "version": "20260812183000"
+    },
+    {
+      "version": "20260813185000"
+    },
+    {
+      "version": "20260813190000"
+    },
+    {
+      "version": "20260813200000"
+    },
+    {
+      "version": "20260814060000"
+    },
+    {
+      "version": "20260814120000"
+    },
+    {
+      "version": "20260814150000"
+    },
+    {
+      "version": "20260816030000"
+    },
+    {
+      "version": "20260816050000"
+    },
+    {
+      "version": "20260816120000"
+    },
+    {
+      "version": "20260816123000"
+    },
+    {
+      "version": "20260816150000"
+    },
+    {
+      "version": "20260816160000"
+    },
+    {
+      "version": "20260816163000"
+    },
+    {
+      "version": "20260817190000"
+    },
+    {
+      "version": "20260818130000"
+    },
+    {
+      "version": "20260818131500"
+    },
+    {
+      "version": "20260818133000"
+    },
+    {
+      "version": "20260819014000"
+    },
+    {
+      "version": "20260819023000"
+    },
+    {
+      "version": "20260822203000"
+    },
+    {
+      "version": "20260822210000"
+    },
+    {
+      "version": "20260822230000"
+    },
+    {
+      "version": "20260823074000"
+    },
+    {
+      "version": "20260824021500"
+    },
+    {
+      "version": "20260824033000"
+    },
+    {
+      "version": "20260824043000"
+    },
+    {
+      "version": "20260824170000"
+    },
+    {
+      "version": "20260824173000"
+    },
+    {
+      "version": "20260824174500"
+    },
+    {
+      "version": "20260826053000"
+    },
+    {
+      "version": "20260826070000"
+    },
+    {
+      "version": "20260828021500"
+    },
+    {
+      "version": "20260828024500"
+    },
+    {
+      "version": "20260828063000"
+    },
+    {
+      "version": "20260828110000"
+    },
+    {
+      "version": "20260828173000"
+    },
+    {
+      "version": "20260828180000"
+    },
+    {
+      "version": "20260829173500"
+    },
+    {
+      "version": "20260829203000"
+    },
+    {
+      "version": "20260830193000"
+    },
+    {
+      "version": "20260830210500"
+    },
+    {
+      "version": "20260830233000"
+    },
+    {
+      "version": "20260831054500"
+    },
+    {
+      "version": "20260901030000"
+    },
+    {
+      "version": "20260901070000"
+    },
+    {
+      "version": "20260901120000"
+    },
+    {
+      "version": "20260901190000"
+    },
+    {
+      "version": "20260903130000"
+    },
+    {
+      "version": "20260903143000"
+    },
+    {
+      "version": "20260904130000"
+    },
+    {
+      "version": "20260905040000"
+    },
+    {
+      "version": "20260905070000"
+    },
+    {
+      "version": "20260905120000"
+    },
+    {
+      "version": "20260907060000"
+    },
+    {
+      "version": "20260907070000"
+    },
+    {
+      "version": "20260907160000"
+    },
+    {
+      "version": "20260907180000"
+    },
+    {
+      "version": "20260907183000"
+    },
+    {
+      "version": "20260908070000"
+    },
+    {
+      "version": "20260908193000"
+    },
+    {
+      "version": "20260912050000"
+    },
+    {
+      "version": "20260919054500"
+    },
+    {
+      "version": "20260919100500"
+    },
+    {
+      "version": "20260919193000"
+    },
+    {
+      "version": "20260920095000"
+    },
+    {
+      "version": "20260920173000"
+    },
+    {
+      "version": "20260921000500"
+    },
+    {
+      "version": "20260926190000"
+    },
+    {
+      "version": "20260926200000"
+    },
+    {
+      "version": "20260926230000"
+    },
+    {
+      "version": "20260927060000"
+    },
+    {
+      "version": "20260927070000"
+    },
+    {
+      "version": "20260927143000"
+    },
+    {
+      "version": "20260927160000"
+    },
+    {
+      "version": "20260928020000"
+    },
+    {
+      "version": "20260928213000"
+    },
+    {
+      "version": "20260930010000"
+    },
+    {
+      "version": "20260930233000"
+    },
+    {
+      "version": "20261001050000"
+    },
+    {
+      "version": "20261001150000"
+    },
+    {
+      "version": "20261001190000"
+    },
+    {
+      "version": "20261001203000"
+    },
+    {
+      "version": "20261001210000"
+    },
+    {
+      "version": "20261001211000"
+    },
+    {
+      "version": "20261001213000"
+    },
+    {
+      "version": "20261001220000"
+    },
+    {
+      "version": "20261001223000"
+    },
+    {
+      "version": "20261001224000"
+    },
+    {
+      "version": "20261002010000"
+    },
+    {
+      "version": "20261002220000"
+    },
+    {
+      "version": "20261003100000"
+    },
+    {
+      "version": "20261003230000"
+    },
+    {
+      "version": "20261004090000"
+    },
+    {
+      "version": "20261004160000"
+    },
+    {
+      "version": "20261005080000"
+    },
+    {
+      "version": "20261006140000"
+    },
+    {
+      "version": "20261007180000"
+    },
+    {
+      "version": "20261008021000"
+    },
+    {
+      "version": "20261008060000"
+    },
+    {
+      "version": "20261008100000"
+    },
+    {
+      "version": "20261008130000"
+    },
+    {
+      "version": "20261008160000"
+    },
+    {
+      "version": "20261008170000"
+    },
+    {
+      "version": "20261008190000"
+    },
+    {
+      "version": "20261008220000"
+    },
+    {
+      "version": "20261009010000"
+    },
+    {
+      "version": "20261009180000"
+    },
+    {
+      "version": "20261009181000"
+    },
+    {
+      "version": "20261009190000"
+    },
+    {
+      "version": "20261012010000"
+    },
+    {
+      "version": "20261012013000"
+    },
+    {
+      "version": "20261012193000"
+    },
+    {
+      "version": "20261013123000"
+    },
+    {
+      "version": "20261014003500"
+    },
+    {
+      "version": "20261015090000"
+    },
+    {
+      "version": "20261015100000"
+    },
+    {
+      "version": "20261015110000"
+    },
+    {
+      "version": "20261015120000"
+    },
+    {
+      "version": "20261015130000"
+    },
+    {
+      "version": "20261016120000"
+    },
+    {
+      "version": "20261016140000"
+    },
+    {
+      "version": "20261016150000"
+    },
+    {
+      "version": "20261016160000"
+    },
+    {
+      "version": "20261016170000"
+    },
+    {
+      "version": "20261016180000"
+    },
+    {
+      "version": "20261016190000"
+    },
+    {
+      "version": "20261016200000"
+    },
+    {
+      "version": "20261016210000"
+    },
+    {
+      "version": "20261016220000"
+    },
+    {
+      "version": "20261016230000"
+    },
+    {
+      "version": "20261017090000"
+    },
+    {
+      "version": "20261017093000"
+    },
+    {
+      "version": "20261017100000"
+    },
+    {
+      "version": "20261017110000"
+    },
+    {
+      "version": "20261017120000"
+    },
+    {
+      "version": "20261017130000"
+    },
+    {
+      "version": "20261017140000"
+    },
+    {
+      "version": "20261017141000"
+    },
+    {
+      "version": "20261018170000"
+    },
+    {
+      "version": "20261018193000"
+    },
+    {
+      "version": "20261020062000"
+    },
+    {
+      "version": "20261020220000"
+    },
+    {
+      "version": "20261023120000"
+    },
+    {
+      "version": "20261027230000"
+    },
+    {
+      "version": "20261028020000"
+    },
+    {
+      "version": "20261028050700"
+    },
+    {
+      "version": "20261028112000"
+    },
+    {
+      "version": "20261028174000"
+    },
+    {
+      "version": "20261106180000"
+    },
+    {
+      "version": "20261110090000"
+    },
+    {
+      "version": "20261111051000"
+    },
+    {
+      "version": "20261111060000"
+    },
+    {
+      "version": "20261111063000"
+    },
+    {
+      "version": "20261111080000"
+    },
+    {
+      "version": "20261111130000"
+    },
+    {
+      "version": "20261111133000"
+    },
+    {
+      "version": "20261111134500"
+    },
+    {
+      "version": "20261111140000"
+    },
+    {
+      "version": "20261111170000"
+    },
+    {
+      "version": "20261111173000"
+    },
+    {
+      "version": "20261112180000"
+    },
+    {
+      "version": "20261113050000"
+    },
+    {
+      "version": "20261114080000"
+    },
+    {
+      "version": "20261117190000"
+    },
+    {
+      "version": "20261117200000"
+    },
+    {
+      "version": "20261117220000"
+    },
+    {
+      "version": "20261118000000"
+    },
+    {
+      "version": "20261118021500"
+    },
+    {
+      "version": "20261118033000"
+    },
+    {
+      "version": "20261118050000"
+    },
+    {
+      "version": "20261118080000"
+    },
+    {
+      "version": "20261118120000"
+    },
+    {
+      "version": "20261118140000"
+    },
+    {
+      "version": "20261118143000"
+    },
+    {
+      "version": "20261118160000"
+    },
+    {
+      "version": "20261118163000"
+    },
+    {
+      "version": "20261118180000"
+    },
+    {
+      "version": "20261118181500"
+    },
+    {
+      "version": "20261120063000"
+    },
+    {
+      "version": "20261120081500"
+    },
+    {
+      "version": "20261120150500"
+    },
+    {
+      "version": "20261120153000"
+    },
+    {
+      "version": "20261120160000"
+    },
+    {
+      "version": "20261122164500"
+    },
+    {
+      "version": "20261122194000"
+    },
+    {
+      "version": "20261123000500"
+    },
+    {
+      "version": "20261123050000"
+    },
+    {
+      "version": "20261123190000"
+    },
+    {
+      "version": "20261123220000"
+    },
+    {
+      "version": "20261124010000"
+    },
+    {
+      "version": "20261124040000"
+    },
+    {
+      "version": "20261126193000"
+    }
+  ],
+  "functions": [
+    {
+      "signature": "card_print_identity_backfill_projection_v1(jsonb,text,text,text,text,text,text,integer,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.card_print_identity_backfill_projection_v1(p_set_source jsonb, p_card_print_set_code text, p_sets_code text, p_number text, p_number_plain text, p_name text, p_variant_key text, p_printed_total integer, p_printed_set_abbrev text)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_set_source_domain text := public.card_print_identity_normalize_optional_text_v1(p_set_source ->> 'domain');\n  v_set_code_identity text := public.card_print_identity_select_set_code_v1(p_card_print_set_code, p_sets_code);\n  v_printed_number text := public.card_print_identity_select_printed_number_v1(p_number, p_number_plain);\n  v_normalized_printed_name text := public.card_print_identity_normalize_printed_name_v1(p_name);\n  v_taxonomy_class text;\n  v_identity_domain text;\n  v_identity_key_version text;\n  v_identity_payload jsonb;\nbegin\n  if v_set_source_domain = 'tcg_pocket' then\n    return jsonb_build_object(\n      'status', 'excluded',\n      'taxonomy_class', 'EXCLUDED_NONCANON_DOMAIN',\n      'excluded_domain', 'tcg_pocket',\n      'exclusion_reason', 'NON_CANON_DOMAIN:tcg_pocket'\n    );\n  end if;\n\n  if v_set_source_domain is not null\n     and v_set_source_domain not in (\n       'pokemon_eng_standard',\n       'pokemon_ba',\n       'pokemon_eng_special_print',\n       'pokemon_jpn'\n     ) then\n    return jsonb_build_object(\n      'status', 'blocked',\n      'taxonomy_class', 'BLOCKED_UNKNOWN_DOMAIN',\n      'block_reason', 'UNKNOWN_SET_SOURCE_DOMAIN:' || v_set_source_domain\n    );\n  end if;\n\n  v_taxonomy_class := 'SUPPORTED_CANON_DOMAIN';\n\n  if v_set_code_identity is null then\n    return jsonb_build_object(\n      'status', 'blocked',\n      'taxonomy_class', v_taxonomy_class,\n      'block_reason', 'MISSING_SET_CODE_IDENTITY'\n    );\n  end if;\n\n  if v_printed_number is null then\n    return jsonb_build_object(\n      'status', 'blocked',\n      'taxonomy_class', v_taxonomy_class,\n      'block_reason', 'MISSING_PRINTED_NUMBER'\n    );\n  end if;\n\n  if v_normalized_printed_name is null then\n    return jsonb_build_object(\n      'status', 'blocked',\n      'taxonomy_class', v_taxonomy_class,\n      'block_reason', 'MISSING_NORMALIZED_PRINTED_NAME'\n    );\n  end if;\n\n  if lower(v_set_code_identity) like 'ba-%' then\n    return jsonb_build_object(\n      'status', 'blocked',\n      'taxonomy_class', v_taxonomy_class,\n      'block_reason', 'EXISTING_BA_ROWS_REQUIRE_BA_PHASE'\n    );\n  end if;\n\n  if v_set_source_domain in ('pokemon_ba', 'pokemon_eng_special_print', 'pokemon_jpn') then\n    return jsonb_build_object(\n      'status', 'blocked',\n      'taxonomy_class', v_taxonomy_class,\n      'block_reason', 'DOMAIN_PRESENT_BUT_NOT_BACKFILLABLE_IN_PHASE8:' || v_set_source_domain\n    );\n  end if;\n\n  v_identity_domain := 'pokemon_eng_standard';\n  v_identity_key_version := 'pokemon_eng_standard:v1';\n  v_identity_payload := jsonb_strip_nulls(\n    jsonb_build_object(\n      'variant_key_current', public.card_print_identity_normalize_variant_key_current_v1(p_variant_key),\n      'printed_total', p_printed_total,\n      'printed_set_abbrev', public.card_print_identity_normalize_optional_text_v1(p_printed_set_abbrev)\n    )\n  );\n\n  return jsonb_build_object(\n    'status', 'ready',\n    'taxonomy_class', v_taxonomy_class,\n    'identity_domain', v_identity_domain,\n    'identity_key_version', v_identity_key_version,\n    'set_code_identity', v_set_code_identity,\n    'printed_number', v_printed_number,\n    'normalized_printed_name', v_normalized_printed_name,\n    'source_name_raw', null,\n    'identity_payload', v_identity_payload,\n    'identity_key_hash',\n      public.card_print_identity_hash_v1(\n        v_identity_domain,\n        v_identity_key_version,\n        v_set_code_identity,\n        v_printed_number,\n        v_normalized_printed_name,\n        null,\n        v_identity_payload\n      )\n  );\nend;\n$function$\n",
+      "security_definer": false,
+      "config": [
+        "search_path=public"
+      ],
+      "owner": "postgres",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "signature": "normalize_tcgplayer_market_subtype_v1(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.normalize_tcgplayer_market_subtype_v1(raw_subtype text)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE\nAS $function$\n  select case lower(btrim(coalesce(raw_subtype, '')))\n    when 'normal' then 'normal'\n    when 'holofoil' then 'holo'\n    when 'reverse holofoil' then 'reverse'\n    when 'foil' then 'foil'\n    else null\n  end;\n$function$\n",
+      "security_definer": false,
+      "config": null,
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    }
+  ]
+}

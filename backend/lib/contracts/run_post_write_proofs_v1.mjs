@@ -4,6 +4,14 @@ import { recordValidationFailureV1 } from './validate_write_v1.mjs';
 // LOCK: Proof mode must be explicit for every canon-affecting execution that uses the shared executor.
 
 export const POST_WRITE_PROOF_MODES_V1 = {
+  m6a_release_completion_execution_v1: 'transactional_authoritative',
+  m6a_release_qualification_v1: 'transactional_authoritative',
+  m6a_physical_qualification_v1: 'transactional_authoritative',
+  m6a_parent_qualification_v1: 'transactional_authoritative',
+  m6a_parent_completion_execution_v1: 'transactional_authoritative',
+  shadowless_completion_qualification_v1: 'transactional_authoritative',
+  wcd_completion_execution_v1: 'transactional_authoritative',
+  shadowless_completion_execution_v1: 'transactional_authoritative',
   reviewed_stamped_image_publication_v1: 'transactional_authoritative',
   catalog_swsh301_promo_rarity_apply_v1: 'transactional_authoritative',
   catalog_xy_yellow_a_promo_rarity_apply_v1: 'transactional_authoritative',

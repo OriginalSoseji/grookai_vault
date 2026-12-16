@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-15T19:18:13.886Z",
+  "production_writes": 0,
+  "observations": [
+    {
+      "product_id": 717600,
+      "printed_name_ja": "ミュウ",
+      "hp": 60,
+      "printed_set_code": "M6a",
+      "printed_number": "R/RGB",
+      "regulation_mark": "J",
+      "illustrator": "YOSHIROTTEN",
+      "anniversary_logo_present": false,
+      "background_color": "red",
+      "Pokemon_figure_color": "blue",
+      "visible_reflective_textured_card_front": true,
+      "actually_viewed": true,
+      "image_display_dimensions": [
+        1000,
+        1000
+      ],
+      "source_url": "https://cdn.snkrdunk.com/upload_bg_removed/398db73b-e8f1-49e7-9746-c5eec62c2a41.webp",
+      "source_catalog_url": "https://snkrdunk.com/apparels/898625",
+      "source_file": "rgb_independent_fronts_v2/R.webp",
+      "source_sha256": "f1c68826d6d22d2c3f9414eeec765e6e1f4873a83bee61ee487ad41055c160fc",
+      "observation_method": "Direct visual inspection of retained full public catalog image via view_image; no enhancement, replacement or generated imagery.",
+      "not_official_pokemon_source": true,
+      "source_prices_used": false
+    },
+    {
+      "product_id": 717601,
+      "printed_name_ja": "ミュウ",
+      "hp": 60,
+      "printed_set_code": "M6a",
+      "printed_number": "G/RGB",
+      "regulation_mark": "J",
+      "illustrator": "YOSHIROTTEN",
+      "anniversary_logo_present": false,
+      "background_color": "green",
+      "Pokemon_figure_color": "red",
+      "visible_reflective_textured_card_front": true,
+      "actually_viewed": true,
+      "image_display_dimensions": [
+        1000,
+        1000
+      ],
+      "source_url": "https://cdn.snkrdunk.com/upload_bg_removed/0346cf90-9fcc-4f0f-a0d7-7d0667f57808.webp",
+      "source_catalog_url": "https://snkrdunk.com/apparels/898626",
+      "source_file": "rgb_independent_fronts_v2/G.webp",
+      "source_sha256": "101f1cd26989658be73aa8cacd7875c6b90d8b75395fb14185607e480f98819e",
+      "observation_method": "Direct visual inspection of retained full public catalog image via view_image; no enhancement, replacement or generated imagery.",
+      "not_official_pokemon_source": true,
+      "source_prices_used": false
+    },
+    {
+      "product_id": 717602,
+      "printed_name_ja": "ミュウ",
+      "hp": 60,
+      "printed_set_code": "M6a",
+      "printed_number": "B/RGB",
+      "regulation_mark": "J",
+      "illustrator": "YOSHIROTTEN",
+      "anniversary_logo_present": false,
+      "background_color": "blue",
+      "Pokemon_figure_color": "green",
+      "visible_reflective_textured_card_front": true,
+      "actually_viewed": true,
+      "image_display_dimensions": [
+        1000,
+        1000
+      ],
+      "source_url": "https://cdn.snkrdunk.com/upload_bg_removed/afaea0fb-7e50-439a-9cfb-a35a70e8dcf2.webp",
+      "source_catalog_url": "https://snkrdunk.com/apparels/898627",
+      "source_file": "rgb_independent_fronts_v2/B.webp",
+      "source_sha256": "95c322603b90663c372f817cc3afbc7a78bc7370c4e01d46b2e2a600959fa548",
+      "observation_method": "Direct visual inspection of retained full public catalog image via view_image; no enhancement, replacement or generated imagery.",
+      "not_official_pokemon_source": true,
+      "source_prices_used": false
+    }
+  ]
+}

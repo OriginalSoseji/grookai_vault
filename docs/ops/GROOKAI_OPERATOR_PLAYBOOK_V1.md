@@ -1,3 +1,25 @@
+# Pokemon Shadowless existing-target preparation — December15,2026
+
+The separate `work/pokemon-shadowless-completion-20261215` branch starts at
+World source06cb7393 and prepares100 existing verified targets:85Normal/15Holo.
+Fresh canonical readback pins the100 parents/children/reviews, native English
+identity projections, original source product/quote payloads and exact positive
+Unlimited quotes. All199 original edition quote rows remain retained;99 belong
+to another edition and cannot select these Shadowless targets. Both source
+Pikachu products stay held; first-edition/cheek/Ghost Stamp distinctions remain.
+
+Current product policy still excludes this special print run. Follow
+SHADOWLESS_COMPLETION_CANDIDATES_V1. The candidate proposes identity/provider
+links only. The separate SHADOWLESS_COMPLETION_EXECUTION_V1 path is now under
+qualification: one authenticated complete outcome contains verify, whole
+rollback and apply; source release and the actual Founder Operations decision
+remain required. Its owned loopback fixture is distinct from the prototype.
+Retain the genuine completed source run and its original quote subtypes, check
+all201 inserted rows independently, and reconcile a lost acknowledgement through
+readback without retrying writes. Unlimited price admission and publication
+remain separate. Preserve
+World PR1090 and the separate Japanese candidate branch unchanged.
+
 # Consolidation worker and report evidence — December8,2026
 
 The authoritative integration register and launch manifest under
