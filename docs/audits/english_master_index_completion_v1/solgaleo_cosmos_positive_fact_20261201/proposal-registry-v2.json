@@ -1,0 +1,130 @@
+{
+  "version": "SOLGALEO_COSMIC_ECLIPSE_COSMOS_PROPOSAL_V2",
+  "scope": "one_exact_positive_english_physical_printing",
+  "parent": {
+    "id": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+    "set_id": "ba3e2934-838e-4776-b75f-b0ea052c98f8",
+    "gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP",
+    "name": "Solgaleo",
+    "number_plain": "142",
+    "set_code": "sm12",
+    "variant_key": "cosmic_eclipse_stamp",
+    "identity_domain": "pokemon_eng_standard"
+  },
+  "identity": {
+    "id": "16f67c85-7df8-49f0-807a-70e9f4ff58f6",
+    "key_hash": "6bd7deb487642ba92a642c41d05fb008cb948342455c66a3daecfe50aee3714e",
+    "key_version": "pokemon_eng_standard:v1"
+  },
+  "retained_reverse": {
+    "id": "6dc1e526-d271-4f78-aabc-5a19d5b4c98d",
+    "printing_gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP-RH",
+    "finish_key": "reverse",
+    "adjudication": "unchanged"
+  },
+  "new_child": {
+    "id": "44d2098c-7df3-5305-a50b-adfdb646ef89",
+    "printing_gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP-COSMOS",
+    "finish_key": "cosmos"
+  },
+  "source_fact": {
+    "sha256": "9da0e2c57c4040fc99ff6197b846f767c7b0b431e9d7258a3b216d912f00b383",
+    "status": "master_admissible",
+    "source_count": 2,
+    "reviewed_source_sha256": "9e6c583c75c4d4d77e3a06ac76632c36bb0cd3f614f7b5bc83ab79583137b92b",
+    "fact": {
+      "game": "pokemon",
+      "language": "en",
+      "product_scope": "english_physical_pokemon_tcg",
+      "set_code": "sm12",
+      "set_name": "Cosmic Eclipse",
+      "card_number": "142",
+      "printed_total": "236",
+      "card_name": "Solgaleo",
+      "printed_stamp": "Cosmic Eclipse expansion logo in lower-right artwork",
+      "variant_key": "cosmic_eclipse_stamp",
+      "finish_key": "cosmos"
+    },
+    "artifacts": [
+      {
+        "id": "primary-report-html",
+        "source_uri": "https://www.pokeguardian.com/365781_solgaleo-cosmic-eclipse-store-promo-revealed",
+        "sha256": "76fb7708d4eb1e15f6ee89fd7423e85fa52f7a703141e1e108e485cdfc833f22",
+        "bytes": 85185
+      },
+      {
+        "id": "collector-page-html",
+        "source_uri": "https://pokumon.com/card/stamped-solgaleo-142-236-fall-2020-collector-chest-special-print/",
+        "sha256": "2a0c4bcf63a55eb558e5164e5ee7efdb580678cf19d8229287d9157d6f57d6ba",
+        "bytes": 785017
+      },
+      {
+        "id": "primary-english-render",
+        "source_uri": "https://primary.jwwb.nl/public/h/t/i/temp-zjpebgcobmaxydcmrfwb/45rhz6/5dbc88ad7b.png",
+        "sha256": "9d74ffe357ce0acbbba7cb26b378667fff2d4b45aab56dddf4b5ea505978da88",
+        "bytes": 672580
+      },
+      {
+        "id": "collector-english-front",
+        "source_uri": "https://cdn6966.templcdn.com/wp-content/uploads/2022/01/EN_S929StampedSpecial-Print.jpg",
+        "sha256": "bdbe7ebc95755abf749630173b92bc8d427abd16ae611a3344970ceb014b04aa",
+        "bytes": 827573
+      }
+    ]
+  },
+  "provider_identity": {
+    "product_id": "277676",
+    "source_run": "446f94de-f8f7-4f8a-8966-1300b961a91e",
+    "source_payload_hash": "5c480c97b58d87d13cda60bfc6f65d65fc63d0655f2489d3ffa9fa90c759653f",
+    "front_sha256": "f0f7e1e15b729f4fef1580778c7993d9213bf777fa867d6ca34093a99f8ba306",
+    "front_url": "https://tcgplayer-cdn.tcgplayer.com/product/277676_200w.jpg",
+    "used_for": "identity_correspondence_only_not_foil_or_price_authority"
+  },
+  "evidence_time": "2026-12-16T17:49:34.505Z",
+  "expected_before": {
+    "parents": 273,
+    "children": 548,
+    "reviews": 414,
+    "finishes": {
+      "normal": 252,
+      "reverse": 194,
+      "holo": 100,
+      "cracked_ice": 2
+    }
+  },
+  "expected_after": {
+    "parents": 273,
+    "children": 549,
+    "reviews": 415,
+    "finishes": {
+      "normal": 252,
+      "reverse": 194,
+      "holo": 100,
+      "cracked_ice": 2,
+      "cosmos": 1
+    }
+  },
+  "effects": {
+    "raw_imports": 1,
+    "card_printings": 1,
+    "card_printing_truth_reviews": 1
+  },
+  "boundaries": {
+    "parent_writes": 0,
+    "existing_row_updates": 0,
+    "deletes": 0,
+    "identity_writes": 0,
+    "alias_writes": 0,
+    "provider_mapping_writes": 0,
+    "source_quote_writes": 0,
+    "price_writes": 0,
+    "image_writes": 0,
+    "whole_set_completion": false,
+    "owner_approval_encoded": false,
+    "production_execution_enabled": false
+  },
+  "excluded_provider_products": [
+    "201187",
+    "520091"
+  ]
+}

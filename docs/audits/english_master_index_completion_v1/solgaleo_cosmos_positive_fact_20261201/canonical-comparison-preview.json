@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-01T19:03:34.616Z",
+  "pass": true,
+  "readOnly": true,
+  "sourceQualifiedBeforeComparison": true,
+  "source_count": 2,
+  "target": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP",
+  "proposedCosmos": {
+    "id": "44d2098c-7df3-5305-a50b-adfdb646ef89",
+    "card_print_id": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+    "finish_key": "cosmos",
+    "printing_gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP-COSMOS"
+  },
+  "currentCosmosChildren": 0,
+  "retainedReverseId": "6dc1e526-d271-4f78-aabc-5a19d5b4c98d",
+  "retainedReverseUnadjudicated": true,
+  "baseline": {
+    "set_code": "sm12",
+    "parents": 273,
+    "children": 548,
+    "reviews": 414,
+    "finishes": {
+      "reverse": 194,
+      "normal": 252,
+      "holo": 100,
+      "cracked_ice": 2
+    },
+    "parentFingerprint": "fbf167035b3f2263b9c325a27e1ade6a7f801adf5c56882d4bd15eb2337bf063",
+    "childFingerprint": "7c5c7bddde86fa5e25ef7bdf0045a84fa0056112c5a74d31dd9350510aecd221",
+    "reviewFingerprint": "dfd560d0656843cf9700a81a92027b9478e61f2e7d5b1e1801cb2f357753da18"
+  },
+  "proposedAfter": {
+    "parents": 273,
+    "children": 549,
+    "finishes": {
+      "reverse": 194,
+      "normal": 252,
+      "holo": 100,
+      "cracked_ice": 2,
+      "cosmos": 1
+    }
+  },
+  "incomingFkRelations": 95,
+  "referencedRows": 34,
+  "identityHoldIntersection": 0,
+  "canonicalWrites": 0,
+  "wholeSetCompletion": false,
+  "canonicalExecutionReady": false,
+  "productionApproval": false,
+  "remainingGates": [
+    "New exact positive-subset manifest and independent validator",
+    "Insert-effect/schema/security and complete preservation proof",
+    "Bounded new producer and local qualification",
+    "Ordinary source/hosted/merged/deployed checks",
+    "Exact authenticated execution decision and fresh production rollback",
+    "Independent durable public/collector verification"
+  ]
+}

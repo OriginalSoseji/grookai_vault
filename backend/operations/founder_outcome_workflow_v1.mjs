@@ -30,6 +30,35 @@ const STOP_REASONS = new Set([
 // plan payloads cannot add executable behavior.
 export const FOUNDER_OUTCOME_WORKFLOW_RECIPE_REGISTRY_V1 = Object.freeze([
   Object.freeze({
+    workflow_key:'solgaleo_cosmos_admission_v1',
+    stage_handlers:Object.freeze(['verify_solgaleo_cosmos_v1','rollback_solgaleo_cosmos_v1','apply_solgaleo_cosmos_v1']),
+    max_stages:3,allowed_modes:Object.freeze(['read_only','canonical_write']),
+  }),
+  Object.freeze({
+    workflow_key: 'pokemon_m6a_release_completion_v1',
+    stage_handlers: Object.freeze(['verify_m6a_release_completion_v1','rollback_m6a_release_completion_v1','apply_m6a_release_completion_v1']),
+    max_stages: 3,
+    allowed_modes: Object.freeze(['read_only','canonical_write']),
+  }),
+  Object.freeze({
+    workflow_key: 'pokemon_m6a_parent_completion_v1',
+    stage_handlers: Object.freeze(['verify_m6a_parent_completion_v1','rollback_m6a_parent_completion_v1','apply_m6a_parent_completion_v1']),
+    max_stages: 3,
+    allowed_modes: Object.freeze(['read_only','canonical_write']),
+  }),
+  Object.freeze({
+    workflow_key: 'pokemon_shadowless_completion_v1',
+    stage_handlers: Object.freeze(['verify_shadowless_completion_v1','rollback_shadowless_completion_v1','apply_shadowless_completion_v1']),
+    max_stages: 3,
+    allowed_modes: Object.freeze(['read_only','canonical_write']),
+  }),
+  Object.freeze({
+    workflow_key: 'pokemon_wcd_completion_v1',
+    stage_handlers: Object.freeze(['verify_wcd_completion_v1','rollback_wcd_completion_v1','apply_wcd_completion_v1']),
+    max_stages: 3,
+    allowed_modes: Object.freeze(['read_only','canonical_write']),
+  }),
+  Object.freeze({
     workflow_key: "reviewed_stamped_image_publication_v1",
     stage_handlers: Object.freeze(["verify_reviewed_image_scope_v1", "upload_reviewed_image_assets_v1",
       "rollback_reviewed_image_publication_v1", "apply_reviewed_image_publication_v1"]),

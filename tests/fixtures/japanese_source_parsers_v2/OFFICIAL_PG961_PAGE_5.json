@@ -1,0 +1,112 @@
+{
+    "result": 1,
+    "errMsg": "",
+    "thisPage": 5,
+    "maxPage": 5,
+    "hitCnt": 172,
+    "cardStart": 157,
+    "cardEnd": 172,
+    "searchCondition": [
+        "拡張パック「30th CELEBRATION」",
+        "レギュレーション：すべてのカード"
+    ],
+    "regulation": "all",
+    "cardList": [
+        {
+            "cardID": "50739",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050739_P_MIXYUUBUIMAKKUSU.jpg",
+            "cardNameAltText": "ミュウVMAX",
+            "cardNameViewText": "ミュウVMAX"
+        },
+        {
+            "cardID": "50740",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050740_P_ARUSEUSUBUISUTA.jpg",
+            "cardNameAltText": "アルセウスVSTAR",
+            "cardNameViewText": "アルセウスVSTAR"
+        },
+        {
+            "cardID": "50741",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050741_P_KOIKINGU.jpg",
+            "cardNameAltText": "コイキング",
+            "cardNameViewText": "コイキング"
+        },
+        {
+            "cardID": "50742",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050742_T_HAIPABORU.jpg",
+            "cardNameAltText": "ハイパーボール",
+            "cardNameViewText": "ハイパーボール"
+        },
+        {
+            "cardID": "50743",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050743_T_POKEPADDO.jpg",
+            "cardNameAltText": "ポケパッド",
+            "cardNameViewText": "ポケパッド"
+        },
+        {
+            "cardID": "50744",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050744_T_POKEMONIREKAE.jpg",
+            "cardNameAltText": "ポケモンいれかえ",
+            "cardNameViewText": "ポケモンいれかえ"
+        },
+        {
+            "cardID": "50715",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050715_T_KASUMI.jpg",
+            "cardNameAltText": "カスミ",
+            "cardNameViewText": "カスミ"
+        },
+        {
+            "cardID": "50729",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050729_T_ENU.jpg",
+            "cardNameAltText": "N",
+            "cardNameViewText": "N"
+        },
+        {
+            "cardID": "50745",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050745_E_KIHONKUSAENERUGI.jpg",
+            "cardNameAltText": "基本草エネルギー",
+            "cardNameViewText": "基本草エネルギー"
+        },
+        {
+            "cardID": "50746",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050746_E_KIHONHONOOENERUGI.jpg",
+            "cardNameAltText": "基本炎エネルギー",
+            "cardNameViewText": "基本炎エネルギー"
+        },
+        {
+            "cardID": "50747",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050747_E_KIHONMIZUENERUGI.jpg",
+            "cardNameAltText": "基本水エネルギー",
+            "cardNameViewText": "基本水エネルギー"
+        },
+        {
+            "cardID": "50748",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050748_E_KIHONKAMINARIENERUGI.jpg",
+            "cardNameAltText": "基本雷エネルギー",
+            "cardNameViewText": "基本雷エネルギー"
+        },
+        {
+            "cardID": "50749",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050749_E_KIHONCHIXYOUENERUGI.jpg",
+            "cardNameAltText": "基本超エネルギー",
+            "cardNameViewText": "基本超エネルギー"
+        },
+        {
+            "cardID": "50750",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050750_E_KIHONTOUENERUGI.jpg",
+            "cardNameAltText": "基本闘エネルギー",
+            "cardNameViewText": "基本闘エネルギー"
+        },
+        {
+            "cardID": "50751",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050751_E_KIHONAKUENERUGI.jpg",
+            "cardNameAltText": "基本悪エネルギー",
+            "cardNameViewText": "基本悪エネルギー"
+        },
+        {
+            "cardID": "50752",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050752_E_KIHONHAGANEENERUGI.jpg",
+            "cardNameAltText": "基本鋼エネルギー",
+            "cardNameViewText": "基本鋼エネルギー"
+        }
+    ]
+}

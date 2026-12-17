@@ -1,0 +1,204 @@
+{
+  "at": "2026-12-15T18:46:17.199Z",
+  "inspection": "Assistant visual inspection of exact retained official front bytes; no image edits or source bytes changed",
+  "production_writes": 0,
+  "observations": [
+    {
+      "no": "001",
+      "printed_name": "タマタマ",
+      "printed_number": "001/103",
+      "printed_set_code": "M6a",
+      "regulation_mark": "J",
+      "marks": [
+        "yellow Pikachu30th anniversary emblem"
+      ],
+      "source_image": {
+        "no": "001",
+        "name": "タマタマ",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_001_hc7df7eq.webp",
+        "started_at": "2026-12-15T18:32:54.077Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_001_hc7df7eq.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/001.webp",
+        "bytes": 129432,
+        "sha256": "419c3e25a3dc3a4aee49de0106ddd3513ed5f5ea8ff9a9701368752ff907aa6b",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:54.582Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    },
+    {
+      "no": "073",
+      "printed_name": "ニドラン♀",
+      "printed_number": "073/103",
+      "printed_set_code": "M6a",
+      "regulation_mark": "J",
+      "marks": [
+        "female symbol",
+        "yellow Pikachu30th anniversary emblem"
+      ],
+      "provider_name_omits_gender": true,
+      "source_image": {
+        "no": "073",
+        "name": "ニドラン♀",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_073_6i6trcjm.webp",
+        "started_at": "2026-12-15T18:32:54.583Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_073_6i6trcjm.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/073.webp",
+        "bytes": 158410,
+        "sha256": "438d94b54f438d67df0d99db262eb9ced1e09f7a078d9fb87709a23c44d801da",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:54.972Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    },
+    {
+      "no": "146",
+      "printed_name": "メタグロス",
+      "printed_number": "146/103",
+      "printed_set_code": "M6a",
+      "marks": [
+        "δ-デルタ種",
+        "yellow Pikachu30th anniversary emblem"
+      ],
+      "provider_name_omits_delta": true,
+      "source_image": {
+        "no": "146",
+        "name": "メタグロス",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_146_7q1ri4wz.webp",
+        "started_at": "2026-12-15T18:32:54.972Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_146_7q1ri4wz.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/146.webp",
+        "bytes": 313868,
+        "sha256": "4a4ce83a1102f589910ed56dadf8a3eb86acf0184f98ad5bfd2689b89778ad93",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:55.291Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    },
+    {
+      "no": "147",
+      "printed_name": "パルキア LV.X",
+      "printed_number": "147/103",
+      "printed_set_code": "M6a",
+      "marks": [
+        "LV.X",
+        "yellow Pikachu30th anniversary emblem"
+      ],
+      "source_image": {
+        "no": "147",
+        "name": "パルキア",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_147_hultri51.webp",
+        "started_at": "2026-12-15T18:32:55.291Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_147_hultri51.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/147.webp",
+        "bytes": 298752,
+        "sha256": "692d93cc127b26f606037358b66350b3379f6908e47043705107c3e5cd610d3f",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:55.582Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    },
+    {
+      "no": "149",
+      "printed_name": "クロバット G",
+      "printed_number": "149/103",
+      "printed_set_code": "M6a",
+      "marks": [
+        "Team Galactic G emblem",
+        "SP",
+        "yellow Pikachu30th anniversary emblem"
+      ],
+      "source_image": {
+        "no": "149",
+        "name": "クロバットG",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_149_qtbgchsx.webp",
+        "started_at": "2026-12-15T18:32:55.582Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_149_qtbgchsx.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/149.webp",
+        "bytes": 248022,
+        "sha256": "55f49f48e6bb9d2984ec3ff05c852b74f14f5a37db4e74b18f48b9ead4a4a7d3",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:55.894Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    },
+    {
+      "no": "151152",
+      "printed_name": "ダークライ&クレセリアLEGEND",
+      "printed_numbers": [
+        "151/103",
+        "152/103"
+      ],
+      "printed_set_code": "M6a",
+      "distinct_physical_components": 2,
+      "marks": [
+        "LEGEND",
+        "yellow Pikachu30th anniversary emblems"
+      ],
+      "source_image": {
+        "no": "151152",
+        "name": "ダークライ&クレセリアLEGEND",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_151152_49uhte7p.webp",
+        "started_at": "2026-12-15T18:32:55.894Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_151152_49uhte7p.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/151152.webp",
+        "bytes": 414230,
+        "sha256": "fba727f6e565e66724e84dcd2991237456664449680f0f2d13083b9c4d5b2e44",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:56.186Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    },
+    {
+      "no": "gra",
+      "printed_name": "基本草エネルギー",
+      "printed_number": "GRA",
+      "printed_set_code": "M6a",
+      "marks": [
+        "RGB Pikachu30th anniversary emblem"
+      ],
+      "artificial_serebii_index_168_is_not_printed_number": true,
+      "source_image": {
+        "no": "gra",
+        "name": "基本【草】エネルギー",
+        "url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_gra_sdh4y5x9.webp",
+        "started_at": "2026-12-15T18:32:56.186Z",
+        "production_writes": 0,
+        "status": 200,
+        "final_url": "https://www.30th.pokemon-card.com/images/m6a/cards/m6a_gra_sdh4y5x9.webp",
+        "content_type": "image/webp",
+        "file": "official_fronts/gra.webp",
+        "bytes": 45058,
+        "sha256": "c54ac268d988103ef388da3f58cb399f9d9d5ebebc3e8b9141eb9d4b9afcad91",
+        "passed": true,
+        "finished_at": "2026-12-15T18:32:56.445Z"
+      },
+      "physical_admission": false,
+      "mapping_admission": false
+    }
+  ]
+}

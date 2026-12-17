@@ -1,0 +1,250 @@
+{
+    "result": 1,
+    "errMsg": "",
+    "thisPage": 4,
+    "maxPage": 5,
+    "hitCnt": 172,
+    "cardStart": 118,
+    "cardEnd": 156,
+    "searchCondition": [
+        "拡張パック「30th CELEBRATION」",
+        "レギュレーション：すべてのカード"
+    ],
+    "regulation": "all",
+    "cardList": [
+        {
+            "cardID": "50951",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050951_P_METAMON.jpg",
+            "cardNameAltText": "メタモン",
+            "cardNameViewText": "メタモン"
+        },
+        {
+            "cardID": "50952",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050952_P_HISUI.jpg",
+            "cardNameAltText": "ヒスイ ゾロア",
+            "cardNameViewText": "ヒスイ ゾロア"
+        },
+        {
+            "cardID": "50953",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050953_P_IKKANEZUMI.jpg",
+            "cardNameAltText": "イッカネズミ",
+            "cardNameViewText": "イッカネズミ"
+        },
+        {
+            "cardID": "50954",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050954_P_HOGETAIEKKUSU.jpg",
+            "cardNameAltText": "ホゲータex",
+            "cardNameViewText": "ホゲータex"
+        },
+        {
+            "cardID": "50955",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050955_P_GEKKOUGAIEKKUSU.jpg",
+            "cardNameAltText": "ゲッコウガex",
+            "cardNameViewText": "ゲッコウガex"
+        },
+        {
+            "cardID": "50956",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050956_P_PIKACHIXYUUIEKKUSU.jpg",
+            "cardNameAltText": "ピカチュウex",
+            "cardNameViewText": "ピカチュウex"
+        },
+        {
+            "cardID": "50957",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050957_P_PIKACHIXYUUIEKKUSU.jpg",
+            "cardNameAltText": "ピカチュウex",
+            "cardNameViewText": "ピカチュウex"
+        },
+        {
+            "cardID": "50958",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050958_P_MIXYUUTSUIEKKUSU.jpg",
+            "cardNameAltText": "ミュウツーex",
+            "cardNameViewText": "ミュウツーex"
+        },
+        {
+            "cardID": "50959",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050959_P_MIXYUUIEKKUSU.jpg",
+            "cardNameAltText": "ミュウex",
+            "cardNameViewText": "ミュウex"
+        },
+        {
+            "cardID": "50960",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050960_P_NINFUIAIEKKUSU.jpg",
+            "cardNameAltText": "ニンフィアex",
+            "cardNameViewText": "ニンフィアex"
+        },
+        {
+            "cardID": "50961",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050961_P_GENGAIEKKUSU.jpg",
+            "cardNameAltText": "ゲンガーex",
+            "cardNameViewText": "ゲンガーex"
+        },
+        {
+            "cardID": "50962",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050962_P_JIRACHIIEKKUSU.jpg",
+            "cardNameAltText": "ジラーチex",
+            "cardNameViewText": "ジラーチex"
+        },
+        {
+            "cardID": "50963",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050963_P_BOMANDAIEKKUSU.jpg",
+            "cardNameAltText": "ボーマンダex",
+            "cardNameViewText": "ボーマンダex"
+        },
+        {
+            "cardID": "50964",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050964_P_MIXYUUTSUIEKKUSU.jpg",
+            "cardNameAltText": "ミュウツーex",
+            "cardNameViewText": "ミュウツーex"
+        },
+        {
+            "cardID": "50965",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050965_P_MIXYUUIEKKUSU.jpg",
+            "cardNameAltText": "ミュウex",
+            "cardNameViewText": "ミュウex"
+        },
+        {
+            "cardID": "50713",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050713_P_PIKACHIXYUU.jpg",
+            "cardNameAltText": "ピカチュウ",
+            "cardNameViewText": "ピカチュウ"
+        },
+        {
+            "cardID": "50714",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050714_P_RIZADON.jpg",
+            "cardNameAltText": "リザードン",
+            "cardNameViewText": "リザードン"
+        },
+        {
+            "cardID": "50716",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050716_P_ERIKANOPURIN.jpg",
+            "cardNameAltText": "エリカのプリン",
+            "cardNameViewText": "エリカのプリン"
+        },
+        {
+            "cardID": "50717",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050717_P_NIXYURA.jpg",
+            "cardNameAltText": "ニューラ",
+            "cardNameViewText": "ニューラ"
+        },
+        {
+            "cardID": "50718",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050718_P_HIKARUSEREBII.jpg",
+            "cardNameAltText": "ひかるセレビィ",
+            "cardNameViewText": "ひかるセレビィ"
+        },
+        {
+            "cardID": "50719",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050719_P_RUGIA.jpg",
+            "cardNameAltText": "ルギア",
+            "cardNameViewText": "ルギア"
+        },
+        {
+            "cardID": "50720",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050720_P_ENEKORORO.jpg",
+            "cardNameAltText": "エネコロロ",
+            "cardNameViewText": "エネコロロ"
+        },
+        {
+            "cardID": "50721",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050721_P_WARUIBANGIRASU.jpg",
+            "cardNameAltText": "わるいバンギラス",
+            "cardNameViewText": "わるいバンギラス"
+        },
+        {
+            "cardID": "50722",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050722_P_HASSAMUIEKKUSU.jpg",
+            "cardNameAltText": "ハッサムex",
+            "cardNameViewText": "ハッサムex"
+        },
+        {
+            "cardID": "50723",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050723_P_METAGUROSU.jpg",
+            "cardNameAltText": "メタグロス",
+            "cardNameViewText": "メタグロス"
+        },
+        {
+            "cardID": "50724",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050724_P_PARUKIA.jpg",
+            "cardNameAltText": "パルキア",
+            "cardNameViewText": "パルキア"
+        },
+        {
+            "cardID": "50725",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050725_P_YUKUSHI.jpg",
+            "cardNameAltText": "ユクシー",
+            "cardNameViewText": "ユクシー"
+        },
+        {
+            "cardID": "50726",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050726_P_KUROBATTOGINGA.jpg",
+            "cardNameAltText": "クロバットG",
+            "cardNameViewText": "クロバットG"
+        },
+        {
+            "cardID": "50727",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050727_P_GENGA.jpg",
+            "cardNameAltText": "ゲンガー",
+            "cardNameViewText": "ゲンガー"
+        },
+        {
+            "cardID": "50728",
+            "cardThumbFile": "/assets/images/card_images/legend/M6a/050728_P_DAKURAIANDOKURESERIAREJIENDO.jpg",
+            "cardNameAltText": "ダークライ＆クレセリアLEGEND",
+            "cardNameViewText": "ダークライ＆クレセリアLEGEND"
+        },
+        {
+            "cardID": "50730",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050730_P_REKKUUZAIEKKUSU.jpg",
+            "cardNameAltText": "レックウザEX",
+            "cardNameViewText": "レックウザEX"
+        },
+        {
+            "cardID": "50731",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050731_P_GENOSEKUTOIEKKUSU.jpg",
+            "cardNameAltText": "ゲノセクトEX",
+            "cardNameViewText": "ゲノセクトEX"
+        },
+        {
+            "cardID": "50732",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050732_P_MSANAITOIEKKUSU.jpg",
+            "cardNameAltText": "メガサーナイトEX",
+            "cardNameViewText": "<span class=\"pcg pcg-megamark\"></span>サーナイトEX"
+        },
+        {
+            "cardID": "50733",
+            "cardThumbFile": "/assets/images/card_images/legend/M6a/050733_P_GEKKOUGABUREIKU.jpg",
+            "cardNameAltText": "ゲッコウガBREAK",
+            "cardNameViewText": "ゲッコウガBREAK"
+        },
+        {
+            "cardID": "50734",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050734_P_SORUGAREOJIEKKUSU.jpg",
+            "cardNameAltText": "ソルガレオGX",
+            "cardNameViewText": "ソルガレオGX"
+        },
+        {
+            "cardID": "50735",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050735_P_MASSHIBUNJIEKKUSU.jpg",
+            "cardNameAltText": "マッシブーンGX",
+            "cardNameViewText": "マッシブーンGX"
+        },
+        {
+            "cardID": "50736",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050736_P_PIKACHIXYUUANDOZEKUROMUJIEKKUSU.jpg",
+            "cardNameAltText": "ピカチュウ&amp;ゼクロムGX",
+            "cardNameViewText": "ピカチュウ&amp;ゼクロムGX"
+        },
+        {
+            "cardID": "50737",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050737_P_ZASHIANBUI.jpg",
+            "cardNameAltText": "ザシアンV",
+            "cardNameViewText": "ザシアンV"
+        },
+        {
+            "cardID": "50738",
+            "cardThumbFile": "/assets/images/card_images/large/M6a/050738_P_RAIKOU.jpg",
+            "cardNameAltText": "ライコウ",
+            "cardNameViewText": "ライコウ"
+        }
+    ]
+}

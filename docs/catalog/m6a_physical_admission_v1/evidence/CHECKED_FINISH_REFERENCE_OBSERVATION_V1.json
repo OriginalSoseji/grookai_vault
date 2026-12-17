@@ -1,0 +1,16 @@
+{
+  "version": "M6A_EXPLICIT_FINISH_CHECKED_REFERENCE_OBSERVATION_V1",
+  "observed_at": "2026-12-15T20:22:20.020Z",
+  "observer": "Codex",
+  "observation_method": "Public web reader inspection of the named human-readable encyclopedia information section, plus original official product HTML and previously directly viewed RGB fronts. This observation is not a native HTTP capture.",
+  "source_url": "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+  "source_section": "Information",
+  "supported_fact": "The expansion explicitly includes Holofoil cards throughout, including Basic Energy. The separately listed English additional-product treatments are outside this Japanese scope.",
+  "short_excerpt": "including Basic Energy cards, is Holofoil",
+  "japanese_primary_source_url": "https://www.30th.pokemon-card.com/product/m6a",
+  "japanese_primary_pack_content_text": "キラカード6枚入り",
+  "does_not_infer_finish_from_prices_or_rarity": true,
+  "physical_variant_scope": "Only one explicitly supported holo printing for each of the176 separately proven Japanese identities. No generic Normal, reverse, other edition or unproven treatment is admitted.",
+  "source_native_HTTP_failure_retained": "../m6a_missing_set_evidence_v1/BULBAPEDIA_30TH_RECEIPT.json",
+  "production_writes": 0
+}
