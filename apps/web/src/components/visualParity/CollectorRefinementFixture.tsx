@@ -146,6 +146,7 @@ export default function CollectorRefinementFixture({
     }))
   );
   const [cover,setCover]=useState('');
+  const [resolverPrinting, setResolverPrinting] = useState<string | null>(printingId);
   const editorSlots:BinderChecklistSlot[]=slots.map((slot,index)=>({slotPublicId:slot.localKey,cardPrintId:index===1?'8e2d1c3e-f7e4-4d35-a842-569d6ac68a27':cardId,cardPrintingId:printingId,title:slot.title,subtitle:slot.subtitle,finishLabel:'Holofoil',imageUrl:slot.imageUrl,hostedImage:true,status:'missing',inYourVault:false,contributedByYou:false,needsFinishReview:false,satisfiedQuantity:0,requiredQuantity:1,contributors:[],contributions:[],publicContributionActions:[],publicContributionActionsHasMore:false,contributionPublicId:null,contributionState:'none'}));
   const chooser = (condition?: string) => (
     <MarketplaceConditionChooser
@@ -239,11 +240,17 @@ export default function CollectorRefinementFixture({
                     Holofoil · English
                   </p>
                 </div>
-                {view === "resolver"
+                {view === "resolver-switch" && (
+                  <div>
+                    <button type="button" onClick={() => setResolverPrinting(printingId)}>Printing A</button>
+                    <button type="button" onClick={() => setResolverPrinting("33333333-3333-4333-8333-333333333333")}>Printing B</button>
+                  </div>
+                )}
+                {view === "resolver" || view === "resolver-switch"
                   ? (
                     <CardMarketplaceLinks
                       cardPrintId={cardId}
-                      cardPrintingId={printingId}
+                      cardPrintingId={view === "resolver-switch" ? resolverPrinting : printingId}
                       identity="Eevee"
                       context="Scarlet & Violet Promos · 173"
                       imageUrl={image}

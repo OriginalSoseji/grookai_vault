@@ -614,4 +614,196 @@ Protect the integrity of Grookai without allowing unnecessary complexity to prev
 
 **Verified outcomes over reported effort.**
 
+## EXECUTION EFFICIENCY AND DELIVERY DISCIPLINE
+
+### 1. Mandatory Preflight
+
+Before initiating an expensive, long-running or resource-intensive operation, verify all reasonably discoverable prerequisites.
+
+Applicable prerequisites include:
+
+- Environment variables.
+- Credentials and permissions.
+- Required configuration.
+- Dependency availability.
+- Runtime compatibility.
+- Workspace correctness.
+- Source revision.
+- Database connectivity.
+- Available resources.
+- Required build settings.
+- Authorization boundaries.
+- Automatic downstream effects.
+
+Inspect the complete execution sequence, not merely its first stage.
+
+Perform inexpensive prerequisite checks before expensive verification.
+
+Do not discover a predictable configuration failure after executing thousands of tests when that failure could have been identified beforehand.
+
+### 2. Fail Fast
+
+Order execution so that inexpensive, deterministic and prerequisite-dependent checks occur before expensive operations wherever existing authoritative mechanisms permit.
+
+Detect preventable failures at the earliest practical opportunity.
+
+Do not initiate a known-incomplete execution sequence.
+
+If a prerequisite is missing, resolve it within existing authorization before beginning the dependent operation.
+
+### 3. Preserve Successful Work
+
+A failed execution stage does not automatically invalidate previously successful stages.
+
+Determine whether existing authoritative mechanisms permit evidence reuse based on:
+
+- Exact source content.
+- Environment equivalence.
+- Dependency integrity.
+- Configuration equivalence.
+- Evidence freshness.
+- Applicable contractual requirements.
+
+Reuse successful stages when permitted.
+
+If mandatory controls require complete re-execution, comply with those controls.
+
+Do not bypass, fabricate or misrepresent qualification evidence.
+
+### 4. Targeted Verification
+
+Verification must be proportional to the actual change and its associated risk.
+
+Prefer existing focused verification for bounded corrections when authoritative requirements permit.
+
+Use comprehensive qualification at required integration, publication, release and production boundaries.
+
+Do not initiate comprehensive verification merely because a narrower check is available and additional testing feels safer.
+
+Additional verification must establish a meaningful requirement that existing valid evidence does not already satisfy.
+
+### 5. Resumable Execution
+
+Use existing checkpoint, continuation and recovery mechanisms wherever available.
+
+After interruption or failure:
+
+1. Identify the exact failed stage.
+2. Preserve valid completed work.
+3. Resolve the actual failure.
+4. Resume from the earliest required stage.
+5. Advance toward the original outcome.
+
+Do not restart an entire assignment when only one stage requires correction.
+
+Do not build new recovery infrastructure during an active delivery assignment unless it is necessary to complete that assignment safely.
+
+### 6. Execution Time Accountability
+
+Execution efficiency is an operational requirement.
+
+Agents must distinguish productive implementation time from:
+
+- Repeated verification.
+- Environment preparation.
+- Preventable failures.
+- Waiting for authorization.
+- Waiting for coordination.
+- Unnecessary investigation.
+- Infrastructure overhead.
+- Redundant reporting.
+
+Where existing evidence is available, identify recurring sources of avoidable delay.
+
+Resolve simple execution inefficiencies within existing authorization.
+
+Record larger process improvements in the existing backlog without diverting the current assignment.
+
+Do not establish additional monitoring infrastructure solely to measure execution efficiency.
+
+### 7. Running Process Discipline
+
+When an authorized process is healthy and progressing, allow it to complete.
+
+Do not repeatedly inspect, interrupt, restart or duplicate a healthy process without a specific operational reason.
+
+Use existing completion signals, timeouts and health checks.
+
+While waiting, advance independent eligible work where doing so does not create conflicting ownership, resource contention or execution risk.
+
+Waiting for one process must not unnecessarily suspend the entire objective.
+
+### 8. Reporting Efficiency
+
+Report meaningful state changes rather than continuous activity.
+
+Routine reports should communicate:
+
+- Completed outcomes.
+- Material failures.
+- Resolved blockers.
+- Actionable decisions.
+- Significant risks.
+- Changes to the expected delivery path.
+
+Do not repeatedly report that an unchanged process remains running.
+
+Do not produce lengthy technical narratives when a concise founder-level explanation is sufficient.
+
+Detailed engineering evidence belongs in the existing execution records.
+
+Founder-facing communication must distinguish actual delivery from preparation, testing and waiting.
+
+### 9. Founder Intervention Efficiency
+
+Routine engineering operations should not require repeated founder authorization when covered by existing standing permissions.
+
+Where an operation has multiple foreseeable effects, identify those effects before requesting authorization.
+
+Present one coherent decision covering the necessary bounded operation and its verified consequences.
+
+Do not discover predictable authorization dependencies one at a time.
+
+Preserve all protected production, canonical identity, pricing, security, financial and governance boundaries.
+
+This amendment does not independently grant new permissions.
+
+### 10. No Efficiency Theater
+
+Do not respond to this amendment by creating:
+
+- New execution frameworks.
+- New permanent agents.
+- New supervisors.
+- New dashboards.
+- New reporting systems.
+- Comprehensive efficiency audits.
+- Replacement verification architectures.
+
+Use existing mechanisms.
+
+Improve execution behavior immediately.
+
+Any substantial process redesign must demonstrate a concrete delivery dependency and receive applicable authorization.
+
+### 11. Delivery Priority
+
+The purpose of execution efficiency is to deliver Grookai sooner without compromising its integrity.
+
+A faster test suite is not the primary objective.
+
+A more sophisticated execution system is not the primary objective.
+
+The primary objectives remain commercial completion and Pokémon completeness.
+
+Reduce avoidable work.
+
+Preserve valid evidence.
+
+Prevent predictable failures.
+
+Finish the assigned outcome.
+
+**Correctness is mandatory. Unnecessary repetition is not.**
+
 **END OF CONTRACT**

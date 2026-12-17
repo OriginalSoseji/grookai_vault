@@ -208,6 +208,46 @@ for (const width of [384, 1280]) {
   }
 }
 
+test("returning to a printing waits for a fresh marketplace lookup", async ({ page }) => {
+  const parent = "a36f8d8a-353f-4cca-ba89-912eb7f10c3a";
+  const printingA = "2395183d-ab12-4f9d-9014-9abda113e7d6";
+  const printingB = "33333333-3333-4333-8333-333333333333";
+  let switched = false;
+  let returnARequests = 0;
+  let bRequests = 0;
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/functions/v1/card-marketplace-links-v1", async (route) => {
+    const body = route.request().postDataJSON();
+    if (body.card_printing_id === printingA && !switched) {
+      await route.fulfill({ json: { link: { card_print_id: parent, card_printing_id: printingA,
+        finish: "Holofoil", language: "English", conditions: [{ code: "LP", label: "Lightly Played",
+          url: "https://www.tcgplayer.com/product/610758?Condition=Lightly+Played" }] } } });
+      return;
+    }
+    if (body.card_printing_id === printingB) bRequests++;
+    if (body.card_printing_id === printingA && switched) returnARequests++;
+    await pending;
+    await route.fulfill({ json: { link: null } });
+  });
+  try {
+    await page.goto("/visual-fixtures/collector-refinement?view=resolver-switch");
+    await expect(page.getByRole("link", { name: /View LP on TCGplayer/ })).toBeVisible();
+    switched = true;
+    await page.getByRole("button", { name: "Printing B" }).click();
+    await expect.poll(() => bRequests).toBe(1);
+    await page.getByRole("button", { name: "Printing A" }).click();
+    await expect.poll(() => returnARequests).toBeGreaterThan(0);
+    await expect(page.getByRole("status")).toContainText("Finding matching listings");
+    await expect(page.getByRole("link", { name: /View LP on TCGplayer/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "TCGplayer · choose condition" })).toBeDisabled();
+    release();
+    await expect(page.getByRole("status")).toContainText("No exact listing available");
+  } finally {
+    release();
+  }
+});
+
 test("marketplace loader uses exact identity and rejects a mismatched printing", async ({ page }) => {
   await page.goto("/visual-fixtures/collector-refinement?view=resolver");
   await expect(page.getByRole("link", { name: /View LP on TCGplayer/ }))

@@ -12,7 +12,7 @@ export function readSellerRecovery(raw: string | null): SellerLocalDraft | null 
   try {
     const value = JSON.parse(raw);
     const input = value.input;
-    if (value.version !== 1 || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value.draftId)
+    if (value.version !== 1 || typeof value.draftId !== 'string' || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value.draftId)
         || !Number.isSafeInteger(value.revision) || value.revision < 0
         || typeof value.dirty !== 'boolean' || !input || typeof input.title !== 'string'
         || typeof input.description !== 'string' || typeof input.categoryId !== 'string'
@@ -28,7 +28,7 @@ export function readSellerRecovery(raw: string | null): SellerLocalDraft | null 
     if (value.pending && (typeof value.pending.requestId !== 'string'
       || typeof value.pending.action !== 'string' || !Number.isSafeInteger(value.pending.revision))) return null;
     if (value.pendingPhoto && (typeof value.pendingPhoto.id !== 'string'
-      || typeof value.pendingPhoto.filename !== 'string' || !/^[a-f0-9]{64}$/.test(value.pendingPhoto.sha256))) return null;
+      || typeof value.pendingPhoto.filename !== 'string' || typeof value.pendingPhoto.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(value.pendingPhoto.sha256))) return null;
     return value as SellerLocalDraft;
   } catch { return null; }
 }

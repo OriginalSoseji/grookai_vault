@@ -38,3 +38,10 @@ technical bindings. Local review and the isolated `test_execution.py` suite
 covered altered instructions and missing specialist guidance. These checks
 establish local adoption only. Open sessions and other machines require their
 own instruction reload or scoped handoff. No release or production authority changed.
+
+### Execution Efficiency and Delivery Discipline · 2026-12-17
+
+The founder amended the [existing directive](../../contracts/GROOKAI_EXECUTION_CONTRACT_V1.md) in place.
+The amended SHA-256 is `75e68f4cea5b4eb75d1f164d98486a540a953319d720795659ac1895d1778a27`.
+The earlier digest identifies the original installation. Preserve exact revision,
+environment, approval and qualification requirements. No new authority follows.
