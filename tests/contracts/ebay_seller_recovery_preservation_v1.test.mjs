@@ -32,12 +32,17 @@ function declaration(name) {
   const n=owner.body.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text===name);
   assert.ok(n,'actual component function missing: '+name);return n.getText(sf);
 }
-const snippet=['sameScope','blockRecovery','readStored','persist','refresh'].map(n=>'const '+n+' = '+initializer(n)+';').join('\n')+
+const snippet=['releaseRecoveryLock','sameScope','blockRecovery','acquireRecoveryLock','readStored','persist','refresh'].map(n=>'const '+n+' = '+initializer(n)+';').join('\n')+
   '\n'+declaration('operate')+'\n'+declaration('startNewDraft')+'\ncallbacks = { sameScope, readStored, persist, refresh, operate, startNewDraft };';
 const layout=owner.body.statements.find(n=>ts.isExpressionStatement(n) && ts.isCallExpression(n.expression) && n.expression.expression.getText(sf)==='useLayoutEffect');
 assert.ok(layout);
 const layoutJS=ts.transpileModule(layout.getText(sf),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
-const compiled=ts.transpileModule(snippet,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
+const pageEffect=owner.body.statements.find(n=>ts.isExpressionStatement(n) && ts.isCallExpression(n.expression) && n.expression.expression.getText(sf)==='useEffect' && n.getText(sf).includes("addEventListener('pagehide'"));
+assert.ok(pageEffect);
+const initialEffect=owner.body.statements.find(n=>ts.isExpressionStatement(n) && ts.isCallExpression(n.expression) && n.expression.expression.getText(sf)==='useEffect' && n.getText(sf).includes('void refresh().catch'));
+assert.ok(initialEffect);
+const pageEffectJS=ts.transpileModule(pageEffect.getText(sf),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+const compiled=ts.transpileModule(snippet+'\n'+initialEffect.getText(sf),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
 const recoveryJS=ts.transpileModule(recovery,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
 const sandbox={exports:{}};vm.runInNewContext(recoveryJS,sandbox);
 const {readSellerRecovery,sellerRecoveryKey}=sandbox.exports;
@@ -51,11 +56,20 @@ function storage(initial={}) {
   return {data,writes,deny:false,getItem(k){if(this.deny)throw new Error('denied');return data.has(k)?data.get(k):null},
     setItem(k,v){if(this.deny)throw new Error('denied');writes.push([k,v]);data.set(k,v)}};
 }
-function state({actor='owner-a',copy='copy-a',selected=null,store=storage(),shared,serverDraft=null,wait,token}={}) {
+function lockManager() {
+  const held=new Set();return {request(name,options,callback){return Promise.resolve().then(()=>{
+    if(held.has(name))return callback(null);held.add(name);
+    return Promise.resolve(callback({name,mode:'exclusive'})).finally(()=>held.delete(name));
+  })}};
+}
+function state({actor='owner-a',copy='copy-a',selected=null,store=storage(),shared,serverDraft=null,wait,token,locks}={}) {
   const scopeToken=token || {};
   const refs=shared || {scopeRef:{current:scopeToken},scopeVersion:{current:1},refreshSequence:{current:0},
-    storageKey:{current:null},recoverySnapshot:{current:undefined},localRef:{current:null},startingNew:{current:false},copyIdRef:{current:copy}};
+    recoveryLock:{current:null},lockGeneration:{current:0},storageKey:{current:null},recoverySnapshot:{current:undefined},localRef:{current:null},startingNew:{current:false},copyIdRef:{current:copy}};
+  store.lockManager ??= lockManager();
+  const events={},effects=[];
   const result={...refs,scopeToken,actorId:actor,instanceId:copy,selectedDraftId:selected,localStorage:store,
+    navigator:{locks:locks===undefined?store.lockManager:locks},
     useCallback:fn=>fn,readSellerRecovery,sellerRecoveryKey,
     unreadableRecovery:'Your saved eBay draft could not be read. It remains unchanged in this browser. Keep your browser data and contact grookai support for help recovering it.',
     unavailableRecovery:'Local recovery storage is unavailable. Keep this page open and restore browser storage before continuing.',
@@ -66,14 +80,15 @@ function state({actor='owner-a',copy='copy-a',selected=null,store=storage(),shar
     invalidRecovery:'This edit could not be saved to your local draft. Your previously saved draft is unchanged.',
     setLocal:v=>{result.local=v},setDraft:v=>{result.draft=v},setError:v=>{result.error=v},
     setWorkspace:v=>{result.workspace=v},setConfirmed:()=>{},setSalePrice:()=>{},setSaleConfirmed:()=>{},setNotice:()=>{},
-    setMetadata:()=>{},setPhotoUrls:()=>{},setReferenceImageFailed:()=>{},setBusy:()=>{},setRenderScope:v=>{result.renderScope=v},useLayoutEffect:fn=>{result.layoutSetup=fn},
-    salePrice:'',saleConfirmed:false,confirmed:false,window:{history:{replaceState:()=>{}}},location:{pathname:'/vault/ebay'},
+    setMetadata:()=>{},setPhotoUrls:()=>{},setReferenceImageFailed:()=>{},setBusy:v=>{result.busy=v},setLockState:v=>{result.lockState=v},setRenderScope:v=>{result.renderScope=v},useLayoutEffect:fn=>{result.layoutSetup=fn},useEffect:fn=>{effects.push(fn)},
+    salePrice:'',saleConfirmed:false,confirmed:false,events,window:{history:{replaceState:()=>{}},addEventListener:(n,f)=>{events[n]=f},removeEventListener:(n)=>{delete events[n]}},location:{pathname:'/vault/ebay'},
     crypto:{randomUUID:()=>id(99)},emptySellerListing:()=>({...listing,title:''}),
     request:async url=>{result.calls.push(url);if(wait)await wait;
       if(url.includes('draftId='))return {draft:serverDraft};
       return {copy:{id:copy},drafts:serverDraft?[{id:serverDraft.id,state:serverDraft.state}]:[],account:{accountId:'account-a'}};
     },calls:[],callbacks:null,local:null,draft:null,error:null,workspace:null};
-  vm.runInNewContext(compiled,result);vm.runInNewContext(layoutJS,result);return result;
+  vm.runInNewContext(compiled,result);vm.runInNewContext(layoutJS,result);vm.runInNewContext(pageEffectJS,result);
+  result.initialEffectSetup=effects[0];result.pageEffectSetup=effects[1];return result;
 }
 const rawFor=(actor,copy)=>sellerRecoveryKey(actor,copy);
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -198,7 +213,7 @@ test('committed scope switches, ABA, and unmount invalidate stale refresh callba
   let release,entered;const wait=new Promise(r=>release=r),ready=new Promise(r=>entered=r);
   first.request=async()=>{entered();await wait;return {copy:{id:'copy-a'},drafts:[],account:{accountId:'account-a'}}};
   const pending=first.callbacks.refresh();await ready;
-  const shared={scopeRef:first.scopeRef,scopeVersion:first.scopeVersion,refreshSequence:first.refreshSequence,
+  const shared={scopeRef:first.scopeRef,scopeVersion:first.scopeVersion,refreshSequence:first.refreshSequence,recoveryLock:first.recoveryLock,lockGeneration:first.lockGeneration,
     storageKey:first.storageKey,recoverySnapshot:first.recoverySnapshot,localRef:first.localRef,startingNew:first.startingNew,copyIdRef:first.copyIdRef};
   cleanupA();const b=state({actor:'owner-b',copy:'copy-b',store,shared});const cleanupB=b.layoutSetup();await b.callbacks.refresh();
   cleanupB();const again=state({store,shared});const cleanupAgain=again.layoutSetup();await again.callbacks.refresh();
@@ -238,6 +253,7 @@ test('non-editable server states preserve same-draft dirty bytes without exposin
 test('explicitly confirmed abandon permits discarded view and start-new through actual handlers',async()=>{
   const key=rawFor('owner-a','copy-a'),store=storage({[key]:JSON.stringify(valid())});
   let stateName='editing';const h=state({selected:id(3),store});
+  const cleanup=h.layoutSetup();
   h.request=async url=>url.includes('draftId=')?{draft:{id:id(3),instanceId:'copy-a',state:stateName,revision:1,input:{...listing,title:'Server title'},operations:[]}}
     :{copy:{id:'copy-a'},drafts:[{id:id(3),state:stateName}],account:{accountId:'account-a'}};
   h.post=async body=>{assert.equal(body.action,'abandon');stateName='abandoned';return {state:'abandoned',revision:2}};
@@ -246,6 +262,7 @@ test('explicitly confirmed abandon permits discarded view and start-new through 
   assert.equal(h.localRef.current.input.title,'Unsent title');
   await h.callbacks.refresh();assert.equal(h.draft.state,'abandoned');
   const retained=store.data.get(key),writes=store.writes.length;
+  cleanup();await new Promise(resolve=>setImmediate(resolve));
   const reopened=state({selected:id(3),store});reopened.request=h.request;
   await reopened.callbacks.refresh();assert.equal(store.data.get(key),retained);assert.equal(store.writes.length,writes);
   assert.equal(reopened.draft.state,'abandoned');assert.equal(reopened.localRef.current.input.title,'Unsent title');
@@ -310,10 +327,106 @@ test('render scope gates previous workspace until the new committed scope resets
   const visibility=ts.transpileModule('visible='+initializer('scopeVisible'),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
   const evaluate=(scopeToken,renderScope)=>{const ctx={scopeToken,renderScope};vm.runInNewContext(visibility,ctx);return ctx.visible};
   const old=state(),cleanup=old.layoutSetup();assert.equal(evaluate(old.scopeToken,old.renderScope),true);
-  const shared={scopeRef:old.scopeRef,scopeVersion:old.scopeVersion,refreshSequence:old.refreshSequence,
+  const shared={scopeRef:old.scopeRef,scopeVersion:old.scopeVersion,refreshSequence:old.refreshSequence,recoveryLock:old.recoveryLock,lockGeneration:old.lockGeneration,
     storageKey:old.storageKey,recoverySnapshot:old.recoverySnapshot,localRef:old.localRef,startingNew:old.startingNew,copyIdRef:old.copyIdRef};
   const next=state({actor:'owner-b',copy:'copy-b',shared});next.renderScope=old.renderScope;next.workspace={account:{username:'old owner'},copy:{id:'copy-a'}};
   assert.equal(evaluate(next.scopeToken,next.renderScope),false);
   cleanup();next.layoutSetup();assert.equal(next.workspace,null);assert.equal(evaluate(next.scopeToken,next.renderScope),true);
   const again=state({shared});again.renderScope=next.renderScope;assert.equal(evaluate(again.scopeToken,again.renderScope),false);
+});
+
+test('second same-copy tab is blocked before local hydration and can retry after lock release',async()=>{
+  const key=rawFor('owner-a','copy-a'),store=storage({[key]:JSON.stringify(valid())});
+  const a=state({store}),b=state({store}),close=a.layoutSetup();b.layoutSetup();await a.callbacks.refresh();store.writes.length=0;
+  const initial=store.data.get(key);await b.callbacks.refresh();assert.equal(b.lockState,'blocked');assert.equal(b.localRef.current,null);
+  assert.equal(store.data.get(key),initial);assert.equal(store.writes.length,0);assert.throws(()=>b.callbacks.persist(valid()),/Refresh the listing/);
+  a.callbacks.persist({...a.localRef.current,input:{...listing,title:'Saved by first tab'}});const retained=store.data.get(key);
+  close();await new Promise(resolve=>setImmediate(resolve));await b.callbacks.refresh();
+  assert.equal(b.lockState,'held');assert.equal(b.localRef.current.input.title,'Saved by first tab');
+  assert.equal(JSON.parse(retained).input.title,'Saved by first tab');
+});
+test('locks are independent for different actor or copy',async()=>{
+  const store=storage(),a=state({store}),b=state({actor:'owner-b',store}),c=state({copy:'copy-b',store});
+  await a.callbacks.refresh();await b.callbacks.refresh();await c.callbacks.refresh();
+  assert.equal(a.lockState,'held');assert.equal(b.lockState,'held');assert.equal(c.lockState,'held');
+});
+test('missing or rejected Web Locks fails closed without touching saved bytes',async()=>{
+  for(const locks of [null,{request:()=>Promise.reject(new Error('denied'))}]){
+    const key=rawFor('owner-a','copy-a'),raw=JSON.stringify(valid()),store=storage({[key]:raw}),h=state({store,locks});
+    await h.callbacks.refresh();assert.equal(h.lockState,'unsupported');assert.equal(h.localRef.current,null);
+    assert.equal(store.data.get(key),raw);assert.equal(store.writes.length,0);
+  }
+});
+test('late lock grant after scope cleanup is returned without writing',async()=>{
+  let grant,ready;const entered=new Promise(r=>ready=r);
+  const locks={request:(name,opts,cb)=>new Promise(resolve=>{grant=()=>Promise.resolve(cb({name,mode:'exclusive'})).then(resolve);ready()})};
+  const key=rawFor('owner-a','copy-a'),raw=JSON.stringify(valid()),store=storage({[key]:raw}),h=state({store,locks});
+  const cleanup=h.layoutSetup(),pending=h.callbacks.refresh();await entered;cleanup();grant();await pending;
+  assert.equal(h.recoveryLock.current,null);assert.equal(store.data.get(key),raw);assert.equal(store.writes.length,0);
+});
+test('pagehide releases ownership and stale in-flight result cannot replace pending state',async()=>{
+  const key=rawFor('owner-a','copy-a'),store=storage({[key]:JSON.stringify(valid())});let release,entered;
+  const wait=new Promise(r=>release=r),ready=new Promise(r=>entered=r);
+  const serverDraft={id:id(3),instanceId:'copy-a',state:'editing',revision:1,input:listing,operations:[]};
+  const h=state({selected:id(3),store,serverDraft});h.layoutSetup();h.pageEffectSetup();await h.callbacks.refresh();
+  h.post=async()=>{entered();await wait;return {state:'abandoned'}};
+  const operation=h.callbacks.operate('abandon');await ready;const pendingRaw=store.data.get(key);
+  assert.equal(JSON.parse(pendingRaw).pending.action,'abandon');h.events.pagehide();
+  assert.equal(h.recoveryLock.current,null);assert.equal(h.localRef.current,null);
+  release();await operation;assert.equal(store.data.get(key),pendingRaw);
+  await new Promise(resolve=>setImmediate(resolve));h.events.pageshow({persisted:true});
+  await new Promise(resolve=>setImmediate(resolve));assert.equal(h.lockState,'held');assert.equal(h.localRef.current.pending.action,'abandon');
+});
+
+test('selected server draft is re-read after obtaining lock before local recovery is replaced',async()=>{
+  const key=rawFor('owner-a','copy-a'),store=storage({[key]:JSON.stringify({...valid(),dirty:false,revision:1})});
+  let release,entered,revision=1;const ready=new Promise(r=>entered=r),wait=new Promise(r=>release=r);
+  const h=state({selected:id(3),store});h.request=async url=>{
+    if(url.includes('draftId='))return {draft:{id:id(3),instanceId:'copy-a',state:'editing',revision,input:{...listing,title:'Server revision '+revision},operations:[]}};
+    entered();await wait;return {copy:{id:'copy-a'},drafts:[{id:id(3),state:'editing'}],account:{accountId:'account-a'}};
+  };
+  const pending=h.callbacks.refresh();await ready;revision=2;
+  store.data.set(key,JSON.stringify({...valid(),dirty:false,revision:2,input:{...listing,title:'Server revision 2'}}));
+  release();await pending;assert.equal(h.localRef.current.revision,2);assert.equal(h.localRef.current.input.title,'Server revision 2');
+  assert.equal(JSON.parse(store.data.get(key)).revision,2);
+});
+test('unexpected rejection after a granted lock revokes all writable references',async()=>{
+  let fail;const locks={request:(name,opts,cb)=>{cb({name,mode:'exclusive'});return new Promise((_,reject)=>{fail=reject})}};
+  const key=rawFor('owner-a','copy-a'),store=storage({[key]:JSON.stringify(valid())}),h=state({store,locks});await h.callbacks.refresh();
+  const old=h.localRef.current,raw=store.data.get(key);h.busy='Saving';fail(new Error('lost'));await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.lockState,'unsupported');assert.equal(h.recoveryLock.current,null);assert.equal(h.localRef.current,null);
+  assert.equal(h.busy,null);
+  assert.throws(()=>h.callbacks.persist(old),/Refresh the listing/);assert.equal(store.data.get(key),raw);
+});
+test('start-new survives pagehide and persisted pageshow without reopening the discarded draft',async()=>{
+  const key=rawFor('owner-a','copy-a'),store=storage({[key]:JSON.stringify(valid())});
+  const serverDraft={id:id(3),instanceId:'copy-a',state:'abandoned',revision:1,input:listing,operations:[]};
+  const h=state({selected:id(3),store,serverDraft});h.layoutSetup();h.pageEffectSetup();await h.callbacks.refresh();
+  h.callbacks.startNewDraft();assert.equal(h.localRef.current.draftId,id(99));const raw=store.data.get(key);
+  h.events.pagehide();assert.equal(h.startingNew.current,true);await new Promise(resolve=>setImmediate(resolve));
+  h.events.pageshow({persisted:true});await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.startingNew.current,true);assert.equal(h.localRef.current.draftId,id(99));assert.equal(store.data.get(key),raw);
+});
+
+test('workspace is re-read after lock before hydrating a draft saved by the previous tab',async()=>{
+  const key=rawFor('owner-a','copy-a'),store=storage();let release,entered,workspaceReads=0;
+  const ready=new Promise(r=>entered=r),wait=new Promise(r=>release=r),h=state({store});
+  h.request=async url=>{
+    if(url.includes('draftId='))return {draft:{id:id(3),instanceId:'copy-a',state:'editing',revision:1,input:{...listing,title:'Saved by previous tab'},operations:[]}};
+    workspaceReads++;if(workspaceReads===1){entered();await wait;return {copy:{id:'copy-a'},drafts:[],account:{accountId:'account-a'}}}
+    return {copy:{id:'copy-a'},drafts:[{id:id(3),state:'editing'}],account:{accountId:'account-a'}};
+  };
+  const pending=h.callbacks.refresh();await ready;
+  store.data.set(key,JSON.stringify({...valid(),dirty:false,revision:1,input:{...listing,title:'Saved by previous tab'}}));
+  release();await pending;assert.equal(h.localRef.current.revision,1);assert.equal(h.localRef.current.dirty,false);
+  assert.equal(h.localRef.current.input.title,'Saved by previous tab');assert.equal(JSON.parse(store.data.get(key)).revision,1);
+});
+
+test('pre-pagehide initial load cannot clear a new busy operation after restore',async()=>{
+  const h=state();h.layoutSetup();h.pageEffectSetup();let entered,release,reads=0;
+  const ready=new Promise(r=>entered=r),wait=new Promise(r=>release=r);
+  h.request=async()=>{if(++reads===1){entered();await wait}return {copy:{id:'copy-a'},drafts:[],account:{accountId:'account-a'}}};
+  h.initialEffectSetup();await ready;h.events.pagehide();await new Promise(resolve=>setImmediate(resolve));
+  h.events.pageshow({persisted:true});await new Promise(resolve=>setImmediate(resolve));assert.equal(h.lockState,'held');
+  h.busy='Saving';release();await new Promise(resolve=>setImmediate(resolve));assert.equal(h.busy,'Saving');
 });

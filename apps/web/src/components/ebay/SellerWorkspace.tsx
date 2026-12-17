@@ -51,6 +51,9 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
   const scopeRef = useRef<typeof scopeToken | null>(null);
   const scopeVersion = useRef(0);
   const refreshSequence = useRef(0);
+  const recoveryLock = useRef<{ key: string; release: () => void } | null>(null);
+  const lockGeneration = useRef(0);
+  const [lockState, setLockState] = useState<'waiting' | 'held' | 'blocked' | 'unsupported'>('waiting');
   const [metadata, setMetadata] = useState<SellerMetadata | null>(null);
   const [busy, setBusy] = useState<string | null>('Loading');
   const [error, setError] = useState<string | null>(null);
@@ -61,6 +64,11 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
   const [salePrice, setSalePrice] = useState('');
   const [saleConfirmed, setSaleConfirmed] = useState(false);
   const [referenceImageFailed, setReferenceImageFailed] = useState(false);
+  const releaseRecoveryLock = useCallback(() => {
+    lockGeneration.current += 1;
+    const held = recoveryLock.current; recoveryLock.current = null;
+    held?.release();
+  }, []);
   useLayoutEffect(() => {
     scopeRef.current = scopeToken; scopeVersion.current += 1; refreshSequence.current += 1;
     setRenderScope(scopeToken);
@@ -68,20 +76,53 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
     startingNew.current = false; copyIdRef.current = instanceId;
     setWorkspace(null); setDraft(null); setLocal(null); setMetadata(null); setPhotoUrls({});
     setError(null); setNotice(null); setConfirmed(false); setSalePrice(''); setSaleConfirmed(false);
-    setReferenceImageFailed(false); setBusy('Loading');
+    setReferenceImageFailed(false); setBusy('Loading'); setLockState('waiting');
     return () => {
       if (scopeRef.current === scopeToken) {
         scopeRef.current = null; scopeVersion.current += 1; refreshSequence.current += 1;
+        releaseRecoveryLock();
         storageKey.current = null; recoverySnapshot.current = undefined;
         localRef.current = null; startingNew.current = false;
       }
     };
-  }, [scopeToken, instanceId]);
+  }, [scopeToken, instanceId, releaseRecoveryLock]);
   const sameScope = useCallback(() => scopeRef.current === scopeToken, [scopeToken]);
   const blockRecovery = useCallback((message: string) => {
     storageKey.current = null; recoverySnapshot.current = undefined; localRef.current = null; startingNew.current = false;
     setLocal(null); setDraft(null); setError(message);
   }, []);
+  const acquireRecoveryLock = useCallback((key: string, current: () => boolean): Promise<boolean> => {
+    if (recoveryLock.current?.key === key) return Promise.resolve(true);
+    releaseRecoveryLock();
+    const generation = lockGeneration.current;
+    setLockState('waiting');
+    let manager: LockManager | undefined;
+    try { manager = navigator.locks; } catch { setLockState('unsupported'); return Promise.resolve(false); }
+    if (!manager?.request) { setLockState('unsupported'); return Promise.resolve(false); }
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = (value: boolean) => { if (!settled) { settled = true; resolve(value); } };
+      try {
+        void manager.request('grookai:ebay-recovery-lock:v1:' + key, { mode: 'exclusive', ifAvailable: true }, async lock => {
+          if (!current() || lockGeneration.current !== generation) { finish(false); return; }
+          if (!lock) { setLockState('blocked'); finish(false); return; }
+          await new Promise<void>(release => {
+            recoveryLock.current = { key, release }; setLockState('held'); finish(true);
+          });
+        }).catch(() => {
+          if (lockGeneration.current === generation && recoveryLock.current?.key === key) {
+            scopeVersion.current += 1; refreshSequence.current += 1; releaseRecoveryLock();
+            storageKey.current = null; recoverySnapshot.current = undefined; localRef.current = null;
+            setLocal(null); setDraft(null); setLockState('unsupported'); setBusy(null);
+          } else if (current() && lockGeneration.current === generation) setLockState('unsupported');
+          finish(false);
+        });
+      } catch {
+        if (current() && lockGeneration.current === generation) setLockState('unsupported');
+        finish(false);
+      }
+    });
+  }, [releaseRecoveryLock]);
   const readStored = useCallback((key: string) => {
     try {
       const raw = localStorage.getItem(key);
@@ -95,7 +136,7 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
     }
   }, [blockRecovery]);
   const persist = useCallback((value: SellerLocalDraft) => {
-    if (!sameScope() || !storageKey.current || recoverySnapshot.current === undefined) throw new Error('Refresh the listing before continuing.');
+    if (!sameScope() || !storageKey.current || recoverySnapshot.current === undefined || recoveryLock.current?.key !== storageKey.current) throw new Error('Refresh the listing before continuing.');
     const stored = readStored(storageKey.current);
     if (stored.raw !== recoverySnapshot.current) {
       blockRecovery(changedRecovery);
@@ -120,17 +161,36 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
     if (!currentRefresh()) return;
     const copyId = selected?.instanceId ?? copyIdRef.current;
     copyIdRef.current = copyId;
-    const current = await request<SellerWorkspaceData>(`/api/ebay/seller${copyId ? '?instanceId=' + encodeURIComponent(copyId) : ''}`);
+    let current = await request<SellerWorkspaceData>(`/api/ebay/seller${copyId ? '?instanceId=' + encodeURIComponent(copyId) : ''}`);
     if (!currentRefresh()) return;
     setWorkspace(current);
-    if (!current.copy) return;
+    if (!current.copy) { releaseRecoveryLock(); setLockState('waiting'); return; }
     const key = sellerRecoveryKey(actorId, current.copy.id);
+    const alreadyHeld = recoveryLock.current?.key === key;
+    if (!await acquireRecoveryLock(key, currentRefresh)) return;
+    if (!currentRefresh() || recoveryLock.current?.key !== key) return;
+    if (!alreadyHeld) {
+      const lockedCopyId = current.copy.id;
+      current = await request<SellerWorkspaceData>(`/api/ebay/seller?instanceId=${encodeURIComponent(lockedCopyId)}`);
+      if (!currentRefresh() || recoveryLock.current?.key !== key) return;
+      if (!current.copy || current.copy.id !== lockedCopyId) {
+        releaseRecoveryLock(); setLockState('waiting'); throw new Error('The listing changed. Refresh its saved status.');
+      }
+      setWorkspace(current);
+      if (selected) {
+        selected = (await request<{ draft: SellerDraft }>(`/api/ebay/seller?draftId=${encodeURIComponent(selected.id)}`)).draft;
+        if (!currentRefresh() || recoveryLock.current?.key !== key) return;
+      }
+    }
     const { raw, saved } = readStored(key);
     const active = current.drafts.find(d => d.id === preferred)
       ?? current.drafts.find(d => d.id === saved?.draftId)
       ?? current.drafts.find(d => !['withdrawn', 'ended', 'sold', 'abandoned'].includes(d.state));
     if (!selected && active) selected = (await request<{ draft: SellerDraft }>(`/api/ebay/seller?draftId=${encodeURIComponent(active.id)}`)).draft;
     if (!currentRefresh()) return;
+    if (selected && selected.instanceId !== current.copy.id) {
+      releaseRecoveryLock(); setLockState('waiting'); throw new Error('The listing changed. Refresh its saved status.');
+    }
     if (readStored(key).raw !== raw) {
       blockRecovery(changedRecovery);
       throw new Error(changedRecovery);
@@ -173,13 +233,29 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
     }
     setSaleConfirmed(false);
     if (retained?.dirty && selected) setNotice('Your local edits are retained. Save the draft to update the saved version.');
-  }, [actorId, blockRecovery, persist, readStored, sameScope, selectedDraftId]);
+  }, [acquireRecoveryLock, actorId, blockRecovery, persist, readStored, releaseRecoveryLock, sameScope, selectedDraftId]);
   useEffect(() => {
     let active = true;
-    void refresh().catch(e => { if (active && sameScope()) setError(e instanceof Error ? e.message : 'Could not load eBay listings.'); })
-      .finally(() => { if (active && sameScope()) setBusy(null); });
+    const version = scopeVersion.current;
+    void refresh().catch(e => { if (active && sameScope() && scopeVersion.current === version) setError(e instanceof Error ? e.message : 'Could not load eBay listings.'); })
+      .finally(() => { if (active && sameScope() && scopeVersion.current === version) setBusy(null); });
     return () => { active = false; };
   }, [refresh, sameScope]);
+  useEffect(() => {
+    const hide = () => {
+      scopeVersion.current += 1; refreshSequence.current += 1; releaseRecoveryLock();
+      storageKey.current = null; recoverySnapshot.current = undefined; localRef.current = null;
+      setLocal(null); setDraft(null); setLockState('waiting');
+    };
+    const show = (event: PageTransitionEvent) => {
+      if (!event.persisted || !sameScope()) return;
+      const version = scopeVersion.current; setBusy('Loading');
+      void refresh().catch(e => { if (sameScope() && scopeVersion.current === version) setError(e instanceof Error ? e.message : 'Could not load eBay listings.'); })
+        .finally(() => { if (sameScope() && scopeVersion.current === version) setBusy(null); });
+    };
+    window.addEventListener('pagehide', hide); window.addEventListener('pageshow', show);
+    return () => { window.removeEventListener('pagehide', hide); window.removeEventListener('pageshow', show); };
+  }, [refresh, releaseRecoveryLock, sameScope]);
   useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 10000); return () => clearInterval(timer); }, []);
   useEffect(() => {
     let active = true;
@@ -193,6 +269,9 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
   }, [draft, sameScope]);
   async function run(label: string, action: () => Promise<void>) {
     if (busy || !sameScope()) return;
+    if (label !== 'Refreshing' && label !== 'Connecting' && workspace?.copy && !recoveryLock.current) {
+      setError('This listing is not available for editing. Refresh to try again.'); return;
+    }
     const version = scopeVersion.current;
     setBusy(label); setError(null); setNotice(null);
     try { await action(); }
@@ -340,10 +419,15 @@ export default function SellerWorkspace({ actorId, instanceId, draftId: selected
     {linkStatus && <p className={s.status}>{linkStatus === 'linked' ? 'Seller connection saved. Return to your copy to prepare a listing.' : linkStatus === 'denied' ? 'Seller connection cancelled. You can return to grookai.' : 'The connection result is unconfirmed. Refresh its saved status before starting again.'}</p>}
     {scopeVisible && error && <p className={`${s.status} ${s.error}`} role="alert">{error}</p>}
     {scopeVisible && notice && <p className={s.status} role="status">{notice}</p>}
+    {scopeVisible && lockState === 'blocked' && <p className={`${s.status} ${s.error}`} role="alert">This listing is open in another tab. Close it there, then refresh to continue.</p>}
+    {scopeVisible && lockState === 'unsupported' && <p className={`${s.status} ${s.error}`} role="alert">This browser cannot safely save this listing. Open it in a supported browser.</p>}
     {scopeVisible && busy && <p className={s.muted} role="status">{busy}…</p>}
     {account && <div className={s.account}><div><strong>{account.linked ? account.username ?? 'eBay seller connected' : 'Connect your eBay seller account'}</strong><span className={s.muted}>{account.reconnectRequired ? 'Reconnect to continue listing.' : 'One exact copy · your photos · your selling policies'}</span></div>
       {(!account.linked || account.reconnectRequired) && <button className={`${s.button} ${s.primary}`} disabled={Boolean(busy) || !account.linkingEnabled} onClick={() => void run('Connecting', async () => {
-        const result = await post<{ launchUrl: string }>({ action: 'link' }); const url = new URL(result.launchUrl);
+        const version = scopeVersion.current;
+        const result = await post<{ launchUrl: string }>({ action: 'link' });
+        if (!sameScope() || scopeVersion.current !== version) return;
+        const url = new URL(result.launchUrl);
         if (url.origin !== 'https://grookaivault.com' || url.pathname !== '/api/ebay/seller/oauth/launch') throw new Error('Could not confirm the seller connection destination.');
         location.assign(url.href);
       })}>Connect eBay<ArrowUpRight size={15} /></button>}</div>}
