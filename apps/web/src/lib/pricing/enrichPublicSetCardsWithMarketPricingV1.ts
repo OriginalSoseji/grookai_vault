@@ -7,6 +7,15 @@ import {
 
 type PricingClient = Pick<SupabaseClient, "rpc">;
 
+function identityConflict(left: unknown, right: unknown, uuid = false) {
+  if (left == null || right == null) return false;
+  if (typeof left !== "string" || typeof right !== "string") return true;
+  const a = left.trim();
+  const b = right.trim();
+  if (!a || !b) return false;
+  return uuid ? a.toLowerCase() !== b.toLowerCase() : a !== b;
+}
+
 export async function enrichPublicSetCardsWithMarketPricingV1(
   client: PricingClient,
   cards: PublicSetCard[],
@@ -33,8 +42,19 @@ export async function enrichPublicSetCardsWithMarketPricingV1(
       const pricing = printingId
         ? pricingByPrintingId.get(printingId)
         : undefined;
-      if (!pricing) {
-        return printing;
+      if (!pricing && (!printingId || !printing.pricing)) return printing;
+      // Exact printing lookup must not attach a quote to a different card.
+      // Missing optional metadata alone does not invalidate a retained quote.
+      if (
+        !pricing ||
+        identityConflict(card.id, pricing.card_print_id, true) ||
+        identityConflict(card.gv_id, pricing.gv_id) ||
+        identityConflict(printing.printing_gv_id, pricing.printing_gv_id) ||
+        identityConflict(printing.finish_key, pricing.finish_key)
+      ) {
+        const unpriced = { ...printing };
+        delete unpriced.pricing;
+        return unpriced;
       }
 
       return {

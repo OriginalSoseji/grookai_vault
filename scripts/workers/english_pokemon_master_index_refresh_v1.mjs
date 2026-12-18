@@ -17,6 +17,11 @@ import {
 } from "../audits/verified_master_set_index_v1/printing_evidence_scope_v1.mjs";
 import { mergeEnglishPokemonFoldedSubsetOwnersV1 } from
   "../../backend/catalog/english_pokemon_master_index_ownership_v1.mjs";
+import {
+  isAdjudicatedEnglishCardClaimV1,
+  isAdjudicatedEnglishPrintingClaimV1,
+  retainedEnglishCardAdjudicationsV1,
+} from "./english_card_scope_adjudications_v1.mjs";
 
 export const ENGLISH_POKEMON_MASTER_INDEX_REFRESH_VERSION =
   "ENGLISH_POKEMON_MASTER_INDEX_REFRESH_V1";
@@ -220,6 +225,7 @@ export function preserveUnobservedPrintingAuthorityV1({
   baselinePrintings = [],
   candidatePrintings = [],
 }) {
+  retainedEnglishCardAdjudicationsV1({baselinePrintings, candidatePrintings});
   const candidateKeys = new Set(candidatePrintings.map(printingKey));
   const candidateByCardKey = new Map();
   for (const printing of candidatePrintings) {
@@ -229,6 +235,7 @@ export function preserveUnobservedPrintingAuthorityV1({
     candidateByCardKey.set(key, rows);
   }
   const preserved = baselinePrintings.filter((printing) => {
+    if (isAdjudicatedEnglishPrintingClaimV1(printing)) return false;
     if (candidateKeys.has(printingKey(foldedPrinting(printing)))) return false;
     if (isRevokedLegacyUnqualifiedNormal(printing)) return false;
     if (allowedPrintingSupersession(printing, candidateByCardKey)) return false;
@@ -272,9 +279,9 @@ function normalizeScopedReview(row) {
   };
 }
 
-function preserveScopedReviewEvidence({ baseline = [], candidate = [], printings = [] }) {
+function preserveScopedReviewEvidence({ baseline = [], candidate = [], printings = [], adjudications = [] }) {
   // Absence evidence has no printing row. Carry it independently through outages.
-  const rows = new Map([...scopedReviewRows(baseline), ...candidate]
+  const rows = new Map([...scopedReviewRows(baseline), ...candidate, ...adjudications]
     .map(normalizeScopedReview)
     .map((row) => [row.key, row]));
   for (const printing of printings) {
@@ -306,6 +313,9 @@ function factProjection({ sets, cards, printings, aliases = [], manualReview = [
     printings: [...printings]
       .sort((left, right) => printingKey(left).localeCompare(printingKey(right))),
     variant_scope_reviews: scopedReviewRows(manualReview),
+    ...(manualReview.some(row => row.fact_type === "card_identity_adjudicated_exclusion")
+      ? {card_scope_adjudications: manualReview.filter(row => row.fact_type === "card_identity_adjudicated_exclusion")
+        .sort((left, right) => left.key.localeCompare(right.key))} : {}),
     aliases: [...aliases]
       .map((row) => ({
         source: aliasSourceKey(row),
@@ -395,8 +405,12 @@ export function buildEnglishPokemonMasterIndexRefreshPlanV1({
     throw new Error("Candidate Master Index repeats a card coordinate");
   }
   const removed = baselineCards.filter((card) => !candidateKeys.has(cardKey(card)));
+  const adjudications = retainedEnglishCardAdjudicationsV1({
+    baselineCards, baselinePrintings, baselineManualReview, candidateCards, candidatePrintings,
+  });
+  const folded = removed.filter((card) => allowedFoldedReplacement(card, candidateKeys));
   const unexplainedRemoved = removed.filter((card) =>
-    !allowedFoldedReplacement(card, candidateKeys));
+    !allowedFoldedReplacement(card, candidateKeys) && !isAdjudicatedEnglishCardClaimV1(card));
   if (unexplainedRemoved.length > 0) {
     throw new Error(
       `Candidate Master Index removes ${unexplainedRemoved.length} unexplained card facts`,
@@ -425,6 +439,7 @@ export function buildEnglishPokemonMasterIndexRefreshPlanV1({
     && allowedPrintingSupersession(printing, candidatePrintingsByCardKey));
   const unobservedPrintings = removedPrintings.filter((printing) =>
     !isRevokedLegacyUnqualifiedNormal(printing)
+    && !isAdjudicatedEnglishPrintingClaimV1(printing)
     && !allowedPrintingSupersession(printing, candidatePrintingsByCardKey));
   const effectiveCandidate = preserveUnobservedPrintingAuthorityV1({
     baselinePrintings,
@@ -455,6 +470,7 @@ export function buildEnglishPokemonMasterIndexRefreshPlanV1({
       baseline: baselineManualReview,
       candidate: candidateManualReview,
       printings: effectiveCandidate.scope_review_rows,
+      adjudications: adjudications.review_rows,
     }),
   })));
   return {
@@ -468,7 +484,9 @@ export function buildEnglishPokemonMasterIndexRefreshPlanV1({
       baseline_cards: baselineCards.length,
       candidate_cards: candidateCards.length,
       added_cards: added.length,
-      folded_alias_cards: removed.length,
+      folded_alias_cards: folded.length,
+      adjudicated_card_exclusions: adjudications.card_facts.length,
+      adjudicated_printing_exclusions: adjudications.printing_facts.length,
       unexplained_removed_cards: unexplainedRemoved.length,
       baseline_printings: baselinePrintings.length,
       source_candidate_printings: candidatePrintings.length,
@@ -492,7 +510,10 @@ export function buildEnglishPokemonMasterIndexRefreshPlanV1({
       status: card.status,
       source_count: card.source_count,
     })),
-    folded_alias_cards: removed.slice(0, 250).map((card) => ({
+    adjudicated_card_exclusions: adjudications.card_facts,
+    adjudicated_printing_exclusions: adjudications.printing_facts,
+    retained_card_adjudication_evidence: adjudications.review_rows,
+    folded_alias_cards: folded.slice(0, 250).map((card) => ({
       from_set_key: card.set_key,
       to_set_key: "sm115",
       card_number: card.card_number,
@@ -592,6 +613,11 @@ async function applyCandidateAuthority(options) {
     baselineKey: cardKey,
     candidateKey: cardKey,
   });
+  const adjudications = retainedEnglishCardAdjudicationsV1({
+    baselineCards: baselineCards.cards ?? [], baselinePrintings: baselinePrintings.printings ?? [],
+    baselineManualReview: baselineManualReview.manual_review ?? [],
+    candidateCards: candidateCards.cards ?? [], candidatePrintings: candidatePrintings.printings ?? [],
+  });
   const effectiveCandidatePrintings = preserveUnobservedPrintingAuthorityV1({
     baselinePrintings: baselinePrintings.printings ?? [],
     candidatePrintings: candidatePrintings.printings ?? [],
@@ -629,6 +655,7 @@ async function applyCandidateAuthority(options) {
     baseline: baselineManualReview.manual_review ?? [],
     candidate: [...(candidateManualReview.manual_review ?? []), ...continuityReviewRows],
     printings: effectiveCandidatePrintings.scope_review_rows,
+    adjudications: adjudications.review_rows,
   });
 
   const printingStatusCounts = {};

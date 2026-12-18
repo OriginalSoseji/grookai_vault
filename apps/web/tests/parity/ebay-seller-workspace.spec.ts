@@ -105,6 +105,21 @@ async function setup(page: Page, options: { saved?: boolean; prepared?: boolean;
   return requests;
 }
 
+test('unreadable local draft is preserved across a browser reload', async ({ page }) => {
+  await setup(page);
+  await page.goto('/visual-fixtures/ebay-seller');
+  await expect(page.getByRole('button', { name: 'Load eBay options' })).toBeVisible();
+  const key = `grookai:ebay-listing:v1:${id(1)}:${id(2)}`;
+  const raw = '{"title":"unsaved seller input","broken":';
+  await page.evaluate(({ key, raw }) => localStorage.setItem(key, raw), { key, raw });
+  await page.reload();
+  await expect(page.getByRole('alert').filter({ hasText: 'Your saved eBay draft could not be read' })).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), key)).toBe(raw);
+  await page.reload();
+  await expect(page.getByRole('alert').filter({ hasText: 'Your saved eBay draft could not be read' })).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), key)).toBe(raw);
+});
+
 test('unknown copy condition stays unselected while current selling options load', async ({ page }) => {
   await setup(page); await page.goto('/visual-fixtures/ebay-seller');
   await page.getByRole('button', { name: 'Load eBay options' }).click();

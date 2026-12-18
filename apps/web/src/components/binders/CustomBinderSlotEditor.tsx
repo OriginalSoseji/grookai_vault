@@ -167,6 +167,7 @@ export function CustomBinderSlotEditor({
         if (!response.ok || !payload.ok) {
           throw new Error("Finish choices could not be loaded.");
         }
+        if (controller.signal.aborted) return;
         const finishesByCard = new Map(
           (payload.items ?? [])
             .filter(
@@ -229,6 +230,7 @@ export function CustomBinderSlotEditor({
               payload.error ?? "Card search is temporarily unavailable.",
             );
           }
+          if (controller.signal.aborted) return;
           setResults(Array.isArray(payload.items) ? payload.items : []);
         })
         .catch((error: unknown) => {
@@ -282,6 +284,10 @@ export function CustomBinderSlotEditor({
       setNotice("A custom Binder can contain at most 1,000 checklist slots.");
       return;
     }
+    if (totalRequired >= 25000) {
+      setNotice("The combined required quantity cannot exceed 25,000 copies.");
+      return;
+    }
     const selectedFinishId = finishSelections[option.cardPrintId] || null;
     if (
       slots.some((slot) =>
@@ -301,6 +307,10 @@ export function CustomBinderSlotEditor({
     const selectedFinish = option.finishes.find(
       (finish) => finish.cardPrintingId === selectedFinishId,
     );
+    if (selectedFinishId && !selectedFinish) {
+      setNotice("That finish is no longer available. Choose a finish again.");
+      return;
+    }
     changeSlots((current) => [
       ...current,
       {
@@ -420,6 +430,11 @@ export function CustomBinderSlotEditor({
       <nav className="gv-workspace-mode" aria-label="Checklist editor views">{(['find','checklist','arrange'] as const).map(value=><button type="button" key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}>{value==='find'?'Find cards':value==='checklist'?'Checklist':'Arrange'}</button>)}</nav>
       {tab==='arrange' ? slots.length>0 ? <BinderPageArrangement unoptimizedImages={unoptimizedImages} slots={slots.map(slot=>({...slot,subtitle:[slot.subtitle,slot.finishLabel??'Any governed finish',`Quantity ${slot.requiredQuantity}`].filter(Boolean).join(' · ')}))} onMove={(from,to)=>changeSlots(current=>{const next=[...current];const[moved]=next.splice(from,1);next.splice(to,0,moved);return next;})} onUndo={undo} onRedo={redo} canUndo={history.past.length>0} canRedo={history.future.length>0} locatedKey={locatedKey} onInspect={inspect}/> : <p>Add a card in Find cards to start arranging.</p> : null}
 
+      {notice ? (
+        <p role="status" className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">
+          {notice}
+        </p>
+      ) : null}
       <section hidden={tab!=='find'} className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
         <div>
           <h3 className="font-semibold text-slate-950">Find canonical cards</h3>
@@ -433,7 +448,11 @@ export function CustomBinderSlotEditor({
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setResults([]);
+              setNotice(null);
+              setQuery(event.target.value);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault();
@@ -494,6 +513,13 @@ export function CustomBinderSlotEditor({
                           }
                         >
                           <option value="">Any governed finish</option>
+                          {selectedFinish && !option.finishes.some(
+                            (finish) => finish.cardPrintingId === selectedFinish,
+                          ) ? (
+                            <option value={selectedFinish} disabled>
+                              Finish unavailable. Choose again.
+                            </option>
+                          ) : null}
                           {option.finishes.map((finish) => (
                             <option
                               key={finish.cardPrintingId}
@@ -535,11 +561,6 @@ export function CustomBinderSlotEditor({
           <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
             {finishError} Current finish selections are preserved, but wait to
             publish if you need to change them.
-          </p>
-        ) : null}
-        {notice ? (
-          <p role="status" className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">
-            {notice}
           </p>
         ) : null}
         {slots.length > 0 ? (

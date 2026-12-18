@@ -36,10 +36,12 @@ export function combineSealedPreview(cards: CollectionPreviewV2, csv: string, ca
     const plan = plans.get(row.sourceIndices[0]);
     if (!plan || plan.status === "card_path" || row.sourceIndices.length !== 1) return row;
     let reason: string | null = reasons[plan.status] ?? row.reason;
+    let quantity = plan.quantity ?? row.quantity;
     let selection: SealedSelection | null = null;
     if (plan.status === "exact_identity") {
       try {
-        sealedMetadata(row.source,currency);
+        // Count the same nonblank Quantity or Qty used by the save validator.
+        quantity = sealedMetadata(row.source, currency).quantity;
         if (!enabled) reason = "Sealed-product imports are not available for this account yet. This row will stay in review.";
         else { selection = { sourceIndices:[...row.sourceIndices],sealedVariantId:plan.candidates[0].variantId }; reason = null; }
       } catch (error) {
@@ -47,7 +49,7 @@ export function combineSealedPreview(cards: CollectionPreviewV2, csv: string, ca
         reason = reasons[code] ?? importReviewMessage(code);
       }
     }
-    return { ...row, quantity:plan.quantity ?? row.quantity, sealedSelection:selection, sealedStatus:plan.status,
+    return { ...row, quantity, sealedSelection:selection, sealedStatus:plan.status,
       matchedName:selection ? plan.candidates[0].name : row.matchedName, finish:null, reason };
   });
   const ready = rows.filter(importReady), readyCopies = ready.reduce((n,r)=>n+(r.quantity??0),0), readyRows=ready.reduce((n,r)=>n+r.sourceIndices.length,0);

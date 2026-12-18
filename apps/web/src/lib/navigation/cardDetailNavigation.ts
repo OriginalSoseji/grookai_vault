@@ -31,6 +31,14 @@ export function getCardReturnContext(value?: string | null): CardReturnContext {
     : { href: "/explore", label: "Search" };
 }
 
+export function buildCardHref(gvId: string, compareCardsParam?: string, printingReference?: string | null) {
+  const params = new URLSearchParams();
+  if (compareCardsParam) params.set("cards", compareCardsParam);
+  if (typeof printingReference === "string" && printingReference.trim()) params.set("printing", printingReference.trim());
+  const query = params.toString();
+  return query ? `/card/${encodeURIComponent(gvId)}?${query}` : `/card/${encodeURIComponent(gvId)}`;
+}
+
 export function addCardReturnPath(cardHref: string, returnPath: string) {
   if (!cardHref.startsWith("/") || cardHref.startsWith("//")) {
     return cardHref;

@@ -52,16 +52,17 @@ type CardPageMarketVaultPanelsProps = {
   pricing: CardPricingUiRecord | null;
   pricingRecords: CardPricingUiRecord[];
   ownershipLabel: string;
-  rawCount: number;
-  slabCount: number;
+  rawCount: number | null;
+  slabCount: number | null;
   editionResolution?: JungleEditionResolution | null;
   jungleSlabIntakeEnabled?: boolean;
 };
 
 function getInitialPrinting(printings: CardPrinting[], initialPrintingId?: string | null) {
   if (initialPrintingId) {
-    const initialPrinting = findPrintingByReference(printings, initialPrintingId);
-    if (initialPrinting) return initialPrinting;
+    if (typeof initialPrintingId !== "string") return null;
+    const match = findPrintingByReference(printings, initialPrintingId);
+    return match && !match.is_display_fallback ? match : null;
   }
 
   return (
@@ -107,11 +108,29 @@ export default function CardPageMarketVaultPanels({
     if (initialAddOpen) addDialog.current?.showModal();
     else addDialog.current?.close();
   }, [initialAddOpen]);
-  const selectedPrintingId = selectedPrinting?.id ?? null;
-  const selectedPrintingGvId = selectedPrinting?.printing_gv_id ?? null;
+  const hasOwnedItems = (rawCount ?? 0) > 0 || (slabCount ?? 0) > 0;
+  const ownershipUnknown = rawCount === null || slabCount === null;
+  if (initialPrintingId && !initialPrinting) {
+    return (
+      <aside className="gv-collector-actions">
+        <p role="status">This printing is unavailable. Choose a confirmed printing before checking its price or adding a copy.</p>
+        <Link className="gv-secondary-button" href={`/card/${encodeURIComponent(gvId)}`}>Browse available printings</Link>
+      </aside>
+    );
+  }
+  const selectedPrintingId = selectedPrinting?.is_display_fallback ? null : selectedPrinting?.id ?? null;
+  const selectedPrintingGvId = selectedPrinting?.is_display_fallback ? null : selectedPrinting?.printing_gv_id ?? null;
   const printingReference = selectedPrinting?.is_display_fallback
     ? null : selectedPrintingGvId ?? selectedPrintingId;
-  const imageParams = new URLSearchParams({ intent: "MISSING_IMAGE", card: gvId, reason: "image_update_request", returnTo: currentPath });
+  const actionParams = new URLSearchParams(currentPath.split("?")[1]);
+  if (selectedPrintingId) actionParams.set("printing", selectedPrintingId);
+  const selectedPath = selectedPrintingId
+    ? `/card/${encodeURIComponent(gvId)}?${actionParams.toString()}`
+    : currentPath;
+  const selectedLoginHref = selectedPrintingId
+    ? `/login?next=${encodeURIComponent(selectedPath)}`
+    : loginHref;
+  const imageParams = new URLSearchParams({ intent: "MISSING_IMAGE", card: gvId, reason: "image_update_request", returnTo: selectedPath });
   if (printingReference) imageParams.set("printing", printingReference);
   if (selectedPrinting?.finish_name) imageParams.set("finish", selectedPrinting.finish_name);
   const imagePath = `/submit?${imageParams.toString()}`;
@@ -124,7 +143,7 @@ export default function CardPageMarketVaultPanels({
           : (
             <CardPagePricingRail
               isAuthenticated={isAuthenticated}
-              loginHref={loginHref}
+              loginHref={selectedLoginHref}
               gvId={gvId}
               cardPrintId={cardPrintId}
               pricing={pricing}
@@ -136,7 +155,7 @@ export default function CardPageMarketVaultPanels({
       </div>
 
       {printings.length > 1 ? <label className="gv-collector-finish">
-        Variant<select aria-label="Selected printing" value={selectedPrintingId ?? ""}
+        Variant<select aria-label="Selected printing" disabled={addBusy} value={selectedPrintingId ?? ""}
           onChange={(event) => setSelectedPrinting(printings.find(p => p.id === event.target.value) ?? null)}>
           {printings.map(p => <option key={p.id} value={p.id}>{p.finish_name}</option>)}
         </select>
@@ -153,7 +172,7 @@ export default function CardPageMarketVaultPanels({
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--gv-border-soft)] pt-4">
         <div><p className="text-sm font-semibold">Your collection</p>
           <p className="mt-1 text-xs text-[var(--gv-text-secondary)]">{ownershipLabel}.</p></div>
-        {cardPrintId ? <SaveCardButton cardPrintId={cardPrintId} isAuthenticated={isAuthenticated} loginHref={loginHref} /> : null}
+        {cardPrintId ? <SaveCardButton cardPrintId={cardPrintId} isAuthenticated={isAuthenticated} loginHref={selectedLoginHref} /> : null}
       </div>
       <dialog ref={addDialog} className="gv-collector-sheet" aria-label="Add to Vault"
         onCancel={event => { if (addBusy) event.preventDefault(); }}
@@ -164,11 +183,11 @@ export default function CardPageMarketVaultPanels({
         <CollectorCardContext name={cardName} context={[setName, selectedPrinting?.finish_name].filter(Boolean).join(" · ")} imageUrl={imageUrl} />
 
       <div className="gv-detail-vault gv-action-panel order-1 space-y-5 p-5 sm:p-6 lg:order-2" data-card-vault-panel>
-        <div className="gv-detail-ownership" data-owned={rawCount > 0 || slabCount > 0}>
+        <div className="gv-detail-ownership" data-owned={ownershipUnknown ? "unknown" : hasOwnedItems}>
           <p className="gv-hi-card-identity mt-2 text-sm leading-6">{ownershipLabel}.</p>
-          {rawCount > 0 || slabCount > 0 ? (
+          {!ownershipUnknown && hasOwnedItems ? (
             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              {[rawCount > 0 ? `${rawCount} raw` : null, slabCount > 0 ? `${slabCount} slab` : null]
+              {[(rawCount ?? 0) > 0 ? `${rawCount} raw` : null, (slabCount ?? 0) > 0 ? `${slabCount} slab` : null]
                 .filter((value): value is string => value !== null)
                 .join(" • ")}
             </p>
@@ -181,8 +200,8 @@ export default function CardPageMarketVaultPanels({
           onPendingChange={setAddBusy}
           action={addToVaultAction}
           isAuthenticated={isAuthenticated}
-          loginHref={loginHref}
-          currentPath={currentPath}
+          loginHref={selectedLoginHref}
+          currentPath={selectedPath}
           gvId={gvId}
           printings={printings}
           initialPrintingId={initialPrintingId}

@@ -1,0 +1,8 @@
+{
+  "version": "SOLGALEO_GRAPH_SECURITY_REVIEWED_INPUT_PINS_V1",
+  "source_commit": "4ab0609cef134d012bb1dc6e82324c6adeac6603",
+  "security_sha256": "b30203eb773aa51384c5d26b5f0c634c5b5f41ca212262dc68d725963766cd5a",
+  "foreign_inventory_sha256": "81326b40222ca59d352ea0c75bb738f87bde0abd867a618838599a6d81cd7c46",
+  "json_inventory_sha256": "49c67a5a63df11b59b5cfb1c5ff06ce6b2a1e16557c8c15892e9a361937bb56b",
+  "source_originals_sha256": "f6ad502f8329e8237c073b554579a056583ceb01f3a871aaadf5894968344398"
+}

@@ -1,0 +1,6625 @@
+{
+  "version": "M6A_TRANSACTION_PRESERVATION_V2",
+  "tracking": "on",
+  "statistics_role": {
+    "tracking": "on",
+    "role": "postgres",
+    "rolsuper": false,
+    "can_change_tracking": false
+  },
+  "objects": [
+    {
+      "oid": "19625",
+      "schema": "public",
+      "name": "_import_card_prints",
+      "kind": "r",
+      "storage_node": "19625",
+      "structure_sha256": "21bacfd35fc6dfc4a3afb619a7346ffd62152c46a78729150832448c2b6880ea"
+    },
+    {
+      "oid": "19630",
+      "schema": "public",
+      "name": "_import_sets",
+      "kind": "r",
+      "storage_node": "19630",
+      "structure_sha256": "1a68a9a4039f41ced78d1c4bb69c45b8d4e963fafb0597c79009e69878b6c17a"
+    },
+    {
+      "oid": "19635",
+      "schema": "public",
+      "name": "admin_change_checkpoints",
+      "kind": "r",
+      "storage_node": "19635",
+      "structure_sha256": "da9f1142bf620701eb55998a8c2558ce1d288190c28aa339a0f1e903e18517fe"
+    },
+    {
+      "oid": "19644",
+      "schema": "public",
+      "name": "admin_change_checkpoints_id_seq",
+      "kind": "S",
+      "storage_node": "19644",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "19645",
+      "schema": "public",
+      "name": "ai_decision_logs",
+      "kind": "r",
+      "storage_node": "19645",
+      "structure_sha256": "aea317f364952770101689144f02b5749f0e4a7cb08b0fd4ee09b529ffeed9fa"
+    },
+    {
+      "oid": "19651",
+      "schema": "public",
+      "name": "ai_decision_logs_id_seq",
+      "kind": "S",
+      "storage_node": "19651",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "19652",
+      "schema": "public",
+      "name": "alerts",
+      "kind": "r",
+      "storage_node": "19652",
+      "structure_sha256": "b3115a2275062d5d7525e7cd9356f7ee208131a27b6544a874999a44aaa6587e"
+    },
+    {
+      "oid": "19660",
+      "schema": "public",
+      "name": "app_settings",
+      "kind": "r",
+      "storage_node": "19660",
+      "structure_sha256": "9dba9d565182c404fcd054cc0d751fdd334ccaf3acab69cfb6c5427807e2816b"
+    },
+    {
+      "oid": "19666",
+      "schema": "public",
+      "name": "audit_card_image_backfill_v1_backup_20260520",
+      "kind": "r",
+      "storage_node": "19666",
+      "structure_sha256": "976c5bdd46e63135af836a977ef110e1cb01f267a78dd62bf726e3355333e2bd"
+    },
+    {
+      "oid": "19671",
+      "schema": "public",
+      "name": "backup_card_prints_null_utc",
+      "kind": "r",
+      "storage_node": "19671",
+      "structure_sha256": "5b683942f00b20ab867e74be38253daefaa532216a5f7fcc629fd6fcefeb6477"
+    },
+    {
+      "oid": "19676",
+      "schema": "public",
+      "name": "binder_activity_events",
+      "kind": "r",
+      "storage_node": "19676",
+      "structure_sha256": "8e940e8259547c5580659deed2bea83006089d81d50437b491afbb318a0539c6"
+    },
+    {
+      "oid": "17480",
+      "schema": "public",
+      "name": "binder_contributions",
+      "kind": "r",
+      "storage_node": "17480",
+      "structure_sha256": "564760121f26079e3b8c4ae5f92ac5ef8a2575875072442c2105186b1d0d2bc4"
+    },
+    {
+      "oid": "19689",
+      "schema": "public",
+      "name": "binder_custom_revisions",
+      "kind": "r",
+      "storage_node": "19689",
+      "structure_sha256": "b9472626c5e838817a95c3172a6c2eae66f8cf48a5cda29e43a302e1e355d673"
+    },
+    {
+      "oid": "19695",
+      "schema": "public",
+      "name": "binder_custom_slots",
+      "kind": "r",
+      "storage_node": "19695",
+      "structure_sha256": "23c77fe7c8a6e4c815a7152a9552c036bef2e595d2e14c9953ed420cc4800d42"
+    },
+    {
+      "oid": "19705",
+      "schema": "public",
+      "name": "binder_feature_flags",
+      "kind": "r",
+      "storage_node": "19705",
+      "structure_sha256": "2a41d886a0f003a886e34b5ed7a5a51dd614f95dfca1b31636af40042b958f0f"
+    },
+    {
+      "oid": "19714",
+      "schema": "public",
+      "name": "binder_idempotency_keys",
+      "kind": "r",
+      "storage_node": "19714",
+      "structure_sha256": "76446fa8a17633c76c793d688d63a6152945a88b2053ef54ab1a4f5e7cde45af"
+    },
+    {
+      "oid": "19725",
+      "schema": "public",
+      "name": "binder_invitations",
+      "kind": "r",
+      "storage_node": "19725",
+      "structure_sha256": "6f9e3b7ddc3679e4f1d16fdf4c7ef4266f6ac69ba0680ab558a5515253bf5abc"
+    },
+    {
+      "oid": "19740",
+      "schema": "public",
+      "name": "binder_join_requests",
+      "kind": "r",
+      "storage_node": "19740",
+      "structure_sha256": "32c99bb360e63df9514ebf8c6bacda4ec86624e2c24a1809645b0a101cb726b9"
+    },
+    {
+      "oid": "19753",
+      "schema": "public",
+      "name": "binder_legacy_watch_decisions",
+      "kind": "r",
+      "storage_node": "19753",
+      "structure_sha256": "a5b9359a225d75239ee3338bdfa8aead1ebe3af01fb6cfccc7853d1f6fc7419b"
+    },
+    {
+      "oid": "17454",
+      "schema": "public",
+      "name": "binder_members",
+      "kind": "r",
+      "storage_node": "17454",
+      "structure_sha256": "6d644af66fde0a47da5fd6faf558ca056b3fa35a043aef2705572bb6f10004f8"
+    },
+    {
+      "oid": "19762",
+      "schema": "public",
+      "name": "binder_owner_transfer_offers",
+      "kind": "r",
+      "storage_node": "19762",
+      "structure_sha256": "0602ea831f374caed9d4f6be33cb57ed0daeef2cebfa93f2eb01f82a899d5184"
+    },
+    {
+      "oid": "19775",
+      "schema": "public",
+      "name": "binder_progress_crossings",
+      "kind": "r",
+      "storage_node": "19775",
+      "structure_sha256": "0c0876445524007c7e6562f9b8b12fbeeba53f5723fa5ae20f93351b00a31266"
+    },
+    {
+      "oid": "17565",
+      "schema": "public",
+      "name": "binder_progress_state",
+      "kind": "r",
+      "storage_node": "17565",
+      "structure_sha256": "6e2c950c330b43963a81b7a8d23c1b95e9cf5280ec46698abfbb019610443588"
+    },
+    {
+      "oid": "19783",
+      "schema": "public",
+      "name": "binder_rate_limit_events",
+      "kind": "r",
+      "storage_node": "19783",
+      "structure_sha256": "6a2292e7400a4cc57133d9fa463bca01e851d3c8d4b861ab9a3fe4a59df8b1bf"
+    },
+    {
+      "oid": "19790",
+      "schema": "public",
+      "name": "binder_rate_limit_events_id_seq",
+      "kind": "S",
+      "storage_node": "19790",
+      "structure_sha256": "e7dd15afd16b75da8b44092db58707584cef086c0082d98a54b2e45af3a1fcc3"
+    },
+    {
+      "oid": "19791",
+      "schema": "public",
+      "name": "binder_refresh_signals",
+      "kind": "r",
+      "storage_node": "19791",
+      "structure_sha256": "ae9bbc1176ace9d1af48359a4f3c003388ae017730dfaf2acd3fe1b6c874c765"
+    },
+    {
+      "oid": "19797",
+      "schema": "public",
+      "name": "binder_template_adoptions",
+      "kind": "r",
+      "storage_node": "19797",
+      "structure_sha256": "bf263bf271c728cbf99850db2868df200bcbfd2849aaacb5cb4474b807e49bbf"
+    },
+    {
+      "oid": "19802",
+      "schema": "public",
+      "name": "binder_template_version_reviews",
+      "kind": "r",
+      "storage_node": "19802",
+      "structure_sha256": "910bc4544b4b12d5ffba2f5e541fd153271f81f582bc2c0914216d502f986ac7"
+    },
+    {
+      "oid": "19811",
+      "schema": "public",
+      "name": "binder_template_versions",
+      "kind": "r",
+      "storage_node": "19811",
+      "structure_sha256": "5d05ac05e5fc0ad867b1d300e2e6835aa44085f38eb4061833b9bd445f22b44a"
+    },
+    {
+      "oid": "19821",
+      "schema": "public",
+      "name": "binder_templates",
+      "kind": "r",
+      "storage_node": "19821",
+      "structure_sha256": "e3a2e97ff83a51128f63e00666e1d0f95942d81bbd4501143fd5c33081122af4"
+    },
+    {
+      "oid": "19842",
+      "schema": "public",
+      "name": "binder_view_links",
+      "kind": "r",
+      "storage_node": "19842",
+      "structure_sha256": "bd4d661e1510ba27d3c424b9a9f5bd5b8b2c00468f9ce38737d49bd3440a7524"
+    },
+    {
+      "oid": "17496",
+      "schema": "public",
+      "name": "binders",
+      "kind": "r",
+      "storage_node": "17496",
+      "structure_sha256": "4cecab78e30c01b265b15ae827915f0e73802b2e7882ab79c023c5fbf27a2a57"
+    },
+    {
+      "oid": "19854",
+      "schema": "public",
+      "name": "canon_warehouse_candidate_credits",
+      "kind": "r",
+      "storage_node": "19854",
+      "structure_sha256": "9cb77e9f5853ec0125350cbdf3e33e38852f1bbc5f649bae1a0f39457d5ddd81"
+    },
+    {
+      "oid": "19864",
+      "schema": "public",
+      "name": "canon_warehouse_candidate_events",
+      "kind": "r",
+      "storage_node": "19864",
+      "structure_sha256": "c027ac393f07449706d0ce4fc40ce82f45028645b48e1dd38f72ba7b02a53b94"
+    },
+    {
+      "oid": "19875",
+      "schema": "public",
+      "name": "canon_warehouse_candidate_evidence",
+      "kind": "r",
+      "storage_node": "19875",
+      "structure_sha256": "1afbca453b04993239f38e1c97bbc02d59af1f00f9701b30596f6ef504764e42"
+    },
+    {
+      "oid": "19886",
+      "schema": "public",
+      "name": "canon_warehouse_candidates",
+      "kind": "r",
+      "storage_node": "19886",
+      "structure_sha256": "68b8692f7f5289951c6c47014fc95ef2c8f0c512a6715a5b0f0e3805d2248a4e"
+    },
+    {
+      "oid": "19917",
+      "schema": "public",
+      "name": "canon_warehouse_promotion_staging",
+      "kind": "r",
+      "storage_node": "19917",
+      "structure_sha256": "f1a591ee770832a30c9021e2094770926d5f2280811524e98eea0590336f2a3f"
+    },
+    {
+      "oid": "19930",
+      "schema": "public",
+      "name": "card_cameo_confirmations_v1",
+      "kind": "r",
+      "storage_node": "19930",
+      "structure_sha256": "0cb2413a7a25f2c3c490294e7d46f35670a6b1a0cd488a061d9a2012841ff496"
+    },
+    {
+      "oid": "19942",
+      "schema": "public",
+      "name": "card_catalog",
+      "kind": "r",
+      "storage_node": "19942",
+      "structure_sha256": "716583f10b73c0a168504bfc8db4be8a18e8eaaa0b09cb352fa7509c744ce65c"
+    },
+    {
+      "oid": "19948",
+      "schema": "public",
+      "name": "card_comments",
+      "kind": "r",
+      "storage_node": "19948",
+      "structure_sha256": "03f8e85b32cf9918822e9bcdbabf672fd705d0dbfd853696f088730af0d08b39"
+    },
+    {
+      "oid": "19962",
+      "schema": "public",
+      "name": "card_embeddings",
+      "kind": "r",
+      "storage_node": "19962",
+      "structure_sha256": "129319fae8b2723249b2a85076e61b8b1a6f8f02e6b948544d6ad0c5c6057264"
+    },
+    {
+      "oid": "17642",
+      "schema": "public",
+      "name": "card_events",
+      "kind": "r",
+      "storage_node": "17642",
+      "structure_sha256": "f047c9cfbe4ab76a2291eb4d3ff158dc9249b37f98b4de7e5248571b446e6ab1"
+    },
+    {
+      "oid": "19968",
+      "schema": "public",
+      "name": "card_events_emit_failures",
+      "kind": "r",
+      "storage_node": "19968",
+      "structure_sha256": "b13214757ab7115502469df7561df09d2ab5ab6f6034486d5e370973a9fec805"
+    },
+    {
+      "oid": "19979",
+      "schema": "public",
+      "name": "card_execution_events",
+      "kind": "r",
+      "storage_node": "19979",
+      "structure_sha256": "67a6cbd422ecf4a00eb615774d4842b6d552f9214fb0ad89d0a9276a8a271682"
+    },
+    {
+      "oid": "19987",
+      "schema": "public",
+      "name": "card_feed_events",
+      "kind": "r",
+      "storage_node": "19987",
+      "structure_sha256": "5803e7afa1ac7dc8836e42dd5feae9627fe0f8d3cf9809e32d88baa5e4da1c10"
+    },
+    {
+      "oid": "19998",
+      "schema": "public",
+      "name": "card_fingerprint_index",
+      "kind": "r",
+      "storage_node": "19998",
+      "structure_sha256": "f8e277287af57ddd8a5aa036f2ba0da719aa98f2739ca08614a73b6016192f4e"
+    },
+    {
+      "oid": "20010",
+      "schema": "public",
+      "name": "card_interaction_group_states",
+      "kind": "r",
+      "storage_node": "20010",
+      "structure_sha256": "3a8b7aaf2086002454e71e6786ec1ff14f7ab4b4e451c9a15b6d484d80d9a07f"
+    },
+    {
+      "oid": "20019",
+      "schema": "public",
+      "name": "card_interaction_outcomes",
+      "kind": "r",
+      "storage_node": "20019",
+      "structure_sha256": "6f6fcc44a91546a62eb4775d85d44e9faf27d256ee87d2bed9d679a2a0e2d2c5"
+    },
+    {
+      "oid": "20031",
+      "schema": "public",
+      "name": "card_interactions",
+      "kind": "r",
+      "storage_node": "20031",
+      "structure_sha256": "63bab7d4757bae35710eab80dbfe54629f30af34239b89018f383dd933262284"
+    },
+    {
+      "oid": "20042",
+      "schema": "public",
+      "name": "card_price_observations",
+      "kind": "r",
+      "storage_node": "20042",
+      "structure_sha256": "b5ad4409f9e9a003eb6b0f67f8e5f6e59662efe69e9d6779c9d8f39be9ab5d73"
+    },
+    {
+      "oid": "20050",
+      "schema": "public",
+      "name": "card_price_observations_id_seq",
+      "kind": "S",
+      "storage_node": "20050",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20051",
+      "schema": "public",
+      "name": "card_price_rollups",
+      "kind": "r",
+      "storage_node": "20051",
+      "structure_sha256": "0331ede66ebdf5ffea6aec4fc2551687f4741dd53e7c2feb926b6d2eded31445"
+    },
+    {
+      "oid": "20059",
+      "schema": "public",
+      "name": "card_price_ticks",
+      "kind": "r",
+      "storage_node": "20059",
+      "structure_sha256": "3bb78d44c881fe322be03532fe259ef5f6e4f275cf19128639e952e5dabe25df"
+    },
+    {
+      "oid": "20067",
+      "schema": "public",
+      "name": "card_price_ticks_id_seq",
+      "kind": "S",
+      "storage_node": "20067",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "18412",
+      "schema": "public",
+      "name": "card_prices",
+      "kind": "r",
+      "storage_node": "18412",
+      "structure_sha256": "d929524102ca3740619d948724c3608909baa3e9fa0a5b652335c7c6473ff7bb"
+    },
+    {
+      "oid": "20082",
+      "schema": "public",
+      "name": "card_print_cameos",
+      "kind": "r",
+      "storage_node": "20082",
+      "structure_sha256": "a1fc148bf46db65e3d573879fda1276cd577b1de75a337f8895c044b1da0a39f"
+    },
+    {
+      "oid": "20097",
+      "schema": "public",
+      "name": "card_print_family_review_queue",
+      "kind": "r",
+      "storage_node": "20097",
+      "structure_sha256": "a449d64ef5f8ad717b79185d7de3a0ba22df42b37a7af7921722ec427879480e"
+    },
+    {
+      "oid": "20112",
+      "schema": "public",
+      "name": "card_print_file_paths",
+      "kind": "r",
+      "storage_node": "20112",
+      "structure_sha256": "37e224d1828f142af149a7a898d03218716ac4719824b2b0aef5692b8a1c842d"
+    },
+    {
+      "oid": "20122",
+      "schema": "public",
+      "name": "card_print_identity",
+      "kind": "r",
+      "storage_node": "20122",
+      "structure_sha256": "1e9b456ef925cae675b831d9790048dc01f4f279af1dac35db682e52f6d6fb9c"
+    },
+    {
+      "oid": "20135",
+      "schema": "public",
+      "name": "card_print_identity_aliases",
+      "kind": "r",
+      "storage_node": "20135",
+      "structure_sha256": "e3dab7ad03de133064a3afe9b077bff3a97ced4305f1e11683cd827e5ec8ceb4"
+    },
+    {
+      "oid": "20149",
+      "schema": "public",
+      "name": "card_print_identity_source_evidence",
+      "kind": "r",
+      "storage_node": "20149",
+      "structure_sha256": "3a2b293f7c4409eb459d73276849ab906f1e1d8d64ac93d8af83503699220b4e"
+    },
+    {
+      "oid": "20162",
+      "schema": "public",
+      "name": "card_print_image_faces",
+      "kind": "r",
+      "storage_node": "20162",
+      "structure_sha256": "f7c6f670191446d27ced2d92f4111638ed0f934183bc4caa8cf23eb10a3404b7"
+    },
+    {
+      "oid": "20184",
+      "schema": "public",
+      "name": "card_print_price_curves",
+      "kind": "r",
+      "storage_node": "20184",
+      "structure_sha256": "af59bb09e84edf231fb50ae604328cc77c124d709040c2b6bd525209945a5b73"
+    },
+    {
+      "oid": "20195",
+      "schema": "public",
+      "name": "card_print_species",
+      "kind": "r",
+      "storage_node": "20195",
+      "structure_sha256": "45e9d451c95995cfdf3e6f7a52ff9a557f5fd7cbc0e71071636d14f3e987f2ff"
+    },
+    {
+      "oid": "20209",
+      "schema": "public",
+      "name": "card_print_traits",
+      "kind": "r",
+      "storage_node": "20209",
+      "structure_sha256": "b7024bc977dba0f26bd890c78e3c1e4a5943d42a1f6974998746d43b960efc09"
+    },
+    {
+      "oid": "20216",
+      "schema": "public",
+      "name": "card_print_traits_id_seq",
+      "kind": "S",
+      "storage_node": "20216",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20217",
+      "schema": "public",
+      "name": "card_print_visual_descriptions",
+      "kind": "r",
+      "storage_node": "20217",
+      "structure_sha256": "7638571b7fc19c09e4d92536c3354119c5c18e770120391921d09659a5a0b29d"
+    },
+    {
+      "oid": "20252",
+      "schema": "public",
+      "name": "card_printing_truth_reviews",
+      "kind": "r",
+      "storage_node": "20252",
+      "structure_sha256": "8c742270e0952fa7d2b72bf40b25bc306996e299952aa418da870277ca51df59"
+    },
+    {
+      "oid": "20270",
+      "schema": "public",
+      "name": "card_printings",
+      "kind": "r",
+      "storage_node": "20270",
+      "structure_sha256": "44e8c0027836e5481ec1b0a66fa0831d96d2f8240b7ffb5acd02f394c04a2420"
+    },
+    {
+      "oid": "18421",
+      "schema": "public",
+      "name": "card_prints",
+      "kind": "r",
+      "storage_node": "18421",
+      "structure_sha256": "7e82d8b373f53984cc6b2407682383673dc2c46c6f99a1d43feb796009d14b8a"
+    },
+    {
+      "oid": "20278",
+      "schema": "public",
+      "name": "card_prints_backup_20251115",
+      "kind": "r",
+      "storage_node": "20278",
+      "structure_sha256": "75e0030423c36c147ba19511227e68119286e2ba298837f2fe6ac912e346ae00"
+    },
+    {
+      "oid": "20292",
+      "schema": "public",
+      "name": "card_signals",
+      "kind": "r",
+      "storage_node": "20292",
+      "structure_sha256": "8f5c1afb0a43547efbb994189f62de61cec42b559011c37a1838f387ad6bb3fc"
+    },
+    {
+      "oid": "20300",
+      "schema": "public",
+      "name": "card_visual_description_runs",
+      "kind": "r",
+      "storage_node": "20300",
+      "structure_sha256": "93c290387ae7ac7194a99630e15ba656adf1e8af6f02261eec1f474916ba61bd"
+    },
+    {
+      "oid": "20333",
+      "schema": "public",
+      "name": "cards",
+      "kind": "r",
+      "storage_node": "20333",
+      "structure_sha256": "a1dee5e33fc4a303290fbf87c9992033b71c86b35af7cf5c7b92a11766400bc9"
+    },
+    {
+      "oid": "20341",
+      "schema": "public",
+      "name": "catalog_game_release_controls",
+      "kind": "r",
+      "storage_node": "20341",
+      "structure_sha256": "8372f5618ddc4d288bd0eacd90361e1cc051338cac4790838987107053118072"
+    },
+    {
+      "oid": "20351",
+      "schema": "public",
+      "name": "catalog_set_release_controls",
+      "kind": "r",
+      "storage_node": "20351",
+      "structure_sha256": "e5a4bd96d5bf8f6ecd39fb069e805bb4ca86580ce16b87c5d01fd5698d16492e"
+    },
+    {
+      "oid": "20361",
+      "schema": "public",
+      "name": "catalog_submissions_v1",
+      "kind": "r",
+      "storage_node": "20361",
+      "structure_sha256": "984275cc4f29675fd4ea2743018883f8c834c236c3a1597d91ea7fec8b005148"
+    },
+    {
+      "oid": "20371",
+      "schema": "public",
+      "name": "collapse_map_phase1",
+      "kind": "r",
+      "storage_node": "20371",
+      "structure_sha256": "f2544282970a5453c4e57894ebff5222e010cdf68fc435e53f281c28bd9c7719"
+    },
+    {
+      "oid": "20374",
+      "schema": "public",
+      "name": "collector_follows",
+      "kind": "r",
+      "storage_node": "20374",
+      "structure_sha256": "f4e9fd02e19356dc365fcfac6680a472959a86e5d6bb14432f425edf8b22ea17"
+    },
+    {
+      "oid": "20380",
+      "schema": "public",
+      "name": "collector_intake_control_events_v1",
+      "kind": "r",
+      "storage_node": "20380",
+      "structure_sha256": "f0154849e61cf218cefdc48db295b23f1947c560d6e03e8ffa63be9a15a05d33"
+    },
+    {
+      "oid": "20392",
+      "schema": "public",
+      "name": "collector_intake_controls_v1",
+      "kind": "r",
+      "storage_node": "20392",
+      "structure_sha256": "58c4e530b7661a30943a58110ab5e3460ff7c20450eabc42e92cc2e4f8ef74c9"
+    },
+    {
+      "oid": "20405",
+      "schema": "public",
+      "name": "collector_local_blocks",
+      "kind": "r",
+      "storage_node": "20405",
+      "structure_sha256": "4c40a2fce8e86c0992d49a40a6237d2d67c014cec8d30b26fd8a665badbcd2c9"
+    },
+    {
+      "oid": "20413",
+      "schema": "public",
+      "name": "collector_local_discovery_settings",
+      "kind": "r",
+      "storage_node": "20413",
+      "structure_sha256": "2984f532c2037f9d42918523458c22849713500e8a69d7dfcc988a8ab184be33"
+    },
+    {
+      "oid": "20432",
+      "schema": "public",
+      "name": "collector_local_mutes",
+      "kind": "r",
+      "storage_node": "20432",
+      "structure_sha256": "3c310130c47427d9274b3064ee748f85c0510e4cecb9f244d64f0cc631d33f7c"
+    },
+    {
+      "oid": "17702",
+      "schema": "public",
+      "name": "collector_memories",
+      "kind": "r",
+      "storage_node": "17702",
+      "structure_sha256": "7f5d1c149f6351c81a47ad4ad0a40da79c463fd7ab3c23f9748597729dadb7b8"
+    },
+    {
+      "oid": "17721",
+      "schema": "public",
+      "name": "collector_memory_prompt_state",
+      "kind": "r",
+      "storage_node": "17721",
+      "structure_sha256": "155f2a71f2f069e77f9a17b7d51d504587da459de9c752e15bbb86d3f98d423c"
+    },
+    {
+      "oid": "20438",
+      "schema": "public",
+      "name": "completion_crossings",
+      "kind": "r",
+      "storage_node": "20438",
+      "structure_sha256": "e45fbbf1a9bf1ad828e1c4fe421737fcace979ccaac5bc395a4dfababcfa041e"
+    },
+    {
+      "oid": "20450",
+      "schema": "public",
+      "name": "condition_analysis_failures",
+      "kind": "r",
+      "storage_node": "20450",
+      "structure_sha256": "5fb205e3ea3701954b5c2185a1704aaf08b291efa485e67abb511f35554b5551"
+    },
+    {
+      "oid": "20457",
+      "schema": "public",
+      "name": "condition_multipliers",
+      "kind": "r",
+      "storage_node": "20457",
+      "structure_sha256": "b1196c14b1c1352cb6f601e8e7cc2c11d3d71d215e053425d585b4989b170c1c"
+    },
+    {
+      "oid": "20462",
+      "schema": "public",
+      "name": "condition_prices",
+      "kind": "r",
+      "storage_node": "20462",
+      "structure_sha256": "4a99693a36adbcbb7c23c7a34b1e7a572635f2a6a3a22edab741a5dab4629c6b"
+    },
+    {
+      "oid": "20469",
+      "schema": "public",
+      "name": "condition_prices_id_seq",
+      "kind": "S",
+      "storage_node": "20469",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20470",
+      "schema": "public",
+      "name": "condition_snapshot_analyses",
+      "kind": "r",
+      "storage_node": "20470",
+      "structure_sha256": "9a3536e551b331d712361513febd8a145bf53fa39534e4a0fd9f75cd053f8562"
+    },
+    {
+      "oid": "17338",
+      "schema": "public",
+      "name": "condition_snapshots",
+      "kind": "r",
+      "storage_node": "17338",
+      "structure_sha256": "bc96205e5b29929c64867824df4888dcaf5f28cb9817a561870b989a7cc66963"
+    },
+    {
+      "oid": "20477",
+      "schema": "public",
+      "name": "contract_violations",
+      "kind": "r",
+      "storage_node": "20477",
+      "structure_sha256": "d8ceecbf612d8a6f1a28e616cab689dfdecd75a5de0066b7f9e93be220def2c3"
+    },
+    {
+      "oid": "20485",
+      "schema": "public",
+      "name": "dev_audit",
+      "kind": "r",
+      "storage_node": "20485",
+      "structure_sha256": "ae9817380cc5ec89fcb8c7f22ede372cac5502b53257e4958891d696e0179a60"
+    },
+    {
+      "oid": "20491",
+      "schema": "public",
+      "name": "dev_audit_id_seq",
+      "kind": "S",
+      "storage_node": "20491",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20492",
+      "schema": "public",
+      "name": "device_tokens",
+      "kind": "r",
+      "storage_node": "20492",
+      "structure_sha256": "0279ffd9ba35c0ba741b5eb89734098fe42f148dc73e588ececeefead0c965d8"
+    },
+    {
+      "oid": "20503",
+      "schema": "public",
+      "name": "ebay_accounts",
+      "kind": "r",
+      "storage_node": "20503",
+      "structure_sha256": "14e879de86da52f564706c856dd2b1c370b4437cdb3a0445558cde6498b71b77"
+    },
+    {
+      "oid": "20516",
+      "schema": "public",
+      "name": "ebay_active_price_snapshots",
+      "kind": "r",
+      "storage_node": "20516",
+      "structure_sha256": "124741dd2b72e536da4668703797788a796a358d26c64cd37f446ef57544c15a"
+    },
+    {
+      "oid": "20068",
+      "schema": "public",
+      "name": "ebay_active_prices_latest",
+      "kind": "r",
+      "storage_node": "20068",
+      "structure_sha256": "273698a6bf76b8dd2431f6b90e6b9a7adc3396bce4d1af7b5ab07fb0f735f844"
+    },
+    {
+      "oid": "20527",
+      "schema": "public",
+      "name": "ebay_browse_daily_budget_v1",
+      "kind": "r",
+      "storage_node": "20527",
+      "structure_sha256": "aebfe1b498cb903f2820d4154b510c825cbe9a5b76467eabbb906ebf63a931b1"
+    },
+    {
+      "oid": "20536",
+      "schema": "public",
+      "name": "ebay_seller_control_events_v1",
+      "kind": "r",
+      "storage_node": "20536",
+      "structure_sha256": "7de8990c7b3ead9b360f56ff35cbd517a9e5274a106bded7779927c64870c050"
+    },
+    {
+      "oid": "20543",
+      "schema": "public",
+      "name": "ebay_seller_controls_v1",
+      "kind": "r",
+      "storage_node": "20543",
+      "structure_sha256": "fd9e55b644b54e1fa6fb5bd50572f955a186c3e0b3a4896f9f1bfef05d4f1ae5"
+    },
+    {
+      "oid": "20560",
+      "schema": "public",
+      "name": "ebay_seller_drafts_v1",
+      "kind": "r",
+      "storage_node": "20560",
+      "structure_sha256": "9c148f1b43abf799ee1f06b10987f8623417ee77d8a65c66f530006095c729e5"
+    },
+    {
+      "oid": "20583",
+      "schema": "public",
+      "name": "ebay_seller_oauth_attempts_v1",
+      "kind": "r",
+      "storage_node": "20583",
+      "structure_sha256": "7c00826c4d15da8ecebd57ccf88fa60c1bab8585dc0f7a09bdf3555aa43400d7"
+    },
+    {
+      "oid": "17775",
+      "schema": "public",
+      "name": "ebay_seller_operations_v1",
+      "kind": "r",
+      "storage_node": "17775",
+      "structure_sha256": "6dbdbfdaf671ffbc67cd2d3a480d96809f0a2313721f457b62676d79a5d82a3a"
+    },
+    {
+      "oid": "17801",
+      "schema": "public",
+      "name": "ebay_seller_photos_v1",
+      "kind": "r",
+      "storage_node": "17801",
+      "structure_sha256": "6b6123ecbf03452b649174f922c13541bbb06f2f643612f81c8966c20f89320e"
+    },
+    {
+      "oid": "20600",
+      "schema": "public",
+      "name": "ebay_seller_reservations_v1",
+      "kind": "r",
+      "storage_node": "20600",
+      "structure_sha256": "f10f462653de1b86261981e89df9134baf9b43c361316019fc150596db121139"
+    },
+    {
+      "oid": "20609",
+      "schema": "public",
+      "name": "ebay_seller_token_refreshes_v1",
+      "kind": "r",
+      "storage_node": "20609",
+      "structure_sha256": "5705f1e8b0ca140cc723865c8d5f4d1d791a319594f0c104a043e9977571f433"
+    },
+    {
+      "oid": "20621",
+      "schema": "public",
+      "name": "external_cache",
+      "kind": "r",
+      "storage_node": "20621",
+      "structure_sha256": "413429c89e8b59ef783e2d7f15206d900584b80b0bf2156b93fc914db4a6f3a8"
+    },
+    {
+      "oid": "20627",
+      "schema": "public",
+      "name": "external_discovery_candidates",
+      "kind": "r",
+      "storage_node": "20627",
+      "structure_sha256": "8eac5ef1472a64c27ccbd8a9c56bb77d336e00fdcf265a034e69a1ca3f560743"
+    },
+    {
+      "oid": "20638",
+      "schema": "public",
+      "name": "external_mapping_aliases",
+      "kind": "r",
+      "storage_node": "20638",
+      "structure_sha256": "19ef9b3170831b575f7459972526b16d545cbaa9b486f825ec0af28449a996a4"
+    },
+    {
+      "oid": "20649",
+      "schema": "public",
+      "name": "external_mappings",
+      "kind": "r",
+      "storage_node": "20649",
+      "structure_sha256": "eb060d3ddac397fd548049d0897fd6c09104b977517e6178323f6ebc482a026e"
+    },
+    {
+      "oid": "20656",
+      "schema": "public",
+      "name": "external_mappings_id_seq",
+      "kind": "S",
+      "storage_node": "20656",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20657",
+      "schema": "public",
+      "name": "external_printing_mappings",
+      "kind": "r",
+      "storage_node": "20657",
+      "structure_sha256": "6502df2633f2e2e75e877ee688da0182d2e6bc0779e96a95e1fa5868d11dfc33"
+    },
+    {
+      "oid": "20666",
+      "schema": "public",
+      "name": "external_provider_stats",
+      "kind": "r",
+      "storage_node": "20666",
+      "structure_sha256": "daa526d72cbaaea4f06ab17bdd23736d1c80d6b5ce728bf4ab8bf40db8adc30e"
+    },
+    {
+      "oid": "20673",
+      "schema": "public",
+      "name": "external_provider_stats_id_seq",
+      "kind": "S",
+      "storage_node": "20673",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20674",
+      "schema": "public",
+      "name": "fingerprint_bindings",
+      "kind": "r",
+      "storage_node": "20674",
+      "structure_sha256": "497d47bc6d439d7258a45ba89392ed367dc855024757c76c1809218efbcf58bd"
+    },
+    {
+      "oid": "20682",
+      "schema": "public",
+      "name": "fingerprint_provenance_events",
+      "kind": "r",
+      "storage_node": "20682",
+      "structure_sha256": "5a0d2d526129a16ecf29bb589cc19cded05426333c53fe82f6e4694a40831db2"
+    },
+    {
+      "oid": "20690",
+      "schema": "public",
+      "name": "finish_keys",
+      "kind": "r",
+      "storage_node": "20690",
+      "structure_sha256": "6161144472e95aed4ccf2275213fe52a90a2eb8cca33b9393665b9232b6e85b1"
+    },
+    {
+      "oid": "20697",
+      "schema": "public",
+      "name": "founder_agent_control_decisions",
+      "kind": "r",
+      "storage_node": "20697",
+      "structure_sha256": "bfa18b29a4dc57e03a25e44e768e1394c2945c5cd0beafb9413925ac171a0372"
+    },
+    {
+      "oid": "20708",
+      "schema": "public",
+      "name": "founder_decisions",
+      "kind": "r",
+      "storage_node": "20708",
+      "structure_sha256": "0a454ef05993b06d7f73fdc9b80ecc9893dc0c0e62c6d4563072a5f3b435b351"
+    },
+    {
+      "oid": "20719",
+      "schema": "public",
+      "name": "founder_notification_viewer_state",
+      "kind": "r",
+      "storage_node": "20719",
+      "structure_sha256": "00abd2b4ce44d8b26dbafa83ff1438e0a0489d082877d2c8797ca6184c262132"
+    },
+    {
+      "oid": "20725",
+      "schema": "public",
+      "name": "founder_work_item_events",
+      "kind": "r",
+      "storage_node": "20725",
+      "structure_sha256": "5e1618c2634c39e3ceb6a81300b9238c50ee782837aff1a8a1a9e5b67a7096a4"
+    },
+    {
+      "oid": "20736",
+      "schema": "public",
+      "name": "founder_work_item_evidence",
+      "kind": "r",
+      "storage_node": "20736",
+      "structure_sha256": "81f6c7244b484e3b20a4e4ba906dcbf86c8be0e781d8dafe431e56f72cb77e47"
+    },
+    {
+      "oid": "20743",
+      "schema": "public",
+      "name": "founder_work_item_viewer_state",
+      "kind": "r",
+      "storage_node": "20743",
+      "structure_sha256": "5d306997d9d5f8c98795db4248e83691cdd2957da44867b8aeea6dd1c68fdfa1"
+    },
+    {
+      "oid": "20748",
+      "schema": "public",
+      "name": "founder_work_items",
+      "kind": "r",
+      "storage_node": "20748",
+      "structure_sha256": "e34afdf1859544ad2de6ff10e42a94cc658ca556b22d8f9b86052a0434b8ebca"
+    },
+    {
+      "oid": "20767",
+      "schema": "public",
+      "name": "fx_daily",
+      "kind": "r",
+      "storage_node": "20767",
+      "structure_sha256": "654289b6200825ebb778656370b336e457906eb6de8939e250d2f8db414190ac"
+    },
+    {
+      "oid": "20771",
+      "schema": "public",
+      "name": "games",
+      "kind": "r",
+      "storage_node": "20771",
+      "structure_sha256": "bbda55f943ea6cb3d4ab43f579ad3d570e257751221686010a69577c82eebbff"
+    },
+    {
+      "oid": "20777",
+      "schema": "public",
+      "name": "graded_prices",
+      "kind": "r",
+      "storage_node": "20777",
+      "structure_sha256": "930adfd5d653dd33643662fb9b05d46e487547422f2a43152ac13525a39ee9b7"
+    },
+    {
+      "oid": "20784",
+      "schema": "public",
+      "name": "graded_prices_id_seq",
+      "kind": "S",
+      "storage_node": "20784",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20785",
+      "schema": "public",
+      "name": "has_currency",
+      "kind": "r",
+      "storage_node": "20785",
+      "structure_sha256": "d968b978a9fdabcf1e7651398908f252fee42b053d01c1d55eaeebb4b153849a"
+    },
+    {
+      "oid": "20788",
+      "schema": "public",
+      "name": "has_high",
+      "kind": "r",
+      "storage_node": "20788",
+      "structure_sha256": "d968b978a9fdabcf1e7651398908f252fee42b053d01c1d55eaeebb4b153849a"
+    },
+    {
+      "oid": "20791",
+      "schema": "public",
+      "name": "has_low",
+      "kind": "r",
+      "storage_node": "20791",
+      "structure_sha256": "d968b978a9fdabcf1e7651398908f252fee42b053d01c1d55eaeebb4b153849a"
+    },
+    {
+      "oid": "20794",
+      "schema": "public",
+      "name": "has_mid",
+      "kind": "r",
+      "storage_node": "20794",
+      "structure_sha256": "d968b978a9fdabcf1e7651398908f252fee42b053d01c1d55eaeebb4b153849a"
+    },
+    {
+      "oid": "20797",
+      "schema": "public",
+      "name": "has_source",
+      "kind": "r",
+      "storage_node": "20797",
+      "structure_sha256": "d968b978a9fdabcf1e7651398908f252fee42b053d01c1d55eaeebb4b153849a"
+    },
+    {
+      "oid": "20800",
+      "schema": "public",
+      "name": "identity_scan_event_results",
+      "kind": "r",
+      "storage_node": "20800",
+      "structure_sha256": "51817faf0c54cb4aa362ee0ceefb3a63bfd57ab4dd5c7f0dcf777f8cb208d135"
+    },
+    {
+      "oid": "20810",
+      "schema": "public",
+      "name": "identity_scan_events",
+      "kind": "r",
+      "storage_node": "20810",
+      "structure_sha256": "80fea8ef631a42294d82751b8c308d23ae607980a3b4643a9c606cdac68d680a"
+    },
+    {
+      "oid": "20824",
+      "schema": "public",
+      "name": "identity_scan_selections",
+      "kind": "r",
+      "storage_node": "20824",
+      "structure_sha256": "fe691a7ed9ff962047f7cbe9ef49213497315e5844e5b0dbd0141628e09a9cbe"
+    },
+    {
+      "oid": "20829",
+      "schema": "public",
+      "name": "identity_snapshots",
+      "kind": "r",
+      "storage_node": "20829",
+      "structure_sha256": "d66f14ae5aa6b7ac86af3d400d5738769eae12b90c7cbf3ef62a0af4bd02d5ec"
+    },
+    {
+      "oid": "20838",
+      "schema": "public",
+      "name": "import_image_errors",
+      "kind": "r",
+      "storage_node": "20838",
+      "structure_sha256": "2dac8d19473311f44efae260a6b9650352eebadcc69f83d5a619d4aea5f9deb9"
+    },
+    {
+      "oid": "20844",
+      "schema": "public",
+      "name": "import_image_errors_id_seq",
+      "kind": "S",
+      "storage_node": "20844",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20845",
+      "schema": "public",
+      "name": "ingestion_jobs",
+      "kind": "r",
+      "storage_node": "20845",
+      "structure_sha256": "00b9104176fc75c1cec2dcb1ec8b18dcdf3cf72be95f86798939b57b56368442"
+    },
+    {
+      "oid": "20853",
+      "schema": "public",
+      "name": "ingestion_jobs_id_seq",
+      "kind": "S",
+      "storage_node": "20853",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20854",
+      "schema": "public",
+      "name": "inventory_acquisition_batch_lines",
+      "kind": "r",
+      "storage_node": "20854",
+      "structure_sha256": "bf43e48f9cdac3d0d548970cb6acc7c118258e939d03cbd0927a69177b3e5b27"
+    },
+    {
+      "oid": "20861",
+      "schema": "public",
+      "name": "inventory_acquisition_batches",
+      "kind": "r",
+      "storage_node": "20861",
+      "structure_sha256": "16515e41128fdd27f1c2abd0e1e4c682d4396191e94701bf9320fb1c1684d1b1"
+    },
+    {
+      "oid": "20872",
+      "schema": "public",
+      "name": "inventory_profit_settings",
+      "kind": "r",
+      "storage_node": "20872",
+      "structure_sha256": "b8bfa059c5d1b5ed39e48ae213b87bd4625d896244cafd44dea4a31f3160385b"
+    },
+    {
+      "oid": "20888",
+      "schema": "public",
+      "name": "inventory_sale_fee_snapshots",
+      "kind": "r",
+      "storage_node": "20888",
+      "structure_sha256": "a100699bb04d61cb93fb6fc1f54e3054f94b1f5121f4241b99bd2053282556f3"
+    },
+    {
+      "oid": "20897",
+      "schema": "public",
+      "name": "job_logs",
+      "kind": "r",
+      "storage_node": "20897",
+      "structure_sha256": "5675cef73d41f8b0c21a64a8a18d2505ac6c161a5c5d190b443902484b2661dc"
+    },
+    {
+      "oid": "20904",
+      "schema": "public",
+      "name": "job_logs_id_seq",
+      "kind": "S",
+      "storage_node": "20904",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "20905",
+      "schema": "public",
+      "name": "jobs",
+      "kind": "r",
+      "storage_node": "20905",
+      "structure_sha256": "40447ab5ee11f653012839ae616142f1e219f2e439e6be2f2e48fbedb4918330"
+    },
+    {
+      "oid": "20916",
+      "schema": "public",
+      "name": "jungle_edition_identity_links_v1",
+      "kind": "r",
+      "storage_node": "20916",
+      "structure_sha256": "b849fecb249df1da71b9770abb2ca857386d56614ab1c1690872c393ab0d566a"
+    },
+    {
+      "oid": "20930",
+      "schema": "public",
+      "name": "jungle_slab_intake_receipts_v1",
+      "kind": "r",
+      "storage_node": "20930",
+      "structure_sha256": "af8933399a052c9daf6b3f4fe3d2bd71cafbced28f7947294bf1a86956997128"
+    },
+    {
+      "oid": "20940",
+      "schema": "public",
+      "name": "justtcg_identity_overrides",
+      "kind": "r",
+      "storage_node": "20940",
+      "structure_sha256": "382248cb7871338c5ecec5cf1a70f8b2385e00733afe78797cae4a170eef2d89"
+    },
+    {
+      "oid": "20950",
+      "schema": "public",
+      "name": "justtcg_set_mappings",
+      "kind": "r",
+      "storage_node": "20950",
+      "structure_sha256": "aab550f89f7c4e850a5b9d0d7b186faaa71900868b8209257870e74f48078370"
+    },
+    {
+      "oid": "20961",
+      "schema": "public",
+      "name": "justtcg_variant_price_snapshots",
+      "kind": "r",
+      "storage_node": "20961",
+      "structure_sha256": "73ed76d52a02d57acc10a1161dd0aa40bfba052333d3f3b8d2bda34676b516cd"
+    },
+    {
+      "oid": "20971",
+      "schema": "public",
+      "name": "justtcg_variant_prices_latest",
+      "kind": "r",
+      "storage_node": "20971",
+      "structure_sha256": "4d6dc0f5133aa76ce7cc50d51e77b52ca777c2bd153829cacdd36365772fd4ba"
+    },
+    {
+      "oid": "20980",
+      "schema": "public",
+      "name": "justtcg_variants",
+      "kind": "r",
+      "storage_node": "20980",
+      "structure_sha256": "acff704bdd7f60e10e46386d3fcb469c45959f041e9e3b9dbf06038e8c86a40f"
+    },
+    {
+      "oid": "21016",
+      "schema": "public",
+      "name": "listing_images",
+      "kind": "r",
+      "storage_node": "21016",
+      "structure_sha256": "7d37a535ececaa5e2e644a3699f01d79e74ecc86fda29e1d26ff0b123332e843"
+    },
+    {
+      "oid": "21024",
+      "schema": "public",
+      "name": "listings",
+      "kind": "r",
+      "storage_node": "21024",
+      "structure_sha256": "b503415e3fc0fe6ff38db146ee461581a08f6a0112c0e713aac76f9f46578dc0"
+    },
+    {
+      "oid": "21036",
+      "schema": "public",
+      "name": "lot_label_lots",
+      "kind": "r",
+      "storage_node": "21036",
+      "structure_sha256": "7fbc586656bf65035824db9ec42ec4a6d99d922e01f22163965f8c7c4d514e88"
+    },
+    {
+      "oid": "21045",
+      "schema": "public",
+      "name": "lot_label_sales",
+      "kind": "r",
+      "storage_node": "21045",
+      "structure_sha256": "7223664b6297c19e9a4583daacb94ddd3af29985512c87af7cfee98bb081e43c"
+    },
+    {
+      "oid": "51039",
+      "schema": "public",
+      "name": "m6a_inventory_capacity_fixture_v1",
+      "kind": "r",
+      "storage_node": "51039",
+      "structure_sha256": "bcf2825469e16deb07eccd15504e352abc45703656515c93c4b13888d6436b96"
+    },
+    {
+      "oid": "21057",
+      "schema": "public",
+      "name": "mapping_conflicts",
+      "kind": "r",
+      "storage_node": "21057",
+      "structure_sha256": "2a9ec2b4f349426862c8219952065ca3d5d730768fd4146452bd55f9e83b4758"
+    },
+    {
+      "oid": "21064",
+      "schema": "public",
+      "name": "mapping_conflicts_id_seq",
+      "kind": "S",
+      "storage_node": "21064",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "21065",
+      "schema": "public",
+      "name": "market_evidence_lifecycle_events",
+      "kind": "r",
+      "storage_node": "21065",
+      "structure_sha256": "99af6f8fdd78c7cce87a2abc9a024cc75377d474e4e6000ec3f2f41077f205d6"
+    },
+    {
+      "oid": "21087",
+      "schema": "public",
+      "name": "market_evidence_observations",
+      "kind": "r",
+      "storage_node": "21087",
+      "structure_sha256": "3205f64271dadc61da7944a85cd413bc1cdc63d74589fc10ebdfd7d5b05b277c"
+    },
+    {
+      "oid": "21099",
+      "schema": "public",
+      "name": "market_evidence_price_review_events",
+      "kind": "r",
+      "storage_node": "21099",
+      "structure_sha256": "13922ee46689aff41b124d8df3b7ff164060b8ea6956e221cca072b8ab97b349"
+    },
+    {
+      "oid": "21124",
+      "schema": "public",
+      "name": "market_evidence_review_action_events",
+      "kind": "r",
+      "storage_node": "21124",
+      "structure_sha256": "85a006dff28d94adf320a412b6a5b73ce1f012c8d04c4e2784ffd734e57e9231"
+    },
+    {
+      "oid": "21150",
+      "schema": "public",
+      "name": "market_evidence_review_dispositions",
+      "kind": "r",
+      "storage_node": "21150",
+      "structure_sha256": "4eb4cb47c8aea0f107c3c31405ea3226ed202dcded04b9832cb93ea52edef701"
+    },
+    {
+      "oid": "21179",
+      "schema": "public",
+      "name": "market_evidence_slab_review_events",
+      "kind": "r",
+      "storage_node": "21179",
+      "structure_sha256": "333e48530aa6337f02c1b5bc6697addfa1533588e951bf460e638f3c57c259eb"
+    },
+    {
+      "oid": "17906",
+      "schema": "public",
+      "name": "market_evidence_variant_assignments",
+      "kind": "r",
+      "storage_node": "17906",
+      "structure_sha256": "957c229149ac7ed0cac723bcfd59325a17f2233ffc3a71b57cfcd78750660edc"
+    },
+    {
+      "oid": "21204",
+      "schema": "public",
+      "name": "market_listing_acquisition_cursor_events",
+      "kind": "r",
+      "storage_node": "21204",
+      "structure_sha256": "fe6676b7b2abf74aa6da64a1c0647ff5b506527b42546ad73b2acd47ea58c380"
+    },
+    {
+      "oid": "21216",
+      "schema": "public",
+      "name": "market_listing_acquisition_runs",
+      "kind": "r",
+      "storage_node": "21216",
+      "structure_sha256": "11406835e41d74205a933d937a37b9b0b09d9b66971a7a24c6c4da2f5e682b32"
+    },
+    {
+      "oid": "21238",
+      "schema": "public",
+      "name": "market_listing_candidate_cleanup_events",
+      "kind": "r",
+      "storage_node": "21238",
+      "structure_sha256": "3d780ec30ec6c118c36fdefe4c680543b6c92034ebe3fa002a41ddda7f18d094"
+    },
+    {
+      "oid": "17925",
+      "schema": "public",
+      "name": "market_listing_card_candidates",
+      "kind": "r",
+      "storage_node": "17925",
+      "structure_sha256": "ad702621ea33616fd4248b13f393aa73869dced2dc5f6674dd3a3ba5641f17c5"
+    },
+    {
+      "oid": "17946",
+      "schema": "public",
+      "name": "market_listing_observations",
+      "kind": "r",
+      "storage_node": "17946",
+      "structure_sha256": "418f376b0629ba9289acbdb01b305e747cb32f2560a0f4e7fa9b18b657ecd264"
+    },
+    {
+      "oid": "21261",
+      "schema": "public",
+      "name": "market_listing_price_events",
+      "kind": "r",
+      "storage_node": "21261",
+      "structure_sha256": "85e4e9adf1b01031af68be7e5af7488d6d3120ccab4a790d71d574fbaee77943"
+    },
+    {
+      "oid": "21272",
+      "schema": "public",
+      "name": "market_listing_query_cache",
+      "kind": "r",
+      "storage_node": "21272",
+      "structure_sha256": "17589de762990f89fa7e34831f59b1ff85bee7558555deb414f404ef3692d443"
+    },
+    {
+      "oid": "21287",
+      "schema": "public",
+      "name": "market_listing_raw_snapshots",
+      "kind": "r",
+      "storage_node": "21287",
+      "structure_sha256": "78ec6db1ec8ffdc5db94f2c14e681f27f5e6cefc5205fb70054cb34d0c1d787f"
+    },
+    {
+      "oid": "17959",
+      "schema": "public",
+      "name": "market_listing_rollups",
+      "kind": "r",
+      "storage_node": "17959",
+      "structure_sha256": "8336c7247980c4e9706b1ef1e1a6ab8263a7315d9afd9bd6a58f531a65abbddc"
+    },
+    {
+      "oid": "21297",
+      "schema": "public",
+      "name": "market_listing_seller_snapshots",
+      "kind": "r",
+      "storage_node": "21297",
+      "structure_sha256": "17d8841e0bf4e3889e88b5fb68f5c10e81150e0c3374dee3a050ba28fa6ae1ad"
+    },
+    {
+      "oid": "21307",
+      "schema": "public",
+      "name": "market_price_current_publication",
+      "kind": "r",
+      "storage_node": "21307",
+      "structure_sha256": "242a4446436c25cd1615004ed3ac614fbda8e1d4b6857820adfbf7f64a0c9d7f"
+    },
+    {
+      "oid": "21314",
+      "schema": "public",
+      "name": "market_price_pipeline_candidates",
+      "kind": "r",
+      "storage_node": "21314",
+      "structure_sha256": "2156525202861cd84fa854b83856dd6d280876d9c5e4705b5d650b234fb71f81"
+    },
+    {
+      "oid": "21322",
+      "schema": "public",
+      "name": "market_price_pipeline_phase_attempts",
+      "kind": "r",
+      "storage_node": "21322",
+      "structure_sha256": "724206b03ca6806e788600061876eebfe3500b17157db90ccbd1d7e326e36ffd"
+    },
+    {
+      "oid": "21338",
+      "schema": "public",
+      "name": "market_price_pipeline_runs",
+      "kind": "r",
+      "storage_node": "21338",
+      "structure_sha256": "31acd8bb97bc6f2c896360622340578842d94ec535d01e6d6bf410dca5c26d35"
+    },
+    {
+      "oid": "21366",
+      "schema": "public",
+      "name": "market_price_publication_events",
+      "kind": "r",
+      "storage_node": "21366",
+      "structure_sha256": "8273151b8e2fc47b719e040527730fc8e881e1803b35f2eebca65234d65976e4"
+    },
+    {
+      "oid": "21375",
+      "schema": "public",
+      "name": "market_price_publication_sets",
+      "kind": "r",
+      "storage_node": "21375",
+      "structure_sha256": "8f5c7f39134bf6b7b1bb3e46d32351a006080555c6576cab8f47046c69dbba35"
+    },
+    {
+      "oid": "21388",
+      "schema": "public",
+      "name": "market_price_publication_snapshots",
+      "kind": "r",
+      "storage_node": "21388",
+      "structure_sha256": "e7bb3aa8eeaa4ad1baf89a53f0a30e5575450ce162ec6fd04c6221fcfff2477d"
+    },
+    {
+      "oid": "21407",
+      "schema": "public",
+      "name": "market_price_qualification_decisions",
+      "kind": "r",
+      "storage_node": "21407",
+      "structure_sha256": "5df158baba09b69f8f3aad70b908749a2dd7a004c6113da82ba3bb509458154e"
+    },
+    {
+      "oid": "21427",
+      "schema": "public",
+      "name": "market_prices",
+      "kind": "r",
+      "storage_node": "21427",
+      "structure_sha256": "4d7e9ddc979ff2ccb34d89c8e0e12257f0be313bc01e4adc5be1847ac12373ee"
+    },
+    {
+      "oid": "21436",
+      "schema": "public",
+      "name": "market_pricing_pipeline_phase_runs",
+      "kind": "r",
+      "storage_node": "21436",
+      "structure_sha256": "2b85631f0d2c8a560095590b6cce9ea7f4e7841d914bc1a9180f3ba983438917"
+    },
+    {
+      "oid": "21453",
+      "schema": "public",
+      "name": "market_reference_acquisition_runs",
+      "kind": "r",
+      "storage_node": "21453",
+      "structure_sha256": "181bbb6b28dcb3385d8c09cf240ec068826f7216912ca0ca22dc256a72395238"
+    },
+    {
+      "oid": "21465",
+      "schema": "public",
+      "name": "market_reference_candidates",
+      "kind": "r",
+      "storage_node": "21465",
+      "structure_sha256": "28749576339cf5aa57d1e711b4240663c064afa59763a8ea4e5631e2ea495c4d"
+    },
+    {
+      "oid": "21482",
+      "schema": "public",
+      "name": "market_reference_coverage_reports",
+      "kind": "r",
+      "storage_node": "21482",
+      "structure_sha256": "e043509adbf9ed1e25bec74a134ec6c89799a457988d906b386776336034b518"
+    },
+    {
+      "oid": "17982",
+      "schema": "public",
+      "name": "market_reference_normalized_evidence",
+      "kind": "r",
+      "storage_node": "17982",
+      "structure_sha256": "83ba4c820606667fe00f21ff866b6d2d38e81884dcc55e340b3848cdd088d6cd"
+    },
+    {
+      "oid": "21496",
+      "schema": "public",
+      "name": "market_reference_raw_snapshots",
+      "kind": "r",
+      "storage_node": "21496",
+      "structure_sha256": "471e5c80797c3ed064d18e44f75a5f744134beb765816b43de3929861617430b"
+    },
+    {
+      "oid": "17995",
+      "schema": "public",
+      "name": "market_reference_signal_rollups",
+      "kind": "r",
+      "storage_node": "17995",
+      "structure_sha256": "18d2926dfdd02ca1f8f7a8afc51c937f4e90aecd9d882f0a80c2445868c17ce9"
+    },
+    {
+      "oid": "21506",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_card_print_species_backup_20260519",
+      "kind": "r",
+      "storage_node": "21506",
+      "structure_sha256": "c173674b80f3944754fbd44cd1c55704c68987555d1143af192991d363f73d1c"
+    },
+    {
+      "oid": "21511",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "kind": "r",
+      "storage_node": "21511",
+      "structure_sha256": "338b2d44bf1eca76131295c41df80b3c597d78bb8814263d297686119d709f04"
+    },
+    {
+      "oid": "21516",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_external_mappings_backup_20260519",
+      "kind": "r",
+      "storage_node": "21516",
+      "structure_sha256": "20c7105e3a877097b6e03aa96b155257276ff631808e6e2fcce93254646c9140"
+    },
+    {
+      "oid": "21521",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_warehouse_candidates_backup_20260519",
+      "kind": "r",
+      "storage_node": "21521",
+      "structure_sha256": "3875cfd0941b2dc44e5d53d4c25aba96571be448ffe0e226833f8b6d5d2050a1"
+    },
+    {
+      "oid": "21526",
+      "schema": "public",
+      "name": "mtg_canonical_import_batches",
+      "kind": "r",
+      "storage_node": "21526",
+      "structure_sha256": "ce34ea33d246433ec66e2be0578c0de77093315d282dfb01a21ab5d7bfb9db28"
+    },
+    {
+      "oid": "21538",
+      "schema": "public",
+      "name": "mtg_canonical_import_rows",
+      "kind": "r",
+      "storage_node": "21538",
+      "structure_sha256": "c3aab913228fa1dfbf9a05c44ab6f59efd355dea8406c25f4a6c9d5b89561367"
+    },
+    {
+      "oid": "21563",
+      "schema": "public",
+      "name": "north_star_weekly_breakdowns",
+      "kind": "r",
+      "storage_node": "21563",
+      "structure_sha256": "98e474b58b0049ee1a2201fb752321ae8168c24119c85786f04b18e1703bb2ef"
+    },
+    {
+      "oid": "21573",
+      "schema": "public",
+      "name": "north_star_weekly_rollups",
+      "kind": "r",
+      "storage_node": "21573",
+      "structure_sha256": "acdf3fb59d064cff11dc7ef4d3954566331801e8d5b921b3e6b3c0386dbc72fa"
+    },
+    {
+      "oid": "21582",
+      "schema": "public",
+      "name": "notification_delivery_budgets",
+      "kind": "r",
+      "storage_node": "21582",
+      "structure_sha256": "869fee0a2d9e89f49ad3e68a342217ea180ba1dba583c952b5940bf0c809ab55"
+    },
+    {
+      "oid": "21589",
+      "schema": "public",
+      "name": "notification_dispatcher_runtime_config",
+      "kind": "r",
+      "storage_node": "21589",
+      "structure_sha256": "7944deda8eac3e1e183eed860f9fd9e2323c5e7a9cc0b16ac459810f44442a1d"
+    },
+    {
+      "oid": "21596",
+      "schema": "public",
+      "name": "notification_emit_failures",
+      "kind": "r",
+      "storage_node": "21596",
+      "structure_sha256": "64609a42b976f0bc06e90984ebde1bc313da67bc11b9fdb488bd01167d83f6e5"
+    },
+    {
+      "oid": "18191",
+      "schema": "public",
+      "name": "notification_outbox",
+      "kind": "r",
+      "storage_node": "18191",
+      "structure_sha256": "693a49dda80c3c1a6864d894424114abead05e58f811a4a9b97186da4839bbec"
+    },
+    {
+      "oid": "21607",
+      "schema": "public",
+      "name": "notification_prefs",
+      "kind": "r",
+      "storage_node": "21607",
+      "structure_sha256": "960e0b5d1827c273ff76e3fa72feadacc71ceca6f03ec5fc8475441f1f7d0606"
+    },
+    {
+      "oid": "21618",
+      "schema": "public",
+      "name": "notification_type_delivery_recommendations",
+      "kind": "r",
+      "storage_node": "21618",
+      "structure_sha256": "0dfcca2d814ad1b1dd885feedcd617c404cebd0159ba6eebfde6a27cb62d1858"
+    },
+    {
+      "oid": "21630",
+      "schema": "public",
+      "name": "notifications_log",
+      "kind": "r",
+      "storage_node": "21630",
+      "structure_sha256": "e8e7a60b98663a426520e6e17e4a8e7d5fe9366c71f5bc4d43c8622dda5f7d92"
+    },
+    {
+      "oid": "21643",
+      "schema": "public",
+      "name": "onboarding_ladder_events",
+      "kind": "r",
+      "storage_node": "21643",
+      "structure_sha256": "8602d8e1961ce6054a22f131dde4e1f62c80c259faea673677067a2823d820bb"
+    },
+    {
+      "oid": "21654",
+      "schema": "public",
+      "name": "onboarding_ladder_state",
+      "kind": "r",
+      "storage_node": "21654",
+      "structure_sha256": "e66225e917e4348a2e4b749747ea30a454bd702b9aae48ab7cdfe2a6afddbd3c"
+    },
+    {
+      "oid": "21663",
+      "schema": "public",
+      "name": "one_piece_canonical_import_batches",
+      "kind": "r",
+      "storage_node": "21663",
+      "structure_sha256": "857522ddba3c797ff30c1b5c028155e965bcd024353ceb4c5f8f5500295173f5"
+    },
+    {
+      "oid": "21677",
+      "schema": "public",
+      "name": "one_piece_canonical_import_rows",
+      "kind": "r",
+      "storage_node": "21677",
+      "structure_sha256": "36e8ece9b7db8c8ede9df330d4d4a362770b735b66c96e5abbec64ce10548598"
+    },
+    {
+      "oid": "21688",
+      "schema": "public",
+      "name": "operations_agent_runs",
+      "kind": "r",
+      "storage_node": "21688",
+      "structure_sha256": "3b1aa593231eaa3785c418d886e195806dd4ad4e1ad53f19804ac74d25a22b2c"
+    },
+    {
+      "oid": "21703",
+      "schema": "public",
+      "name": "operations_agents",
+      "kind": "r",
+      "storage_node": "21703",
+      "structure_sha256": "fe33d4d3aac6dc1f910626c05773ad1d90c846393989af53d469698369eab1d3"
+    },
+    {
+      "oid": "21727",
+      "schema": "public",
+      "name": "operations_command_attempts",
+      "kind": "r",
+      "storage_node": "21727",
+      "structure_sha256": "7c2039490a3762715b95fbe11ae85507c0795fde2946818fce48930a215f5369"
+    },
+    {
+      "oid": "21739",
+      "schema": "public",
+      "name": "operations_command_events",
+      "kind": "r",
+      "storage_node": "21739",
+      "structure_sha256": "16314fc93dc87edbefbb7dce3a03ccb099e6e11c89bef3bb96d1280bd597b98e"
+    },
+    {
+      "oid": "21749",
+      "schema": "public",
+      "name": "operations_commands",
+      "kind": "r",
+      "storage_node": "21749",
+      "structure_sha256": "c1c53face767273876df16b61e56f4371ff075c6e3aa1e83a0623ab776716d18"
+    },
+    {
+      "oid": "21768",
+      "schema": "public",
+      "name": "operations_control_state",
+      "kind": "r",
+      "storage_node": "21768",
+      "structure_sha256": "3c085cb372a1bc8832835c65a773c97bf1784a6ffb9b283e41e16bbd8c288eda"
+    },
+    {
+      "oid": "21777",
+      "schema": "public",
+      "name": "operations_evidence_objects",
+      "kind": "r",
+      "storage_node": "21777",
+      "structure_sha256": "cf82941e5b73b59f4e7cf0c16b4e0d157f9574867db5d5f3397ddf441f1ba9f6"
+    },
+    {
+      "oid": "21792",
+      "schema": "public",
+      "name": "operations_incident_events",
+      "kind": "r",
+      "storage_node": "21792",
+      "structure_sha256": "bd3c012b404043445155ecd7bde37b91c35165a26a83ae18c830f48a9c7994e2"
+    },
+    {
+      "oid": "21803",
+      "schema": "public",
+      "name": "operations_incidents",
+      "kind": "r",
+      "storage_node": "21803",
+      "structure_sha256": "9fd04043b19bfb30c9cb0ccd61626bbc9a6caf5da24f21779a76595e043dbc4a"
+    },
+    {
+      "oid": "21821",
+      "schema": "public",
+      "name": "operations_notification_events",
+      "kind": "r",
+      "storage_node": "21821",
+      "structure_sha256": "93f101ed5364fbcb69ae2c47a41b9a1218784ff44a3026a4e6499ffe95ad71bb"
+    },
+    {
+      "oid": "21835",
+      "schema": "public",
+      "name": "operations_outcome_workflow_stage_receipts",
+      "kind": "r",
+      "storage_node": "21835",
+      "structure_sha256": "b1dcb124764ac29e0c5389c8db751ae66603691a8bb723118e69a0a1b4206a19"
+    },
+    {
+      "oid": "21849",
+      "schema": "public",
+      "name": "pokemon_card_gameplay_details_v1",
+      "kind": "r",
+      "storage_node": "21849",
+      "structure_sha256": "4f059ce8a9b53b62e43075013156181d38e0fc4da509f99bd4b24a2a93699589"
+    },
+    {
+      "oid": "21876",
+      "schema": "public",
+      "name": "pokemon_species",
+      "kind": "r",
+      "storage_node": "21876",
+      "structure_sha256": "fe9b893e45d844c1e88db3118c96a4fab35bf173bed93e46b352dce54b1a6607"
+    },
+    {
+      "oid": "21896",
+      "schema": "public",
+      "name": "portfolio_history_control",
+      "kind": "r",
+      "storage_node": "21896",
+      "structure_sha256": "5578d8ca4e0e68bbcd83683b87e1449ab6c414af4487ec9b6125b44c605e7aa4"
+    },
+    {
+      "oid": "21902",
+      "schema": "public",
+      "name": "portfolio_history_owners",
+      "kind": "r",
+      "storage_node": "21902",
+      "structure_sha256": "b734e3bd60cf89e5865f7723d8389f3c6d09392dea58d26781cf919cafdbd539"
+    },
+    {
+      "oid": "21907",
+      "schema": "public",
+      "name": "portfolio_history_points",
+      "kind": "r",
+      "storage_node": "21907",
+      "structure_sha256": "6cba35895ab39ee4bb099dbc4e4d2df3e17c16286c1f3dc909f6eab769bace93"
+    },
+    {
+      "oid": "18284",
+      "schema": "public",
+      "name": "portfolio_history_requests",
+      "kind": "r",
+      "storage_node": "18284",
+      "structure_sha256": "687af9cdf97205c3bcf38440e65572282e9bddd58476da0de29e89d62bd2637f"
+    },
+    {
+      "oid": "21915",
+      "schema": "public",
+      "name": "premium_parallel_eligibility",
+      "kind": "r",
+      "storage_node": "21915",
+      "structure_sha256": "cccd68affee400db740103f08693c97140f691fbde59868aadedbea44d3d20a4"
+    },
+    {
+      "oid": "20996",
+      "schema": "public",
+      "name": "price_observations",
+      "kind": "r",
+      "storage_node": "20996",
+      "structure_sha256": "28d0ab8a7926e49dee76eaf28b176308bc700710e977cb27644adf3b2065451b"
+    },
+    {
+      "oid": "21921",
+      "schema": "public",
+      "name": "price_observations_backup_20251115",
+      "kind": "r",
+      "storage_node": "21921",
+      "structure_sha256": "5734f1f45cbeafdcb39c671b159acea38616e2960ad846f60b7932f3f0110b66"
+    },
+    {
+      "oid": "21926",
+      "schema": "public",
+      "name": "price_observations_id_seq",
+      "kind": "S",
+      "storage_node": "21926",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "21927",
+      "schema": "public",
+      "name": "price_rollup_config",
+      "kind": "r",
+      "storage_node": "21927",
+      "structure_sha256": "b60af6264240e7ba1efef24b77e9053368f85abb0688719cd8cb3484080efb31"
+    },
+    {
+      "oid": "21934",
+      "schema": "public",
+      "name": "price_rollup_config_id_seq",
+      "kind": "S",
+      "storage_node": "21934",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "21935",
+      "schema": "public",
+      "name": "price_sources",
+      "kind": "r",
+      "storage_node": "21935",
+      "structure_sha256": "48a8b495dea11172c8d05fa530e58d46f0d04799eedc0b7c5ae7d2cc930d545b"
+    },
+    {
+      "oid": "21941",
+      "schema": "public",
+      "name": "price_target_control",
+      "kind": "r",
+      "storage_node": "21941",
+      "structure_sha256": "cb8bb72f2d1f3e40087c74a0cd9daa4a56ea9120d68fb193ac21e184998727f5"
+    },
+    {
+      "oid": "21948",
+      "schema": "public",
+      "name": "price_target_evaluation_runs",
+      "kind": "r",
+      "storage_node": "21948",
+      "structure_sha256": "3d1d48bddaa74d44e6b24eef3614653f2abe42815e4136416147d1962ae1f320"
+    },
+    {
+      "oid": "21958",
+      "schema": "public",
+      "name": "price_target_events",
+      "kind": "r",
+      "storage_node": "21958",
+      "structure_sha256": "a6b9a7fe133d56e5bdf9b7cf983cb8ee4a8af53c5bc8009e6d18027d2b70caff"
+    },
+    {
+      "oid": "21964",
+      "schema": "public",
+      "name": "price_target_owners",
+      "kind": "r",
+      "storage_node": "21964",
+      "structure_sha256": "ba226956be07dd0dc564b382bde43972c6632bfecd0b58f1cd16e5c4fb422fee"
+    },
+    {
+      "oid": "21967",
+      "schema": "public",
+      "name": "price_target_requests",
+      "kind": "r",
+      "storage_node": "21967",
+      "structure_sha256": "ca5dab9a3007386d41664801cd4f6654a49ce346181a62a51320208d81233834"
+    },
+    {
+      "oid": "21974",
+      "schema": "public",
+      "name": "price_targets",
+      "kind": "r",
+      "storage_node": "21974",
+      "structure_sha256": "8942d2746ed5ea3eabe5b17f808de5763c4fe422844c07ca8875ad6cf73ca12e"
+    },
+    {
+      "oid": "21986",
+      "schema": "public",
+      "name": "prices",
+      "kind": "r",
+      "storage_node": "21986",
+      "structure_sha256": "0e307e807bf04e302f6dadb5969ca7510398fd37dffd547a0a2f6a0bc5b4ef32"
+    },
+    {
+      "oid": "21992",
+      "schema": "public",
+      "name": "prices_id_seq",
+      "kind": "S",
+      "storage_node": "21992",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "21993",
+      "schema": "public",
+      "name": "pricing_jobs",
+      "kind": "r",
+      "storage_node": "21993",
+      "structure_sha256": "119c2770b1f4c66aeb7da6d41c1bffa7ad1127985828915a1086ca1f23c5341e"
+    },
+    {
+      "oid": "22003",
+      "schema": "public",
+      "name": "pricing_observations",
+      "kind": "r",
+      "storage_node": "22003",
+      "structure_sha256": "5e85c19f1ff167fd9b5b6f9046af03243a61cb09f70aea0e717c8f0806aa4aa4"
+    },
+    {
+      "oid": "22016",
+      "schema": "public",
+      "name": "pricing_watch",
+      "kind": "r",
+      "storage_node": "22016",
+      "structure_sha256": "2d3f1f8f0f0bd33045a7f41ae42caca651e4b1079bed781b1c80ac23c8c026d9"
+    },
+    {
+      "oid": "22024",
+      "schema": "public",
+      "name": "public_profiles",
+      "kind": "r",
+      "storage_node": "22024",
+      "structure_sha256": "41cb012408465aa464e560aeca3c0752a6407c86f03c68ef45b30bca2eb7fcb6"
+    },
+    {
+      "oid": "22034",
+      "schema": "public",
+      "name": "pulse_daily_job_state",
+      "kind": "r",
+      "storage_node": "22034",
+      "structure_sha256": "1cd4d0e6229df87f156ca869f6377e68b423c68d86a23ddea2f1010a1d32252f"
+    },
+    {
+      "oid": "22044",
+      "schema": "public",
+      "name": "pulse_viewer_state",
+      "kind": "r",
+      "storage_node": "22044",
+      "structure_sha256": "d11a08ef354317f22005b53eca16ff109c2e2210d2a119ebad2da60a448072c6"
+    },
+    {
+      "oid": "22050",
+      "schema": "public",
+      "name": "purchase_lots",
+      "kind": "r",
+      "storage_node": "22050",
+      "structure_sha256": "46c6dc75b4da1a7563ce2bf077f4f52d6f19187dfa21361dadb05917301cc17a"
+    },
+    {
+      "oid": "22072",
+      "schema": "public",
+      "name": "quarantine_records",
+      "kind": "r",
+      "storage_node": "22072",
+      "structure_sha256": "ef95f7ed052852ac4d14dd9078c23c971f081b168c22d66d9816b723e192243a"
+    },
+    {
+      "oid": "22081",
+      "schema": "public",
+      "name": "raw_imports",
+      "kind": "r",
+      "storage_node": "22081",
+      "structure_sha256": "c60dbc890c63d09ef9f2b6909f4c292835e6f657321aa91363863557621275de"
+    },
+    {
+      "oid": "22088",
+      "schema": "public",
+      "name": "raw_imports_id_seq",
+      "kind": "S",
+      "storage_node": "22088",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "22089",
+      "schema": "public",
+      "name": "scanner_fingerprint_index",
+      "kind": "r",
+      "storage_node": "22089",
+      "structure_sha256": "589f9caed56d6fab1817588e983f24139fc3c4b0a6da42ccc66409855c1a9859"
+    },
+    {
+      "oid": "22099",
+      "schema": "public",
+      "name": "scans",
+      "kind": "r",
+      "storage_node": "22099",
+      "structure_sha256": "75cddf4c9812877be206c64e3b0b4a13c5ccbe5a87accf90e9d39051efd39403"
+    },
+    {
+      "oid": "22106",
+      "schema": "public",
+      "name": "sealed_ownership_canary_grants_v1",
+      "kind": "r",
+      "storage_node": "22106",
+      "structure_sha256": "f3a3d4ce783a537712e79ee376c954edea951d4703004cf32be6c37e0d035719"
+    },
+    {
+      "oid": "22114",
+      "schema": "public",
+      "name": "sealed_ownership_canary_variants_v1",
+      "kind": "r",
+      "storage_node": "22114",
+      "structure_sha256": "9243ce82a493b61dbf69251fc84988498153964c7b2505a0a2f9af98014b5973"
+    },
+    {
+      "oid": "22117",
+      "schema": "public",
+      "name": "sealed_ownership_controls_v1",
+      "kind": "r",
+      "storage_node": "22117",
+      "structure_sha256": "402c49784b6481e2d3c49e76874377fbc9eb03075cafff3f0f36fbb9456585e8"
+    },
+    {
+      "oid": "22125",
+      "schema": "public",
+      "name": "sealed_product_candidate_reviews",
+      "kind": "r",
+      "storage_node": "22125",
+      "structure_sha256": "88a93240b5c58c184f6c78b4b9b49c3e9513e78b019469b33c2fc9f667c7fbf2"
+    },
+    {
+      "oid": "22137",
+      "schema": "public",
+      "name": "sealed_product_candidates",
+      "kind": "r",
+      "storage_node": "22137",
+      "structure_sha256": "4e032755b7d52f1f87b93f92f8cfe111090f86471132dfff279665bb9fb7b93f"
+    },
+    {
+      "oid": "22161",
+      "schema": "public",
+      "name": "sealed_product_families",
+      "kind": "r",
+      "storage_node": "22161",
+      "structure_sha256": "06a672cb8a80ea18f498da968a0dd6d0d73ee364d99e44fb568918b85b43df49"
+    },
+    {
+      "oid": "22171",
+      "schema": "public",
+      "name": "sealed_product_game_release_controls",
+      "kind": "r",
+      "storage_node": "22171",
+      "structure_sha256": "1af80fe6037dd812521e2f5f842302c26f6f1258481a6232e1687d98de4e9ace"
+    },
+    {
+      "oid": "22182",
+      "schema": "public",
+      "name": "sealed_product_image_evidence",
+      "kind": "r",
+      "storage_node": "22182",
+      "structure_sha256": "e13a29489ae36546f8d977eb843018c4414868d9639ec89295db5daf831769b0"
+    },
+    {
+      "oid": "22201",
+      "schema": "public",
+      "name": "sealed_product_image_objects",
+      "kind": "r",
+      "storage_node": "22201",
+      "structure_sha256": "e72b1b481553ad4e5a1154154d29503fae2d0e612c6a985569cda62210fc2e2c"
+    },
+    {
+      "oid": "22216",
+      "schema": "public",
+      "name": "sealed_product_image_release_members",
+      "kind": "r",
+      "storage_node": "22216",
+      "structure_sha256": "d6fd9cb086bb07840775400879a4126eadde3981598db7230793d80a8c0e991a"
+    },
+    {
+      "oid": "22225",
+      "schema": "public",
+      "name": "sealed_product_image_release_pointer",
+      "kind": "r",
+      "storage_node": "22225",
+      "structure_sha256": "24137aa680c5b99bb12c1b4b51d9e8d77d911372c9856caae599213fc7b73a25"
+    },
+    {
+      "oid": "18364",
+      "schema": "public",
+      "name": "sealed_product_image_releases",
+      "kind": "r",
+      "storage_node": "18364",
+      "structure_sha256": "d373f511399d1737534d8f65ff2cd43366e1909c0d8f1db3babba36135dd3498"
+    },
+    {
+      "oid": "22232",
+      "schema": "public",
+      "name": "sealed_product_pricing_lane_qualifications",
+      "kind": "r",
+      "storage_node": "22232",
+      "structure_sha256": "16464a818a7f87e78ac6eae4d95d04ccaa5925a19d11962658dee6c68cc6890e"
+    },
+    {
+      "oid": "22247",
+      "schema": "public",
+      "name": "sealed_product_release_members",
+      "kind": "r",
+      "storage_node": "22247",
+      "structure_sha256": "a349058ce94e0a0c6b31cfaec154df6a092eb3894e934f6e7f085aee1bbe766c"
+    },
+    {
+      "oid": "22257",
+      "schema": "public",
+      "name": "sealed_product_release_pointer",
+      "kind": "r",
+      "storage_node": "22257",
+      "structure_sha256": "7ac56803131a596c5959f688c9542a15c062cc865ff0567edf65d8337b902288"
+    },
+    {
+      "oid": "18382",
+      "schema": "public",
+      "name": "sealed_product_releases",
+      "kind": "r",
+      "storage_node": "18382",
+      "structure_sha256": "9da95ff1752c0722f325c8af4f7caeae0efb2a2fe218e347f2c3ad9d92ba649f"
+    },
+    {
+      "oid": "22266",
+      "schema": "public",
+      "name": "sealed_product_source_mappings",
+      "kind": "r",
+      "storage_node": "22266",
+      "structure_sha256": "68b55f5d0a7b0ca0db45b038cfceb7ab9599f71bd8a121d3b549cf8638b73466"
+    },
+    {
+      "oid": "22284",
+      "schema": "public",
+      "name": "sealed_product_variant_evidence",
+      "kind": "r",
+      "storage_node": "22284",
+      "structure_sha256": "833ec90e94ef16e42b5a019c79e7b82663c15622ecaa7d7a322deb7492898131"
+    },
+    {
+      "oid": "22297",
+      "schema": "public",
+      "name": "sealed_product_variant_image_assertions",
+      "kind": "r",
+      "storage_node": "22297",
+      "structure_sha256": "7d4bc088fd70a9167982cca2f4c353de6f9b875cfea701ecec5879459b742517"
+    },
+    {
+      "oid": "22308",
+      "schema": "public",
+      "name": "sealed_product_variants",
+      "kind": "r",
+      "storage_node": "22308",
+      "structure_sha256": "382a34f0a4bf1fb886c601363eb189bfcc8fce11c1ea496dfeb0aab6dec6f53f"
+    },
+    {
+      "oid": "22322",
+      "schema": "public",
+      "name": "set_code_classification",
+      "kind": "r",
+      "storage_node": "22322",
+      "structure_sha256": "23c39f2bed79f9e902e1819581d8aaf08d1e9b5cdbe7f3d919177059ce523e49"
+    },
+    {
+      "oid": "22329",
+      "schema": "public",
+      "name": "set_sync_audit",
+      "kind": "r",
+      "storage_node": "22329",
+      "structure_sha256": "31e7576fb37b06b42169a6e14ef19d4bf3a54b4e43c1de375fdcf3a4f1242643"
+    },
+    {
+      "oid": "22337",
+      "schema": "public",
+      "name": "set_sync_audit_id_seq",
+      "kind": "S",
+      "storage_node": "22337",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "22338",
+      "schema": "public",
+      "name": "sets",
+      "kind": "r",
+      "storage_node": "22338",
+      "structure_sha256": "40c1cbca612f4aafd5273673d5d77259683b24112efed793917fd3446ef6fa4c"
+    },
+    {
+      "oid": "22353",
+      "schema": "public",
+      "name": "shared_cards",
+      "kind": "r",
+      "storage_node": "22353",
+      "structure_sha256": "6669557460b897305c69714e917ed1d6920c417790258986b393c77874c83dff"
+    },
+    {
+      "oid": "22371",
+      "schema": "public",
+      "name": "slab_certs",
+      "kind": "r",
+      "storage_node": "22371",
+      "structure_sha256": "b67efd3e2247ac4463393100b84c5ffc00e0555b863bc458da5b5f5af858c6b5"
+    },
+    {
+      "oid": "22387",
+      "schema": "public",
+      "name": "slab_provenance_events",
+      "kind": "r",
+      "storage_node": "22387",
+      "structure_sha256": "ae832e679d86a9b83b9b9907955c62b20e4ee5cb66495dd9ef6b2569d02bea46"
+    },
+    {
+      "oid": "22400",
+      "schema": "public",
+      "name": "tcgcsv_source_artifacts",
+      "kind": "r",
+      "storage_node": "22400",
+      "structure_sha256": "4892efbab63d4fe10079bb83b47d2688f7adff57f2b80831c6bfd42bbcc1e009"
+    },
+    {
+      "oid": "22412",
+      "schema": "public",
+      "name": "tcgcsv_source_categories",
+      "kind": "r",
+      "storage_node": "22412",
+      "structure_sha256": "68b78e70446513ec280f414dd4bc2615911fc6414360dd558301002e9b151822"
+    },
+    {
+      "oid": "22424",
+      "schema": "public",
+      "name": "tcgcsv_source_group_fetch_status",
+      "kind": "r",
+      "storage_node": "22424",
+      "structure_sha256": "49920b3287fe31a219d7c7abe1b52dfa0e4909beaa5984f1f3e57802eec0d25f"
+    },
+    {
+      "oid": "22435",
+      "schema": "public",
+      "name": "tcgcsv_source_groups",
+      "kind": "r",
+      "storage_node": "22435",
+      "structure_sha256": "db1c8f6b3d9372756af1e488bb206b14262a71e3edc8e79904ba36045e9200de"
+    },
+    {
+      "oid": "22447",
+      "schema": "public",
+      "name": "tcgcsv_source_price_daily_observations",
+      "kind": "r",
+      "storage_node": "22447",
+      "structure_sha256": "1baf10863553f370fe522f198d0df9fe571a733a9ca97107a1f1b78473216739"
+    },
+    {
+      "oid": "22459",
+      "schema": "public",
+      "name": "tcgcsv_source_products",
+      "kind": "r",
+      "storage_node": "22459",
+      "structure_sha256": "bc18ca1fe1d9e37f4c2c75681ef168130d3a1609fc6f29ff61e0606fb8a8a0af"
+    },
+    {
+      "oid": "22471",
+      "schema": "public",
+      "name": "tcgcsv_source_sync_runs",
+      "kind": "r",
+      "storage_node": "22471",
+      "structure_sha256": "4f54d90f7a1b84d78d1498644751b2404680566adafc1a2f55d6c945d4ab4d98"
+    },
+    {
+      "oid": "22492",
+      "schema": "public",
+      "name": "tcgdex_cards",
+      "kind": "r",
+      "storage_node": "22492",
+      "structure_sha256": "48064cf4595c5848f6fe15b7355a6c8c4f6de46c8d778949cb88d23fe1e376c9"
+    },
+    {
+      "oid": "22501",
+      "schema": "public",
+      "name": "tcgdex_set_audit",
+      "kind": "r",
+      "storage_node": "22501",
+      "structure_sha256": "26998d22f7002d840187d27130bf1607e3ff3642d482bebfbbd7e79506e943bc"
+    },
+    {
+      "oid": "22515",
+      "schema": "public",
+      "name": "tcgdex_sets",
+      "kind": "r",
+      "storage_node": "22515",
+      "structure_sha256": "4f33aaa07b84252cac7754c0c655a94c5302c30d30da38bf51199d13f414efcf"
+    },
+    {
+      "oid": "22524",
+      "schema": "public",
+      "name": "tcgplayer_gym_challenge_edition_assignments_v1",
+      "kind": "r",
+      "storage_node": "22524",
+      "structure_sha256": "99c4fbad066f3add8fc9a2e730b53a2aaf005e401e5eec37d24b84159455bd6f"
+    },
+    {
+      "oid": "22534",
+      "schema": "public",
+      "name": "tcgplayer_gym_challenge_edition_bindings_v1",
+      "kind": "r",
+      "storage_node": "22534",
+      "structure_sha256": "d9f3c6cfa0b1fcafa1e7f097b0e84d21af91abd5dc3c8830e3aa1d280a77e22c"
+    },
+    {
+      "oid": "22564",
+      "schema": "public",
+      "name": "tcgplayer_jungle_edition_assignments_v1",
+      "kind": "r",
+      "storage_node": "22564",
+      "structure_sha256": "ec6505e4839d15d67c5650ba90401b8250ca395301401d9a0c5040807ee7aa0d"
+    },
+    {
+      "oid": "22574",
+      "schema": "public",
+      "name": "tcgplayer_jungle_edition_bindings_v1",
+      "kind": "r",
+      "storage_node": "22574",
+      "structure_sha256": "67674f367610f1a41aff35125134c1c15bddafcb8f867ac41cf9cf35262b2ba5"
+    },
+    {
+      "oid": "22591",
+      "schema": "public",
+      "name": "trust_blocks",
+      "kind": "r",
+      "storage_node": "22591",
+      "structure_sha256": "6e13109f35509bb304373ddf920f57308f51d0b398d9e72be4098b493e6d0ac0"
+    },
+    {
+      "oid": "22597",
+      "schema": "public",
+      "name": "trust_reports",
+      "kind": "r",
+      "storage_node": "22597",
+      "structure_sha256": "c49a9b435e8e5ef5aff9c5845ca421c1a9533154e0a0e704265a4c8185295d72"
+    },
+    {
+      "oid": "22612",
+      "schema": "public",
+      "name": "unmatched_price_rows",
+      "kind": "r",
+      "storage_node": "22612",
+      "structure_sha256": "53fbe2076161ceeb4460084754329b014fd78670a0dc0e9f97d2707761635a28"
+    },
+    {
+      "oid": "22618",
+      "schema": "public",
+      "name": "unmatched_price_rows_id_seq",
+      "kind": "S",
+      "storage_node": "22618",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "22619",
+      "schema": "public",
+      "name": "user_card_images",
+      "kind": "r",
+      "storage_node": "22619",
+      "structure_sha256": "861c1ae7694d5ba73d5d9cf14efa740fd5fcdadccd3829bdc8f44ec3c94f2c4e"
+    },
+    {
+      "oid": "22628",
+      "schema": "public",
+      "name": "user_card_intents",
+      "kind": "r",
+      "storage_node": "22628",
+      "structure_sha256": "b16b2a8b922dc2f70e1acf339907a9adeed2d6b08c109bd97b884729a8eed94d"
+    },
+    {
+      "oid": "22643",
+      "schema": "public",
+      "name": "user_card_photos",
+      "kind": "r",
+      "storage_node": "22643",
+      "structure_sha256": "935fe18f422282e778e14c7c964c3224723da581ea67b554a48245cdd89ff321"
+    },
+    {
+      "oid": "22652",
+      "schema": "public",
+      "name": "user_entitlements",
+      "kind": "r",
+      "storage_node": "22652",
+      "structure_sha256": "49d8707e3c2e90f12d7d8630be08f8da78bf057e4ef2c6c7ae1c9f2d43faefb9"
+    },
+    {
+      "oid": "23253",
+      "schema": "public",
+      "name": "vault_collection_import_documents_v2",
+      "kind": "r",
+      "storage_node": "23253",
+      "structure_sha256": "7cdcc911c630cd1373537cbf6dbef81147fc2477eb288420f81f0b464d521b4e"
+    },
+    {
+      "oid": "23263",
+      "schema": "public",
+      "name": "vault_collection_import_groups_v2",
+      "kind": "r",
+      "storage_node": "23263",
+      "structure_sha256": "722e7421dc738e65eff9ed19d6b280157a6a3873b3dba9812685c8a8654cb2c2"
+    },
+    {
+      "oid": "23273",
+      "schema": "public",
+      "name": "vault_collection_import_receipts_v2",
+      "kind": "r",
+      "storage_node": "23273",
+      "structure_sha256": "6262a1d5a0df0441f7192824c48c845b33d27c29a024cc5516e00cd2f91d5d84"
+    },
+    {
+      "oid": "23282",
+      "schema": "public",
+      "name": "vault_collection_import_receipts_v3",
+      "kind": "r",
+      "storage_node": "23282",
+      "structure_sha256": "8349597a5b79d866d05924e8e3ba018e7f27296725176f48c4733b5c43199cec"
+    },
+    {
+      "oid": "23292",
+      "schema": "public",
+      "name": "vault_copy_cost_requests",
+      "kind": "r",
+      "storage_node": "23292",
+      "structure_sha256": "6a387e3b6ea910383d59b6bafe606c962f0b98b26e019ec2dda5bf4ea7f50b1a"
+    },
+    {
+      "oid": "23299",
+      "schema": "public",
+      "name": "vault_import_receipts_v1",
+      "kind": "r",
+      "storage_node": "23299",
+      "structure_sha256": "e58dba8b41b7a91c0fda49d29003986163464f6abc7ae6d6fb453cdf6d310ddc"
+    },
+    {
+      "oid": "23312",
+      "schema": "public",
+      "name": "vault_intake_allocation_events",
+      "kind": "r",
+      "storage_node": "23312",
+      "structure_sha256": "25ffaead8c64a3e1cfb27cd8ee23174c1a1affb48885d0ec6cf6b50aa0c47efa"
+    },
+    {
+      "oid": "23319",
+      "schema": "public",
+      "name": "vault_intake_batches",
+      "kind": "r",
+      "storage_node": "23319",
+      "structure_sha256": "6adb1f3bb6efb12d10281d1137b344ec9789c3b931b41a185332544cf5d16425"
+    },
+    {
+      "oid": "23336",
+      "schema": "public",
+      "name": "vault_intake_commit_receipts_v1",
+      "kind": "r",
+      "storage_node": "23336",
+      "structure_sha256": "c96d69710cb914d64b626fd8b07335399eded9c76e104266baff85d24e9be869"
+    },
+    {
+      "oid": "23343",
+      "schema": "public",
+      "name": "vault_intake_items",
+      "kind": "r",
+      "storage_node": "23343",
+      "structure_sha256": "ff1242e379e4ab21738e5a2ddd921ac0100378d2c02423cd91777e8af7bb0c93"
+    },
+    {
+      "oid": "23350",
+      "schema": "public",
+      "name": "vault_intake_operations_v1",
+      "kind": "r",
+      "storage_node": "23350",
+      "structure_sha256": "23f90fe128d8e21b57926f6e16aed032b531559374ae3449cf71008155c87dcc"
+    },
+    {
+      "oid": "23363",
+      "schema": "public",
+      "name": "vault_intake_sales_v1",
+      "kind": "r",
+      "storage_node": "23363",
+      "structure_sha256": "7aeaea137d53d060edd8050a4063c91cfee7578f0ff7ec03439a9359ab7e5f70"
+    },
+    {
+      "oid": "23371",
+      "schema": "public",
+      "name": "vault_item_instance_dispositions",
+      "kind": "r",
+      "storage_node": "23371",
+      "structure_sha256": "035a8d9466939d57f2144ded244d0c66f18f31ce9890b16d33156f0ad28c5af1"
+    },
+    {
+      "oid": "17362",
+      "schema": "public",
+      "name": "vault_item_instances",
+      "kind": "r",
+      "storage_node": "17362",
+      "structure_sha256": "14ffdcd6f29e2784d38efc0c52db0f3d2bd3d098c7194ebf8fded6194512972d"
+    },
+    {
+      "oid": "17269",
+      "schema": "public",
+      "name": "vault_items",
+      "kind": "r",
+      "storage_node": "17269",
+      "structure_sha256": "57e8fd1a1e93d00d6520a66d7ed5397a4566bd92528fa9747f734dfc5da71913"
+    },
+    {
+      "oid": "23394",
+      "schema": "public",
+      "name": "vault_items_backup_20251115",
+      "kind": "r",
+      "storage_node": "23394",
+      "structure_sha256": "b246be0da7869cd254d0a81d029232323f0bbab61445935695703151c37bd472"
+    },
+    {
+      "oid": "17841",
+      "schema": "public",
+      "name": "vault_owners",
+      "kind": "r",
+      "storage_node": "17841",
+      "structure_sha256": "83affa7654a68a993066bdb2a9b985616139680996baa0d2b215ba3e5b357694"
+    },
+    {
+      "oid": "23404",
+      "schema": "public",
+      "name": "vault_sealed_requests_v1",
+      "kind": "r",
+      "storage_node": "23404",
+      "structure_sha256": "b2d90880dde18707c418fa14955723dae828b3c23e89a2de9f96379bb5b3aa97"
+    },
+    {
+      "oid": "23413",
+      "schema": "public",
+      "name": "vendor_account_financial_holds",
+      "kind": "r",
+      "storage_node": "23413",
+      "structure_sha256": "36c7e096bee736f13284cf427a9a73fb0433df4fd8ca77499e5d187a3d908a1e"
+    },
+    {
+      "oid": "23421",
+      "schema": "public",
+      "name": "vendor_batch_intake_cancellations",
+      "kind": "r",
+      "storage_node": "23421",
+      "structure_sha256": "a3e81c28966b14d33bb99e1685c6515f0a96b2ae9c6268960aca7eed18760206"
+    },
+    {
+      "oid": "23425",
+      "schema": "public",
+      "name": "vendor_batch_intake_control",
+      "kind": "r",
+      "storage_node": "23425",
+      "structure_sha256": "67520e5eac7c443280bd07833a213308a774410a483298fa9e336846ffa10f84"
+    },
+    {
+      "oid": "18590",
+      "schema": "public",
+      "name": "vendor_batch_intake_receipts",
+      "kind": "r",
+      "storage_node": "18590",
+      "structure_sha256": "9d66dfad03091a134121a101127fb7446a7f30c504b8d1e98f38d772d561c80a"
+    },
+    {
+      "oid": "18617",
+      "schema": "public",
+      "name": "vendor_billing_accounts",
+      "kind": "r",
+      "storage_node": "18617",
+      "structure_sha256": "fb9aba51c1bd75d6d1e55618d9a188dc07cd5f17fdd871fa973969f1bbf2fd73"
+    },
+    {
+      "oid": "23431",
+      "schema": "public",
+      "name": "vendor_billing_checkout_attempts",
+      "kind": "r",
+      "storage_node": "23431",
+      "structure_sha256": "493d851e8791c92041ee88b5c9da553436370f86a15bd234d48b300612975229"
+    },
+    {
+      "oid": "23446",
+      "schema": "public",
+      "name": "vendor_billing_closed_accounts",
+      "kind": "r",
+      "storage_node": "23446",
+      "structure_sha256": "84cd62c408ae8163c9d47c6891a97b889f7711f7919bbdb4ce8c3ca8a2a28f8f"
+    },
+    {
+      "oid": "23455",
+      "schema": "public",
+      "name": "vendor_billing_events",
+      "kind": "r",
+      "storage_node": "23455",
+      "structure_sha256": "2ae688e1fff8b043dcc950776517c8ae8502add43c5df8f7e331b276bb8c5c8b"
+    },
+    {
+      "oid": "23472",
+      "schema": "public",
+      "name": "vendor_billing_reconcile_runs",
+      "kind": "r",
+      "storage_node": "23472",
+      "structure_sha256": "118276f8cee8143bb919d3748501c3be663ae869807ba54a23cd423543b1ba8c"
+    },
+    {
+      "oid": "23491",
+      "schema": "public",
+      "name": "vendor_cost_evidence_control",
+      "kind": "r",
+      "storage_node": "23491",
+      "structure_sha256": "22788cc9a6a5d3cc0aa291f7f480af6f53cdc21a40d051dbc62ac2583926fadf"
+    },
+    {
+      "oid": "23498",
+      "schema": "public",
+      "name": "vendor_discount_control",
+      "kind": "r",
+      "storage_node": "23498",
+      "structure_sha256": "bc39c2565bc4a4e9b3ed27cb283f08a50f27c474daccda5fa55306ee02c098aa"
+    },
+    {
+      "oid": "23504",
+      "schema": "public",
+      "name": "vendor_event_assignments",
+      "kind": "r",
+      "storage_node": "23504",
+      "structure_sha256": "f34aed5ab0f851d2fc131b3bb65c3565748712273673b0030bb5983d0268f491"
+    },
+    {
+      "oid": "23509",
+      "schema": "public",
+      "name": "vendor_event_control",
+      "kind": "r",
+      "storage_node": "23509",
+      "structure_sha256": "cd170a14d17c131a73b1c3922eef388d358e96fd3ea8381df3381f35600d5b2b"
+    },
+    {
+      "oid": "23515",
+      "schema": "public",
+      "name": "vendor_event_expenses",
+      "kind": "r",
+      "storage_node": "23515",
+      "structure_sha256": "028159b890666d8e84406a742283cb3217a647904a26546b0922d31f1a0f30b2"
+    },
+    {
+      "oid": "23528",
+      "schema": "public",
+      "name": "vendor_event_owners",
+      "kind": "r",
+      "storage_node": "23528",
+      "structure_sha256": "956f28f3a6183a5f2b92d9adbf6149a1b3dfbbf58580980c77fbc355b8ad5237"
+    },
+    {
+      "oid": "23533",
+      "schema": "public",
+      "name": "vendor_event_requests",
+      "kind": "r",
+      "storage_node": "23533",
+      "structure_sha256": "9fbbee13d5834860b4e8cf9daafabb1a0753cdf2a5fd5db876769ba0041f8854"
+    },
+    {
+      "oid": "23540",
+      "schema": "public",
+      "name": "vendor_events",
+      "kind": "r",
+      "storage_node": "23540",
+      "structure_sha256": "e410424aa8080bf1a0cb33b3dbd18853f5ac44e8934fcfcdf4a514588f54d5fd"
+    },
+    {
+      "oid": "23553",
+      "schema": "public",
+      "name": "vendor_negotiated_trade_control",
+      "kind": "r",
+      "storage_node": "23553",
+      "structure_sha256": "2e48c16739ed21b22273ce7090f0fee9505ce0e01fd7b03d6c11db98c797b673"
+    },
+    {
+      "oid": "18703",
+      "schema": "public",
+      "name": "vendor_order_attempts",
+      "kind": "r",
+      "storage_node": "18703",
+      "structure_sha256": "a696b7e89e5d6ec68bd6072fbf355b237a3b7a096fc58ce22b81a934b2293b0e"
+    },
+    {
+      "oid": "23559",
+      "schema": "public",
+      "name": "vendor_order_cancellations",
+      "kind": "r",
+      "storage_node": "23559",
+      "structure_sha256": "bce3017cc8f952a53a13fe762eadbeabc2be8cd0390d6de973dfb2154c1a8b37"
+    },
+    {
+      "oid": "23568",
+      "schema": "public",
+      "name": "vendor_order_fulfillment_control",
+      "kind": "r",
+      "storage_node": "23568",
+      "structure_sha256": "dc9d9ef00add95d80eecf4a161f3c3b71b4c01749fe6430edf860095e2d3c2c0"
+    },
+    {
+      "oid": "23574",
+      "schema": "public",
+      "name": "vendor_order_fulfillment_events",
+      "kind": "r",
+      "storage_node": "23574",
+      "structure_sha256": "36dc1d5628d766e4184bba55f7f16a802e42cab1e0072cf5b653d067663833a1"
+    },
+    {
+      "oid": "23588",
+      "schema": "public",
+      "name": "vendor_order_observations",
+      "kind": "r",
+      "storage_node": "23588",
+      "structure_sha256": "e372de1118e255270c42aa7c79c03ffc0b3e29cad3401404c4bc6785c552a68f"
+    },
+    {
+      "oid": "23598",
+      "schema": "public",
+      "name": "vendor_order_reconcile_control",
+      "kind": "r",
+      "storage_node": "23598",
+      "structure_sha256": "13e3f144b980e98131a8828eec274afd82634fc1a568cd285a8e92432a72d007"
+    },
+    {
+      "oid": "23604",
+      "schema": "public",
+      "name": "vendor_order_reconcile_events",
+      "kind": "r",
+      "storage_node": "23604",
+      "structure_sha256": "6d943aa7520d61b9567f56f84065c05bdc3907556a7ca4d52e12fce0f5a80ca4"
+    },
+    {
+      "oid": "23614",
+      "schema": "public",
+      "name": "vendor_order_reconcile_jobs",
+      "kind": "r",
+      "storage_node": "23614",
+      "structure_sha256": "b72c4e62114bbb2bfbe4cb1a1a9a516d62cff162bdbf1802354f78fb9cff280a"
+    },
+    {
+      "oid": "23636",
+      "schema": "public",
+      "name": "vendor_order_reconcile_scopes",
+      "kind": "r",
+      "storage_node": "23636",
+      "structure_sha256": "7ab92352dcc4e811b148890274626370d9e5ee25fd8ca2531a7c3f2e3e864127"
+    },
+    {
+      "oid": "23645",
+      "schema": "public",
+      "name": "vendor_order_refund_observations",
+      "kind": "r",
+      "storage_node": "23645",
+      "structure_sha256": "de54202483567838256c586831748cf21b6f9657ac245e50f5e10cb8c49010ab"
+    },
+    {
+      "oid": "18743",
+      "schema": "public",
+      "name": "vendor_order_refund_requests",
+      "kind": "r",
+      "storage_node": "18743",
+      "structure_sha256": "8b53ac272107c64125760c427d02199e59699b23a1cac954d228d68394922370"
+    },
+    {
+      "oid": "23653",
+      "schema": "public",
+      "name": "vendor_order_refunds_control",
+      "kind": "r",
+      "storage_node": "23653",
+      "structure_sha256": "4d2d530f36623d52c26833ec3ed1d0b0ec6e5e126ac6b034efb3c554c5b418a6"
+    },
+    {
+      "oid": "23659",
+      "schema": "public",
+      "name": "vendor_order_resolution_cases",
+      "kind": "r",
+      "storage_node": "23659",
+      "structure_sha256": "f54a2013451d4c7834befd9018b9d2cc9fcb5b2f71497468999ee59af04a50f5"
+    },
+    {
+      "oid": "23668",
+      "schema": "public",
+      "name": "vendor_order_resolution_events",
+      "kind": "r",
+      "storage_node": "23668",
+      "structure_sha256": "6db0f2acc9745812b75e4a1e21f9929cf192016da8d27c793ac09bea653eed26"
+    },
+    {
+      "oid": "23680",
+      "schema": "public",
+      "name": "vendor_order_resolutions_control",
+      "kind": "r",
+      "storage_node": "23680",
+      "structure_sha256": "8942948ab82e50f058d83471fb6ca005d08751df8c0cd5f0ae874294ba805cfc"
+    },
+    {
+      "oid": "23686",
+      "schema": "public",
+      "name": "vendor_order_signal_associations",
+      "kind": "r",
+      "storage_node": "23686",
+      "structure_sha256": "6aadafcd23a56cd855aa1ca561aa8d52329f409e175bc8903b28ce1d310d802b"
+    },
+    {
+      "oid": "23693",
+      "schema": "public",
+      "name": "vendor_order_signals",
+      "kind": "r",
+      "storage_node": "23693",
+      "structure_sha256": "243c7a50ae47d8a5d81570c21583caea2d49c8f4e5b840fe0f51e0721279a49e"
+    },
+    {
+      "oid": "18679",
+      "schema": "public",
+      "name": "vendor_orders",
+      "kind": "r",
+      "storage_node": "18679",
+      "structure_sha256": "6ac445a6b37465341be259d84e38e4f32abc5c43b74c12bea9c72ba195ecb6ac"
+    },
+    {
+      "oid": "23705",
+      "schema": "public",
+      "name": "vendor_orders_rollout",
+      "kind": "r",
+      "storage_node": "23705",
+      "structure_sha256": "0d28f4478b2695ba0e2d8313c31c6e0185f5a585dba68e60f4f8277227bdf533"
+    },
+    {
+      "oid": "23711",
+      "schema": "public",
+      "name": "vendor_preorders",
+      "kind": "r",
+      "storage_node": "23711",
+      "structure_sha256": "b4037c5d311f7a3b67a6a00f971110eb2499c0850ab172c86c1f016ca9276ee6"
+    },
+    {
+      "oid": "23733",
+      "schema": "public",
+      "name": "vendor_purchase_control",
+      "kind": "r",
+      "storage_node": "23733",
+      "structure_sha256": "1bd09576dded99345d4a7bca59336f8e3502630fb523411eadd38148b61140b7"
+    },
+    {
+      "oid": "23739",
+      "schema": "public",
+      "name": "vendor_receipt_books",
+      "kind": "r",
+      "storage_node": "23739",
+      "structure_sha256": "6e652303d65da864cfa14ff01b0a4ba9c091ad8d00dcf05d1ebe10a53804e282"
+    },
+    {
+      "oid": "23749",
+      "schema": "public",
+      "name": "vendor_receipt_cloud_control",
+      "kind": "r",
+      "storage_node": "23749",
+      "structure_sha256": "a6d8e935ad662709e06db85c86dc44daee56a4a06642ef7a1f203540df0b05eb"
+    },
+    {
+      "oid": "18807",
+      "schema": "public",
+      "name": "vendor_receipt_deliveries",
+      "kind": "r",
+      "storage_node": "18807",
+      "structure_sha256": "1439778d72b328dfdc13bc50f8b19842e0548af7836aeec1c7074191da8830a0"
+    },
+    {
+      "oid": "23755",
+      "schema": "public",
+      "name": "vendor_receipt_delivery_control",
+      "kind": "r",
+      "storage_node": "23755",
+      "structure_sha256": "246cda7f432dd97172d48462d5addc6d35eab32a17de21d1f3284d3ab3e38e58"
+    },
+    {
+      "oid": "23762",
+      "schema": "public",
+      "name": "vendor_referral_signups",
+      "kind": "r",
+      "storage_node": "23762",
+      "structure_sha256": "2af7887d8c9648acd66241120cb9753c750c8d4ab9f9b02ede07852bb7e56d66"
+    },
+    {
+      "oid": "23770",
+      "schema": "public",
+      "name": "vendor_sale_cost_correction_control",
+      "kind": "r",
+      "storage_node": "23770",
+      "structure_sha256": "f49793cf4a5fba0280a8590ed9dde42e39a8371a929054aa7df79e1eca0f42e7"
+    },
+    {
+      "oid": "18831",
+      "schema": "public",
+      "name": "vendor_sale_cost_correction_requests",
+      "kind": "r",
+      "storage_node": "18831",
+      "structure_sha256": "13f6738385d064e879534fa82e7534da612547687ed656de796f709d128c26ad"
+    },
+    {
+      "oid": "23776",
+      "schema": "public",
+      "name": "vendor_sale_cost_snapshots",
+      "kind": "r",
+      "storage_node": "23776",
+      "structure_sha256": "a72a3a40209004e5ed368efd5843886648025a7e404f3e156bd2859dd0ec7e20"
+    },
+    {
+      "oid": "23783",
+      "schema": "public",
+      "name": "vendor_sales_cart_cancellations",
+      "kind": "r",
+      "storage_node": "23783",
+      "structure_sha256": "c22980a3ed4685c4876eb450639ad4b1f50bf2df3e90163e54c5778679cb83af"
+    },
+    {
+      "oid": "23790",
+      "schema": "public",
+      "name": "vendor_sales_cart_control",
+      "kind": "r",
+      "storage_node": "23790",
+      "structure_sha256": "28b699080d771e0307fdc843a2dea81ed7d5bbe4a927c5db9c894ae35eada18c"
+    },
+    {
+      "oid": "23796",
+      "schema": "public",
+      "name": "vendor_sales_cart_receipts",
+      "kind": "r",
+      "storage_node": "23796",
+      "structure_sha256": "df77c7090d866c40af728ffe3a3a3a55fe9f163ee3fc70102c028f7fb86f171d"
+    },
+    {
+      "oid": "23803",
+      "schema": "public",
+      "name": "vendor_sales_catalog_adds",
+      "kind": "r",
+      "storage_node": "23803",
+      "structure_sha256": "27ceed935ae73a4661adb4abd089fb4b606bd867ae54323c9378f4fa8ad32ecb"
+    },
+    {
+      "oid": "23810",
+      "schema": "public",
+      "name": "vendor_sales_payment_control",
+      "kind": "r",
+      "storage_node": "23810",
+      "structure_sha256": "6269fdfa99b186da70bd0502b3e0665a398fcb07c3813e0dc5ae5b092554b450"
+    },
+    {
+      "oid": "23816",
+      "schema": "public",
+      "name": "vendor_sales_trade_control",
+      "kind": "r",
+      "storage_node": "23816",
+      "structure_sha256": "0dcdfce709f8e70a5bd0b2ff05a52b9d7a7e030561f93d107738863803221911"
+    },
+    {
+      "oid": "23822",
+      "schema": "public",
+      "name": "vendor_scan_control",
+      "kind": "r",
+      "storage_node": "23822",
+      "structure_sha256": "8c5e2de076a8ae370f005b287d654bc69c6d025a780f2df94c36fd46976ea357"
+    },
+    {
+      "oid": "23837",
+      "schema": "public",
+      "name": "vendor_scan_leases",
+      "kind": "r",
+      "storage_node": "23837",
+      "structure_sha256": "4b0d0e5060fd16365e2a89ab66c4f114d2a1d598db74b9adeed16d1212207633"
+    },
+    {
+      "oid": "23841",
+      "schema": "public",
+      "name": "vendor_scan_usage",
+      "kind": "r",
+      "storage_node": "23841",
+      "structure_sha256": "cbb87595bc2e6e94a5030f4abd658c2d61b39df698d9e25f289d32bd41ac0873"
+    },
+    {
+      "oid": "18902",
+      "schema": "public",
+      "name": "vendor_seller_accounts",
+      "kind": "r",
+      "storage_node": "18902",
+      "structure_sha256": "682b25e1b3dfbfed450fd09d0f91267fdbefb2f4fe14babcf9b6242d02e7efd2"
+    },
+    {
+      "oid": "23846",
+      "schema": "public",
+      "name": "vendor_seller_adoption_grants",
+      "kind": "r",
+      "storage_node": "23846",
+      "structure_sha256": "6282c02853d9f356bbfb470518d0579672686dce84e7c71b57f293c9283bdbd6"
+    },
+    {
+      "oid": "23859",
+      "schema": "public",
+      "name": "vendor_seller_events",
+      "kind": "r",
+      "storage_node": "23859",
+      "structure_sha256": "6b6c27fea026462ae93bcd1f4e05bbaa2254f21840ff3aeb14d736707da656bb"
+    },
+    {
+      "oid": "23869",
+      "schema": "public",
+      "name": "vendor_seller_rollout",
+      "kind": "r",
+      "storage_node": "23869",
+      "structure_sha256": "7e913ca10a18ce2148c67be1866438987d7088a8060ef4bf53bb40bb1697b4fe"
+    },
+    {
+      "oid": "18931",
+      "schema": "public",
+      "name": "vendor_stock_reservations",
+      "kind": "r",
+      "storage_node": "18931",
+      "structure_sha256": "14e5765b5668166358366c462dca8dd89adc80c48cef9c94bdb9f576943af7bf"
+    },
+    {
+      "oid": "23875",
+      "schema": "public",
+      "name": "vendor_stock_rollout",
+      "kind": "r",
+      "storage_node": "23875",
+      "structure_sha256": "0181b256e560cb5b6512fc40048f86bb33cf7629efe63bb7663e8653fc064f9d"
+    },
+    {
+      "oid": "23881",
+      "schema": "public",
+      "name": "vendor_store_custom_imports",
+      "kind": "r",
+      "storage_node": "23881",
+      "structure_sha256": "c89ba3e4d75c73186a4c1fed7835d36ab5221676dcefa55b4787efbfd8dd8351"
+    },
+    {
+      "oid": "23889",
+      "schema": "public",
+      "name": "vendor_store_custom_product_events",
+      "kind": "r",
+      "storage_node": "23889",
+      "structure_sha256": "a35c62cd0722050f4f3461465c0a6b9e09db1d6689c1b7b4fc63ca9855cf3bbd"
+    },
+    {
+      "oid": "23895",
+      "schema": "public",
+      "name": "vendor_store_custom_product_sections",
+      "kind": "r",
+      "storage_node": "23895",
+      "structure_sha256": "5d21164d91c8f976342230d14d57acf5edfeef21470106f5df1e524097844765"
+    },
+    {
+      "oid": "23898",
+      "schema": "public",
+      "name": "vendor_store_custom_products",
+      "kind": "r",
+      "storage_node": "23898",
+      "structure_sha256": "03ff2ee29b7a20d2247a6174aa4a37082bc4f263a9d5bf6648ec2ba0ce00ac50"
+    },
+    {
+      "oid": "23933",
+      "schema": "public",
+      "name": "vendor_store_items",
+      "kind": "r",
+      "storage_node": "23933",
+      "structure_sha256": "a24323f339fb1a3ccf6148a0881bbe94c2e125e5bcafeee8316f7fc2ca7cc113"
+    },
+    {
+      "oid": "23937",
+      "schema": "public",
+      "name": "vendor_store_rollout",
+      "kind": "r",
+      "storage_node": "23937",
+      "structure_sha256": "e2079e2f6e025d927d543b9da175f1327b0c1a12781a892c627619f9717f9bf0"
+    },
+    {
+      "oid": "23945",
+      "schema": "public",
+      "name": "vendor_store_sections",
+      "kind": "r",
+      "storage_node": "23945",
+      "structure_sha256": "2e1360e7ec7986eac0a2cc4d90191764cffe83c65e7b37daec12fd9569500229"
+    },
+    {
+      "oid": "23950",
+      "schema": "public",
+      "name": "vendor_store_team_control",
+      "kind": "r",
+      "storage_node": "23950",
+      "structure_sha256": "8b214e5fe59aa98cca806f5ae60fa183eef36ffeca9b36e423ae7804a6b5a88a"
+    },
+    {
+      "oid": "23956",
+      "schema": "public",
+      "name": "vendor_store_team_copies",
+      "kind": "r",
+      "storage_node": "23956",
+      "structure_sha256": "6bb6c61ac89045e977ef098599ca6d2f40535176d17296d62444db96aa4e8c6f"
+    },
+    {
+      "oid": "23959",
+      "schema": "public",
+      "name": "vendor_store_team_events",
+      "kind": "r",
+      "storage_node": "23959",
+      "structure_sha256": "d4f0af69d75d3fd1425299cebaf874f0df78861cb6e1edfc2da88bc097568238"
+    },
+    {
+      "oid": "23966",
+      "schema": "public",
+      "name": "vendor_store_team_events_id_seq",
+      "kind": "S",
+      "storage_node": "23966",
+      "structure_sha256": "3da5e8423bf3a0de9ed0e7125479614702bb3ea406660229edda89e3d5773635"
+    },
+    {
+      "oid": "23967",
+      "schema": "public",
+      "name": "vendor_store_team_invites",
+      "kind": "r",
+      "storage_node": "23967",
+      "structure_sha256": "fcdbb68c70f3fc16e71ae14f35a922bd7f3300957c6bcc464f96818b6a8eb4fe"
+    },
+    {
+      "oid": "23977",
+      "schema": "public",
+      "name": "vendor_store_team_members",
+      "kind": "r",
+      "storage_node": "23977",
+      "structure_sha256": "279b021bfcb8eea150fe8157599a806bc428cc16c16b9f735f5f13d1df4e812f"
+    },
+    {
+      "oid": "23985",
+      "schema": "public",
+      "name": "vendor_store_team_requests",
+      "kind": "r",
+      "storage_node": "23985",
+      "structure_sha256": "2262852684aaec10dcbf9fcbc3d497dc1bcb9e91759025d830c287eab59164b2"
+    },
+    {
+      "oid": "23993",
+      "schema": "public",
+      "name": "vendor_store_team_workflow_control",
+      "kind": "r",
+      "storage_node": "23993",
+      "structure_sha256": "d0d90f5d65bda3a44dc00799f3a5b0ee7e7b3d9dc0e574e099f514c52afa380a"
+    },
+    {
+      "oid": "23999",
+      "schema": "public",
+      "name": "vendor_store_trial_invites",
+      "kind": "r",
+      "storage_node": "23999",
+      "structure_sha256": "1bf496b3ec6a259395d4fd8c7cf4efac971b67f1bcb252e491dc93953736eed5"
+    },
+    {
+      "oid": "24010",
+      "schema": "public",
+      "name": "vendor_store_trial_members",
+      "kind": "r",
+      "storage_node": "24010",
+      "structure_sha256": "5f704c49fff842b87b88b2361a01199a61e9c4768ae6e2d173fb32052b632816"
+    },
+    {
+      "oid": "18982",
+      "schema": "public",
+      "name": "vendor_stores",
+      "kind": "r",
+      "storage_node": "18982",
+      "structure_sha256": "d57cc2c808d2a6c1e7be6244bc574ca049ab24c185c08e699a33ff775dfee1ae"
+    },
+    {
+      "oid": "24015",
+      "schema": "public",
+      "name": "waitlist",
+      "kind": "r",
+      "storage_node": "24015",
+      "structure_sha256": "02735758bf7521a9474de437a8e3608dfd8f37c043d2fdfaaa3d914b20159b62"
+    },
+    {
+      "oid": "23213",
+      "schema": "public",
+      "name": "wall_section_memberships",
+      "kind": "r",
+      "storage_node": "23213",
+      "structure_sha256": "8b7ec978a41b8456d06842bf20cce450090ac5541051fde30b89e261e7bf654f"
+    },
+    {
+      "oid": "23217",
+      "schema": "public",
+      "name": "wall_sections",
+      "kind": "r",
+      "storage_node": "23217",
+      "structure_sha256": "d2092431ec363135591d8bcd9208437a08abc8ec54b11609a7d8df6a95fd3877"
+    },
+    {
+      "oid": "24027",
+      "schema": "public",
+      "name": "want_match_job_state",
+      "kind": "r",
+      "storage_node": "24027",
+      "structure_sha256": "8346c88e367e995a8c23196958c57323fb7ab498b828e12d58df17cc03992e5e"
+    },
+    {
+      "oid": "23009",
+      "schema": "public",
+      "name": "want_matches",
+      "kind": "r",
+      "storage_node": "23009",
+      "structure_sha256": "157e762e513db17dca720a1c71ad8e34019eb961e244167bd9828cc115c986dc"
+    },
+    {
+      "oid": "24036",
+      "schema": "public",
+      "name": "watches",
+      "kind": "r",
+      "storage_node": "24036",
+      "structure_sha256": "cb09de5d332560878a42301323a3e8382d85123b5c6fe23e6c689c7d54ed5440"
+    },
+    {
+      "oid": "24050",
+      "schema": "public",
+      "name": "web_events",
+      "kind": "r",
+      "storage_node": "24050",
+      "structure_sha256": "bb14008c41ce843e375ba1b3270a3e50d14f132bcd1cd680d200a754f1f8f9ec"
+    },
+    {
+      "oid": "23236",
+      "schema": "public",
+      "name": "wishlist_items",
+      "kind": "r",
+      "storage_node": "23236",
+      "structure_sha256": "3b60cae17b66aaa61fb37ff81b22507671d45821e88648a7b8233cbef07ac158"
+    }
+  ],
+  "sequences": [
+    {
+      "name": "admin_change_checkpoints_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "ai_decision_logs_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "binder_rate_limit_events_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "card_price_observations_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "card_price_ticks_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "card_print_traits_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "condition_prices_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "dev_audit_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "external_mappings_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "external_provider_stats_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "graded_prices_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "import_image_errors_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "ingestion_jobs_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "job_logs_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "mapping_conflicts_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "price_observations_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "price_rollup_config_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "prices_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "raw_imports_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "set_sync_audit_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "unmatched_price_rows_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    },
+    {
+      "name": "vendor_store_team_events_id_seq",
+      "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+    }
+  ],
+  "counters": [
+    {
+      "oid": "19625",
+      "schema": "public",
+      "name": "_import_card_prints",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19630",
+      "schema": "public",
+      "name": "_import_sets",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19635",
+      "schema": "public",
+      "name": "admin_change_checkpoints",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19645",
+      "schema": "public",
+      "name": "ai_decision_logs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19652",
+      "schema": "public",
+      "name": "alerts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19660",
+      "schema": "public",
+      "name": "app_settings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19666",
+      "schema": "public",
+      "name": "audit_card_image_backfill_v1_backup_20260520",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19671",
+      "schema": "public",
+      "name": "backup_card_prints_null_utc",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19676",
+      "schema": "public",
+      "name": "binder_activity_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17480",
+      "schema": "public",
+      "name": "binder_contributions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19689",
+      "schema": "public",
+      "name": "binder_custom_revisions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19695",
+      "schema": "public",
+      "name": "binder_custom_slots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19705",
+      "schema": "public",
+      "name": "binder_feature_flags",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19714",
+      "schema": "public",
+      "name": "binder_idempotency_keys",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19725",
+      "schema": "public",
+      "name": "binder_invitations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19740",
+      "schema": "public",
+      "name": "binder_join_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19753",
+      "schema": "public",
+      "name": "binder_legacy_watch_decisions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17454",
+      "schema": "public",
+      "name": "binder_members",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19762",
+      "schema": "public",
+      "name": "binder_owner_transfer_offers",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19775",
+      "schema": "public",
+      "name": "binder_progress_crossings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17565",
+      "schema": "public",
+      "name": "binder_progress_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19783",
+      "schema": "public",
+      "name": "binder_rate_limit_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19791",
+      "schema": "public",
+      "name": "binder_refresh_signals",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19797",
+      "schema": "public",
+      "name": "binder_template_adoptions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19802",
+      "schema": "public",
+      "name": "binder_template_version_reviews",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19811",
+      "schema": "public",
+      "name": "binder_template_versions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19821",
+      "schema": "public",
+      "name": "binder_templates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19842",
+      "schema": "public",
+      "name": "binder_view_links",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17496",
+      "schema": "public",
+      "name": "binders",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19854",
+      "schema": "public",
+      "name": "canon_warehouse_candidate_credits",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19864",
+      "schema": "public",
+      "name": "canon_warehouse_candidate_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19875",
+      "schema": "public",
+      "name": "canon_warehouse_candidate_evidence",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19886",
+      "schema": "public",
+      "name": "canon_warehouse_candidates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19917",
+      "schema": "public",
+      "name": "canon_warehouse_promotion_staging",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19930",
+      "schema": "public",
+      "name": "card_cameo_confirmations_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19942",
+      "schema": "public",
+      "name": "card_catalog",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19948",
+      "schema": "public",
+      "name": "card_comments",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19962",
+      "schema": "public",
+      "name": "card_embeddings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17642",
+      "schema": "public",
+      "name": "card_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19968",
+      "schema": "public",
+      "name": "card_events_emit_failures",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19979",
+      "schema": "public",
+      "name": "card_execution_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19987",
+      "schema": "public",
+      "name": "card_feed_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "19998",
+      "schema": "public",
+      "name": "card_fingerprint_index",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20010",
+      "schema": "public",
+      "name": "card_interaction_group_states",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20019",
+      "schema": "public",
+      "name": "card_interaction_outcomes",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20031",
+      "schema": "public",
+      "name": "card_interactions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20042",
+      "schema": "public",
+      "name": "card_price_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20051",
+      "schema": "public",
+      "name": "card_price_rollups",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20059",
+      "schema": "public",
+      "name": "card_price_ticks",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18412",
+      "schema": "public",
+      "name": "card_prices",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20082",
+      "schema": "public",
+      "name": "card_print_cameos",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20097",
+      "schema": "public",
+      "name": "card_print_family_review_queue",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20112",
+      "schema": "public",
+      "name": "card_print_file_paths",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20122",
+      "schema": "public",
+      "name": "card_print_identity",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20135",
+      "schema": "public",
+      "name": "card_print_identity_aliases",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20149",
+      "schema": "public",
+      "name": "card_print_identity_source_evidence",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20162",
+      "schema": "public",
+      "name": "card_print_image_faces",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20184",
+      "schema": "public",
+      "name": "card_print_price_curves",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20195",
+      "schema": "public",
+      "name": "card_print_species",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20209",
+      "schema": "public",
+      "name": "card_print_traits",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20217",
+      "schema": "public",
+      "name": "card_print_visual_descriptions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20252",
+      "schema": "public",
+      "name": "card_printing_truth_reviews",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20270",
+      "schema": "public",
+      "name": "card_printings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18421",
+      "schema": "public",
+      "name": "card_prints",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20278",
+      "schema": "public",
+      "name": "card_prints_backup_20251115",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20292",
+      "schema": "public",
+      "name": "card_signals",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20300",
+      "schema": "public",
+      "name": "card_visual_description_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20333",
+      "schema": "public",
+      "name": "cards",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20341",
+      "schema": "public",
+      "name": "catalog_game_release_controls",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20351",
+      "schema": "public",
+      "name": "catalog_set_release_controls",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20361",
+      "schema": "public",
+      "name": "catalog_submissions_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20371",
+      "schema": "public",
+      "name": "collapse_map_phase1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20374",
+      "schema": "public",
+      "name": "collector_follows",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20380",
+      "schema": "public",
+      "name": "collector_intake_control_events_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20392",
+      "schema": "public",
+      "name": "collector_intake_controls_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20405",
+      "schema": "public",
+      "name": "collector_local_blocks",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20413",
+      "schema": "public",
+      "name": "collector_local_discovery_settings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20432",
+      "schema": "public",
+      "name": "collector_local_mutes",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17702",
+      "schema": "public",
+      "name": "collector_memories",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17721",
+      "schema": "public",
+      "name": "collector_memory_prompt_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20438",
+      "schema": "public",
+      "name": "completion_crossings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20450",
+      "schema": "public",
+      "name": "condition_analysis_failures",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20457",
+      "schema": "public",
+      "name": "condition_multipliers",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20462",
+      "schema": "public",
+      "name": "condition_prices",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20470",
+      "schema": "public",
+      "name": "condition_snapshot_analyses",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17338",
+      "schema": "public",
+      "name": "condition_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20477",
+      "schema": "public",
+      "name": "contract_violations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20485",
+      "schema": "public",
+      "name": "dev_audit",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20492",
+      "schema": "public",
+      "name": "device_tokens",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20503",
+      "schema": "public",
+      "name": "ebay_accounts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20516",
+      "schema": "public",
+      "name": "ebay_active_price_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20068",
+      "schema": "public",
+      "name": "ebay_active_prices_latest",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20527",
+      "schema": "public",
+      "name": "ebay_browse_daily_budget_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20536",
+      "schema": "public",
+      "name": "ebay_seller_control_events_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20543",
+      "schema": "public",
+      "name": "ebay_seller_controls_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20560",
+      "schema": "public",
+      "name": "ebay_seller_drafts_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20583",
+      "schema": "public",
+      "name": "ebay_seller_oauth_attempts_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17775",
+      "schema": "public",
+      "name": "ebay_seller_operations_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17801",
+      "schema": "public",
+      "name": "ebay_seller_photos_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20600",
+      "schema": "public",
+      "name": "ebay_seller_reservations_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20609",
+      "schema": "public",
+      "name": "ebay_seller_token_refreshes_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20621",
+      "schema": "public",
+      "name": "external_cache",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20627",
+      "schema": "public",
+      "name": "external_discovery_candidates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20638",
+      "schema": "public",
+      "name": "external_mapping_aliases",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20649",
+      "schema": "public",
+      "name": "external_mappings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20657",
+      "schema": "public",
+      "name": "external_printing_mappings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20666",
+      "schema": "public",
+      "name": "external_provider_stats",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20674",
+      "schema": "public",
+      "name": "fingerprint_bindings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20682",
+      "schema": "public",
+      "name": "fingerprint_provenance_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20690",
+      "schema": "public",
+      "name": "finish_keys",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20697",
+      "schema": "public",
+      "name": "founder_agent_control_decisions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20708",
+      "schema": "public",
+      "name": "founder_decisions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20719",
+      "schema": "public",
+      "name": "founder_notification_viewer_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20725",
+      "schema": "public",
+      "name": "founder_work_item_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20736",
+      "schema": "public",
+      "name": "founder_work_item_evidence",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20743",
+      "schema": "public",
+      "name": "founder_work_item_viewer_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20748",
+      "schema": "public",
+      "name": "founder_work_items",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20767",
+      "schema": "public",
+      "name": "fx_daily",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20771",
+      "schema": "public",
+      "name": "games",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20777",
+      "schema": "public",
+      "name": "graded_prices",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20785",
+      "schema": "public",
+      "name": "has_currency",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20788",
+      "schema": "public",
+      "name": "has_high",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20791",
+      "schema": "public",
+      "name": "has_low",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20794",
+      "schema": "public",
+      "name": "has_mid",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20797",
+      "schema": "public",
+      "name": "has_source",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20800",
+      "schema": "public",
+      "name": "identity_scan_event_results",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20810",
+      "schema": "public",
+      "name": "identity_scan_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20824",
+      "schema": "public",
+      "name": "identity_scan_selections",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20829",
+      "schema": "public",
+      "name": "identity_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20838",
+      "schema": "public",
+      "name": "import_image_errors",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20845",
+      "schema": "public",
+      "name": "ingestion_jobs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20854",
+      "schema": "public",
+      "name": "inventory_acquisition_batch_lines",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20861",
+      "schema": "public",
+      "name": "inventory_acquisition_batches",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20872",
+      "schema": "public",
+      "name": "inventory_profit_settings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20888",
+      "schema": "public",
+      "name": "inventory_sale_fee_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20897",
+      "schema": "public",
+      "name": "job_logs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20905",
+      "schema": "public",
+      "name": "jobs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20916",
+      "schema": "public",
+      "name": "jungle_edition_identity_links_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20930",
+      "schema": "public",
+      "name": "jungle_slab_intake_receipts_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20940",
+      "schema": "public",
+      "name": "justtcg_identity_overrides",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20950",
+      "schema": "public",
+      "name": "justtcg_set_mappings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20961",
+      "schema": "public",
+      "name": "justtcg_variant_price_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20971",
+      "schema": "public",
+      "name": "justtcg_variant_prices_latest",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20980",
+      "schema": "public",
+      "name": "justtcg_variants",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20990",
+      "schema": "public",
+      "name": "latest_card_prices_mv",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21010",
+      "schema": "public",
+      "name": "latest_prices",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21016",
+      "schema": "public",
+      "name": "listing_images",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21024",
+      "schema": "public",
+      "name": "listings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21036",
+      "schema": "public",
+      "name": "lot_label_lots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21045",
+      "schema": "public",
+      "name": "lot_label_sales",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "51039",
+      "schema": "public",
+      "name": "m6a_inventory_capacity_fixture_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21057",
+      "schema": "public",
+      "name": "mapping_conflicts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21065",
+      "schema": "public",
+      "name": "market_evidence_lifecycle_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21087",
+      "schema": "public",
+      "name": "market_evidence_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21099",
+      "schema": "public",
+      "name": "market_evidence_price_review_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21124",
+      "schema": "public",
+      "name": "market_evidence_review_action_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21150",
+      "schema": "public",
+      "name": "market_evidence_review_dispositions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21179",
+      "schema": "public",
+      "name": "market_evidence_slab_review_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17906",
+      "schema": "public",
+      "name": "market_evidence_variant_assignments",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21204",
+      "schema": "public",
+      "name": "market_listing_acquisition_cursor_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21216",
+      "schema": "public",
+      "name": "market_listing_acquisition_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21238",
+      "schema": "public",
+      "name": "market_listing_candidate_cleanup_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17925",
+      "schema": "public",
+      "name": "market_listing_card_candidates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17946",
+      "schema": "public",
+      "name": "market_listing_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21261",
+      "schema": "public",
+      "name": "market_listing_price_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21272",
+      "schema": "public",
+      "name": "market_listing_query_cache",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21287",
+      "schema": "public",
+      "name": "market_listing_raw_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17959",
+      "schema": "public",
+      "name": "market_listing_rollups",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21297",
+      "schema": "public",
+      "name": "market_listing_seller_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21307",
+      "schema": "public",
+      "name": "market_price_current_publication",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21314",
+      "schema": "public",
+      "name": "market_price_pipeline_candidates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21322",
+      "schema": "public",
+      "name": "market_price_pipeline_phase_attempts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21338",
+      "schema": "public",
+      "name": "market_price_pipeline_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21366",
+      "schema": "public",
+      "name": "market_price_publication_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21375",
+      "schema": "public",
+      "name": "market_price_publication_sets",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21388",
+      "schema": "public",
+      "name": "market_price_publication_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21407",
+      "schema": "public",
+      "name": "market_price_qualification_decisions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21427",
+      "schema": "public",
+      "name": "market_prices",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21436",
+      "schema": "public",
+      "name": "market_pricing_pipeline_phase_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21453",
+      "schema": "public",
+      "name": "market_reference_acquisition_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21465",
+      "schema": "public",
+      "name": "market_reference_candidates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21482",
+      "schema": "public",
+      "name": "market_reference_coverage_reports",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17982",
+      "schema": "public",
+      "name": "market_reference_normalized_evidence",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21496",
+      "schema": "public",
+      "name": "market_reference_raw_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17995",
+      "schema": "public",
+      "name": "market_reference_signal_rollups",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21506",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_card_print_species_backup_20260519",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21511",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21516",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_external_mappings_backup_20260519",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21521",
+      "schema": "public",
+      "name": "me03_master_set_repair_v1_warehouse_candidates_backup_20260519",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21526",
+      "schema": "public",
+      "name": "mtg_canonical_import_batches",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21538",
+      "schema": "public",
+      "name": "mtg_canonical_import_rows",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21547",
+      "schema": "public",
+      "name": "mv_market_evidence_lifecycle_rollup_summary_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21557",
+      "schema": "public",
+      "name": "mv_market_listing_active_ask_current_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21563",
+      "schema": "public",
+      "name": "north_star_weekly_breakdowns",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21573",
+      "schema": "public",
+      "name": "north_star_weekly_rollups",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21582",
+      "schema": "public",
+      "name": "notification_delivery_budgets",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21589",
+      "schema": "public",
+      "name": "notification_dispatcher_runtime_config",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21596",
+      "schema": "public",
+      "name": "notification_emit_failures",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18191",
+      "schema": "public",
+      "name": "notification_outbox",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21607",
+      "schema": "public",
+      "name": "notification_prefs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21618",
+      "schema": "public",
+      "name": "notification_type_delivery_recommendations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21630",
+      "schema": "public",
+      "name": "notifications_log",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21643",
+      "schema": "public",
+      "name": "onboarding_ladder_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21654",
+      "schema": "public",
+      "name": "onboarding_ladder_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21663",
+      "schema": "public",
+      "name": "one_piece_canonical_import_batches",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21677",
+      "schema": "public",
+      "name": "one_piece_canonical_import_rows",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21688",
+      "schema": "public",
+      "name": "operations_agent_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21703",
+      "schema": "public",
+      "name": "operations_agents",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21727",
+      "schema": "public",
+      "name": "operations_command_attempts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21739",
+      "schema": "public",
+      "name": "operations_command_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21749",
+      "schema": "public",
+      "name": "operations_commands",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21768",
+      "schema": "public",
+      "name": "operations_control_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21777",
+      "schema": "public",
+      "name": "operations_evidence_objects",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21792",
+      "schema": "public",
+      "name": "operations_incident_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21803",
+      "schema": "public",
+      "name": "operations_incidents",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21821",
+      "schema": "public",
+      "name": "operations_notification_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21835",
+      "schema": "public",
+      "name": "operations_outcome_workflow_stage_receipts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21849",
+      "schema": "public",
+      "name": "pokemon_card_gameplay_details_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21876",
+      "schema": "public",
+      "name": "pokemon_species",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21896",
+      "schema": "public",
+      "name": "portfolio_history_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21902",
+      "schema": "public",
+      "name": "portfolio_history_owners",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21907",
+      "schema": "public",
+      "name": "portfolio_history_points",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18284",
+      "schema": "public",
+      "name": "portfolio_history_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21915",
+      "schema": "public",
+      "name": "premium_parallel_eligibility",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "20996",
+      "schema": "public",
+      "name": "price_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21921",
+      "schema": "public",
+      "name": "price_observations_backup_20251115",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21927",
+      "schema": "public",
+      "name": "price_rollup_config",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21935",
+      "schema": "public",
+      "name": "price_sources",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21941",
+      "schema": "public",
+      "name": "price_target_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21948",
+      "schema": "public",
+      "name": "price_target_evaluation_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21958",
+      "schema": "public",
+      "name": "price_target_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21964",
+      "schema": "public",
+      "name": "price_target_owners",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21967",
+      "schema": "public",
+      "name": "price_target_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21974",
+      "schema": "public",
+      "name": "price_targets",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21986",
+      "schema": "public",
+      "name": "prices",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "21993",
+      "schema": "public",
+      "name": "pricing_jobs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22003",
+      "schema": "public",
+      "name": "pricing_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22016",
+      "schema": "public",
+      "name": "pricing_watch",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22024",
+      "schema": "public",
+      "name": "public_profiles",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22034",
+      "schema": "public",
+      "name": "pulse_daily_job_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22044",
+      "schema": "public",
+      "name": "pulse_viewer_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22050",
+      "schema": "public",
+      "name": "purchase_lots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22072",
+      "schema": "public",
+      "name": "quarantine_records",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22081",
+      "schema": "public",
+      "name": "raw_imports",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22089",
+      "schema": "public",
+      "name": "scanner_fingerprint_index",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22099",
+      "schema": "public",
+      "name": "scans",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22106",
+      "schema": "public",
+      "name": "sealed_ownership_canary_grants_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22114",
+      "schema": "public",
+      "name": "sealed_ownership_canary_variants_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22117",
+      "schema": "public",
+      "name": "sealed_ownership_controls_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22125",
+      "schema": "public",
+      "name": "sealed_product_candidate_reviews",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22137",
+      "schema": "public",
+      "name": "sealed_product_candidates",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22161",
+      "schema": "public",
+      "name": "sealed_product_families",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22171",
+      "schema": "public",
+      "name": "sealed_product_game_release_controls",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22182",
+      "schema": "public",
+      "name": "sealed_product_image_evidence",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22201",
+      "schema": "public",
+      "name": "sealed_product_image_objects",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22216",
+      "schema": "public",
+      "name": "sealed_product_image_release_members",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22225",
+      "schema": "public",
+      "name": "sealed_product_image_release_pointer",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18364",
+      "schema": "public",
+      "name": "sealed_product_image_releases",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22232",
+      "schema": "public",
+      "name": "sealed_product_pricing_lane_qualifications",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22247",
+      "schema": "public",
+      "name": "sealed_product_release_members",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22257",
+      "schema": "public",
+      "name": "sealed_product_release_pointer",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18382",
+      "schema": "public",
+      "name": "sealed_product_releases",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22266",
+      "schema": "public",
+      "name": "sealed_product_source_mappings",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22284",
+      "schema": "public",
+      "name": "sealed_product_variant_evidence",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22297",
+      "schema": "public",
+      "name": "sealed_product_variant_image_assertions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22308",
+      "schema": "public",
+      "name": "sealed_product_variants",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22322",
+      "schema": "public",
+      "name": "set_code_classification",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22329",
+      "schema": "public",
+      "name": "set_sync_audit",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22338",
+      "schema": "public",
+      "name": "sets",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22353",
+      "schema": "public",
+      "name": "shared_cards",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22371",
+      "schema": "public",
+      "name": "slab_certs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22387",
+      "schema": "public",
+      "name": "slab_provenance_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22400",
+      "schema": "public",
+      "name": "tcgcsv_source_artifacts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22412",
+      "schema": "public",
+      "name": "tcgcsv_source_categories",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22424",
+      "schema": "public",
+      "name": "tcgcsv_source_group_fetch_status",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22435",
+      "schema": "public",
+      "name": "tcgcsv_source_groups",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22447",
+      "schema": "public",
+      "name": "tcgcsv_source_price_daily_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22459",
+      "schema": "public",
+      "name": "tcgcsv_source_products",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22471",
+      "schema": "public",
+      "name": "tcgcsv_source_sync_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22492",
+      "schema": "public",
+      "name": "tcgdex_cards",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22501",
+      "schema": "public",
+      "name": "tcgdex_set_audit",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22515",
+      "schema": "public",
+      "name": "tcgdex_sets",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22524",
+      "schema": "public",
+      "name": "tcgplayer_gym_challenge_edition_assignments_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22534",
+      "schema": "public",
+      "name": "tcgplayer_gym_challenge_edition_bindings_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22564",
+      "schema": "public",
+      "name": "tcgplayer_jungle_edition_assignments_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22574",
+      "schema": "public",
+      "name": "tcgplayer_jungle_edition_bindings_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22591",
+      "schema": "public",
+      "name": "trust_blocks",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22597",
+      "schema": "public",
+      "name": "trust_reports",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22612",
+      "schema": "public",
+      "name": "unmatched_price_rows",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22619",
+      "schema": "public",
+      "name": "user_card_images",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22628",
+      "schema": "public",
+      "name": "user_card_intents",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22643",
+      "schema": "public",
+      "name": "user_card_photos",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "22652",
+      "schema": "public",
+      "name": "user_entitlements",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23253",
+      "schema": "public",
+      "name": "vault_collection_import_documents_v2",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23263",
+      "schema": "public",
+      "name": "vault_collection_import_groups_v2",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23273",
+      "schema": "public",
+      "name": "vault_collection_import_receipts_v2",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23282",
+      "schema": "public",
+      "name": "vault_collection_import_receipts_v3",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23292",
+      "schema": "public",
+      "name": "vault_copy_cost_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23299",
+      "schema": "public",
+      "name": "vault_import_receipts_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23312",
+      "schema": "public",
+      "name": "vault_intake_allocation_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23319",
+      "schema": "public",
+      "name": "vault_intake_batches",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23336",
+      "schema": "public",
+      "name": "vault_intake_commit_receipts_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23343",
+      "schema": "public",
+      "name": "vault_intake_items",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23350",
+      "schema": "public",
+      "name": "vault_intake_operations_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23363",
+      "schema": "public",
+      "name": "vault_intake_sales_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23371",
+      "schema": "public",
+      "name": "vault_item_instance_dispositions",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17362",
+      "schema": "public",
+      "name": "vault_item_instances",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17269",
+      "schema": "public",
+      "name": "vault_items",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23394",
+      "schema": "public",
+      "name": "vault_items_backup_20251115",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "17841",
+      "schema": "public",
+      "name": "vault_owners",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23404",
+      "schema": "public",
+      "name": "vault_sealed_requests_v1",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23413",
+      "schema": "public",
+      "name": "vendor_account_financial_holds",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23421",
+      "schema": "public",
+      "name": "vendor_batch_intake_cancellations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23425",
+      "schema": "public",
+      "name": "vendor_batch_intake_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18590",
+      "schema": "public",
+      "name": "vendor_batch_intake_receipts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18617",
+      "schema": "public",
+      "name": "vendor_billing_accounts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23431",
+      "schema": "public",
+      "name": "vendor_billing_checkout_attempts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23446",
+      "schema": "public",
+      "name": "vendor_billing_closed_accounts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23455",
+      "schema": "public",
+      "name": "vendor_billing_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23472",
+      "schema": "public",
+      "name": "vendor_billing_reconcile_runs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23491",
+      "schema": "public",
+      "name": "vendor_cost_evidence_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23498",
+      "schema": "public",
+      "name": "vendor_discount_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23504",
+      "schema": "public",
+      "name": "vendor_event_assignments",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23509",
+      "schema": "public",
+      "name": "vendor_event_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23515",
+      "schema": "public",
+      "name": "vendor_event_expenses",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23528",
+      "schema": "public",
+      "name": "vendor_event_owners",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23533",
+      "schema": "public",
+      "name": "vendor_event_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23540",
+      "schema": "public",
+      "name": "vendor_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23553",
+      "schema": "public",
+      "name": "vendor_negotiated_trade_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18703",
+      "schema": "public",
+      "name": "vendor_order_attempts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23559",
+      "schema": "public",
+      "name": "vendor_order_cancellations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23568",
+      "schema": "public",
+      "name": "vendor_order_fulfillment_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23574",
+      "schema": "public",
+      "name": "vendor_order_fulfillment_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23588",
+      "schema": "public",
+      "name": "vendor_order_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23598",
+      "schema": "public",
+      "name": "vendor_order_reconcile_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23604",
+      "schema": "public",
+      "name": "vendor_order_reconcile_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23614",
+      "schema": "public",
+      "name": "vendor_order_reconcile_jobs",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23636",
+      "schema": "public",
+      "name": "vendor_order_reconcile_scopes",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23645",
+      "schema": "public",
+      "name": "vendor_order_refund_observations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18743",
+      "schema": "public",
+      "name": "vendor_order_refund_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23653",
+      "schema": "public",
+      "name": "vendor_order_refunds_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23659",
+      "schema": "public",
+      "name": "vendor_order_resolution_cases",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23668",
+      "schema": "public",
+      "name": "vendor_order_resolution_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23680",
+      "schema": "public",
+      "name": "vendor_order_resolutions_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23686",
+      "schema": "public",
+      "name": "vendor_order_signal_associations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23693",
+      "schema": "public",
+      "name": "vendor_order_signals",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18679",
+      "schema": "public",
+      "name": "vendor_orders",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23705",
+      "schema": "public",
+      "name": "vendor_orders_rollout",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23711",
+      "schema": "public",
+      "name": "vendor_preorders",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23733",
+      "schema": "public",
+      "name": "vendor_purchase_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23739",
+      "schema": "public",
+      "name": "vendor_receipt_books",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23749",
+      "schema": "public",
+      "name": "vendor_receipt_cloud_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18807",
+      "schema": "public",
+      "name": "vendor_receipt_deliveries",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23755",
+      "schema": "public",
+      "name": "vendor_receipt_delivery_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23762",
+      "schema": "public",
+      "name": "vendor_referral_signups",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23770",
+      "schema": "public",
+      "name": "vendor_sale_cost_correction_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18831",
+      "schema": "public",
+      "name": "vendor_sale_cost_correction_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23776",
+      "schema": "public",
+      "name": "vendor_sale_cost_snapshots",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23783",
+      "schema": "public",
+      "name": "vendor_sales_cart_cancellations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23790",
+      "schema": "public",
+      "name": "vendor_sales_cart_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23796",
+      "schema": "public",
+      "name": "vendor_sales_cart_receipts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23803",
+      "schema": "public",
+      "name": "vendor_sales_catalog_adds",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23810",
+      "schema": "public",
+      "name": "vendor_sales_payment_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23816",
+      "schema": "public",
+      "name": "vendor_sales_trade_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23822",
+      "schema": "public",
+      "name": "vendor_scan_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23837",
+      "schema": "public",
+      "name": "vendor_scan_leases",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23841",
+      "schema": "public",
+      "name": "vendor_scan_usage",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18902",
+      "schema": "public",
+      "name": "vendor_seller_accounts",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23846",
+      "schema": "public",
+      "name": "vendor_seller_adoption_grants",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23859",
+      "schema": "public",
+      "name": "vendor_seller_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23869",
+      "schema": "public",
+      "name": "vendor_seller_rollout",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18931",
+      "schema": "public",
+      "name": "vendor_stock_reservations",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23875",
+      "schema": "public",
+      "name": "vendor_stock_rollout",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23881",
+      "schema": "public",
+      "name": "vendor_store_custom_imports",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23889",
+      "schema": "public",
+      "name": "vendor_store_custom_product_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23895",
+      "schema": "public",
+      "name": "vendor_store_custom_product_sections",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23898",
+      "schema": "public",
+      "name": "vendor_store_custom_products",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23933",
+      "schema": "public",
+      "name": "vendor_store_items",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23937",
+      "schema": "public",
+      "name": "vendor_store_rollout",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23945",
+      "schema": "public",
+      "name": "vendor_store_sections",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23950",
+      "schema": "public",
+      "name": "vendor_store_team_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23956",
+      "schema": "public",
+      "name": "vendor_store_team_copies",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23959",
+      "schema": "public",
+      "name": "vendor_store_team_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23967",
+      "schema": "public",
+      "name": "vendor_store_team_invites",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23977",
+      "schema": "public",
+      "name": "vendor_store_team_members",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23985",
+      "schema": "public",
+      "name": "vendor_store_team_requests",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23993",
+      "schema": "public",
+      "name": "vendor_store_team_workflow_control",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23999",
+      "schema": "public",
+      "name": "vendor_store_trial_invites",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "24010",
+      "schema": "public",
+      "name": "vendor_store_trial_members",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "18982",
+      "schema": "public",
+      "name": "vendor_stores",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "24015",
+      "schema": "public",
+      "name": "waitlist",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23213",
+      "schema": "public",
+      "name": "wall_section_memberships",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23217",
+      "schema": "public",
+      "name": "wall_sections",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23198",
+      "schema": "public",
+      "name": "wall_thumbs_3x4",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "24027",
+      "schema": "public",
+      "name": "want_match_job_state",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23009",
+      "schema": "public",
+      "name": "want_matches",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "24036",
+      "schema": "public",
+      "name": "watches",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "24050",
+      "schema": "public",
+      "name": "web_events",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    },
+    {
+      "oid": "23236",
+      "schema": "public",
+      "name": "wishlist_items",
+      "inserts": "0",
+      "updates": "0",
+      "deletes": "0"
+    }
+  ],
+  "fingerprint": "56f472d36b2783116a61d6a3ceba49807172aa4b7ce6afe22a7ca773651c8a4e"
+}

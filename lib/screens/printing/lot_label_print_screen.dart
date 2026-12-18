@@ -208,7 +208,10 @@ class _LotLabelPrintScreenState extends State<LotLabelPrintScreen> {
       if (mounted) setState(() => _printed = index + 1);
     }
     if (mounted) {
-      setState(() => _message = 'Printed $quantity lot labels.');
+      setState(
+        () => _message =
+            'Sent $quantity lot labels to P21. Check the physical output before printing again.',
+      );
     }
   });
 

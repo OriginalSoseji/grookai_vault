@@ -17,6 +17,7 @@ import '../founder/founder_metrics_screen.dart';
 import '../ebay/ebay_seller_screen.dart';
 import '../square/square_screen.dart';
 import 'following_screen.dart';
+import 'account_deletion_screen.dart';
 import 'import_collection_screen.dart';
 import 'submit_missing_card_screen.dart';
 import '../stores/store_management_screen.dart';
@@ -376,6 +377,12 @@ class _AccountScreenState extends State<AccountScreen> {
   Future<void> _openSubmitMissingCard() async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const SubmitMissingCardScreen()),
+    );
+  }
+
+  Future<void> _openAccountDeletion() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const AccountDeletionScreen()),
     );
   }
 
@@ -947,6 +954,12 @@ class _AccountScreenState extends State<AccountScreen> {
               title: 'Support',
               subtitle: 'Get account help or report a problem',
               onTap: _openSupportEmail,
+            ),
+            _AccountLinkTile(
+              icon: Icons.person_remove_outlined,
+              title: 'Delete account',
+              subtitle: 'Request account and personal-data deletion',
+              onTap: _openAccountDeletion,
             ),
             _AccountLinkTile(
               icon: Icons.privacy_tip_outlined,

@@ -1,3 +1,87 @@
+## Execution and handoff
+
+Use [GROOKAI_EXECUTION_CONTRACT_V1](../contracts/GROOKAI_EXECUTION_CONTRACT_V1.md)
+for new and resumed assignments. Apply §§4, 10–14 and 20–21 through existing
+work items, leases and handoffs. Record the outcome, owner, scope, acceptance
+criteria, evidence, dependencies, stopping condition and next delivery boundary.
+Keep the §4 assignment disposition distinct from technical job status and the
+§17 outcome. Preserve existing receipt formats and approval requirements.
+
+The commercial coordinator reconciles the master register and current launch
+manifest against the 16 customer journeys. The Pokémon owner coordinates
+catalog completion and trustworthy prices with the exclusive publisher.
+Give bounded specialists the applicable sections with the assignment when
+their environment cannot read the source. At a protected effect, prepare the
+§16 decision once and advance other eligible work. Never infer approval or a
+writer handoff from a report, a lease expiry or a completed check.
+Routine retries under the directive exclude expired executor leases governed by
+`OPERATIONS_AGENT_PROTOCOL_V1`, which require an explicit founder retry decision.
+
+# Japanese333 mapping preparation — December14,2026
+
+The separate `work/japanese-review-333-links-20261214` branch in
+`C:/grookai_japanese_333_20261214` prepares333 missing exact product links to
+existing verified Japanese printings. Follow
+[the bounded V5 contract](../contracts/JAPANESE_EXISTING_REVIEW_PRICE_LINKS_V5.md).
+It preserves main's worker34 and all original427/4916 programme bytes. The CLI
+`scripts/audits/japanese_existing_review_price_links_v5.mjs` accepts only prepare,
+preflight and readback, using an explicit env-file and new output pathname.
+The separate `japanese_existing_review_price_links_execute_v5.mjs` command admits
+explicit rollback/apply/diagnostic readback. Writes require an actual released
+source admission, original exact owner decision, scoped ACK and independent
+read-only session; apply also requires a fresh actual same-plan production
+rollback. Missing admission refuses before connection. Use a new output directory
+outside source for the durable SQLite journal and immutable JSON receipt.
+The output parent must already exist. The output boundary correction resolves
+physical parents, including Windows junctions, before any directory or journal
+write; see [its qualification checkpoint](../checkpoints/pricing/PRICE_LINK_OUTPUT_BOUNDARY_20261214.md).
+Invoke these operator scripts as `node -- <script> <operator-options>` so the
+operator's `--env-file` is passed to the script rather than consumed by Node.
+Do not interpret a generated plan as price publication or a production decision.
+Diagnostic readback supports old frozen plans after source refresh and never
+automatically retries inserts following an uncertain COMMIT.
+
+New local transaction evidence is in operator artifact
+`pricing_100_completion_20261214/batch_005`; its original owned database is
+`grookai_mapping_authority_japanese_333_525_v5_1` at127.0.0.1:60443 in Docker
+container `grookai-japanese-333-v5-20261214`. Original laboratories are retained.
+The fixture contains scoped public catalog/source rows, no Auth users or owners,
+and proves only bounded transaction behavior. Full normal release, applicable
+schema/security/closure proofs, exact new owner decision, genuine production
+rollback and guarded publication/consumer verification remain separate.
+
+Current full-schema qualification uses only postgres at127.0.0.1:60447,
+database `grookai_mapping_authority_japanese_333_525_v5_1`, owned container
+`grookai-japanese-333-full525-20261214-v4`. Batch008 binds its PostgreSQL17.4,
+all12 canonical extension versions/owners, disabled workers, zero Auth users and
+zero vault owners. Binary schema-only transport preserves function-body bytes.
+The four-schema definition differences are zero and all2911 raw security objects
+match before and after the16 transaction cases, which conserve510 tables and
+sequences. The original60443 fixture and all setup prototypes stay retained.
+This is full-schema/bounded-writer qualification, not migration replay, normal
+source release, production execution or published price coverage.
+# Pokemon Shadowless existing-target preparation — December15,2026
+
+The separate `work/pokemon-shadowless-completion-20261215` branch starts at
+World source06cb7393 and prepares100 existing verified targets:85Normal/15Holo.
+Fresh canonical readback pins the100 parents/children/reviews, native English
+identity projections, original source product/quote payloads and exact positive
+Unlimited quotes. All199 original edition quote rows remain retained;99 belong
+to another edition and cannot select these Shadowless targets. Both source
+Pikachu products stay held; first-edition/cheek/Ghost Stamp distinctions remain.
+
+Current product policy still excludes this special print run. Follow
+SHADOWLESS_COMPLETION_CANDIDATES_V1. The candidate proposes identity/provider
+links only. The separate SHADOWLESS_COMPLETION_EXECUTION_V1 path is now under
+qualification: one authenticated complete outcome contains verify, whole
+rollback and apply; source release and the actual Founder Operations decision
+remain required. Its owned loopback fixture is distinct from the prototype.
+Retain the genuine completed source run and its original quote subtypes, check
+all201 inserted rows independently, and reconcile a lost acknowledgement through
+readback without retrying writes. Unlimited price admission and publication
+remain separate. Preserve
+World PR1090 and the separate Japanese candidate branch unchanged.
+
 # Consolidation worker and report evidence — December8,2026
 
 The authoritative integration register and launch manifest under
@@ -6930,3 +7014,27 @@ qualified source/version in the launch manifest. Local component tests do not
 authorize runtime replacement, service restart, forced audit or production SQL.
 Use the separately approved operational batch and preserve the old worker and
 its receipts before any installation.
+
+## Separate150 existing Japanese Holofoil links
+
+The separate `JAPANESE_EXISTING_REVIEW_HOLOFOIL_LINKS_V1` candidate covers150
+existing physically reviewed Holo children with exact Holofoil provider quotes.
+Its registry preserves warehouse source label `holofoil` separately from physical
+finish `holo`. Product, parent and printing overlap with427,4916 and333 is zero.
+The inherited333 source, qualification, decisions and original laboratories stay
+unchanged. The new local route is60448 with its own named database.
+
+Read-only preparation uses
+`scripts/audits/japanese_existing_review_holofoil_links_v1.mjs` with explicit
+`--mode prepare --env-file <canonical-env-file> --output <new-outside-source-file>`.
+It verifies canonical routing, mature counts, pinned TLS, read-only transaction,
+exact schema and current physical/source facts. It grants no execution authority.
+
+The separate execution entry is
+`scripts/audits/japanese_existing_review_holofoil_links_execute_v1.mjs`. Preserve
+full source/hosted/local schema and security qualification, fresh current closure,
+the exact new owner decision and scoped ACK, actual same-plan production rollback,
+durable journal and separate independent readback. Never reuse the333 decision
+or receipts, automatically retry an uncertain commit, or count mapping insertion
+as a published price. Complete the guarded publisher and consumer/refresh proof
+separately. Preparation evidence is retained under pricing100 batch_010.

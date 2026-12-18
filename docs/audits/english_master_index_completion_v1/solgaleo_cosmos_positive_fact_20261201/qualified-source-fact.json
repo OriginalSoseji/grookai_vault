@@ -1,0 +1,55 @@
+{
+  "version": "SOLGALEO_COSMOS_POSITIVE_SOURCE_QUALIFICATION_V1",
+  "at": "2026-12-01T19:01:57.906Z",
+  "pass": true,
+  "audit_only": true,
+  "db_writes": false,
+  "whole_set_completion": false,
+  "status": "master_admissible_positive_finish_fact",
+  "fact": {
+    "game": "pokemon",
+    "language": "en",
+    "product_scope": "english_physical_pokemon_tcg",
+    "set_code": "sm12",
+    "set_name": "Cosmic Eclipse",
+    "card_number": "142",
+    "printed_total": "236",
+    "card_name": "Solgaleo",
+    "printed_stamp": "Cosmic Eclipse expansion logo in lower-right artwork",
+    "variant_key": "cosmic_eclipse_stamp",
+    "finish_key": "cosmos"
+  },
+  "source_count": 2,
+  "source_artifacts": [
+    {
+      "id": "primary-report-html",
+      "source_uri": "https://www.pokeguardian.com/365781_solgaleo-cosmic-eclipse-store-promo-revealed",
+      "sha256": "76fb7708d4eb1e15f6ee89fd7423e85fa52f7a703141e1e108e485cdfc833f22",
+      "bytes": 85185
+    },
+    {
+      "id": "collector-page-html",
+      "source_uri": "https://pokumon.com/card/stamped-solgaleo-142-236-fall-2020-collector-chest-special-print/",
+      "sha256": "2a0c4bcf63a55eb558e5164e5ee7efdb580678cf19d8229287d9157d6f57d6ba",
+      "bytes": 785017
+    },
+    {
+      "id": "primary-english-render",
+      "source_uri": "https://primary.jwwb.nl/public/h/t/i/temp-zjpebgcobmaxydcmrfwb/45rhz6/5dbc88ad7b.png",
+      "sha256": "9d74ffe357ce0acbbba7cb26b378667fff2d4b45aab56dddf4b5ea505978da88",
+      "bytes": 672580
+    },
+    {
+      "id": "collector-english-front",
+      "source_uri": "https://cdn6966.templcdn.com/wp-content/uploads/2022/01/EN_S929StampedSpecial-Print.jpg",
+      "sha256": "bdbe7ebc95755abf749630173b92bc8d427abd16ae611a3344970ceb014b04aa",
+      "bytes": 827573
+    }
+  ],
+  "reviewed_source_sha256": "9e6c583c75c4d4d77e3a06ac76632c36bb0cd3f614f7b5bc83ab79583137b92b",
+  "original_bytes_verified": true,
+  "canonical_execution_ready": false,
+  "existing_reverse_adjudicated": false,
+  "earlier_four_card_authority_extended": false,
+  "production_approval_granted": false
+}

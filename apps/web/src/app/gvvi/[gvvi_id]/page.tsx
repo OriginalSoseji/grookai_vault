@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildCardHref } from "@/lib/navigation/cardDetailNavigation";
 import { notFound, redirect } from "next/navigation";
 import { parseSealedCopy, sealedOwnershipEnabled } from "@/lib/sealed/ownedSealedV1";
 import { SealedCopyLanding } from "@/components/vault/SealedCopyLanding";
@@ -191,7 +192,7 @@ export default async function PublicVaultInstancePage(
             <Link href={`/u/${detail.ownerSlug}`} className="gv-secondary-button">
               {detail.isVendorOffer ? "View vendor Wall" : "View collector"}
             </Link>
-            {detail.gvId ? <Link href={`/card/${detail.gvId}`} className="gv-primary-button">View card</Link> : null}
+            {detail.gvId ? <Link href={buildCardHref(detail.gvId, undefined, detail.cardPrintingId)} className="gv-primary-button">View card</Link> : null}
           </>
         }
         evidence={<p>Shared {formatTimestamp(detail.createdAt)}</p>}

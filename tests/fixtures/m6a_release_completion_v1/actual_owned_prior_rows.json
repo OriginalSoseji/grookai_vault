@@ -1,0 +1,2492 @@
+[
+  {
+    "kind": "r",
+    "name": "_import_card_prints",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "_import_sets",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "admin_change_checkpoints",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "admin_change_checkpoints_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "ai_decision_logs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "ai_decision_logs_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "alerts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "app_settings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "audit_card_image_backfill_v1_backup_20260520",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "backup_card_prints_null_utc",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_activity_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_contributions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_custom_revisions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_custom_slots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_feature_flags",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_idempotency_keys",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_invitations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_join_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_legacy_watch_decisions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_members",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_owner_transfer_offers",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_progress_crossings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_progress_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_rate_limit_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "binder_rate_limit_events_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "binder_refresh_signals",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_template_adoptions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_template_version_reviews",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_template_versions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_templates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binder_view_links",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "binders",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "canon_warehouse_candidate_credits",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "canon_warehouse_candidate_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "canon_warehouse_candidate_evidence",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "canon_warehouse_candidates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "canon_warehouse_promotion_staging",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_cameo_confirmations_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_catalog",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_comments",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_embeddings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_events_emit_failures",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_execution_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_feed_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_fingerprint_index",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_interaction_group_states",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_interaction_outcomes",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_interactions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_price_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "card_price_observations_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "card_price_rollups",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_price_ticks",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "card_price_ticks_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "card_prices",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_cameos",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_family_review_queue",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_file_paths",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_identity",
+    "n": "357",
+    "digest": "e6ea61d8d0c61862afad8ae34ad21dfd1a44516d618a00ab93afa259413d2879"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_identity_aliases",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_identity_source_evidence",
+    "n": "333",
+    "digest": "88284b257931ee818a9c860110b0e83a02af4611a2e99c3292807fb999bc84d7"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_image_faces",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_price_curves",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_species",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_traits",
+    "n": "5000",
+    "digest": "c6954c919503e6d9229ca84c3c8eb7d3efd0bfc929b55a0ca81ac171d9322164"
+  },
+  {
+    "kind": "S",
+    "name": "card_print_traits_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "card_print_visual_descriptions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_printing_truth_reviews",
+    "n": "2093",
+    "digest": "bfa182796733ade559b5046da4197c88e0ac6ab33e249a595aa2c45b54ff266f"
+  },
+  {
+    "kind": "r",
+    "name": "card_printings",
+    "n": "2155",
+    "digest": "0ec028b5161d6923d11c5f79b6270df22b07d110153db6d1a2c4d800099ca9f3"
+  },
+  {
+    "kind": "r",
+    "name": "card_prints",
+    "n": "57666",
+    "digest": "bb752ad17ab2a92e0bd41192fd6e675f59ecf13127247da60df2d2117df21868"
+  },
+  {
+    "kind": "r",
+    "name": "card_prints_backup_20251115",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_signals",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "card_visual_description_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "cards",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "catalog_game_release_controls",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "catalog_set_release_controls",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "catalog_submissions_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collapse_map_phase1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_follows",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_intake_control_events_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_intake_controls_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_local_blocks",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_local_discovery_settings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_local_mutes",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_memories",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "collector_memory_prompt_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "completion_crossings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "condition_analysis_failures",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "condition_multipliers",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "condition_prices",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "condition_prices_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "condition_snapshot_analyses",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "condition_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "contract_violations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "dev_audit",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "dev_audit_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "device_tokens",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_accounts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_active_price_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_active_prices_latest",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_browse_daily_budget_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_control_events_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_controls_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_drafts_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_oauth_attempts_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_operations_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_photos_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_reservations_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "ebay_seller_token_refreshes_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "external_cache",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "external_discovery_candidates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "external_mapping_aliases",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "external_mappings",
+    "n": "24",
+    "digest": "be0d50b9be41ceb723683e20c0da07befe2d69c6b024de051c9acfecdd9f9b57"
+  },
+  {
+    "kind": "S",
+    "name": "external_mappings_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "external_printing_mappings",
+    "n": "333",
+    "digest": "7f4554a3498c3f3aeaf939cfd802dab4daf89c349d012bb4d55a083ad2bb055f"
+  },
+  {
+    "kind": "r",
+    "name": "external_provider_stats",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "external_provider_stats_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "fingerprint_bindings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "fingerprint_provenance_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "finish_keys",
+    "n": "15",
+    "digest": "d3e6adf1b21f8c80f81b48490fab469aca438a42f260af267bdbce15209f9b1e"
+  },
+  {
+    "kind": "r",
+    "name": "founder_agent_control_decisions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "founder_decisions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "founder_notification_viewer_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "founder_work_item_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "founder_work_item_evidence",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "founder_work_item_viewer_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "founder_work_items",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "fx_daily",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "games",
+    "n": "1",
+    "digest": "020abaabc7845b86b8c12c4492c9f450f0471b08bf69a938edd6fab19ee68d5f"
+  },
+  {
+    "kind": "r",
+    "name": "graded_prices",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "graded_prices_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "has_currency",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "has_high",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "has_low",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "has_mid",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "has_source",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "identity_scan_event_results",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "identity_scan_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "identity_scan_selections",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "identity_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "import_image_errors",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "import_image_errors_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "ingestion_jobs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "ingestion_jobs_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "inventory_acquisition_batch_lines",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "inventory_acquisition_batches",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "inventory_profit_settings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "inventory_sale_fee_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "job_logs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "job_logs_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "jobs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "jungle_edition_identity_links_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "jungle_slab_intake_receipts_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "justtcg_identity_overrides",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "justtcg_set_mappings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "justtcg_variant_price_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "justtcg_variant_prices_latest",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "justtcg_variants",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "listing_images",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "listings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "lot_label_lots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "lot_label_sales",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "mapping_conflicts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "mapping_conflicts_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_lifecycle_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_price_review_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_review_action_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_review_dispositions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_slab_review_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_evidence_variant_assignments",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_acquisition_cursor_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_acquisition_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_candidate_cleanup_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_card_candidates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_price_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_query_cache",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_raw_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_rollups",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_listing_seller_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_current_publication",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_pipeline_candidates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_pipeline_phase_attempts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_pipeline_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_publication_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_publication_sets",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_publication_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_price_qualification_decisions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_prices",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_pricing_pipeline_phase_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_reference_acquisition_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_reference_candidates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_reference_coverage_reports",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_reference_normalized_evidence",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_reference_raw_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "market_reference_signal_rollups",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "me03_master_set_repair_v1_card_print_species_backup_20260519",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "me03_master_set_repair_v1_card_prints_backup_20260519",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "me03_master_set_repair_v1_external_mappings_backup_20260519",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "me03_master_set_repair_v1_warehouse_candidates_backup_20260519",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "mtg_canonical_import_batches",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "mtg_canonical_import_rows",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "north_star_weekly_breakdowns",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "north_star_weekly_rollups",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notification_delivery_budgets",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notification_dispatcher_runtime_config",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notification_emit_failures",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notification_outbox",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notification_prefs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notification_type_delivery_recommendations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "notifications_log",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "onboarding_ladder_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "onboarding_ladder_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "one_piece_canonical_import_batches",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "one_piece_canonical_import_rows",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_agent_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_agents",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_command_attempts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_command_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_commands",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_control_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_evidence_objects",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_incident_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_incidents",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_notification_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "operations_outcome_workflow_stage_receipts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "pokemon_card_gameplay_details_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "pokemon_species",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "portfolio_history_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "portfolio_history_owners",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "portfolio_history_points",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "portfolio_history_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "premium_parallel_eligibility",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_observations_backup_20251115",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "price_observations_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "price_rollup_config",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "price_rollup_config_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "price_sources",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_target_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_target_evaluation_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_target_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_target_owners",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_target_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "price_targets",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "prices",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "prices_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "pricing_jobs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "pricing_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "pricing_watch",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "public_profiles",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "pulse_daily_job_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "pulse_viewer_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "purchase_lots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "quarantine_records",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "raw_imports",
+    "n": "1",
+    "digest": "117b023a08e1bffde222e061902bdab3351d2921e7772538f495c1bbbb96f4dd"
+  },
+  {
+    "kind": "S",
+    "name": "raw_imports_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "scanner_fingerprint_index",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "scans",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_ownership_canary_grants_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_ownership_canary_variants_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_ownership_controls_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_candidate_reviews",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_candidates",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_families",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_game_release_controls",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_image_evidence",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_image_objects",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_image_release_members",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_image_release_pointer",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_image_releases",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_pricing_lane_qualifications",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_release_members",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_release_pointer",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_releases",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_source_mappings",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_variant_evidence",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_variant_image_assertions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "sealed_product_variants",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "set_code_classification",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "set_sync_audit",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "set_sync_audit_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "sets",
+    "n": "919",
+    "digest": "95890da290bd23a658c701fd5f132e130f80d895c7ac243b28195f69546a5ab5"
+  },
+  {
+    "kind": "r",
+    "name": "shared_cards",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "slab_certs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "slab_provenance_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_artifacts",
+    "n": "82",
+    "digest": "87379d37349dad1a40f9e30620ea9d13480e24b517b2c8bdae84f2a2a5aa4b41"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_categories",
+    "n": "2",
+    "digest": "1187e2470a441212e5c4c35693e2cb0a50d2eaaeb8246c607f5edc4e749716e1"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_group_fetch_status",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_groups",
+    "n": "36",
+    "digest": "e8f11e52cc6e2444add1c69d8ae507f2f04b16b0a6b6b9184a8517ef01930e65"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_price_daily_observations",
+    "n": "2459",
+    "digest": "e21b53e913a3c42be27e92459e99a548126839dd64b2ed05dd52233bef2d7c15"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_products",
+    "n": "2129",
+    "digest": "ea349aef7e112a4ad1001191fed9004402975fbba8bba24ef7b177eb3fc33e4d"
+  },
+  {
+    "kind": "r",
+    "name": "tcgcsv_source_sync_runs",
+    "n": "11",
+    "digest": "55dd7dfa284a4c8c4cc225e2532590f48fefecec073218898c1bdb52b21e8cba"
+  },
+  {
+    "kind": "r",
+    "name": "tcgdex_cards",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgdex_set_audit",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgdex_sets",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgplayer_gym_challenge_edition_assignments_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgplayer_gym_challenge_edition_bindings_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgplayer_jungle_edition_assignments_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "tcgplayer_jungle_edition_bindings_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "trust_blocks",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "trust_reports",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "unmatched_price_rows",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "unmatched_price_rows_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "user_card_images",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "user_card_intents",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "user_card_photos",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "user_entitlements",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_collection_import_documents_v2",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_collection_import_groups_v2",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_collection_import_receipts_v2",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_collection_import_receipts_v3",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_copy_cost_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_import_receipts_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_intake_allocation_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_intake_batches",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_intake_commit_receipts_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_intake_items",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_intake_operations_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_intake_sales_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_item_instance_dispositions",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_item_instances",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_items",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_items_backup_20251115",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_owners",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vault_sealed_requests_v1",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_account_financial_holds",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_batch_intake_cancellations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_batch_intake_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_batch_intake_receipts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_billing_accounts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_billing_checkout_attempts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_billing_closed_accounts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_billing_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_billing_reconcile_runs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_cost_evidence_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_discount_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_event_assignments",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_event_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_event_expenses",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_event_owners",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_event_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_negotiated_trade_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_attempts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_cancellations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_fulfillment_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_fulfillment_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_reconcile_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_reconcile_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_reconcile_jobs",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_reconcile_scopes",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_refund_observations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_refund_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_refunds_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_resolution_cases",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_resolution_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_resolutions_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_signal_associations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_order_signals",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_orders",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_orders_rollout",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_preorders",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_purchase_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_receipt_books",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_receipt_cloud_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_receipt_deliveries",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_receipt_delivery_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_referral_signups",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sale_cost_correction_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sale_cost_correction_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sale_cost_snapshots",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sales_cart_cancellations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sales_cart_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sales_cart_receipts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sales_catalog_adds",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sales_payment_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_sales_trade_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_scan_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_scan_leases",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_scan_usage",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_seller_accounts",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_seller_adoption_grants",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_seller_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_seller_rollout",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_stock_reservations",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_stock_rollout",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_custom_imports",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_custom_product_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_custom_product_sections",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_custom_products",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_items",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_rollout",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_sections",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_copies",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "S",
+    "name": "vendor_store_team_events_id_seq",
+    "n": "1",
+    "digest": "eb7ccf6b2247308d9f41f31dc538322384e16b3f98b2c4f456f24d598da47432"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_invites",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_members",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_requests",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_team_workflow_control",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_trial_invites",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_store_trial_members",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "vendor_stores",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "waitlist",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "wall_section_memberships",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "wall_sections",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "want_match_job_state",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "want_matches",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "watches",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "web_events",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "kind": "r",
+    "name": "wishlist_items",
+    "n": "0",
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

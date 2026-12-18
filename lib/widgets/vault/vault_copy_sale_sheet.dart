@@ -193,7 +193,7 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
         _quoting ||
         _polling ||
         _pricingConflict ||
-        _selection == 'manual' ||
+        (_selection == 'manual' && !_saved) ||
         !(ModalRoute.of(context)?.isCurrent ?? true)) {
       return;
     }
@@ -204,6 +204,25 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
       _polling = false;
     }
   }
+
+  // Square acknowledged one saved offer. New previews never renew that acknowledgement.
+  void _invalidateOffer() {
+    _confirmedPrice = null;
+    if (_squareStatus == 'ready' || _squareStatus == 'pending') {
+      _squareStatus = 'review';
+    }
+  }
+
+  bool _sameOffer(Map? copy, String selection, int revision, int amountMinor) =>
+      copy != null &&
+      copy['instance_id'] == widget.copy.instanceId &&
+      (selection == 'manual' || _pricing?['enabled'] == true) &&
+      copy['revision'] == revision &&
+      copy['state'] == (selection == 'manual' ? 'fixed' : 'ready') &&
+      (selection == 'manual' || selection == 'default'
+          ? copy['mode'] == selection
+          : copy['mode'] == 'preset' && copy['rule_id'] == selection) &&
+      copy['resolved_minor'] == amountMinor;
 
   Future<bool> _loadPricing({bool preserveEditBaseline = false}) async {
     final generation = ++_workspaceGeneration;
@@ -224,6 +243,20 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
           _error =
               'This copy\'s pricing changed in another view. Close this sheet and reload the copy before saving your edits.';
         }
+        if (_saved && preserveEditBaseline) {
+          final amount = _confirmedPrice;
+          if (_pricingConflict ||
+              amount == null ||
+              !_sameOffer(
+                c,
+                _selection,
+                _editRevision!,
+                (amount * 100).round(),
+              )) {
+            _invalidateOffer();
+            _quote = null;
+          }
+        }
         if (!_edited && !preserveEditBaseline) {
           _selection = c?['mode'] == 'preset'
               ? c!['rule_id'] as String
@@ -241,6 +274,9 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
       if (mounted && generation == _workspaceGeneration) {
         setState(() {
           _pricingCurrent = false;
+          if (_saved && preserveEditBaseline && _squareStatus == 'ready') {
+            _squareStatus = 'review';
+          }
           if (preserveEditBaseline && _selection != 'manual') {
             _quote = {
               'status': 'waiting',
@@ -275,9 +311,10 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
         setState(() {
           if (retainQuote &&
               q['status'] == 'ready' &&
-              q['amountMinor'] != _quote?['amountMinor'] &&
-              _squareStatus == 'ready') {
-            _squareStatus = 'pending';
+              _saved &&
+              _confirmedPrice != null &&
+              q['amountMinor'] != (_confirmedPrice! * 100).round()) {
+            _invalidateOffer();
           }
           _quote = q;
         });
@@ -335,12 +372,19 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
       final copy = widget.copy;
       String squareStatus;
       double? confirmedPrice;
-      if (_selection != 'manual') {
-        squareStatus = await _pricingService.apply(
+      final submittedSelection = _selection;
+      final reviewedMinor = _quote?['amountMinor'];
+      final startingRevision = _editRevision;
+      final expectedRevision = (startingRevision ?? 0) + 1;
+      final int appliedMinor;
+      if (submittedSelection != 'manual') {
+        final receipt = await _pricingService.apply(
           instanceId: copy.instanceId,
           selection: _selection,
           revision: _editRevision ?? 0,
         );
+        squareStatus = receipt.squareStatus;
+        appliedMinor = receipt.amountMinor;
       } else {
         final result = await (widget.service ?? SaleListingService())
             .saveSingleCardListing(
@@ -354,16 +398,33 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
               waitForSquareConfirmation: true,
             );
         squareStatus = result.squareStatus;
-        confirmedPrice = result.price;
+        appliedMinor = (result.price * 100).round();
       }
       _edited = false;
       _pricingCurrent = false;
       final pricingRefreshed = !_usesPricing || await _loadPricing();
-      if (_selection != 'manual' && pricingRefreshed) {
-        confirmedPrice =
-            ((_pricing?['copy'] as Map?)?['resolved_minor'] as num?)
-                ?.toDouble();
-        if (confirmedPrice != null) confirmedPrice /= 100;
+      final refreshedCopy = _pricing?['copy'] as Map?;
+      final changedSinceSave =
+          _usesPricing &&
+          (!pricingRefreshed ||
+              (submittedSelection != 'manual' &&
+                  reviewedMinor != appliedMinor) ||
+              !_sameOffer(
+                refreshedCopy,
+                submittedSelection,
+                expectedRevision,
+                appliedMinor,
+              ) ||
+              (submittedSelection != 'manual' &&
+                  _quote?['status'] == 'ready' &&
+                  _quote?['amountMinor'] != appliedMinor));
+      final manualReceiptOnly =
+          submittedSelection == 'manual' &&
+          !pricingRefreshed &&
+          squareStatus == 'not_enabled' &&
+          appliedMinor == (price! * 100).round();
+      if (!changedSinceSave || manualReceiptOnly) {
+        confirmedPrice = appliedMinor / 100;
       }
       if (mounted) {
         setState(() {
@@ -371,7 +432,19 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
           _committed = true;
           _squareStatus = squareStatus;
           _confirmedPrice = confirmedPrice;
-          if (!pricingRefreshed) {
+          if (changedSinceSave && !manualReceiptOnly) {
+            _invalidateOffer();
+            if (pricingRefreshed &&
+                startingRevision != null &&
+                refreshedCopy?['revision'] != expectedRevision) {
+              _pricingConflict = true;
+              _quote = null;
+              _error =
+                  'Pricing changed in another view. Close this sheet and reload the copy.';
+            }
+          }
+          if (!pricingRefreshed &&
+              (!manualReceiptOnly || startingRevision != null)) {
             _error =
                 'Sale saved. Close this sheet and reload the copy before changing its pricing again.';
           }
@@ -629,6 +702,8 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
               ],
               if (_saved) ...[
                 const SizedBox(height: 16),
+                if (_confirmedPrice != null && !_pricingCurrent && _usesPricing)
+                  const Text('Last saved price'),
                 if (_confirmedPrice != null)
                   Text(
                     '\$${_confirmedPrice!.toStringAsFixed(2)}',
@@ -654,13 +729,17 @@ class _VaultCopySaleSheetState extends State<VaultCopySaleSheet>
                   }),
                 ),
                 const SizedBox(height: 8),
-                if (_selection != 'manual' && _quote?['status'] == 'ready')
+                if (!_pricingConflict &&
+                    _selection != 'manual' &&
+                    _quote?['status'] == 'ready')
                   Text(
                     'Current rule preview: \$${((_quote!['amountMinor'] as num) / 100).toStringAsFixed(2)}',
                     style: theme.textTheme.bodySmall,
                   ),
                 Text(
-                  _selection == 'manual'
+                  _pricingConflict
+                      ? 'Reload to see the current pricing rule'
+                      : _selection == 'manual'
                       ? 'My price · fixed'
                       : 'Automatic pricing · ${_quote?['ruleName'] ?? 'Saved rule'}',
                   style: theme.textTheme.bodySmall,
