@@ -67,7 +67,7 @@ function finite(value: number | null | undefined) {
 }
 
 function validTimestamp(value: string | null | undefined) {
-  if (!value?.trim()) {
+  if (typeof value !== "string" || !value.trim()) {
     return undefined;
   }
 
@@ -76,6 +76,15 @@ function validTimestamp(value: string | null | undefined) {
 }
 
 function mapRow(row: MarketPricingReadRowV1): MarketPricingRecordV1 | null {
+  // A malformed field must only invalidate its own RPC record.
+  if (
+    typeof row.card_print_id !== "string" ||
+    (row.card_printing_id != null && typeof row.card_printing_id !== "string") ||
+    typeof row.source_label !== "string" ||
+    typeof row.provenance_id !== "string"
+  ) {
+    return null;
+  }
   const marketClose = finite(row.market_close);
   const pricingScope =
     row.pricing_scope === "parent" || row.pricing_scope === "card_printing"
@@ -184,23 +193,34 @@ export async function getMarketPricingReadModelV1(
   }
   const parentTargets = new Set(parentIds);
   const printingTargets = new Set(printingIds);
-  const records = data
-    .filter((row): row is MarketPricingReadRowV1 => row !== null && typeof row === "object")
-    .map(mapRow)
-    .filter((row): row is MarketPricingRecordV1 => row !== null)
-    .filter((row) => row.pricing_scope === "parent"
-      ? parentTargets.has(row.card_print_id)
-      : printingTargets.has(row.card_printing_id!));
+  const records: MarketPricingRecordV1[] = [];
+  const seen = new Set<string>();
+  const ambiguous = new Set<string>();
+  const keyOf = (scope: MarketPricingScopeV1, id: string) => scope + ":" + id;
+  for (const row of data) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) continue;
+    const scope = row.pricing_scope;
+    if (scope !== "parent" && scope !== "card_printing") continue;
 
-  // A conflicting duplicate must not make pricing depend on RPC row order.
-  const keyOf = (row: MarketPricingRecordV1) =>
-    `${row.pricing_scope}:${row.pricing_scope === "parent" ? row.card_print_id : row.card_printing_id}`;
-  const counts = new Map<string, number>();
-  for (const row of records) {
-    const key = keyOf(row);
-    counts.set(key, (counts.get(key) ?? 0) + 1);
+    // Count the requested identity before validating amounts or provenance.
+    // An invalid duplicate cannot resolve ambiguity for an otherwise good row.
+    const rawId = scope === "parent" ? row.card_print_id : row.card_printing_id;
+    if (typeof rawId !== "string") continue;
+    const id = rawId.trim();
+    if (!(scope === "parent" ? parentTargets : printingTargets).has(id)) continue;
+    const key = keyOf(scope, id);
+    if (seen.has(key)) {
+      ambiguous.add(key);
+      continue;
+    }
+    seen.add(key);
+    const record = mapRow(row);
+    if (record) records.push(record);
   }
-  return records.filter((row) => counts.get(keyOf(row)) === 1);
+  return records.filter((row) => !ambiguous.has(keyOf(
+    row.pricing_scope,
+    row.pricing_scope === "parent" ? row.card_print_id : row.card_printing_id!,
+  )));
 }
 
 export function indexExactMarketPricingByCardPrintingId(

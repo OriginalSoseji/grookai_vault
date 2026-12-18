@@ -64,6 +64,7 @@ type SlabCertRow = {
 };
 
 type SlabInstanceRow = {
+  slab_certs: SlabCertRow;
   id: string;
   slab_cert_id: string | null;
   created_at: string | null;
@@ -86,6 +87,44 @@ function normalizeGradeValue(value: number | string | null | undefined) {
   return normalizeOptionalText(value);
 }
 
+const SUMMARY_PAGE_SIZE = 1_000;
+const INSTANCE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function readInstancePages<T extends { id: string; created_at: string | null }>(
+  kind: "raw" | "slab",
+  page: (from: number, to: number) => PromiseLike<{
+    data: unknown;
+    error: { message: string } | null;
+  }>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  const seen = new Set<string>();
+  for (;;) {
+    // Repeat the last row of each full page. A shifted boundary can silently
+    // skip a copy, even when another copy was added and the count is unchanged.
+    const anchor = rows[rows.length - 1];
+    const from = Math.max(0, rows.length - 1);
+    const { data, error } = await page(from, from + SUMMARY_PAGE_SIZE - 1);
+    if (error) {
+      throw new Error(`[card:ownership] ${kind} instance summary query failed: ${error.message}`);
+    }
+    if (!Array.isArray(data) || data.length > SUMMARY_PAGE_SIZE) {
+      throw new Error("[card:ownership] Invalid instance summary page");
+    }
+    if (anchor && (data[0]?.id !== anchor.id || data[0]?.created_at !== anchor.created_at)) {
+      throw new Error("[card:ownership] Instance summary changed between pages");
+    }
+    for (const row of data.slice(anchor ? 1 : 0) as T[]) {
+      if (typeof row?.id !== "string" || !INSTANCE_ID.test(row.id) || seen.has(row.id)) {
+        throw new Error("[card:ownership] Inconsistent instance summary page");
+      }
+      seen.add(row.id);
+      rows.push(row);
+    }
+    if (data.length < SUMMARY_PAGE_SIZE) return rows;
+  }
+}
+
 export async function getOwnedObjectSummaryForCard(userId: string, cardPrintId: string): Promise<OwnedObjectSummary> {
   const normalizedUserId = userId.trim();
   const normalizedCardPrintId = cardPrintId.trim();
@@ -103,28 +142,34 @@ export async function getOwnedObjectSummaryForCard(userId: string, cardPrintId: 
   }
 
   const adminClient = createServerAdminClient();
-  const [{ data: rawRows, error: rawError }, { data: slabCertRows, error: slabCertError }] = await Promise.all([
-    adminClient
-      .from("vault_item_instances")
-      .select("id,gv_vi_id,condition_label,card_printing_id,created_at")
-      .eq("user_id", normalizedUserId)
-      .eq("card_print_id", normalizedCardPrintId)
-      .is("slab_cert_id", null)
-      .is("archived_at", null)
-      .order("created_at", { ascending: true })
-      .order("id", { ascending: true }),
-    adminClient.from("slab_certs").select("id,grader,grade,cert_number").eq("card_print_id", normalizedCardPrintId),
+  const [normalizedRawRows, slabInstances] = await Promise.all([
+    readInstancePages<RawInstanceRow>("raw", (from, to) =>
+      adminClient
+        .from("vault_item_instances")
+        .select("id,gv_vi_id,condition_label,card_printing_id,created_at")
+        .eq("user_id", normalizedUserId)
+        .eq("card_print_id", normalizedCardPrintId)
+        .is("slab_cert_id", null)
+        .is("archived_at", null)
+        .order("created_at", { ascending: true })
+        .order("id", { ascending: true })
+        .range(from, to),
+    ),
+    // Filter by owner and certificate parent before paging. Unowned
+    // certificates must never crowd an owned slab off the first page.
+    readInstancePages<SlabInstanceRow>("slab", (from, to) =>
+      adminClient
+        .from("vault_item_instances")
+        .select("id,slab_cert_id,created_at,slab_certs!inner(id,grader,grade,cert_number)")
+        .eq("user_id", normalizedUserId)
+        .is("archived_at", null)
+        .eq("slab_certs.card_print_id", normalizedCardPrintId)
+        .order("created_at", { ascending: true })
+        .order("id", { ascending: true })
+        .range(from, to),
+    ),
   ]);
 
-  if (rawError) {
-    throw new Error(`[card:ownership] raw instance summary query failed: ${rawError.message}`);
-  }
-
-  if (slabCertError) {
-    throw new Error(`[card:ownership] slab cert summary query failed: ${slabCertError.message}`);
-  }
-
-  const normalizedRawRows = (rawRows ?? []) as RawInstanceRow[];
   const rawCardPrintingIds = Array.from(
     new Set(
       normalizedRawRows
@@ -133,11 +178,11 @@ export async function getOwnedObjectSummaryForCard(userId: string, cardPrintId: 
     ),
   );
   const finishLabelByPrintingId = new Map<string, string>();
-  if (rawCardPrintingIds.length > 0) {
+  for (let offset = 0; offset < rawCardPrintingIds.length; offset += 80) {
     const { data: printingRows, error: printingError } = await adminClient
       .from("card_printings")
       .select("id,finish_key,finish_keys(label,sort_order)")
-      .in("id", rawCardPrintingIds);
+      .in("id", rawCardPrintingIds.slice(offset, offset + 80));
 
     if (printingError) {
       throw new Error(`[card:ownership] raw finish summary query failed: ${printingError.message}`);
@@ -167,48 +212,17 @@ export async function getOwnedObjectSummaryForCard(userId: string, cardPrintId: 
   }));
   const rawCount = rawItems.length;
   const removableRawInstanceId = rawCount === 1 ? rawItems[0]?.instanceId ?? null : null;
-  const slabCerts = (slabCertRows ?? []) as SlabCertRow[];
-  const slabCertIds = slabCerts
-    .map((row) => normalizeOptionalText(row.id))
-    .filter((value): value is string => Boolean(value));
-
-  let slabInstances: SlabInstanceRow[] = [];
-  if (slabCertIds.length > 0) {
-    const { data, error } = await adminClient
-      .from("vault_item_instances")
-      .select("id,slab_cert_id,created_at")
-      .eq("user_id", normalizedUserId)
-      .is("archived_at", null)
-      .in("slab_cert_id", slabCertIds)
-      .order("created_at", { ascending: true })
-      .order("id", { ascending: true });
-
-    if (error) {
-      throw new Error(`[card:ownership] slab instance summary query failed: ${error.message}`);
-    }
-
-    slabInstances = (data ?? []) as SlabInstanceRow[];
-  }
-
-  const certById = new Map<string, SlabCertRow>();
-  for (const row of slabCerts) {
-    const normalizedId = normalizeOptionalText(row.id);
-    if (normalizedId) {
-      certById.set(normalizedId, row);
-    }
-  }
-
   const slabItems: OwnedSlabObjectSummaryItem[] = [];
   for (const row of slabInstances) {
     const instanceId = normalizeOptionalText(row.id);
     const certId = normalizeOptionalText(row.slab_cert_id);
-    if (!instanceId || !certId) {
-      continue;
+    if (!instanceId || !certId || !INSTANCE_ID.test(certId)) {
+      throw new Error("[card:ownership] Inconsistent slab certificate");
     }
 
-    const slabCert = certById.get(certId);
-    if (!slabCert) {
-      continue;
+    const slabCert = row.slab_certs;
+    if (!slabCert || slabCert.id !== certId) {
+      throw new Error("[card:ownership] Inconsistent slab certificate");
     }
 
     slabItems.push({

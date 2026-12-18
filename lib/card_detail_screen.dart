@@ -620,23 +620,24 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
 
     final requested = _cleanText(widget.selectedPrintingGvId);
     if (requested.isNotEmpty) {
-      for (final option in options) {
-        if (_cleanText(option.printingGvId) == requested ||
-            _cleanText(option.id) == requested) {
-          return option.id;
-        }
-      }
+      // A stale copy link must never fall through to the only remaining finish.
+      final matches = options.where(
+        (option) =>
+            _cleanText(option.printingGvId) == requested ||
+            _cleanText(option.id) == requested,
+      );
+      return matches.length == 1 ? matches.single.id : null;
     }
 
     final requestedFinish = _cleanText(
       widget.selectedFinishLabel,
     ).toLowerCase();
     if (requestedFinish.isNotEmpty) {
-      for (final option in options) {
-        if (_cleanText(option.finishName).toLowerCase() == requestedFinish) {
-          return option.id;
-        }
-      }
+      final matches = options.where(
+        (option) =>
+            _cleanText(option.finishName).toLowerCase() == requestedFinish,
+      );
+      return matches.length == 1 ? matches.single.id : null;
     }
 
     return options.length == 1 ? options.single.id : null;
@@ -685,6 +686,10 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
     }
 
     final selectedCardPrintingId = _cleanText(_selectedCardPrintingId);
+    final selectedGvId = _cleanText(_selectedPrintingOption?.printingGvId);
+    if (_hasExplicitPrintingContext && selectedCardPrintingId.isEmpty) {
+      return null;
+    }
     final response = await supabase.rpc(
       'get_market_pricing_read_model_v1',
       params: {
@@ -700,20 +705,25 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
     Map<String, dynamic>? selectPricingRow(
       List<Map<String, dynamic>> candidates,
     ) {
-      if (selectedCardPrintingId.isNotEmpty) {
-        for (final row in candidates) {
-          if (row['pricing_scope'] == 'card_printing' &&
-              _cleanText(row['card_printing_id']) == selectedCardPrintingId) {
-            return row;
-          }
+      // Both market readers must resolve the same parent and physical finish.
+      final exact = candidates.where((row) {
+        if (row['card_print_id'] != widget.cardPrintId) return false;
+        if (selectedCardPrintingId.isEmpty) {
+          return row['pricing_scope'] == 'parent';
         }
+        return row['pricing_scope'] == 'card_printing' &&
+            row['card_printing_id'] == selectedCardPrintingId;
+      });
+      if (exact.length != 1) return null;
+      final record = exact.single;
+      if (selectedCardPrintingId.isNotEmpty &&
+          (record['is_from_price'] == true ||
+              (selectedGvId.isNotEmpty &&
+                  record['printing_gv_id'] != null &&
+                  record['printing_gv_id'] != selectedGvId))) {
+        return null;
       }
-      for (final row in candidates) {
-        if (row['pricing_scope'] == 'parent') {
-          return row;
-        }
-      }
-      return candidates.isEmpty ? null : candidates.first;
+      return record;
     }
 
     bool hasAvailablePrice(Map<String, dynamic>? row) {
@@ -3852,7 +3862,8 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_printingOptions.length > 1)
+        if (_printingOptions.length > 1 ||
+            (_printingOptions.isNotEmpty && printing == null))
           Align(
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
@@ -3973,7 +3984,9 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
           ),
           const SizedBox(height: 2),
           Text(
-            'Pricing for this card is not available yet.',
+            _hasExplicitPrintingContext && _selectedPrintingOption == null
+                ? 'The linked printing is unavailable. Choose a confirmed variant.'
+                : 'Pricing for this card is not available yet.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.58),
             ),

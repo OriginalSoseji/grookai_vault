@@ -21,7 +21,7 @@ export async function vendorPricingAction(action: string, data: Record<string, u
       : "Pricing could not be confirmed. Reload before retrying. Your last confirmed price is retained.";
     return {ok: false as const, message};
   }
-  const value = result.data as PricingWorkspace & PricingQuote & {id?: string; amountMinor?: number};
+  const value = result.data as PricingWorkspace & PricingQuote & {id?: string; revision?: number; amountMinor?: number};
   const squareStatus = action === "apply" && value.status === "ready" && value.id
     ? await notifySquareOfferSaved(user.id, value.id, {waitForResult: true}) : undefined;
   return {ok: true as const, value, squareStatus};

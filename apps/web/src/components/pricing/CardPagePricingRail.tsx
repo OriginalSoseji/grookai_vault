@@ -330,28 +330,28 @@ function selectPricingRecord({
   selectedPrintingGvId?: string | null;
   fallbackPricing: CardPricingUiRecord | null;
 }) {
-  if (selectedCardPrintingId) {
-    const exact = records.find(
-      (record) =>
-        record.pricing_scope === "card_printing" &&
-        record.card_printing_id === selectedCardPrintingId,
-    );
-    if (exact) return exact;
+  // A parent "From" value and a sibling finish do not price the selected copy.
+  if (selectedCardPrintingId || selectedPrintingGvId) {
+    const candidates = records.length ? records : fallbackPricing ? [fallbackPricing] : [];
+    const exact = selectedCardPrintingId
+      ? candidates.filter((record) =>
+          record.pricing_scope === "card_printing" &&
+          record.card_printing_id === selectedCardPrintingId,
+        )
+      : candidates.filter((record) =>
+          record.pricing_scope === "card_printing" &&
+          record.printing_gv_id === selectedPrintingGvId,
+        );
+    if (exact.length !== 1) return null;
+    const record = exact[0];
+    if (record.is_from_price ||
+        (selectedPrintingGvId && record.printing_gv_id && record.printing_gv_id !== selectedPrintingGvId)) {
+      return null;
+    }
+    return record;
   }
-  if (selectedPrintingGvId) {
-    const exact = records.find(
-      (record) =>
-        record.pricing_scope === "card_printing" &&
-        record.printing_gv_id === selectedPrintingGvId,
-    );
-    if (exact) return exact;
-  }
-  return (
-    records.find((record) => record.pricing_scope === "parent") ??
-    fallbackPricing ??
-    records[0] ??
-    null
-  );
+  return records.find((record) => record.pricing_scope === "parent") ??
+    (fallbackPricing?.pricing_scope === "parent" ? fallbackPricing : null);
 }
 
 function selectMarketIntelligenceRecord({
@@ -363,17 +363,14 @@ function selectMarketIntelligenceRecord({
   selectedCardPrintingId?: string | null;
   selectedPrintingGvId?: string | null;
 }) {
-  if (selectedCardPrintingId) {
-    return records.find(
-      (record) => record.card_printing_id === selectedCardPrintingId,
-    ) ?? null;
-  }
-  if (selectedPrintingGvId) {
-    return records.find(
-      (record) => record.printing_gv_id === selectedPrintingGvId,
-    ) ?? null;
-  }
-  return records[0] ?? null;
+  if (!selectedCardPrintingId && !selectedPrintingGvId) return null;
+  const matches = records.filter((record) => selectedCardPrintingId
+    ? record.card_printing_id === selectedCardPrintingId
+    : record.printing_gv_id === selectedPrintingGvId);
+  if (matches.length !== 1) return null;
+  const record = matches[0];
+  if (selectedPrintingGvId && record.printing_gv_id !== selectedPrintingGvId) return null;
+  return record;
 }
 
 export default function CardPagePricingRail({
@@ -401,13 +398,13 @@ export default function CardPagePricingRail({
   );
   const [pricingError, setPricingError] = useState<string | null>(null);
   const selectedPricing = selectPricingRecord({
-    records: clientPricingRecords,
+    records: clientPricingRecords.filter(record => !cardPrintId || record.card_print_id === cardPrintId),
     selectedCardPrintingId,
     selectedPrintingGvId,
-    fallbackPricing: pricing,
+    fallbackPricing: !cardPrintId || pricing?.card_print_id === cardPrintId ? pricing : null,
   });
   const selectedMarketIntelligence = selectMarketIntelligenceRecord({
-    records: clientMarketIntelligenceRecords,
+    records: clientMarketIntelligenceRecords.filter(record => !cardPrintId || record.card_print_id === cardPrintId),
     selectedCardPrintingId,
     selectedPrintingGvId,
   });

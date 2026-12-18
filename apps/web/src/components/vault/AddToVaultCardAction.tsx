@@ -187,7 +187,8 @@ export default function AddToVaultCardAction({
     try { return await action(previous, formData); }
     catch { return { ok: false, status: "error", message: "The save could not be confirmed. Your review is retained; retry uses the same request.", submissionKey: Date.now() }; }
   }, [action]);
-  const [state, formAction, actionPending] = useActionState(retryableAction, null);
+  const [result, formAction, actionPending] = useActionState(retryableAction, null);
+  const [submittedKey, setSubmittedKey] = useState<string | null>(null);
   useEffect(() => { onPendingChange?.(actionPending); }, [actionPending, onPendingChange]);
   const finishSelectId = useId();
   const [requestId, setRequestId] = useState("");
@@ -197,7 +198,7 @@ export default function AddToVaultCardAction({
   const [acquisition, setAcquisition] = useState<CollectorAcquisition | null>(null);
   const [reviewed, setReviewed] = useState(false);
   const [restoredKey, setRestoredKey] = useState<string | null>(null);
-  const requestStorageKey = `vault_add_review_v1:${
+  const cardStorageKey = `vault_add_review_v1:${
     viewer.userId ?? "signed-out"
   }:${gvId}`;
   const refreshedSubmissionKeyRef = useRef<number | null>(null);
@@ -215,10 +216,16 @@ export default function AddToVaultCardAction({
   const selectedChildPrintingId = effectiveSelectedPrinting?.is_display_fallback
     ? null
     : effectiveSelectedPrinting?.id ?? null;
+  // Preserve a different finish's pending review and its idempotency key.
+  const scopedPrintingId = selectedChildPrintingId;
+  const requestStorageKey = scopedPrintingId
+    ? `${cardStorageKey}:${scopedPrintingId}`
+    : cardStorageKey;
   const onlyFallbackPrinting = printings.length === 1 &&
     printings[0]?.is_display_fallback === true;
   const selectedVersionLabel = effectiveSelectedPrinting?.finish_name?.trim() ||
     "Selected version";
+  const state = submittedKey === requestStorageKey && !actionPending ? result : null;
   const statusMessage = getStatusMessage(state);
   const toneClasses = statusMessage?.tone === "success"
     ? "border-emerald-200 bg-emerald-50 text-emerald-900"
@@ -226,15 +233,31 @@ export default function AddToVaultCardAction({
   const effectiveIsAuthenticated = isAuthenticated || viewer.isAuthenticated;
 
   useEffect(() => {
-    if (isAuthenticated && !viewer.hasCheckedSession) return;
+    if (!scopedPrintingId || (isAuthenticated && !viewer.hasCheckedSession)) {
+      setRestoredKey(null);
+      setReviewed(false);
+      return;
+    }
     setQuantity(1);
     setCondition("Unspecified");
     setTotalPaid("");
     setAcquisition(localCollectorAcquisition(localCollectorToday()));
     try {
       // Without a verified browser owner, retain only this mounted attempt.
-      const raw = viewer.userId ? sessionStorage.getItem(requestStorageKey) : null;
-      const draft = raw ? JSON.parse(raw) : null;
+      let raw = viewer.userId ? sessionStorage.getItem(requestStorageKey) : null;
+      if (!raw && viewer.userId && scopedPrintingId) {
+        const previous = sessionStorage.getItem(cardStorageKey);
+        if (previous && JSON.parse(previous)?.printingId === scopedPrintingId) {
+          raw = previous;
+          // Keep the legacy retry ID if storage is full or unavailable.
+          try {
+            sessionStorage.setItem(requestStorageKey, previous);
+            sessionStorage.removeItem(cardStorageKey);
+          } catch { /* The matching draft can still be resumed in memory. */ }
+        }
+      }
+      const stored = raw ? JSON.parse(raw) : null;
+      const draft = stored?.printingId === scopedPrintingId ? stored : null;
       setRequestId(
         typeof draft?.requestId === "string"
           ? draft.requestId
@@ -258,26 +281,16 @@ export default function AddToVaultCardAction({
         setTotalPaid(
           typeof draft.totalPaid === "string" ? draft.totalPaid : "",
         );
-        const printing = findPrintingByReference(
-          printings,
-          draft.printingId ?? "",
-        );
-        if (printing) {
-          setSelectedPrinting(printing);
-          onSelectedPrintingChange?.(printing);
-        }
       }
       setReviewed(false);
     } catch {
       setRequestId(crypto.randomUUID());
     }
     setRestoredKey(requestStorageKey);
-    // A stored request is restored only when the owner/card changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requestStorageKey, isAuthenticated, viewer.userId, viewer.hasCheckedSession]);
+  }, [requestStorageKey, cardStorageKey, scopedPrintingId, isAuthenticated, viewer.userId, viewer.hasCheckedSession]);
 
   useEffect(() => {
-    if (!requestId || restoredKey !== requestStorageKey || !viewer.userId) return;
+    if (!selectedChildPrintingId || !requestId || restoredKey !== requestStorageKey || !viewer.userId) return;
     try {
       sessionStorage.setItem(requestStorageKey, JSON.stringify({requestId,quantity,condition,totalPaid,printingId:selectedChildPrintingId,acquisition}));
     } catch { /* A mounted review retains its retry identity when storage is unavailable. */ }
@@ -285,7 +298,8 @@ export default function AddToVaultCardAction({
 
   useEffect(() => {
     setReviewed(false);
-  }, [selectedChildPrintingId]);
+    setSubmittedKey(null);
+  }, [requestStorageKey]);
 
   function handleSelectedPrintingChange(printing: CardPrinting) {
     setReviewed(false);
@@ -409,8 +423,9 @@ export default function AddToVaultCardAction({
                 action={formAction}
                 className="w-full space-y-3"
                 onSubmit={() => {
+                  setSubmittedKey(requestStorageKey);
                   try {
-                    if (viewer.userId) sessionStorage.setItem(
+                    if (viewer.userId && selectedChildPrintingId) sessionStorage.setItem(
                       requestStorageKey,
                       JSON.stringify({
                         requestId,

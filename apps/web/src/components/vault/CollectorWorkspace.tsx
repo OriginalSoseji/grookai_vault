@@ -103,6 +103,30 @@ function OwnerCollectorWorkspace(
       const raw = localStorage.getItem(key);
       if (raw) {
         const draft = JSON.parse(raw);
+        // Check the fields to be restored before setting any private state.
+        // A JSON array can contain null or broken rows even when parsing succeeds.
+        if (!draft || typeof draft !== "object" || Array.isArray(draft)) {
+          throw new Error("Invalid local trade draft");
+        }
+        const incomingRows = draft.incoming ?? [];
+        const seen = new Set<string>();
+        if (
+          !Array.isArray(incomingRows) ||
+          incomingRows.slice(0, 250).some((row: Incoming | null) => {
+            if (!row || typeof row.key !== "string" || !row.key.trim() ||
+              seen.has(row.key)) return true;
+            seen.add(row.key);
+            return [row.cardPrintId, row.printingId, row.name, row.context,
+              row.finish, row.agreed].some((field) => typeof field !== "string");
+          }) ||
+          !Array.isArray(draft.selected ?? []) ||
+          (draft.selected ?? []).some((id: unknown) => typeof id !== "string") ||
+          typeof (draft.agreed ?? {}) !== "object" || Array.isArray(draft.agreed) ||
+          Object.values(draft.agreed ?? {}).some((v) => typeof v !== "string") ||
+          typeof (draft.cash ?? "") !== "string"
+        ) {
+          throw new Error("Invalid local trade draft");
+        }
         if (!initialInstanceId) {
           setSelected(
             (draft.selected ?? []).filter((id: string) =>

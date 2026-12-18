@@ -16,8 +16,16 @@ type Line = { id: string; cardId: string; printingId: string; description: strin
 const blankSeller = { name: "", email: "", phone: "", wants: "", notes: "" };
 
 export default function InventoryAcquisitionDesk({ owner }: { owner: string }) {
-  const [query, setQuery] = useState(""), [game, setGame] = useState("pokemon"), [cards, setCards] = useState<Card[]>([]);
-  const [searching, setSearching] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
+  const [searchKey, setSearchKey] = useState({ query: "", game: "pokemon" });
+  const { query, game } = searchKey;
+  const [search, setSearch] = useState<{
+    key: typeof searchKey; cards: Card[]; searching: boolean; error: string;
+  } | null>(null);
+  // A return to the same text after a switch still needs a fresh response.
+  const current = search?.key === searchKey ? search : null;
+  const cards = current?.cards ?? [], searching = current?.searching ?? false;
+  const [formError, setError] = useState(""), [notice, setNotice] = useState("");
+  const error = formError || current?.error || "";
   const [selected, setSelected] = useState<Card | null>(null), [printingId, setPrintingId] = useState(""), [condition, setCondition] = useState("NM");
   const [lines, setLines] = useState<Line[]>([]), [total, setTotal] = useState(""), [mode, setMode] = useState<"equal_split" | "weighted_reference" | "manual">("equal_split");
   const [storeName, setStoreName] = useState(""), [seller, setSeller] = useState(blankSeller), [note, setNote] = useState(""), [method, setMethod] = useState("Cash");
@@ -26,20 +34,35 @@ export default function InventoryAcquisitionDesk({ owner }: { owner: string }) {
   const allocations = useMemo(() => allocationPreview(totalMinor, lines, mode), [totalMinor, lines, mode]);
   const allocatedTotal = allocations.reduce((sum, value) => sum + value, 0);
 
+  function changeSearch(nextQuery: string, nextGame: string) {
+    if (query === nextQuery && game === nextGame) return;
+    setSearchKey({ query: nextQuery, game: nextGame });
+    setSelected(null);
+    setPrintingId("");
+  }
+
   useEffect(() => {
+    const { query, game } = searchKey;
+    if (query.trim().length < 2) return;
+    const controller = new AbortController();
+    const { signal } = controller;
     const timer = setTimeout(async () => {
-      if (query.trim().length < 2) { setCards([]); return; }
-      setSearching(true); setError("");
+      if (signal.aborted) return;
+      setSearch({ key: searchKey, cards: [], searching: true, error: "" });
       try {
-        const response = await fetch(`/api/sales/desk?action=catalog&q=${encodeURIComponent(query)}&game=${encodeURIComponent(game)}`, { cache: "no-store" });
+        const response = await fetch(`/api/sales/desk?action=catalog&q=${encodeURIComponent(query)}&game=${encodeURIComponent(game)}`, { cache: "no-store", signal });
         const data = await response.json();
+        if (signal.aborted) return;
         if (!response.ok) throw Error(data.error ?? "Search failed");
-        setCards(data.cards ?? []);
-      } catch (cause) { setError(cause instanceof Error ? cause.message : "Search failed"); }
-      finally { setSearching(false); }
+        setSearch({ key: searchKey, cards: data.cards ?? [], searching: false, error: "" });
+      } catch (cause) {
+        if (signal.aborted) return;
+        const message = cause instanceof Error ? cause.message : "Search failed";
+        setSearch({ key: searchKey, cards: [], searching: false, error: message });
+      }
     }, 220);
-    return () => clearTimeout(timer);
-  }, [query, game]);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [searchKey]);
 
   function choose(card: Card) {
     setSelected(card); setPrintingId(card.printings?.[0]?.id ?? ""); setCondition("NM"); setError("");
@@ -78,8 +101,8 @@ export default function InventoryAcquisitionDesk({ owner }: { owner: string }) {
     {notice && <p role="status" className={s.notice}>{notice}</p>}
     {receipt ? <section className={s.saved}><Check /><h2>Purchase recorded</h2><p>{receipt.number} · {receipt.items.length} exact copies · ${money(receipt.purchaseMinor)}</p><p>Each card is now in Vault with its GVVI, purchase COG, acquisition date, and batch link.</p><button className={s.primary} onClick={reset}>Record another purchase</button></section> : <div className={s.workspace}>
       <section className={s.inventory} aria-label="Find exact cards to buy">
-        <div className={s.toolbar}><div className={s.tabs}><button aria-pressed={game === "pokemon"} onClick={() => setGame("pokemon")}>Pokémon</button><button aria-pressed={game === "mtg"} onClick={() => setGame("mtg")}>Magic</button><button aria-pressed={game === "one_piece"} onClick={() => setGame("one_piece")}>One Piece</button></div></div>
-        <div className={s.search}><Search size={19}/><input aria-label="Find a card to buy" placeholder="Search card, set, number" value={query} onChange={event => setQuery(event.target.value)}/></div>
+        <div className={s.toolbar}><div className={s.tabs}><button aria-pressed={game === "pokemon"} onClick={() => changeSearch(query, "pokemon")}>Pokémon</button><button aria-pressed={game === "mtg"} onClick={() => changeSearch(query, "mtg")}>Magic</button><button aria-pressed={game === "one_piece"} onClick={() => changeSearch(query, "one_piece")}>One Piece</button></div></div>
+        <div className={s.search}><Search size={19}/><input aria-label="Find a card to buy" placeholder="Search card, set, number" value={query} onChange={event => changeSearch(event.target.value, game)}/></div>
         <p className={s.resultBar}>{searching ? "Searching…" : query.trim().length < 2 ? "Search the canonical catalog, then choose the exact printing." : `${cards.length} matches`}</p>
         <div className={s.grid}>{cards.map(card => <article className={s.card} key={card.id}><button className={s.art} onClick={() => choose(card)}>{card.image ? <Image unoptimized width={300} height={420} src={card.image} alt={card.name}/> : <span>Artwork unavailable</span>}</button><h3>{card.name}</h3><p>{card.set_code} · {card.number}</p><button className={s.add} onClick={() => choose(card)}><Plus size={15}/> Choose exact copy</button></article>)}</div>
       </section>

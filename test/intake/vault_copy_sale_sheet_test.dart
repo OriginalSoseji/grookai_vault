@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:grookai_vault/services/gvvi/vendor_pricing_rules_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -50,6 +51,7 @@ Future<void> _render(
   WidgetTester tester,
   _Service service, {
   bool initiallyPrivate = true,
+  VendorPricingRulesService? pricing,
   void Function(RouteSettings)? onRoute,
   Future<String?>? finish,
 }) async {
@@ -72,6 +74,7 @@ Future<void> _render(
           cardName: 'Venusaur ex',
           service: service,
           initiallyPrivate: initiallyPrivate,
+          pricingService: pricing,
           printingLabelFuture: finish,
           copy: const SaleListingCopyContext(
             instanceId: 'copy-1',
@@ -87,6 +90,85 @@ Future<void> _render(
 }
 
 void main() {
+  testWidgets('manual collector keeps a save receipt without vendor settings', (
+    tester,
+  ) async {
+    final listing = _Service()..status = 'not_enabled';
+    final pricing = VendorPricingRulesService(
+      call: (action, data) async => throw StateError('vendor only'),
+    );
+    addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
+    await _render(tester, listing, pricing: pricing);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '11.50');
+    final save = find.text('Make public and For sale');
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(listing.calls, 1);
+    expect(find.text(r'$11.50'), findsOneWidget);
+    expect(find.text('Last saved price'), findsOneWidget);
+    expect(find.textContaining('Sale saved. Close this sheet'), findsNothing);
+    expect(find.textContaining('Ready to scan'), findsNothing);
+    expect(
+      find.textContaining('Automatic Square sales is not enabled'),
+      findsOneWidget,
+    );
+  });
+
+  for (final timing in ['before readback', 'after readback', 'unchanged']) {
+    testWidgets('manual Square offer $timing', (tester) async {
+      final service = _Service();
+      var external = timing == 'before readback';
+      final pricing = VendorPricingRulesService(
+        call: (action, data) async {
+          expect(action, 'workspace');
+          final saved = service.calls > 0;
+          return {
+            'enabled': true,
+            'settings': <String, dynamic>{},
+            'rules': <dynamic>[],
+            'copy': {
+              'mode': 'manual',
+              'revision': !saved
+                  ? 2
+                  : external
+                  ? 4
+                  : 3,
+              'instance_id': 'copy-1',
+              'state': 'fixed',
+              'resolved_minor': !saved
+                  ? 750
+                  : external
+                  ? 1900
+                  : 1150,
+            },
+          };
+        },
+      );
+      addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
+      await _render(tester, service, pricing: pricing);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '11.50');
+      final save = find.text('Make public and For sale');
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      final ready = find.textContaining('Ready to scan in Square');
+      if (!external) expect(ready, findsOneWidget);
+      if (timing == 'after readback') external = true;
+      await tester.pump(const Duration(seconds: 16));
+      await tester.pumpAndSettle();
+      expect(service.calls, 1);
+      expect(ready, external ? findsNothing : findsOneWidget);
+      expect(find.text(r'$11.50'), external ? findsNothing : findsOneWidget);
+      expect(
+        find.text('Check Square status'),
+        external ? findsOneWidget : findsNothing,
+      );
+    });
+  }
+
   testWidgets('invalid price stays local and focuses the field', (
     tester,
   ) async {

@@ -79,7 +79,7 @@ class VendorPricingRulesService {
     'autoForNew': autoForNew,
     'expectedRevision': revision,
   });
-  Future<String> apply({
+  Future<({String squareStatus, int amountMinor})> apply({
     required String instanceId,
     required String selection,
     required int revision,
@@ -100,11 +100,16 @@ class VendorPricingRulesService {
         'The sale price could not be confirmed. Reload this copy before retrying.',
       );
     }
-    if (_call != null) return 'not_enabled';
-    return SquareSyncNotifier.offerSaved(
-      _requiredClient,
-      instanceId,
-      waitForConfirmation: true,
+    final squareStatus = _call != null
+        ? 'not_enabled'
+        : await SquareSyncNotifier.offerSaved(
+            _requiredClient,
+            instanceId,
+            waitForConfirmation: true,
+          );
+    return (
+      squareStatus: squareStatus,
+      amountMinor: result['amountMinor'] as int,
     );
   }
 }
