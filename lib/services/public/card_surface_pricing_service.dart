@@ -51,6 +51,38 @@ class CardSurfacePricingData {
 class CardSurfacePricingService {
   static const int _chunkSize = 150;
 
+  // A repeated requested identity is ambiguous even if one row is malformed.
+  // Scope the response to this RPC chunk so it cannot replace an earlier price.
+  static void _collectPrices({
+    required Object? rows,
+    required List<String> requested,
+    required bool exact,
+    required Map<String, CardSurfacePricingData> prices,
+  }) {
+    if (rows is! List) return;
+    final targets = requested.toSet();
+    final seen = <String>{};
+    final scope = exact ? 'card_printing' : 'parent';
+    final field = exact ? 'card_printing_id' : 'card_print_id';
+    for (final row in rows) {
+      if (row is! Map<String, dynamic> || row['pricing_scope'] != scope) {
+        continue;
+      }
+      final rawId = row[field];
+      if (rawId is! String) continue;
+      final id = rawId.trim();
+      if (!targets.contains(id)) continue;
+      if (!seen.add(id)) {
+        prices.remove(id);
+        continue;
+      }
+      final price = cardSurfacePricingDataFromReadModelRow(row);
+      if (price != null && price.primarySource == 'tcgplayer') {
+        prices[id] = price;
+      }
+    }
+  }
+
   static Future<Map<String, CardSurfacePricingData>> fetchByCardPrintIds({
     required SupabaseClient client,
     required Iterable<String> cardPrintIds,
@@ -76,40 +108,12 @@ class CardSurfacePricingService {
         params: {'p_card_print_ids': chunk, 'p_card_printing_ids': null},
       );
 
-      for (final rawRow in rows as List<dynamic>) {
-        final row = Map<String, dynamic>.from(rawRow as Map);
-        if ((row['pricing_scope'] ?? '').toString() != 'parent') {
-          continue;
-        }
-        final pricing = cardSurfacePricingDataFromReadModelRow(row);
-        if (pricing == null) {
-          continue;
-        }
-
-        pricingById[pricing.cardPrintId] = pricing;
-      }
-
-      final missingIds = chunk
-          .where((cardPrintId) => !pricingById.containsKey(cardPrintId))
-          .toList();
-      if (missingIds.isEmpty) {
-        continue;
-      }
-      final meeRows = await client.rpc(
-        'get_market_evidence_pricing_read_model_v1',
-        params: {'p_card_print_ids': missingIds},
+      _collectPrices(
+        rows: rows,
+        requested: chunk,
+        exact: false,
+        prices: pricingById,
       );
-      for (final rawRow in meeRows as List<dynamic>) {
-        final row = Map<String, dynamic>.from(rawRow as Map);
-        if ((row['pricing_scope'] ?? '').toString() != 'parent') {
-          continue;
-        }
-        final pricing = cardSurfacePricingDataFromReadModelRow(row);
-        if (pricing == null || pricingById.containsKey(pricing.cardPrintId)) {
-          continue;
-        }
-        pricingById[pricing.cardPrintId] = pricing;
-      }
     }
 
     return pricingById;
@@ -140,20 +144,12 @@ class CardSurfacePricingService {
         params: {'p_card_print_ids': null, 'p_card_printing_ids': chunk},
       );
 
-      for (final rawRow in rows as List<dynamic>) {
-        final row = Map<String, dynamic>.from(rawRow as Map);
-        if ((row['pricing_scope'] ?? '').toString() != 'card_printing') {
-          continue;
-        }
-        final pricing = cardSurfacePricingDataFromReadModelRow(row);
-        final cardPrintingId = pricing?.cardPrintingId;
-        if (pricing == null ||
-            cardPrintingId == null ||
-            !normalizedIds.contains(cardPrintingId)) {
-          continue;
-        }
-        pricingById[cardPrintingId] = pricing;
-      }
+      _collectPrices(
+        rows: rows,
+        requested: chunk,
+        exact: true,
+        prices: pricingById,
+      );
     }
 
     return pricingById;
@@ -163,6 +159,14 @@ class CardSurfacePricingService {
 CardSurfacePricingData? cardSurfacePricingDataFromReadModelRow(
   Map<String, dynamic> row,
 ) {
+  if (row['card_print_id'] is! String ||
+      (row['card_printing_id'] != null && row['card_printing_id'] is! String) ||
+      row['source_label'] is! String ||
+      row['provenance_id'] is! String ||
+      row['observed_at'] is! String ||
+      row['published_at'] is! String) {
+    return null;
+  }
   final cardPrintId = _cleanPricingValue(row['card_print_id']);
   final pricingScope = _cleanPricingValue(row['pricing_scope']);
   final cardPrintingId = _cleanPricingValue(row['card_printing_id']);
@@ -188,6 +192,7 @@ CardSurfacePricingData? cardSurfacePricingDataFromReadModelRow(
       row['currency'] != 'USD' ||
       (row['freshness'] != 'fresh' && row['freshness'] != 'stale') ||
       (sourceName != 'tcgplayer' && !isEbayActiveListing) ||
+      (isEbayActiveListing && pricingScope != 'parent') ||
       (isEbayActiveListing &&
           _cleanPricingValue(row['pricing_basis']) !=
               'active_listing_market_estimate') ||

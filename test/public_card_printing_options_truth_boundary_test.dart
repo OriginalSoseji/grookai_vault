@@ -144,7 +144,20 @@ void main() {
         resolverBlock,
         contains('Choose the exact variant before adding this card.'),
       );
-      expect(resolverBlock, contains('_selectedCardPrintingId = resolved.id'));
+      final priceScope = _methodBlock(
+        detail,
+        'void _setPriceScope(String? id)',
+        'Future<Map<String, dynamic>?> _fetchPricingUi() async',
+      );
+      expect(resolverBlock, contains('_setPriceScope(resolved.id);'));
+      expect(priceScope, contains('_selectedCardPrintingId = id;'));
+      expect(priceScope, contains('_pricingRequestVersion++;'));
+      expect(priceScope, contains('_priceData = null;'));
+      expect(priceScope, contains('_priceError = null;'));
+      expect(
+        resolverBlock,
+        contains('if (changed) unawaited(_loadPricing());'),
+      );
       expect(
         addBlock,
         contains('late final _CardDetailPrintingOption? printingOption'),

@@ -39,6 +39,7 @@ import 'services/network/card_engagement_service.dart';
 import 'services/network/card_journey_service.dart';
 import 'services/notifications/grookai_push_notification_service.dart';
 import 'services/onboarding/onboarding_ladder_service.dart';
+import 'services/public/card_surface_pricing_service.dart';
 import 'services/public/compare_service.dart';
 import 'services/public/public_card_printing_options_service.dart';
 import 'services/public/jungle_edition_resolution_service.dart';
@@ -380,7 +381,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         _printingOptionsLoading = false;
         _imageFaces = const [];
         _selectedImageFaceIndex = 0;
-        _selectedCardPrintingId = selectedCardPrintingId;
+        _setPriceScope(selectedCardPrintingId);
         _printingSelectionTouched = false;
         _relatedVersionOwnershipByCardPrintId = {};
       });
@@ -402,7 +403,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         _printingOptionsLoading = false;
         _imageFaces = const <_CardImageFace>[];
         _selectedImageFaceIndex = 0;
-        _selectedCardPrintingId = null;
+        _setPriceScope(null);
         _printingSelectionTouched = false;
         _relatedVersionOwnershipByCardPrintId = <String, OwnershipState>{};
       });
@@ -603,10 +604,12 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
       );
     }
     if (mounted) {
+      final changed = _selectedCardPrintingId != resolved.id;
       setState(() {
         _printingOptions = options;
-        _selectedCardPrintingId = resolved.id;
+        _setPriceScope(resolved.id);
       });
+      if (changed) unawaited(_loadPricing());
     }
     return resolved;
   }
@@ -680,6 +683,17 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
         _ownershipAdapter.peek(normalizedCardPrintId);
   }
 
+  // Called inside the selection update so no frame can display the old
+  // parent or finish while the next price request is pending.
+  void _setPriceScope(String? id) {
+    if (_selectedCardPrintingId == id) return;
+    _selectedCardPrintingId = id;
+    _pricingRequestVersion++;
+    _priceLoading = false;
+    _priceData = null;
+    _priceError = null;
+  }
+
   Future<Map<String, dynamic>?> _fetchPricingUi() async {
     if (supabase.auth.currentUser == null) {
       return null;
@@ -699,25 +713,35 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
             : [selectedCardPrintingId],
       },
     );
-    final rows = (response as List<dynamic>)
-        .map((row) => Map<String, dynamic>.from(row as Map))
-        .toList();
+    // Match the requested scope and ID before validating payloads. A second
+    // quote for that target makes this response ambiguous in either order.
+    List<Map<String, dynamic>> matchingRows(Object? data) {
+      if (data is! List) return const [];
+      final exact = selectedCardPrintingId.isNotEmpty;
+      final requested = exact ? selectedCardPrintingId : widget.cardPrintId;
+      return data.whereType<Map<String, dynamic>>().where((row) {
+        if (row['pricing_scope'] != (exact ? 'card_printing' : 'parent')) {
+          return false;
+        }
+        final id = row[exact ? 'card_printing_id' : 'card_print_id'];
+        return id is String && id.trim() == requested;
+      }).toList();
+    }
+
     Map<String, dynamic>? selectPricingRow(
       List<Map<String, dynamic>> candidates,
     ) {
-      // Both market readers must resolve the same parent and physical finish.
-      final exact = candidates.where((row) {
-        if (row['card_print_id'] != widget.cardPrintId) return false;
-        if (selectedCardPrintingId.isEmpty) {
-          return row['pricing_scope'] == 'parent';
-        }
-        return row['pricing_scope'] == 'card_printing' &&
-            row['card_printing_id'] == selectedCardPrintingId;
-      });
-      if (exact.length != 1) return null;
-      final record = exact.single;
+      if (candidates.length != 1) return null;
+      final record = candidates.single;
+      final price = cardSurfacePricingDataFromReadModelRow(record);
+      if (price == null ||
+          price.primarySource != 'tcgplayer' ||
+          price.cardPrintId != widget.cardPrintId) {
+        return null;
+      }
       if (selectedCardPrintingId.isNotEmpty &&
-          (record['is_from_price'] == true ||
+          (price.cardPrintingId != selectedCardPrintingId ||
+              price.isFromPrice ||
               (selectedGvId.isNotEmpty &&
                   record['printing_gv_id'] != null &&
                   record['printing_gv_id'] != selectedGvId))) {
@@ -726,31 +750,9 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
       return record;
     }
 
-    bool hasAvailablePrice(Map<String, dynamic>? row) {
-      final value = row?['market_close'];
-      return row?['status'] == 'available' && value is num && value > 0;
-    }
-
-    final selected = selectPricingRow(rows);
-    if (hasAvailablePrice(selected)) {
-      return selected;
-    }
-
-    final meeResponse = await supabase.rpc(
-      'get_market_evidence_pricing_read_model_v1',
-      params: {
-        'p_card_print_ids': [widget.cardPrintId],
-      },
-    );
-    final meeRows = (meeResponse as List<dynamic>)
-        .map((row) => Map<String, dynamic>.from(row as Map))
-        .toList();
-    final meeSelected = selectPricingRow(meeRows);
-    if (hasAvailablePrice(meeSelected)) {
-      return meeSelected;
-    }
-
-    return selected;
+    // Only the market RPC can supply the headline. Its exact active ask,
+    // when available, remains a separate supporting field.
+    return selectPricingRow(matchingRows(response));
   }
 
   Future<void> _loadPricing() async {
@@ -3817,9 +3819,8 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
       return;
     }
     setState(() {
-      _selectedCardPrintingId = option.id;
+      _setPriceScope(option.id);
       _printingSelectionTouched = true;
-      _priceData = null;
     });
     unawaited(_loadPricing());
   }
