@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     input = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
     if (!input || input.ownerUserId !== user.id) return reply({ error: "Sign in to the account that started this import." }, 409);
   } catch { return reply({ error: "This import request could not be read." }, 400); }
-  if (input.operation === "preview") {
+  if (input.operation === "preview" || input.operation === "preview-reviewed") {
     if (typeof input.csvText !== "string") return reply({ error: "Choose a Collectr CSV." }, 400);
     try {
       if (!sealedEnabled) return reply(await buildCollectionPreviewV2(client, user.id, input.csvText));
@@ -52,7 +52,10 @@ export async function POST(request: Request) {
     catch { return reply({ error: "The CSV or complete catalog could not be read. Nothing was saved. Check the file and retry." }, 422); }
   }
   const checkedSave = input.operation === "save-reviewed" && Array.isArray(input.attempt?.reviewedCardQuantities);
-  if ((!checkedSave && input.operation !== "save") || !input.attempt || ![2,3].includes(input.attempt.version) || input.attempt.ownerUserId !== user.id) return reply({ error: "This import request is invalid." }, 400);
+  // Preserve the original payload and UUID. Only the current handler may
+  // reconcile the historical receipt or request a fresh quantity review.
+  const pendingRetry = input.operation === "retry-pending" && input.attempt?.reviewedCardQuantities === undefined;
+  if ((!pendingRetry && !checkedSave && input.operation !== "save") || !input.attempt || ![2,3].includes(input.attempt.version) || input.attempt.ownerUserId !== user.id) return reply({ error: "This import request is invalid." }, 400);
   const attempt = input.attempt;
   try {
     // Capture owner-scoped immutable mappings before invoking the writer. On a

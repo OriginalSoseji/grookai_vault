@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { collectionImportOperation } from "@/lib/import/collectionImportOperation";
 import { ImportClient } from "./ImportClient";
 import { sourceLabel } from "@/lib/import/collectionPreviewV2";
 import { chooseCollectionReviewCandidate } from "@/lib/import/collectionPreviewChoices";
@@ -65,7 +66,7 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
     try {
       if (file.size > 2097152) throw new Error("This CSV exceeds the 2 MiB limit.");
       const original = await file.text();
-      const { response, data } = await send({ operation: "preview", ownerUserId: ownerId, csvText: original });
+      const { response, data } = await send({ operation: collectionImportOperation("preview", original), ownerUserId: ownerId, csvText: original });
       if (current !== generation.current) return;
       if (!response.ok) throw new Error(data.error);
       if (data.ownerId !== ownerId || !Array.isArray(data.rows)) throw new Error("The preview could not be confirmed.");
@@ -83,7 +84,7 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
         targets: preview!.rows.flatMap(row => row.selection ? [row.selection] : []), fileName };
       attempt = isV3Preview(preview!) ? {...common,version:3,sealedTargets:preview!.rows.flatMap(row=>row.sealedSelection?[row.sealedSelection]:[]),sealedAcquisitionCurrency:preview!.sealedAcquisitionCurrency} : {...common,version:2};
     }
-    else if (confirmedCounts && confirmedCounts === countReview && !newRequest && !attempt.reviewedCardQuantities) {
+    else if (confirmedCounts && confirmedCounts === countReview && !newRequest) {
       // The owner confirmed a fresh preview. Keep the request ID, CSV, targets and sealed selection.
       attempt = { ...attempt, reviewedCardQuantities: confirmedCounts };
     } else if (newRequest) attempt = { ...attempt, requestId: crypto.randomUUID() };
@@ -95,16 +96,13 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
     } catch { setError("Browser storage could not retain this import. Enable it before saving; nothing was sent."); return; }
     setCountReview(null); attemptRef.current = attempt; setPending(attempt); setNewRequest(false); active.current = true; setBusy(true); setError(null);
     try {
-      // An older API must reject paired-header saves instead of silently ignoring the count.
-      const paired = attempt.reviewedCardQuantities && (
-        (/quantity/i.test(attempt.csvText) && /qty/i.test(attempt.csvText)) ||
-        (/variance/i.test(attempt.csvText) && /finish/i.test(attempt.csvText)));
-      const { response, data } = await send({ operation: paired ? "save-reviewed" : "save", ownerUserId: ownerId, attempt });
+      const operation = collectionImportOperation("save", attempt.csvText, attempt.reviewedCardQuantities);
+      const { response, data } = await send({ operation, ownerUserId: ownerId, attempt });
       if (current !== generation.current) return;
       if (!response.ok) {
-        if (data.code === "import_quantity_review_required" && !attempt.reviewedCardQuantities) {
+        if (data.code === "import_quantity_review_required") {
           // This is not a terminal failure. Keep the frozen attempt even if the new preview fails.
-          const check = await send({ operation: "preview", ownerUserId: ownerId, csvText: attempt.csvText,
+          const check = await send({ operation: collectionImportOperation("preview", attempt.csvText), ownerUserId: ownerId, csvText: attempt.csvText,
             sealedAcquisitionCurrency: attempt.version === 3 ? attempt.sealedAcquisitionCurrency : null });
           if (current !== generation.current) return;
           if (!check.response.ok || check.data.ownerId !== ownerId || !Array.isArray(check.data.rows)) {
@@ -148,7 +146,7 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
     const current = generation.current;
     active.current = true; setBusy(true); setError(null);
     try {
-      const {response,data} = await send({operation:"preview",ownerUserId:ownerId,csvText:csv.current,sealedAcquisitionCurrency:currency||null});
+      const {response,data} = await send({operation:collectionImportOperation("preview", csv.current),ownerUserId:ownerId,csvText:csv.current,sealedAcquisitionCurrency:currency||null});
       if(current !== generation.current)return;
       if(!response.ok || data.ownerId!==ownerId || !Array.isArray(data.rows))throw new Error(data.error || "The currency preview could not be confirmed.");
       let updated: CollectionPreview = data;
@@ -177,7 +175,7 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
     const current = generation.current;
     active.current = true; setBusy(true); setError(null);
     try {
-      const { response, data } = await send({ operation: "preview", ownerUserId: ownerId, csvText: attempt.csvText, sealedAcquisitionCurrency:attempt.version===3?attempt.sealedAcquisitionCurrency:null });
+      const { response, data } = await send({ operation: collectionImportOperation("preview", attempt.csvText), ownerUserId: ownerId, csvText: attempt.csvText, sealedAcquisitionCurrency:attempt.version===3?attempt.sealedAcquisitionCurrency:null });
       if (current !== generation.current) return;
       if (!response.ok || data.ownerId !== ownerId || !Array.isArray(data.rows)) throw new Error("The preview could not be refreshed. Your saved attempt is still retained.");
       const key = attempt.version === 3 ? sealedStorageKey : storageKey;
@@ -208,7 +206,7 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
     {error && <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">{error}</p>}
     {pending && countReview && <section role="status" className="space-y-3 rounded-xl border border-amber-300 p-5">
       <h2 className="font-semibold">Confirm the card quantities</h2>
-      <p>The CSV has more than one quantity or finish column. Check each group before retrying the same import. Your sealed selections stay unchanged.</p>
+      <p>The current preview needs your confirmation. Check each group before retrying the same import. Your sealed selections stay unchanged.</p>
       <ul>{pending.targets.map((target, index) => <li key={index}>CSV row {target.sourceIndices.map(n => n + 2).join(", ")} · {target.gvId} · {countReview[index]} copies</li>)}</ul>
       <button type="button" disabled={busy} className="rounded-lg border px-4 py-3 font-medium" onClick={() => void save(countReview)}>Confirm quantities and retry</button>
     </section>}

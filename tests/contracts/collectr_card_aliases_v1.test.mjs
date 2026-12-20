@@ -6,6 +6,23 @@ import { createImportHandlerV3 } from "../../supabase/functions/vault-import-col
 import { buildCollectionPreviewV2 } from "../../apps/web/src/lib/import/collectionPreviewV2.ts";
 import { verifyCollectionReadbackV2 } from "../../apps/web/src/lib/import/collectionReadbackV2.ts";
 import { combineSealedPreview, mixedImportCounts } from "../../apps/web/src/lib/import/collectionPreviewV3.ts";
+import { collectionImportOperation } from "../../apps/web/src/lib/import/collectionImportOperation.ts";
+
+test("paired import previews and restored attempts never reach an older write path", () => {
+  for (const aliases of ["Quantity,Qty", "Variance,Finish", '" QTY ","quantity"', "finish,VARIANCE"]) {
+    const input = "Product Name,Set,Card Number," + aliases + "\nFixture,Set,1,,7";
+    assert.equal(collectionImportOperation("preview", input), "preview-reviewed");
+    assert.equal(collectionImportOperation("save", input), "retry-pending");
+    for (const counts of [[1], [7], []]) {
+      assert.equal(collectionImportOperation("save", input, counts), "save-reviewed");
+    }
+  }
+  const single = "Product Name,Set,Card Number,Quantity,Finish\nFixture,Set,1,7,Normal";
+  assert.equal(collectionImportOperation("preview", single), "preview");
+  assert.equal(collectionImportOperation("save", single), "save");
+  assert.equal(collectionImportOperation("save", single, [7]), "save");
+});
+
 const id = n => "00000000-0000-4000-8000-" + String(n).padStart(12,"0");
 const set = {id:id(5), name:"Example", code:"ex", game:"pokemon"};
 const card = {id:id(9), gv_id:"EXAMPLE", name:"Example Card", number:"42", set_id:set.id, set_code:set.code, sets:set};
