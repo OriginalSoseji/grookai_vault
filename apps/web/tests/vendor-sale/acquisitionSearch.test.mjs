@@ -14,8 +14,9 @@ const { outputText } = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
 });
 
-function mount() {
-  let cursor, cleanup, schedule, deps, timer, nextId = 0;
+async function mount() {
+  let cursor, timer, nextId = 0;
+  const effects = [], scheduled = [];
   const pending = [], slots = [], exports = {};
   const hooks = {
     useState(initial) {
@@ -24,16 +25,33 @@ function mount() {
       return [slots[n], x => { slots[n] = typeof x === "function" ? x(slots[n]) : x; }];
     },
     useMemo(fn) { return fn(); },
+    useRef(initial) {
+      const n = cursor++;
+      return slots[n] ??= { current: initial };
+    },
     useEffect(fn, next) {
-      if (!deps || deps.length !== next.length || next.some((v, i) => !Object.is(v, deps[i]))) {
-        deps = next;
-        schedule = () => { cleanup?.(); cleanup = fn(); };
+      const n = cursor++;
+      const prior = effects[n];
+      if (!prior || prior.deps.length !== next.length || next.some((v, i) => !Object.is(v, prior.deps[i]))) {
+        scheduled.push(() => {
+          prior?.cleanup?.();
+          effects[n] = { deps: next, cleanup: fn() };
+        });
       }
     },
   };
   const jsx = (type, props) => ({ type, props });
   vm.runInNewContext(outputText, {
     exports, AbortController, Error,
+    window: { addEventListener() {}, removeEventListener() {} },
+    navigator: { locks: { request: async (key, read) => {
+      assert.equal(key, "grookai.inventory-purchase.v1.synthetic");
+      return read();
+    } } },
+    localStorage: { getItem(key) {
+      assert.equal(key, "grookai.inventory-purchase.v1.synthetic");
+      return null;
+    } },
     crypto: { randomUUID: () => "synthetic-line-" + (++nextId) },
     setTimeout(fn, delay) { assert.equal(delay, 220); timer = fn; return fn; },
     clearTimeout(fn) { if (timer === fn) timer = undefined; },
@@ -41,6 +59,12 @@ function mount() {
       return new Promise((resolve, reject) => pending.push({ url, options, resolve, reject }));
     },
     require(id) {
+      if (id === "@/lib/supabaseClient") return {
+        supabase: { auth: { onAuthStateChange(fn) {
+          fn("INITIAL_SESSION", { user: { id: "synthetic" } });
+          return { data: { subscription: { unsubscribe() {} } } };
+        } } },
+      };
       if (id === "react") return hooks;
       if (id === "react/jsx-runtime") return { jsx, jsxs: jsx };
       if (id === "@/lib/sales/salesDesk.mjs") return sales;
@@ -51,9 +75,17 @@ function mount() {
       throw Error("Unexpected import " + id);
     },
   });
-  function view() {
+  // Let the real account-keyed desk restore an empty journal before querying.
+  function render() {
     cursor = 0;
-    schedule = undefined;
+    const root = exports.default({ owner: "synthetic" });
+    const content = typeof root.type === "function" ? root.type(root.props) : root;
+    for (const run of scheduled.splice(0)) run();
+    return content;
+  }
+  render();
+  await new Promise(resolve => setImmediate(resolve));
+  function view() {
     const nodes = [];
     function visit(node) {
       if (Array.isArray(node)) return node.forEach(visit);
@@ -61,8 +93,7 @@ function mount() {
       nodes.push(node);
       visit(node.props.children);
     }
-    visit(exports.default({ owner: "synthetic" }));
-    schedule?.();
+    visit(render());
     return {
       input: nodes.find(n => n.props["aria-label"] === "Find a card to buy").props,
       click(label) {
@@ -102,11 +133,11 @@ function mount() {
       },
     };
   }
-  return { type, start, view, close: () => cleanup?.() };
+  return { type, start, view, close: () => effects.forEach(effect => effect.cleanup?.()) };
 }
 
 test("late result cannot replace a newer query", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("old");
   const first = ui.start("old");
   ui.type("new & 1");
@@ -117,7 +148,7 @@ test("late result cannot replace a newer query", async () => {
 });
 
 test("late failure cannot replace a newer game error", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("same");
   const old = ui.start("same");
   ui.view().click("Magic");
@@ -129,7 +160,7 @@ test("late failure cannot replace a newer game error", async () => {
 });
 
 test("old completion cannot clear active search progress", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("old");
   const old = ui.start("old");
   ui.type("new");
@@ -141,7 +172,7 @@ test("old completion cannot clear active search progress", async () => {
 });
 
 test("game switch clears selectable copies and editor but keeps batch", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("same");
   await ui.start("same").finish("previous");
   ui.view().click("Choose exact copy");
@@ -158,7 +189,7 @@ test("game switch clears selectable copies and editor but keeps batch", async ()
 });
 
 test("short query rejects late rows", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("valid");
   const old = ui.start("valid");
   ui.type(" x ");
@@ -168,7 +199,7 @@ test("short query rejects late rows", async () => {
 });
 
 test("returning to identical text still requires fresh evidence", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("first");
   await ui.start("first").finish("original");
   ui.type("other");
@@ -179,7 +210,7 @@ test("returning to identical text still requires fresh evidence", async () => {
 });
 
 test("unmount aborts the in-flight request", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("open");
   const active = ui.start("open");
   ui.close();
@@ -188,7 +219,7 @@ test("unmount aborts the in-flight request", async () => {
 });
 
 test("a current search can recover after a real error", async () => {
-  const ui = mount();
+  const ui = await mount();
   ui.type("old");
   await ui.start("old").finish(Error("current failure"));
   assert.equal(ui.view().error, "current failure");
@@ -199,7 +230,7 @@ test("a current search can recover after a real error", async () => {
 });
 
 test("game change preserves the exact saved draft printing, condition and manual costs", async () => {
-  const ui = mount(); ui.type("first");
+  const ui = await mount(); ui.type("first");
   const card = {name:"First",id:"card-1",printings:[{id:"p1",printing_gv_id:"GV-P1"},{id:"p2",printing_gv_id:"GV-P2"}]};
   await ui.start("first").finish(card); ui.view().click("Choose exact copy");
   ui.view().control("Exact printing").onChange({target:{value:"p2"}});
@@ -217,7 +248,7 @@ test("game change preserves the exact saved draft printing, condition and manual
 });
 
 test("unavailable printing cannot be added to the batch", async () => {
-  const ui=mount();ui.type("card"); await ui.start("card").finish({name:"Card",id:"card",printings:[{id:"p1",printing_gv_id:"GV-P1"}]});
+  const ui=await mount();ui.type("card"); await ui.start("card").finish({name:"Card",id:"card",printings:[{id:"p1",printing_gv_id:"GV-P1"}]});
   ui.view().click("Choose exact copy");ui.view().control("Exact printing").onChange({target:{value:"other-printing"}});
   ui.view().click("Add exact copy");assert.equal(ui.view().copies,0);assert.match(ui.view().error,/printing is no longer available/i);
 });
