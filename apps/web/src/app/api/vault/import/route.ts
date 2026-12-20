@@ -51,12 +51,13 @@ export async function POST(request: Request) {
     }
     catch { return reply({ error: "The CSV or complete catalog could not be read. Nothing was saved. Check the file and retry." }, 422); }
   }
-  if (input.operation !== "save" || !input.attempt || ![2,3].includes(input.attempt.version) || input.attempt.ownerUserId !== user.id) return reply({ error: "This import request is invalid." }, 400);
+  const checkedSave = input.operation === "save-reviewed" && Array.isArray(input.attempt?.reviewedCardQuantities);
+  if ((!checkedSave && input.operation !== "save") || !input.attempt || ![2,3].includes(input.attempt.version) || input.attempt.ownerUserId !== user.id) return reply({ error: "This import request is invalid." }, 400);
   const attempt = input.attempt;
   try {
     // Capture owner-scoped immutable mappings before invoking the writer. On a
     // receipt recovery these are already saved; new groups stay strict on save.
-    const priorGroups = attempt.version === 3 ? await readPriorCollectionGroupsV3(client, attempt) : undefined;
+    const priorGroups = attempt.version === 3 || attempt.reviewedCardQuantities === undefined ? await readPriorCollectionGroupsV3(client, attempt) : undefined;
     const result = await executeOwnerWriteV1({
       execution_name: attempt.version === 3 ? "import_vault_collection_v3" : "import_vault_collection_v2", actor_id: user.id,
       write: async context => {

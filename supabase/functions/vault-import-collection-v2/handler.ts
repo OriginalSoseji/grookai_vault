@@ -11,6 +11,9 @@ import {
   normalize,
   number,
   parseCsv,
+  aliasReviewRequired,
+  previousCardEvidence,
+  reviewedCardCounts,
   setName,
   type SourceRow,
   text,
@@ -271,6 +274,7 @@ export function createCollectionImportHandler(dependencies: Dependencies) {
         error: unauthorized ? "sign_in_required" : "import_unavailable",
       });
     }
+    let recovered: Record<string, any> | null = null;
     let requestId: string,
       sourceSha256: string,
       sourceRows: SourceRow[],
@@ -285,8 +289,11 @@ export function createCollectionImportHandler(dependencies: Dependencies) {
       }
       requestId = input.requestId;
       sourceRows = parseCsv(input.csvText);
-      const selected = selections(input.targets, sourceRows.length);
-      targets = await resolveTargets(auth.sb, sourceRows, selected);
+      const protectedInput = input.reviewedTargets !== undefined;
+      if (protectedInput && (input.targets !== undefined || !Array.isArray(input.reviewedCardQuantities))) {
+        throw new ImportValidationError("invalid_import_targets");
+      }
+      const selected = selections(protectedInput ? input.reviewedTargets : input.targets, sourceRows.length);
       sourceSha256 = Array.from(
         new Uint8Array(
           await crypto.subtle.digest(
@@ -296,6 +303,38 @@ export function createCollectionImportHandler(dependencies: Dependencies) {
         ),
         (b) => b.toString(16).padStart(2, "0"),
       ).join("");
+      const earlier = input.reviewedCardQuantities === undefined &&
+        selected.some(s => s.sourceIndices.some(i => aliasReviewRequired(sourceRows[i])));
+      if (earlier) {
+        // V2 has no receipt RPC. Use only the immutable success for this owner,
+        // request and source. Missing evidence must never enter the write path.
+        const saved = await dependencies.createServiceRoleClient()
+          .from("vault_collection_import_receipts_v2")
+          .select("user_id,request_id,status,result")
+          .eq("user_id", auth.userId).eq("request_id", requestId)
+          .maybeSingle();
+        if (saved.error) throw new Error("receipt_unavailable");
+        if (saved.data === null) throw new ImportValidationError("import_quantity_review_required");
+        if (saved.data.user_id !== auth.userId || saved.data.request_id !== requestId ||
+          saved.data.result?.requestId !== requestId) throw new Error("receipt_mismatch");
+        // A failed receipt is terminal for this owner and UUID. Do not mistake
+        // it for a missing response or replay a changed count using that UUID.
+        if (saved.data.status === "failed" && saved.data.result.success === false &&
+          ["vault_paused", "import_failed"].includes(saved.data.result.error)) {
+          return corsJson(422, { error: saved.data.result.error, requestId });
+        }
+        if (saved.data.status !== "succeeded" || saved.data.result?.success !== true ||
+          saved.data.result?.sourceSha256 !== sourceSha256) throw new Error("receipt_mismatch");
+        recovered = saved.data.result;
+        const evidence = sourceRows.slice();
+        for (const s of selected) {
+          for (const i of s.sourceIndices) evidence[i] = previousCardEvidence(sourceRows[i]);
+        }
+        targets = await resolveTargets(auth.sb, evidence, selected);
+      } else {
+        reviewedCardCounts(sourceRows, selected, input.reviewedCardQuantities);
+        targets = await resolveTargets(auth.sb, sourceRows, selected);
+      }
       if (
         jsonbByteSize(sourceRows) + jsonbByteSize(targets) > 2097152
       ) throw new ImportValidationError("import_size_limit");
@@ -309,7 +348,7 @@ export function createCollectionImportHandler(dependencies: Dependencies) {
       return corsJson(503, { error: "catalog_unavailable" });
     }
     try {
-      const { data, error } = await dependencies.createServiceRoleClient().rpc(
+      const { data, error } = recovered !== null ? { data: recovered, error: null } : await dependencies.createServiceRoleClient().rpc(
         "admin_import_vault_collection_v2",
         {
           p_user_id: auth.userId,
@@ -391,7 +430,7 @@ export function createCollectionImportHandler(dependencies: Dependencies) {
         }
         expected.delete(key);
       }
-      return corsJson(200, data);
+      return corsJson(200, recovered !== null ? { ...data, priorCardAliases: true } : data);
     } catch {
       return corsJson(503, { error: "import_outcome_unconfirmed", requestId });
     }

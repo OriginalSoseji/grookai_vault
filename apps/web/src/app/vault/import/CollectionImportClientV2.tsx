@@ -14,6 +14,7 @@ import { isV3Preview, importReady, mixedImportCounts, type CollectionAttempt, ty
 export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
   const router = useRouter();
   const [ready, setReady] = useState(false), [legacy, setLegacy] = useState(false);
+  const [countReview, setCountReview] = useState<number[] | null>(null);
   const [fileName, setFileName] = useState("");
   const [preview, setPreview] = useState<CollectionPreview | null>(null);
   const [pending, setPending] = useState<CollectionAttempt | null>(null);
@@ -72,27 +73,60 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
     } catch (cause) { if (current === generation.current) setError(cause instanceof Error ? cause.message : "The preview could not be loaded. Nothing was saved."); }
     finally { active.current = false; if (current === generation.current) setBusy(false); }
   }
-  async function save() {
+  async function save(confirmedCounts?: number[]) {
     if (!ready || active.current || (!attemptRef.current && !preview)) return;
     const current = generation.current;
     let attempt = attemptRef.current;
     if (!attempt) {
       const common = { ownerUserId: ownerId, requestId: crypto.randomUUID(), csvText: csv.current,
+        reviewedCardQuantities: preview!.rows.flatMap(row => row.selection ? [row.quantity] : []),
         targets: preview!.rows.flatMap(row => row.selection ? [row.selection] : []), fileName };
       attempt = isV3Preview(preview!) ? {...common,version:3,sealedTargets:preview!.rows.flatMap(row=>row.sealedSelection?[row.sealedSelection]:[]),sealedAcquisitionCurrency:preview!.sealedAcquisitionCurrency} : {...common,version:2};
     }
-    else if (newRequest) attempt = { ...attempt, requestId: crypto.randomUUID() };
+    else if (confirmedCounts && confirmedCounts === countReview && !newRequest && !attempt.reviewedCardQuantities) {
+      // The owner confirmed a fresh preview. Keep the request ID, CSV, targets and sealed selection.
+      attempt = { ...attempt, reviewedCardQuantities: confirmedCounts };
+    } else if (newRequest) attempt = { ...attempt, requestId: crypto.randomUUID() };
     try {
       // The original CSV and selection remain frozen across network loss/reload.
       const key = attempt.version === 3 ? sealedStorageKey : storageKey;
       sessionStorage.setItem(key, JSON.stringify(attempt));
       if (sessionStorage.getItem(key) !== JSON.stringify(attempt)) throw new Error("storage");
     } catch { setError("Browser storage could not retain this import. Enable it before saving; nothing was sent."); return; }
-    attemptRef.current = attempt; setPending(attempt); setNewRequest(false); active.current = true; setBusy(true); setError(null);
+    setCountReview(null); attemptRef.current = attempt; setPending(attempt); setNewRequest(false); active.current = true; setBusy(true); setError(null);
     try {
-      const { response, data } = await send({ operation: "save", ownerUserId: ownerId, attempt });
+      // An older API must reject paired-header saves instead of silently ignoring the count.
+      const paired = attempt.reviewedCardQuantities && (
+        (/quantity/i.test(attempt.csvText) && /qty/i.test(attempt.csvText)) ||
+        (/variance/i.test(attempt.csvText) && /finish/i.test(attempt.csvText)));
+      const { response, data } = await send({ operation: paired ? "save-reviewed" : "save", ownerUserId: ownerId, attempt });
       if (current !== generation.current) return;
       if (!response.ok) {
+        if (data.code === "import_quantity_review_required" && !attempt.reviewedCardQuantities) {
+          // This is not a terminal failure. Keep the frozen attempt even if the new preview fails.
+          const check = await send({ operation: "preview", ownerUserId: ownerId, csvText: attempt.csvText,
+            sealedAcquisitionCurrency: attempt.version === 3 ? attempt.sealedAcquisitionCurrency : null });
+          if (current !== generation.current) return;
+          if (!check.response.ok || check.data.ownerId !== ownerId || !Array.isArray(check.data.rows)) {
+            throw new Error("The current quantities could not be verified. Your original attempt is still saved.");
+          }
+          let refreshed: CollectionPreview = check.data;
+          const counts = attempt.targets.map(target => {
+            const key = JSON.stringify(target.sourceIndices);
+            let row = refreshed.rows.find(item => JSON.stringify(item.sourceIndices) === key);
+            if (!row?.selection && row?.review) {
+              refreshed = chooseCollectionReviewCandidate(refreshed, target.sourceIndices, target.cardId);
+              row = refreshed.rows.find(item => JSON.stringify(item.sourceIndices) === key);
+            }
+            if (!row?.selection || row.selection.cardId !== target.cardId || row.selection.gvId !== target.gvId ||
+              row.selection.cardPrintingId !== target.cardPrintingId || !row.quantity || !Number.isSafeInteger(row.quantity) || row.quantity < 1) {
+              throw new Error("The original card or finish needs review. Check your saved imports before retrying. Your original attempt is still saved.");
+            }
+            return row.quantity;
+          });
+          setCountReview(counts);
+          return;
+        }
         setNewRequest(data.retryWithNewRequest === true); throw new Error(data.error);
       }
       if (data.success !== true || data.requestId !== attempt.requestId) throw new Error("The saved result could not be confirmed. Retry this same import.");
@@ -172,8 +206,15 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
       {busy && <p role="status" className="mt-3">{pending ? "Saving and verifying your import…" : "Checking the complete catalog and printing details…"}</p>}
     </section>
     {error && <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">{error}</p>}
-    {pending && <section className="rounded-xl border border-sky-200 p-5"><h2 className="font-semibold">Import waiting for confirmation</h2><p className="mt-2 text-sm">Retry this saved attempt to confirm the outcome. Keep the original file; retrying will not add the same imported copies again.</p></section>}
+    {pending && countReview && <section role="status" className="space-y-3 rounded-xl border border-amber-300 p-5">
+      <h2 className="font-semibold">Confirm the card quantities</h2>
+      <p>The CSV has more than one quantity or finish column. Check each group before retrying the same import. Your sealed selections stay unchanged.</p>
+      <ul>{pending.targets.map((target, index) => <li key={index}>CSV row {target.sourceIndices.map(n => n + 2).join(", ")} · {target.gvId} · {countReview[index]} copies</li>)}</ul>
+      <button type="button" disabled={busy} className="rounded-lg border px-4 py-3 font-medium" onClick={() => void save(countReview)}>Confirm quantities and retry</button>
+    </section>}
+    {pending && !countReview && <section className="rounded-xl border border-sky-200 p-5"><h2 className="font-semibold">Import waiting for confirmation</h2><p className="mt-2 text-sm">Retry this saved attempt to confirm the outcome. Keep the original file; retrying will not add the same imported copies again.</p></section>}
     {pending && newRequest && <button type="button" disabled={busy} className="rounded-lg border px-4 py-3 disabled:opacity-50" onClick={() => void reviewFailedAttempt()}>Review selections again</button>}
+    {receipt?.priorCardAliases && <p role="status">This receipt confirms the original import. Check its saved quantities and finishes against your CSV before adding any more copies.</p>}
     {receipt && <section role="status" className="rounded-xl border border-emerald-300 p-5"><h2 className="font-semibold">Import verified</h2><p className="mt-2">Cards added: {receipt.importedCards}. Sealed copies added: {addedSealed}. Already accounted for: {reused}. Source rows retained for review: {receipt.reviewRows}.</p><p className="mt-2 text-sm">Grades and other unsupported details remain in the original source; review rows have not been added to your inventory.</p><Link className="mt-3 inline-block underline" href="/vault">Open your Vault</Link></section>}
     {preview && <section className="space-y-4">
       <p>{preview.sourceRows} source rows · {preview.readyRows} ready ({preview.readyCopies} copies) · {preview.reviewRows} need review</p>
@@ -248,6 +289,6 @@ export function CollectionImportClientV2({ ownerId }: { ownerId: string }) {
       </article>)}</div>
       {rows.length > limit && <button type="button" className="rounded-lg border px-4 py-2" onClick={() => setLimit(limit + 50)}>Show more ({rows.length - limit} remaining)</button>}
     </section>}
-    {(preview || pending) && <button type="button" className="rounded-xl bg-slate-900 px-6 py-3 font-medium text-white disabled:opacity-50" disabled={!ready || busy} onClick={() => void save()}>{busy ? "Please wait…" : pending ? "Retry saved import" : `Save ${preview!.readyCopies} ready copies and retain review rows`}</button>}
+    {(preview || pending) && !countReview && <button type="button" className="rounded-xl bg-slate-900 px-6 py-3 font-medium text-white disabled:opacity-50" disabled={!ready || busy} onClick={() => void save()}>{busy ? "Please wait…" : pending ? "Retry saved import" : `Save ${preview!.readyCopies} ready copies and retain review rows`}</button>}
   </div>;
 }

@@ -1,9 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { normalize, parseCsv } from "../../../../../supabase/functions/vault-import-collection-v2/source.ts";
+import { normalize, parseCsv, reviewedCardCounts, previousCardEvidence, aliasReviewRequired } from "../../../../../supabase/functions/vault-import-collection-v2/source.ts";
 import { readImportPages, type CollectionSelection } from "./collectionPreviewV2.ts";
 
-export type CollectionAttemptV2 = { version: 2; ownerUserId: string; requestId: string; csvText: string; targets: CollectionSelection[]; fileName: string };
-export type CollectionReceiptV2 = { success: true; requestId: string; sourceSha256: string; sourceRows: number; reviewRows: number; importedCards: number; importedEntries: number; targets: (CollectionSelection & { instanceIds: string[] })[] };
+export type CollectionAttemptV2 = { version: 2; ownerUserId: string; requestId: string; csvText: string; targets: CollectionSelection[]; fileName: string; reviewedCardQuantities?: (number | null)[] };
+export type CollectionReceiptV2 = { success: true; priorCardAliases?: boolean; requestId: string; sourceSha256: string; sourceRows: number; reviewRows: number; importedCards: number; importedEntries: number; targets: (CollectionSelection & { instanceIds: string[] })[] };
 const uncertain = () => new Error("The saved result could not be confirmed. Retry this same import safely.");
 const canonical = (value: unknown): string => JSON.stringify(value, (_, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v);
 type ImportGroup = { group_key: string; source_indices: number[]; instance_ids: string[]; target?: {cardId: string; cardPrintingId: string | null; sourceIndices: number[]; desiredQuantity: number} };
@@ -37,12 +37,16 @@ export async function verifyCollectionReadbackV2(client: SupabaseClient, attempt
   const sha = await sourceSha256(attempt.csvText);
   if (options.priorGroups && (options.priorGroups.ownerUserId !== attempt.ownerUserId || options.priorGroups.sourceSha256 !== sha)) throw uncertain();
   if (receipt.success !== true || receipt.requestId !== attempt.requestId || receipt.sourceSha256 !== sha || receipt.sourceRows !== source.length || !Array.isArray(receipt.targets)) throw uncertain();
-  const expected = new Map(attempt.targets.map(row => [JSON.stringify(row.sourceIndices), row]));
+  const legacy = attempt.reviewedCardQuantities === undefined && attempt.targets.some(
+    t => t.sourceIndices.some(i => aliasReviewRequired(source[i])));
+  if (legacy && !options.priorGroups) throw uncertain();
+  const counts = reviewedCardCounts(source, attempt.targets, attempt.reviewedCardQuantities, legacy);
+  const expected = new Map(attempt.targets.map((row, i) => [JSON.stringify(row.sourceIndices), { ...row, count: counts[i] }]));
   const returned = new Map<string, string[]>();
   const copies = new Map<string, CollectionSelection>();
   for (const target of receipt.targets) {
     const key = JSON.stringify(target.sourceIndices), original = expected.get(key);
-    if (!original || returned.has(key) || target.cardId !== original.cardId || target.cardPrintingId !== original.cardPrintingId || !Array.isArray(target.instanceIds) || target.instanceIds.length !== original.sourceIndices.reduce((sum, index) => sum + normalize(source[index]).quantity, 0)) throw uncertain();
+    if (!original || returned.has(key) || target.cardId !== original.cardId || target.cardPrintingId !== original.cardPrintingId || !Array.isArray(target.instanceIds) || target.instanceIds.length !== original.count) throw uncertain();
     returned.set(key, target.instanceIds);
     for (const id of target.instanceIds) { if (copies.has(id)) throw uncertain(); copies.set(id, original); }
   }
@@ -68,9 +72,10 @@ export async function verifyCollectionReadbackV2(client: SupabaseClient, attempt
       const original = expected.get(key)!;
       const before = prior.get(group.group_key);
       if (before && canonical(before) !== canonical(group)) throw uncertain();
-      if (options.verifyCurrentMetadata === false) {
+      if (legacy && !before) throw uncertain();
+      if (options.verifyCurrentMetadata === false || legacy) {
         if (!group.target || group.target.cardId !== original.cardId || group.target.cardPrintingId !== original.cardPrintingId || canonical(group.target.sourceIndices) !== canonical(original.sourceIndices) || group.target.desiredQuantity !== ids.length) throw uncertain();
-        if (existingCardsOnly || before) for (const id of ids) historicalCopies.add(id);
+        if (options.verifyCurrentMetadata === false && (existingCardsOnly || before)) for (const id of ids) historicalCopies.add(id);
       }
       verified.add(key);
     }
@@ -85,7 +90,9 @@ export async function verifyCollectionReadbackV2(client: SupabaseClient, attempt
       const target = copies.get(copy.id);
       if (!target || !chunk.includes(copy.id) || seen.has(copy.id) || copy.card_print_id !== target.cardId || (!historicalCopies.has(copy.id) && copy.card_printing_id !== target.cardPrintingId) || copy.is_graded === true) throw uncertain();
       seen.add(copy.id);
-      const row = normalize(source[target.sourceIndices[0]]);
+      if (options.verifyCurrentMetadata === false && historicalCopies.has(copy.id)) continue;
+      const first = source[target.sourceIndices[0]];
+      const row = normalize(legacy ? previousCardEvidence(first) : first);
       if (options.verifyCurrentMetadata !== false && receipt.importedCards > 0 && (copy.condition_label !== row.condition || copy.acquisition_cost !== row.acquisitionCost || copy.notes !== row.notes || (row.createdAt && (row.createdAtDateOnly ? new Date(copy.created_at).toISOString().slice(0, 10) !== row.createdAt.slice(0, 10) : timestampMicros(copy.created_at) !== timestampMicros(row.createdAt))))) throw uncertain();
     }
   }

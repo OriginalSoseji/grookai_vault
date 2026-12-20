@@ -24,6 +24,37 @@ Map<String, dynamic> card(String id, String set, {String number = '1'}) => {
 };
 
 void main() {
+  test('card aliases preserve exact counts and finish or hold for review', () {
+    CollectionImportNormalizedRow parse(String cells) {
+      final row = CollectionImportService.parseCollectrCsv(
+        'Product Name,Set,Card Number,Quantity,Qty,Variance,Finish\n'
+        'Example Card,Example,42,$cells',
+      ).single;
+      return CollectionImportService.normalizeRow(row);
+    }
+
+    final seven = parse(',7,,Reverse Holofoil');
+    expect(seven.quantity, 7);
+    expect(seven.finish, 'Reverse Holofoil');
+    expect(seven.reviewReasons, isEmpty);
+    expect(seven.sourceFields['Quantity'], '');
+    expect(seven.sourceFields['Qty'], '7');
+    expect(parse(',,,').quantity, 1);
+    expect(parse('7,7,Normal,normal').reviewReasons, isEmpty);
+    expect(parse(',"1,000",,').quantity, 1000);
+    expect(parse(',"50,000",,').quantity, 50000);
+    for (final value in [
+      '2,3,,',
+      '1,,Normal,Reverse Holofoil',
+      ',"1,2",,',
+      ',"1,,000",,',
+      ',0,,',
+      ',"50,001",,',
+    ]) {
+      expect(parse(value).reviewReasons, isNotEmpty, reason: value);
+    }
+  });
+
   Future<Fixture> fixture() async {
     final f = Fixture();
     addTearDown(f.client.dispose);

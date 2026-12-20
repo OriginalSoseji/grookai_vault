@@ -86,7 +86,12 @@ class SourceFixture {
             source = parsed.map((r) => r.sourceFields).toList();
             final returned = <Map<String, dynamic>>[];
             var added = 0, entries = 0;
-            for (final selection in body['targets'] as List) {
+            if (body.containsKey('reviewedTargets')) {
+              expect(body.containsKey('targets'), false);
+              expect(body['reviewedCardQuantities'], [7]);
+            }
+            final selections = body['reviewedTargets'] ?? body['targets'];
+            for (final selection in selections as List) {
               final indices = (selection['sourceIndices'] as List).cast<int>();
               final existing = groups
                   .where(
@@ -241,6 +246,26 @@ void main() {
     await s.f.signIn();
     return s;
   }
+
+  test(
+    'paired headers require a matching server and retain seven copies',
+    () async {
+      final s = await setup();
+      const csv =
+          'Product Name,Set,Card Number,Quantity,Qty,Variance,Finish\n'
+          'Fixture,Set,1,,7,,Reverse Holofoil';
+      final session = await CollectionImportSourceSession.prepare(
+        client: s.f.client,
+        csvText: csv,
+      );
+      final row = session.preview.rows.single;
+      expect(row.canImport, true);
+      expect(row.desiredQuantity, 7);
+      expect(row.cardPrintingFinishKey, 'reverse');
+      expect((await session.save(s.f.client)).importedCards, 7);
+      expect(s.copies, hasLength(7));
+    },
+  );
 
   test('blank finish requires exactly one active printing', () async {
     final s = await setup();
