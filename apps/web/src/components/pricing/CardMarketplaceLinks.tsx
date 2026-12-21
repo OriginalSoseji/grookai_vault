@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import CollectorCardContext from "@/components/cards/CollectorCardContext";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -133,11 +133,15 @@ export default function CardMarketplaceLinks(
     cardPrintingId?: string | null;
   },
 ) {
-  const [result, setResult] = useState<
-    { key: string; link: MarketplaceLink | null; error?: boolean } | null
-  >(null);
   const [attempt, setAttempt] = useState(0);
-  const key = `${cardPrintId}:${cardPrintingId ?? ""}:${attempt}`;
+  // Re-selecting the same printing after a switch must wait for a fresh lookup.
+  const key = useMemo(
+    () => ({ cardPrintId, cardPrintingId, attempt }),
+    [cardPrintId, cardPrintingId, attempt],
+  );
+  const [result, setResult] = useState<
+    { key: typeof key; link: MarketplaceLink | null; error?: boolean } | null
+  >(null);
   useEffect(() => {
     if (!cardPrintingId) return;
     let active = true;

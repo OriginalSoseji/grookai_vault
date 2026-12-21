@@ -1,0 +1,3452 @@
+{
+  "version": "SOLGALEO_GRAPH_SECURITY_BEFORE_FRAME_V1",
+  "source_commit": "4ab0609cef134d012bb1dc6e82324c6adeac6603",
+  "target": {
+    "parent": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+    "set": "ba3e2934-838e-4776-b75f-b0ea052c98f8",
+    "reverse": "6dc1e526-d271-4f78-aabc-5a19d5b4c98d",
+    "cosmos": "44d2098c-7df3-5305-a50b-adfdb646ef89",
+    "gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP"
+  },
+  "parent": {
+    "id": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+    "set_id": "ba3e2934-838e-4776-b75f-b0ea052c98f8",
+    "gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP",
+    "name": "Solgaleo",
+    "number_plain": "142",
+    "set_code": "sm12",
+    "variant_key": "cosmic_eclipse_stamp",
+    "identity_domain": "pokemon_eng_standard"
+  },
+  "children": [
+    {
+      "id": "6dc1e526-d271-4f78-aabc-5a19d5b4c98d",
+      "card_print_id": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+      "finish_key": "reverse",
+      "printing_gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP-RH"
+    }
+  ],
+  "counts": {
+    "parents": 273,
+    "children": 548,
+    "reviews": 414
+  },
+  "profiles": [
+    {
+      "finish_key": "cracked_ice",
+      "rows": 2
+    },
+    {
+      "finish_key": "holo",
+      "rows": 100
+    },
+    {
+      "finish_key": "normal",
+      "rows": 252
+    },
+    {
+      "finish_key": "reverse",
+      "rows": 194
+    }
+  ],
+  "whole_set_native_sha256": [
+    {
+      "table": "sets",
+      "rows": 1,
+      "sha256": "479702461c2207d30b3e6e484402bc757591b002f39a652a22ae701edc85da7d"
+    },
+    {
+      "table": "card_prints",
+      "rows": 273,
+      "sha256": "74a86097f21bd826578e0ee762869bb2e4cf0563891aeebe7b45b2580bd4eae2"
+    },
+    {
+      "table": "card_printings",
+      "rows": 548,
+      "sha256": "21644dbc70547b18bf7bcf22d94dceaca0d57c8662785d408f16a61c3afc2722"
+    },
+    {
+      "table": "card_printing_truth_reviews",
+      "rows": 414,
+      "sha256": "b19afb6430d6e6ed4a48d4477dfb41bdf694748b749c408a38b79b9d2bb32e37"
+    },
+    {
+      "table": "card_print_identity",
+      "rows": 273,
+      "sha256": "22387651d559b08ef6af64f2aeb34d3ed6e6f2933d0823f13ad0e553e6c50298"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "schema_name": "public",
+      "relation": "ai_decision_logs",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "ai_decision_logs_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_contributions",
+      "column_name": "snapshot_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "binder_contributions_snapshot_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (snapshot_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_contributions",
+      "column_name": "snapshot_card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "binder_contributions_snapshot_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (snapshot_card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_custom_slots",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "binder_custom_slots_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_custom_slots",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "binder_custom_slots_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binders",
+      "column_name": "cover_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "binders_cover_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (cover_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_candidates",
+      "column_name": "promoted_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "fk_warehouse_candidates_promoted_card_print",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (promoted_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_candidates",
+      "column_name": "promoted_card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "fk_warehouse_candidates_promoted_card_printing",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (promoted_card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_comments",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_comments_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_embeddings",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_embeddings_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_events",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_events_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_events_emit_failures",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_events_emit_failures_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_feed_events",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_feed_events_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_fingerprint_index",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_fingerprint_index_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_interaction_group_states",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "card_interaction_group_states_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_interaction_outcomes",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_interaction_outcomes_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_interactions",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_interactions_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_interactions",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "card_interactions_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_price_observations",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_price_observations_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_price_rollups",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_price_rollups_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_price_ticks",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_price_ticks_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prices",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_prices_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_cameos",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_cameos_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_family_review_queue",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_family_review_queue_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_file_paths",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_file_paths_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_identity_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity_aliases",
+      "column_name": "canonical_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_identity_aliases_canonical_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (canonical_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity_aliases",
+      "column_name": "legacy_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_identity_aliases_legacy_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (legacy_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity_source_evidence",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_identity_source_evidence_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_image_faces",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_image_faces_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_price_curves",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_price_curves_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_species",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_species_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_traits",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_traits_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_visual_descriptions",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_print_visual_descriptions_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_printing_truth_reviews",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "card_printing_truth_reviews_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_printings",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_printings_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_signals",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "card_signals_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_active_price_snapshots",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "ebay_active_price_snapshots_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_active_prices_latest",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "ebay_active_prices_latest_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_discovery_candidates",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "external_discovery_candidates_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_mapping_aliases",
+      "column_name": "canonical_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "external_mapping_aliases_canonical_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (canonical_card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_mappings",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "external_mappings_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_printing_mappings",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "external_printing_mappings_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_scan_selections",
+      "column_name": "selected_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "identity_scan_selections_selected_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (selected_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jungle_edition_identity_links_v1",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "jungle_edition_identity_links_v1_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jungle_edition_identity_links_v1",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "jungle_edition_identity_links_v1_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jungle_edition_identity_links_v1",
+      "column_name": "legacy_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "jungle_edition_identity_links_v1_legacy_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (legacy_card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jungle_slab_intake_receipts_v1",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "jungle_slab_intake_receipts_v1_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jungle_slab_intake_receipts_v1",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "jungle_slab_intake_receipts_v1_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_identity_overrides",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "justtcg_identity_overrides_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_variant_price_snapshots",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "justtcg_variant_price_snapshots_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_variant_prices_latest",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "justtcg_variant_prices_latest_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_variants",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "justtcg_variants_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "listings",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "listings_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) NOT VALID"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_variant_assignments",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_evidence_variant_assignments_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_variant_assignments",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "market_evidence_variant_assignments_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_card_candidates",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_listing_card_candidates_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_rollups",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_listing_rollups_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_pipeline_candidates",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_price_pipeline_candidates_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_pipeline_candidates",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "market_price_pipeline_candidates_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_publication_snapshots",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_price_publication_snapshots_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_publication_snapshots",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "market_price_publication_snapshots_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_qualification_decisions",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_price_qualification_decisions_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_qualification_decisions",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "market_price_qualification_decisions_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_prices",
+      "column_name": "card_id",
+      "target": "card_prints",
+      "constraint_name": "market_prices_card_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_candidates",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_reference_candidates_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_normalized_evidence",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_reference_normalized_evidence_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_signal_rollups",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "market_reference_signal_rollups_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "notification_outbox",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "notification_outbox_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "notifications_log",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "notifications_log_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "onboarding_ladder_events",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "onboarding_ladder_events_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "onboarding_ladder_state",
+      "column_name": "owned_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "onboarding_ladder_state_owned_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (owned_card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "onboarding_ladder_state",
+      "column_name": "wanted_card_print_id",
+      "target": "card_prints",
+      "constraint_name": "onboarding_ladder_state_wanted_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (wanted_card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "pokemon_card_gameplay_details_v1_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_observations",
+      "column_name": "print_id",
+      "target": "card_prints",
+      "constraint_name": "price_observations_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (print_id) REFERENCES card_prints(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_targets",
+      "column_name": "printing_id",
+      "target": "card_printings",
+      "constraint_name": "price_targets_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "prices",
+      "column_name": "card_id",
+      "target": "card_prints",
+      "constraint_name": "prices_card_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pricing_jobs",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "pricing_jobs_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pricing_observations",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "pricing_observations_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pricing_watch",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "pricing_watch_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "scanner_fingerprint_index",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "scanner_fingerprint_index_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "shared_cards",
+      "column_name": "card_id",
+      "target": "card_prints",
+      "constraint_name": "shared_cards_card_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "slab_certs",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "slab_certs_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "slab_provenance_events",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "slab_provenance_events_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgplayer_gym_challenge_edition_bindings_v1",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "tcgplayer_gym_challenge_edition_bindings__card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgplayer_gym_challenge_edition_bindings_v1",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "tcgplayer_gym_challenge_edition_bindings_v1_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "user_card_intents",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "user_card_intents_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "user_card_photos",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "user_card_photos_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_item_instance_dispositions",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "vault_item_instance_dispositions_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_item_instance_dispositions",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "vault_item_instance_dispositions_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_item_instances",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "vault_item_instances_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id)"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_item_instances",
+      "column_name": "card_printing_id",
+      "target": "card_printings",
+      "constraint_name": "vault_item_instances_card_printing_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_items",
+      "column_name": "card_id",
+      "target": "card_prints",
+      "constraint_name": "fk_vault_items_card",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_id) REFERENCES card_prints(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "schema_name": "public",
+      "relation": "want_matches",
+      "column_name": "card_print_id",
+      "target": "card_prints",
+      "constraint_name": "want_matches_card_print_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_print_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "relation": "wishlist_items",
+      "column_name": "card_id",
+      "target": "card_prints",
+      "constraint_name": "wishlist_items_card_id_fkey",
+      "key_count": 1,
+      "target_column": "id",
+      "definition": "FOREIGN KEY (card_id) REFERENCES card_prints(id) ON DELETE CASCADE"
+    }
+  ],
+  "foreign_footprints": [
+    {
+      "relation": "public.ai_decision_logs",
+      "edges": [
+        "ai_decision_logs_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.binder_contributions",
+      "edges": [
+        "binder_contributions_snapshot_card_print_id_fkey",
+        "binder_contributions_snapshot_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.binder_custom_slots",
+      "edges": [
+        "binder_custom_slots_card_print_id_fkey",
+        "binder_custom_slots_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.binders",
+      "edges": [
+        "binders_cover_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.canon_warehouse_candidates",
+      "edges": [
+        "fk_warehouse_candidates_promoted_card_print",
+        "fk_warehouse_candidates_promoted_card_printing"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_comments",
+      "edges": [
+        "card_comments_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_embeddings",
+      "edges": [
+        "card_embeddings_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_events",
+      "edges": [
+        "card_events_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_events_emit_failures",
+      "edges": [
+        "card_events_emit_failures_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_feed_events",
+      "edges": [
+        "card_feed_events_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_fingerprint_index",
+      "edges": [
+        "card_fingerprint_index_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_interaction_group_states",
+      "edges": [
+        "card_interaction_group_states_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_interaction_outcomes",
+      "edges": [
+        "card_interaction_outcomes_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_interactions",
+      "edges": [
+        "card_interactions_card_print_id_fkey",
+        "card_interactions_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_price_observations",
+      "edges": [
+        "card_price_observations_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_price_rollups",
+      "edges": [
+        "card_price_rollups_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_price_ticks",
+      "edges": [
+        "card_price_ticks_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_prices",
+      "edges": [
+        "card_prices_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_cameos",
+      "edges": [
+        "card_print_cameos_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_family_review_queue",
+      "edges": [
+        "card_print_family_review_queue_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_file_paths",
+      "edges": [
+        "card_print_file_paths_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_identity",
+      "edges": [
+        "card_print_identity_card_print_id_fkey"
+      ],
+      "rows": 1,
+      "sha256": "5c89807dc11df1a7990effc30162fc9e5101d696ce55065315fa1405907de006"
+    },
+    {
+      "relation": "public.card_print_identity_aliases",
+      "edges": [
+        "card_print_identity_aliases_canonical_card_print_id_fkey",
+        "card_print_identity_aliases_legacy_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_identity_source_evidence",
+      "edges": [
+        "card_print_identity_source_evidence_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_image_faces",
+      "edges": [
+        "card_print_image_faces_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_price_curves",
+      "edges": [
+        "card_print_price_curves_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_print_species",
+      "edges": [
+        "card_print_species_card_print_id_fkey"
+      ],
+      "rows": 1,
+      "sha256": "a09247536d2fbb84ab3d49329f212f10bef683ccd2045addf2b1617893ebb7cb"
+    },
+    {
+      "relation": "public.card_print_traits",
+      "edges": [
+        "card_print_traits_card_print_id_fkey"
+      ],
+      "rows": 2,
+      "sha256": "1d14e80a29d1e4451ce9d7e265bb670938e4525dddd13af2426600201c38257f"
+    },
+    {
+      "relation": "public.card_print_visual_descriptions",
+      "edges": [
+        "card_print_visual_descriptions_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_printing_truth_reviews",
+      "edges": [
+        "card_printing_truth_reviews_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.card_printings",
+      "edges": [
+        "card_printings_card_print_id_fkey"
+      ],
+      "rows": 1,
+      "sha256": "e332c087ec18c6576c7b5837f87741f345afd2f6b4982ff58b52c6d130219ea5"
+    },
+    {
+      "relation": "public.card_signals",
+      "edges": [
+        "card_signals_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.ebay_active_price_snapshots",
+      "edges": [
+        "ebay_active_price_snapshots_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.ebay_active_prices_latest",
+      "edges": [
+        "ebay_active_prices_latest_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.external_discovery_candidates",
+      "edges": [
+        "external_discovery_candidates_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.external_mapping_aliases",
+      "edges": [
+        "external_mapping_aliases_canonical_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.external_mappings",
+      "edges": [
+        "external_mappings_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.external_printing_mappings",
+      "edges": [
+        "external_printing_mappings_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.identity_scan_selections",
+      "edges": [
+        "identity_scan_selections_selected_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.jungle_edition_identity_links_v1",
+      "edges": [
+        "jungle_edition_identity_links_v1_card_print_id_fkey",
+        "jungle_edition_identity_links_v1_card_printing_id_fkey",
+        "jungle_edition_identity_links_v1_legacy_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.jungle_slab_intake_receipts_v1",
+      "edges": [
+        "jungle_slab_intake_receipts_v1_card_print_id_fkey",
+        "jungle_slab_intake_receipts_v1_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.justtcg_identity_overrides",
+      "edges": [
+        "justtcg_identity_overrides_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.justtcg_variant_price_snapshots",
+      "edges": [
+        "justtcg_variant_price_snapshots_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.justtcg_variant_prices_latest",
+      "edges": [
+        "justtcg_variant_prices_latest_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.justtcg_variants",
+      "edges": [
+        "justtcg_variants_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.listings",
+      "edges": [
+        "listings_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_evidence_variant_assignments",
+      "edges": [
+        "market_evidence_variant_assignments_card_print_id_fkey",
+        "market_evidence_variant_assignments_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_listing_card_candidates",
+      "edges": [
+        "market_listing_card_candidates_card_print_id_fkey"
+      ],
+      "rows": 25,
+      "sha256": "38f292e2b828b3d51689eb2af131f4efd15920a828aeba11d769d20a52035576"
+    },
+    {
+      "relation": "public.market_listing_rollups",
+      "edges": [
+        "market_listing_rollups_card_print_id_fkey"
+      ],
+      "rows": 4,
+      "sha256": "9652d696a7a14a44c0673dd43f4120d8c2c52a8f2f958ba63584ae19a9e7a2f7"
+    },
+    {
+      "relation": "public.market_price_pipeline_candidates",
+      "edges": [
+        "market_price_pipeline_candidates_card_print_id_fkey",
+        "market_price_pipeline_candidates_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_price_publication_snapshots",
+      "edges": [
+        "market_price_publication_snapshots_card_print_id_fkey",
+        "market_price_publication_snapshots_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_price_qualification_decisions",
+      "edges": [
+        "market_price_qualification_decisions_card_print_id_fkey",
+        "market_price_qualification_decisions_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_prices",
+      "edges": [
+        "market_prices_card_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_reference_candidates",
+      "edges": [
+        "market_reference_candidates_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_reference_normalized_evidence",
+      "edges": [
+        "market_reference_normalized_evidence_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.market_reference_signal_rollups",
+      "edges": [
+        "market_reference_signal_rollups_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.notification_outbox",
+      "edges": [
+        "notification_outbox_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.notifications_log",
+      "edges": [
+        "notifications_log_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.onboarding_ladder_events",
+      "edges": [
+        "onboarding_ladder_events_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.onboarding_ladder_state",
+      "edges": [
+        "onboarding_ladder_state_owned_card_print_id_fkey",
+        "onboarding_ladder_state_wanted_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.pokemon_card_gameplay_details_v1",
+      "edges": [
+        "pokemon_card_gameplay_details_v1_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.price_observations",
+      "edges": [
+        "price_observations_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.price_targets",
+      "edges": [
+        "price_targets_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.prices",
+      "edges": [
+        "prices_card_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.pricing_jobs",
+      "edges": [
+        "pricing_jobs_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.pricing_observations",
+      "edges": [
+        "pricing_observations_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.pricing_watch",
+      "edges": [
+        "pricing_watch_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.scanner_fingerprint_index",
+      "edges": [
+        "scanner_fingerprint_index_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.shared_cards",
+      "edges": [
+        "shared_cards_card_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.slab_certs",
+      "edges": [
+        "slab_certs_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.slab_provenance_events",
+      "edges": [
+        "slab_provenance_events_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.tcgplayer_gym_challenge_edition_bindings_v1",
+      "edges": [
+        "tcgplayer_gym_challenge_edition_bindings__card_printing_id_fkey",
+        "tcgplayer_gym_challenge_edition_bindings_v1_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.user_card_intents",
+      "edges": [
+        "user_card_intents_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.user_card_photos",
+      "edges": [
+        "user_card_photos_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.vault_item_instance_dispositions",
+      "edges": [
+        "vault_item_instance_dispositions_card_print_id_fkey",
+        "vault_item_instance_dispositions_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.vault_item_instances",
+      "edges": [
+        "vault_item_instances_card_print_id_fkey",
+        "vault_item_instances_card_printing_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.vault_items",
+      "edges": [
+        "fk_vault_items_card"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.want_matches",
+      "edges": [
+        "want_matches_card_print_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relation": "public.wishlist_items",
+      "edges": [
+        "wishlist_items_card_id_fkey"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "json_inventory": [
+    {
+      "schema_name": "grookai_square",
+      "relation": "allocations",
+      "column_name": "source_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "operations",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "operations",
+      "column_name": "projection",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "operations",
+      "column_name": "receipt",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "operations",
+      "column_name": "source_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "order_observations",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "run_details",
+      "column_name": "error_detail",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "stock_operations",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "stock_operations",
+      "column_name": "receipt",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "stock_operations",
+      "column_name": "source_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "targets",
+      "column_name": "last_synced_projection",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_square",
+      "relation": "vault_removal_readbacks_v1",
+      "column_name": "source_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "relation": "events",
+      "column_name": "data",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "relation": "requests",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "relation": "rules",
+      "column_name": "definition",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "relation": "worker_runs",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "admin_change_checkpoints",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ai_decision_logs",
+      "column_name": "input",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ai_decision_logs",
+      "column_name": "output",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "alerts",
+      "column_name": "rule",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "audit_card_image_backfill_v1_backup_20260520",
+      "column_name": "ai_metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "audit_card_image_backfill_v1_backup_20260520",
+      "column_name": "data_quality_flags",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "audit_card_image_backfill_v1_backup_20260520",
+      "column_name": "external_ids",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "audit_card_image_backfill_v1_backup_20260520",
+      "column_name": "image_res",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "audit_card_image_backfill_v1_backup_20260520",
+      "column_name": "variants",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "backup_card_prints_null_utc",
+      "column_name": "external_ids",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_activity_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_idempotency_keys",
+      "column_name": "response",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "binder_template_versions",
+      "column_name": "definition",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_candidate_events",
+      "column_name": "metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_candidate_evidence",
+      "column_name": "metadata_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_candidates",
+      "column_name": "claimed_identity_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_candidates",
+      "column_name": "reference_hints_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "canon_warehouse_promotion_staging",
+      "column_name": "frozen_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_comments",
+      "column_name": "metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_events_emit_failures",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_feed_events",
+      "column_name": "metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_price_observations",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_price_rollups",
+      "column_name": "source_breakdown",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_family_review_queue",
+      "column_name": "evidence_subject",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity",
+      "column_name": "identity_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity_aliases",
+      "column_name": "authority_decision",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity_source_evidence",
+      "column_name": "evidence_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_identity_source_evidence",
+      "column_name": "evidence_subject",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_image_faces",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_price_curves",
+      "column_name": "raw_json",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_species",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_print_visual_descriptions",
+      "column_name": "visual_attributes",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_printing_truth_reviews",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints",
+      "column_name": "ai_metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints",
+      "column_name": "data_quality_flags",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints",
+      "column_name": "external_ids",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints",
+      "column_name": "image_res",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints",
+      "column_name": "variants",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints_backup_20251115",
+      "column_name": "external_ids",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_prints_backup_20251115",
+      "column_name": "variants",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_visual_description_runs",
+      "column_name": "artifact_hashes",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "card_visual_description_runs",
+      "column_name": "pricing_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "catalog_game_release_controls",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "catalog_set_release_controls",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "catalog_submissions_v1",
+      "column_name": "signals",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "collector_intake_control_events_v1",
+      "column_name": "error_detail",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "collector_intake_control_events_v1",
+      "column_name": "next_state",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "collector_intake_control_events_v1",
+      "column_name": "previous_state",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "collector_memory_prompt_state",
+      "column_name": "prompt_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshot_analyses",
+      "column_name": "defects",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshot_analyses",
+      "column_name": "measurements",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshot_analyses",
+      "column_name": "scan_quality",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshots",
+      "column_name": "defects",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshots",
+      "column_name": "device_meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshots",
+      "column_name": "images",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshots",
+      "column_name": "measurements",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "condition_snapshots",
+      "column_name": "scan_quality",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "contract_violations",
+      "column_name": "payload_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "dev_audit",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_control_events_v1",
+      "column_name": "next_state",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_control_events_v1",
+      "column_name": "previous_state",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_drafts_v1",
+      "column_name": "copy_identity",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_drafts_v1",
+      "column_name": "fee_quote",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_drafts_v1",
+      "column_name": "input",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_drafts_v1",
+      "column_name": "prepared_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_operations_v1",
+      "column_name": "receipts",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_operations_v1",
+      "column_name": "snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ebay_seller_reservations_v1",
+      "column_name": "release_evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_cache",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_discovery_candidates",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_mapping_aliases",
+      "column_name": "metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_mappings",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "external_printing_mappings",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "fingerprint_provenance_events",
+      "column_name": "event_metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "finish_keys",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "founder_work_item_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "founder_work_items",
+      "column_name": "command_policy",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "founder_work_items",
+      "column_name": "exclusions",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "founder_work_items",
+      "column_name": "plan_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "founder_work_items",
+      "column_name": "scope",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_scan_event_results",
+      "column_name": "candidates",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_scan_event_results",
+      "column_name": "signals",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_scan_events",
+      "column_name": "candidates",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_scan_events",
+      "column_name": "signals",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_snapshots",
+      "column_name": "images",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "identity_snapshots",
+      "column_name": "scan_quality",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "ingestion_jobs",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "inventory_sale_fee_snapshots",
+      "column_name": "lines",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "job_logs",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jobs",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "jungle_slab_intake_receipts_v1",
+      "column_name": "provider_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_identity_overrides",
+      "column_name": "notes",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_set_mappings",
+      "column_name": "notes",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "justtcg_variant_price_snapshots",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_lifecycle_events",
+      "column_name": "event_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_observations",
+      "column_name": "identity_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_observations",
+      "column_name": "source_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_price_review_events",
+      "column_name": "action_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_review_action_events",
+      "column_name": "action_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_review_dispositions",
+      "column_name": "blocker_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_review_dispositions",
+      "column_name": "evidence_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_review_dispositions",
+      "column_name": "review_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_review_dispositions",
+      "column_name": "source_mix",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_slab_review_events",
+      "column_name": "action_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_evidence_variant_assignments",
+      "column_name": "assignment_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_acquisition_runs",
+      "column_name": "options",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_acquisition_runs",
+      "column_name": "summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_candidate_cleanup_events",
+      "column_name": "action_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_card_candidates",
+      "column_name": "condition_features",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_card_candidates",
+      "column_name": "finish_features",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_card_candidates",
+      "column_name": "number_features",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_card_candidates",
+      "column_name": "set_features",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_card_candidates",
+      "column_name": "title_features",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_price_events",
+      "column_name": "event_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_query_cache",
+      "column_name": "query_filters",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_query_cache",
+      "column_name": "target_hints",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_raw_snapshots",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_rollups",
+      "column_name": "exclusion_counts",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_listing_rollups",
+      "column_name": "rollup_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_pipeline_candidates",
+      "column_name": "candidate_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_pipeline_phase_attempts",
+      "column_name": "resumability_data",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_pipeline_runs",
+      "column_name": "reconciliation",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_pipeline_runs",
+      "column_name": "resumability_data",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_publication_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_publication_sets",
+      "column_name": "reconciliation",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_price_qualification_decisions",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_pricing_pipeline_phase_runs",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_acquisition_runs",
+      "column_name": "options",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_acquisition_runs",
+      "column_name": "summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_candidates",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_coverage_reports",
+      "column_name": "counts",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_coverage_reports",
+      "column_name": "samples",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_coverage_reports",
+      "column_name": "source_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_normalized_evidence",
+      "column_name": "normalized_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_raw_snapshots",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_signal_rollups",
+      "column_name": "signal_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "market_reference_signal_rollups",
+      "column_name": "source_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_card_print_species_backup_20260519",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "column_name": "ai_metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "column_name": "data_quality_flags",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "column_name": "external_ids",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "column_name": "image_res",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_card_prints_backup_20260519",
+      "column_name": "variants",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_external_mappings_backup_20260519",
+      "column_name": "meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_warehouse_candidates_backup_20260519",
+      "column_name": "claimed_identity_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "me03_master_set_repair_v1_warehouse_candidates_backup_20260519",
+      "column_name": "reference_hints_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "mtg_canonical_import_batches",
+      "column_name": "execution_boundaries",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "mtg_canonical_import_batches",
+      "column_name": "row_counts",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "mtg_canonical_import_rows",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "north_star_weekly_rollups",
+      "column_name": "input_row_counts",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "notification_emit_failures",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "notification_outbox",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "onboarding_ladder_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "one_piece_canonical_import_batches",
+      "column_name": "execution_boundaries",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "one_piece_canonical_import_batches",
+      "column_name": "row_counts",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "one_piece_canonical_import_rows",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_agent_runs",
+      "column_name": "progress",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_agent_runs",
+      "column_name": "summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_agents",
+      "column_name": "escalation_policy",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_command_attempts",
+      "column_name": "error_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_command_attempts",
+      "column_name": "preflight",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_command_attempts",
+      "column_name": "reconciliation",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_command_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_commands",
+      "column_name": "error_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_commands",
+      "column_name": "frozen_scope",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_commands",
+      "column_name": "result_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_evidence_objects",
+      "column_name": "metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_incident_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_incidents",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_notification_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "operations_outcome_workflow_stage_receipts",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "abilities",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "attacks",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "resistances",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "retreat_cost",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "rules",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_card_gameplay_details_v1",
+      "column_name": "weaknesses",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pokemon_species",
+      "column_name": "source_ref",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "portfolio_history_points",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "portfolio_history_points",
+      "column_name": "observation",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "portfolio_history_points",
+      "column_name": "summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "portfolio_history_requests",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_observations",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_rollup_config",
+      "column_name": "weights",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_target_events",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_target_requests",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_target_requests",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "price_targets",
+      "column_name": "reference",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pricing_observations",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "pulse_daily_job_state",
+      "column_name": "last_result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "quarantine_records",
+      "column_name": "payload_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "raw_imports",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "scanner_fingerprint_index",
+      "column_name": "source_detail",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "scans",
+      "column_name": "defects",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "scans",
+      "column_name": "device_meta",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "scans",
+      "column_name": "images",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_candidate_reviews",
+      "column_name": "decision_evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_candidates",
+      "column_name": "candidate_identity",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_candidates",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_game_release_controls",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_pricing_lane_qualifications",
+      "column_name": "qualification_evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_variant_evidence",
+      "column_name": "normalized_value",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sealed_product_variants",
+      "column_name": "explicit_contents",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "set_sync_audit",
+      "column_name": "extra",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "set_sync_audit",
+      "column_name": "fix",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "set_sync_audit",
+      "column_name": "missing",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "sets",
+      "column_name": "source",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "slab_certs",
+      "column_name": "label_metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "slab_certs",
+      "column_name": "subgrades",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "slab_provenance_events",
+      "column_name": "event_metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_artifacts",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_artifacts",
+      "column_name": "response_headers",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_categories",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_groups",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_price_daily_observations",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_products",
+      "column_name": "extended_data",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_products",
+      "column_name": "presale_info",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_products",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgcsv_source_sync_runs",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgdex_cards",
+      "column_name": "raw",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgdex_sets",
+      "column_name": "printed_total",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgdex_sets",
+      "column_name": "raw",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgplayer_gym_challenge_edition_assignments_v1",
+      "column_name": "assignment_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "tcgplayer_jungle_edition_assignments_v1",
+      "column_name": "assignment_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "unmatched_price_rows",
+      "column_name": "raw_payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "user_card_intents",
+      "column_name": "metadata",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "user_entitlements",
+      "column_name": "features",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_collection_import_documents_v2",
+      "column_name": "source_rows",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_collection_import_groups_v2",
+      "column_name": "target",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_collection_import_receipts_v2",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_collection_import_receipts_v3",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_copy_cost_requests",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_copy_cost_requests",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_import_receipts_v1",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_intake_allocation_events",
+      "column_name": "snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_intake_batches",
+      "column_name": "snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_intake_commit_receipts_v1",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_intake_items",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_intake_operations_v1",
+      "column_name": "error_detail",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_intake_operations_v1",
+      "column_name": "result_summary",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_item_instances",
+      "column_name": "intake_allocation",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_sealed_requests_v1",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vault_sealed_requests_v1",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_batch_intake_receipts",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_billing_accounts",
+      "column_name": "closeout_reviews",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_billing_closed_accounts",
+      "column_name": "financial_snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_event_requests",
+      "column_name": "after_state",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_event_requests",
+      "column_name": "before_state",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_event_requests",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_event_requests",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_order_observations",
+      "column_name": "evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_order_refund_observations",
+      "column_name": "inventory",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_orders",
+      "column_name": "offer",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_orders",
+      "column_name": "seller",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_receipt_books",
+      "column_name": "book",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_receipt_deliveries",
+      "column_name": "receipt",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sale_cost_correction_requests",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sale_cost_snapshots",
+      "column_name": "snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sales_cart_cancellations",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sales_cart_receipts",
+      "column_name": "dispositions",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sales_cart_receipts",
+      "column_name": "receipt",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sales_cart_receipts",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sales_catalog_adds",
+      "column_name": "request",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_sales_catalog_adds",
+      "column_name": "result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_seller_accounts",
+      "column_name": "adoption_evidence",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_seller_accounts",
+      "column_name": "controller",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_stock_reservations",
+      "column_name": "offer",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_store_custom_product_events",
+      "column_name": "snapshot",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_store_team_events",
+      "column_name": "details",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "vendor_store_team_requests",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "want_match_job_state",
+      "column_name": "last_result",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "want_matches",
+      "column_name": "payload",
+      "relkind": "r"
+    },
+    {
+      "schema_name": "public",
+      "relation": "web_events",
+      "column_name": "metadata",
+      "relkind": "r"
+    }
+  ],
+  "security_sha256": "b30203eb773aa51384c5d26b5f0c634c5b5f41ca212262dc68d725963766cd5a",
+  "insert_effect_sha256": "6e09d4294a08b60725c1e669a4221389120a957ed14754fb5f44bfdc3aed8b77",
+  "source_originals": [
+    {
+      "id": "primary-report-html",
+      "sha256": "76fb7708d4eb1e15f6ee89fd7423e85fa52f7a703141e1e108e485cdfc833f22",
+      "bytes": 85185
+    },
+    {
+      "id": "collector-page-html",
+      "sha256": "2a0c4bcf63a55eb558e5164e5ee7efdb580678cf19d8229287d9157d6f57d6ba",
+      "bytes": 785017
+    },
+    {
+      "id": "primary-english-render",
+      "sha256": "9d74ffe357ce0acbbba7cb26b378667fff2d4b45aab56dddf4b5ea505978da88",
+      "bytes": 672580
+    },
+    {
+      "id": "collector-english-front",
+      "sha256": "bdbe7ebc95755abf749630173b92bc8d427abd16ae611a3344970ceb014b04aa",
+      "bytes": 827573
+    }
+  ],
+  "production_execution_ready": false,
+  "whole_set_completion": false,
+  "json_data_scanned": false,
+  "production_writer_conservation_qualified": false,
+  "fingerprint": "b522f86b0f4310de31ca54b5c3eb200f642a75b7799c4db09c8fedf3b93d1ff5"
+}

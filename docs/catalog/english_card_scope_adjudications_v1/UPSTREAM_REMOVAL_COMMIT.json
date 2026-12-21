@@ -1,0 +1,105 @@
+{
+  "recorded_at": "2026-12-16T00:15:27.245Z",
+  "captured_via": "GitHub connector read",
+  "payload": {
+    "sha": "22c16afd34d6bd04ad5f3163bfe68140036d7634",
+    "node_id": "C_kwDODmdTb9oAKDIyYzE2YWZkMzRkNmJkMDRhZDVmMzE2M2JmZTY4MTQwMDM2ZDc2MzQ",
+    "commit": {
+      "author": {
+        "name": "Josh Walker",
+        "email": "joshwalker.oni@gmail.com",
+        "date": "2026-11-19T14:57:43Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-19T14:57:43Z"
+      },
+      "message": "removed card (#2598)",
+      "tree": {
+        "sha": "b866b5ea67bff5e03ce27b8caeea4d9cf8cc1b24",
+        "url": "https://api.github.com/repos/tcgdex/cards-database/git/trees/b866b5ea67bff5e03ce27b8caeea4d9cf8cc1b24"
+      },
+      "url": "https://api.github.com/repos/tcgdex/cards-database/git/commits/22c16afd34d6bd04ad5f3163bfe68140036d7634",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq/w5nCRC1aQ7uu5UhlAAALmYQADRsM1jbAGunm+lZrYapBmb4\nJIpwYX+0qTKWG4bMR5UellCBIwZurHocVcue1iRrqt1RBnhSQZH9VQwDUG5SWs8h\nse7lGnaHcS1M1XIL84HDuImuwOedmSE51JdU1IpcnE1yWvaXAUItgTiEbi/tT7sK\nJjCWv0SCsC8Fkafk7XtyqXZXMWFo8vsYr+PDcpaAqhibWZl92K1n7YBzZr7/hReN\nu84dxiN1fXS3uaGGOvxnbrN5wtp4tcsX4VJZmCMNE4CZcuF7qV/DfBLZNymk87Mu\nND/mThQEnoM82CdwdXnUsVmwrDgtc8iMNYz9zPxKVuhFkrjLPyoVMBm2fcKiMj4B\nNkSVoNJjhZsKmuF+tebaLvqmb9Wjvx5iP+Q9RDGhOZExNCsJVS8YsKZB7uZJ/lNQ\n/Vbk3KpvIt6sc5Zx/viReqNlY2M0yeRYCI+oRRZgONOk8k+/j953jHmAXMwaoOR4\nNlXSc9oUc+j0adwhPz0Y/QSd5n1CAyoUT3EF4ACLpODvWaXRRhSc/vDJC12Z4ajf\nrfADEbx5KowZCyVyJftfcrm1AKEXAxHbUiWX3G7WdeKSbpMGDGHLyuUU/znflsoh\nor0/nQ1WsiiRARGFY+6XeP4jXy2bkUoVZ4Na4vyseHkES9EA0cvj7cVMGdG+6Xbk\nsmzrdN1p4+wNY3VpJszq\n=K8nQ\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree b866b5ea67bff5e03ce27b8caeea4d9cf8cc1b24\nparent da1ab5cb1cb91ad7b521b7750422c006717062f0\nauthor Josh Walker <joshwalker.oni@gmail.com> 1795100263 +0000\ncommitter GitHub <noreply@github.com> 1795100263 +0000\n\nremoved card (#2598)",
+        "verified_at": "2026-11-19T14:57:43Z"
+      }
+    },
+    "url": "https://api.github.com/repos/tcgdex/cards-database/commits/22c16afd34d6bd04ad5f3163bfe68140036d7634",
+    "html_url": "https://github.com/tcgdex/cards-database/commit/22c16afd34d6bd04ad5f3163bfe68140036d7634",
+    "comments_url": "https://api.github.com/repos/tcgdex/cards-database/commits/22c16afd34d6bd04ad5f3163bfe68140036d7634/comments",
+    "author": {
+      "login": "jswalks",
+      "id": 51703643,
+      "node_id": "MDQ6VXNlcjUxNzAzNjQz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/51703643?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jswalks",
+      "html_url": "https://github.com/jswalks",
+      "followers_url": "https://api.github.com/users/jswalks/followers",
+      "following_url": "https://api.github.com/users/jswalks/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jswalks/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jswalks/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jswalks/subscriptions",
+      "organizations_url": "https://api.github.com/users/jswalks/orgs",
+      "repos_url": "https://api.github.com/users/jswalks/repos",
+      "events_url": "https://api.github.com/users/jswalks/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jswalks/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "da1ab5cb1cb91ad7b521b7750422c006717062f0",
+        "url": "https://api.github.com/repos/tcgdex/cards-database/commits/da1ab5cb1cb91ad7b521b7750422c006717062f0",
+        "html_url": "https://github.com/tcgdex/cards-database/commit/da1ab5cb1cb91ad7b521b7750422c006717062f0"
+      }
+    ],
+    "stats": {
+      "total": 18,
+      "additions": 0,
+      "deletions": 18
+    },
+    "files": [
+      {
+        "sha": "87e69932c8c6ebd7d7249503e3d7d68db65f3092",
+        "filename": "data/Sun & Moon/Detective Pikachu/25.ts",
+        "status": "removed",
+        "additions": 0,
+        "deletions": 18,
+        "changes": 18,
+        "blob_url": "https://github.com/tcgdex/cards-database/blob/da1ab5cb1cb91ad7b521b7750422c006717062f0/data%2FSun%20%26%20Moon%2FDetective%20Pikachu%2F25.ts",
+        "raw_url": "https://github.com/tcgdex/cards-database/raw/da1ab5cb1cb91ad7b521b7750422c006717062f0/data%2FSun%20%26%20Moon%2FDetective%20Pikachu%2F25.ts",
+        "contents_url": "https://api.github.com/repos/tcgdex/cards-database/contents/data%2FSun%20%26%20Moon%2FDetective%20Pikachu%2F25.ts?ref=da1ab5cb1cb91ad7b521b7750422c006717062f0",
+        "patch": "@@ -1,18 +0,0 @@\n-import { Card } from '../../../interfaces'\n-import Set from '../Detective Pikachu'\n-\n-const card: Card = {\n-\tname: {\n-\t\ten: \"Lt. Yoshida\",\n-\t},\n-\trarity: \"Promo\",\n-\tcategory: \"Trainer\",\n-\n-\tset: Set,\n-\n-\tcameoDexIds: [209],\n-\n-\ttrainerType: \"Supporter\",\n-}\n-\n-export default card"
+      }
+    ]
+  }
+}

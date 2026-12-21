@@ -867,6 +867,7 @@ export async function GET(request: NextRequest) {
             }))
           : resolveQueryWithMeta(routedQuery, {
               mode: "ranked",
+              signal: resolutionSignal,
               sortMode,
               exactSetCode: effectiveExactSetCode,
               exactReleaseYear,

@@ -1,0 +1,391 @@
+{
+  "source_only_not_canonical_or_finish_authority": true,
+  "files": [
+    {
+      "file": "serebii_dp_p.html",
+      "sha256": "0f0e49721d83866de245e8904335d0e72f143280cf1083813625b6367205f504",
+      "bytes": 194245,
+      "original_receipt": [
+        {
+          "url": "https://www.serebii.net/card/dp-ppromos/",
+          "file": "SEREBII_DP_P.html",
+          "started_at": "2026-12-15T20:02:58.600Z",
+          "production_writes": 0,
+          "status": 200,
+          "final_url": "https://www.serebii.net/card/dp-ppromos/",
+          "bytes": 194245,
+          "sha256": "0f0e49721d83866de245e8904335d0e72f143280cf1083813625b6367205f504",
+          "passed": true,
+          "finished_at": "2026-12-15T20:02:59.283Z"
+        },
+        {
+          "url": "https://api.tcgdex.net/v2/ja/sets/DPP",
+          "file": "TCGDEX_DPP.json",
+          "started_at": "2026-12-15T20:02:59.283Z",
+          "production_writes": 0,
+          "status": 404,
+          "final_url": "https://api.tcgdex.net/v2/ja/sets/DPP",
+          "bytes": 163,
+          "sha256": "2a131b948bcb695b68a683922603f759afd4bc7127ae0db7bb662a59a2b19d7b",
+          "error": "Expected values to be strictly equal:\n\n404 !== 200\n",
+          "finished_at": "2026-12-15T20:02:59.658Z"
+        }
+      ]
+    },
+    {
+      "file": "official_50732.html",
+      "sha256": "56fb88bd324a95586e50340abca14b6fd4ceb96b26fd9cb188dba1942751ff78",
+      "bytes": 10121,
+      "original_receipt": {
+        "card_id": "50732",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50732/regu/all",
+        "file": "OFFICIAL_DETAIL_50732.html",
+        "started_at": "2026-12-15T20:40:24.533Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_4.json",
+        "source_search_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 10121,
+        "sha256": "56fb88bd324a95586e50340abca14b6fd4ceb96b26fd9cb188dba1942751ff78",
+        "detail": {
+          "card_id": "50732",
+          "printed_name": "サーナイトEX",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050732_P_MSANAITOIEKKUSU.jpg",
+          "card_number_raw": "156",
+          "card_number_numerator": 156,
+          "card_number_denominator": 103,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "5ban Graphics",
+          "hp": 210,
+          "category": "M進化",
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": "103",
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'サーナイトEX'\n- 'メガサーナイトEX'\n",
+        "finished_at": "2026-12-15T20:40:24.772Z"
+      }
+    },
+    {
+      "file": "official_50736.html",
+      "sha256": "42207d36a33da38169b2bf80bdc2ae86468293936628f83ead5f15c44d2e7d7a",
+      "bytes": 10271,
+      "original_receipt": {
+        "card_id": "50736",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50736/regu/all",
+        "file": "OFFICIAL_DETAIL_50736.html",
+        "started_at": "2026-12-15T20:40:25.486Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_4.json",
+        "source_search_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 10271,
+        "sha256": "42207d36a33da38169b2bf80bdc2ae86468293936628f83ead5f15c44d2e7d7a",
+        "detail": {
+          "card_id": "50736",
+          "printed_name": "ピカチュウ&ゼクロムGX",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050736_P_PIKACHIXYUUANDOZEKUROMUJIEKKUSU.jpg",
+          "card_number_raw": "160",
+          "card_number_numerator": 160,
+          "card_number_denominator": 103,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "Mitsuhiro Arita",
+          "hp": 240,
+          "category": "たね",
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": "103",
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ピカチュウ&ゼクロムGX'\n- 'ピカチュウ&amp;ゼクロムGX'\n         ^\n",
+        "finished_at": "2026-12-15T20:40:25.729Z"
+      }
+    },
+    {
+      "file": "official_50742.html",
+      "sha256": "78cb796d18f1f8ac2821afee19f311b1c16512e720314f4bb04a13e93088290b",
+      "bytes": 8401,
+      "original_receipt": {
+        "card_id": "50742",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50742/regu/all",
+        "file": "OFFICIAL_DETAIL_50742.html",
+        "started_at": "2026-12-15T20:40:26.926Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_5.json",
+        "source_search_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 8401,
+        "sha256": "78cb796d18f1f8ac2821afee19f311b1c16512e720314f4bb04a13e93088290b",
+        "detail": {
+          "card_id": "50742",
+          "printed_name": "ハイパーボール",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050742_T_HAIPABORU.jpg",
+          "card_number_raw": "101",
+          "card_number_numerator": 101,
+          "card_number_denominator": 103,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "Yuka Morii",
+          "hp": null,
+          "category": null,
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": "103",
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "passed": true,
+        "finished_at": "2026-12-15T20:40:27.155Z"
+      }
+    },
+    {
+      "file": "official_50715.html",
+      "sha256": "534c9a552689a9e88e57344b32eb33c3889bc1a39cf0cded128c26169b6fbd64",
+      "bytes": 8399,
+      "original_receipt": {
+        "card_id": "50715",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50715/regu/all",
+        "file": "OFFICIAL_DETAIL_50715.html",
+        "started_at": "2026-12-15T20:40:27.609Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_5.json",
+        "source_search_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 8399,
+        "sha256": "534c9a552689a9e88e57344b32eb33c3889bc1a39cf0cded128c26169b6fbd64",
+        "detail": {
+          "card_id": "50715",
+          "printed_name": "カスミ",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050715_T_KASUMI.jpg",
+          "card_number_raw": "138",
+          "card_number_numerator": 138,
+          "card_number_denominator": 103,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "Ken Sugimori",
+          "hp": null,
+          "category": null,
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": "103",
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "passed": true,
+        "finished_at": "2026-12-15T20:40:27.843Z"
+      }
+    },
+    {
+      "file": "official_50745.html",
+      "sha256": "41f9292b6cff78ed6f33dede29bf33e594ad28262aa90775f275ff8be05c6716",
+      "bytes": 8115,
+      "original_receipt": {
+        "card_id": "50745",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50745/regu/all",
+        "file": "OFFICIAL_DETAIL_50745.html",
+        "started_at": "2026-12-15T20:40:28.082Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_5.json",
+        "source_search_sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 8115,
+        "sha256": "41f9292b6cff78ed6f33dede29bf33e594ad28262aa90775f275ff8be05c6716",
+        "detail": {
+          "card_id": "50745",
+          "printed_name": "基本草エネルギー",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050745_E_KIHONKUSAENERUGI.jpg",
+          "card_number_raw": null,
+          "card_number_numerator": null,
+          "card_number_denominator": null,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "YOSHIROTTEN",
+          "hp": null,
+          "category": null,
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": null,
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "passed": true,
+        "finished_at": "2026-12-15T20:40:28.387Z"
+      }
+    },
+    {
+      "file": "official_50728.html",
+      "sha256": "80e7d56cd39a9102f3a3949bb626f8a9e8ac9e932f06c2671d2ea66c80ae6b42",
+      "bytes": 10836,
+      "original_receipt": {
+        "card_id": "50728",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50728/regu/all",
+        "file": "OFFICIAL_DETAIL_50728.html",
+        "started_at": "2026-12-15T20:40:23.738Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_4.json",
+        "source_search_sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 10836,
+        "sha256": "80e7d56cd39a9102f3a3949bb626f8a9e8ac9e932f06c2671d2ea66c80ae6b42",
+        "detail": {
+          "card_id": "50728",
+          "printed_name": "ダークライ＆クレセリアLEGEND",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/legend/M6a/050728_P_DAKURAIANDOKURESERIAREJIENDO.jpg",
+          "card_number_raw": "151",
+          "card_number_numerator": 151,
+          "card_number_denominator": 103,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "Shinji Higuchi",
+          "hp": 150,
+          "category": "伝説",
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": "103",
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "passed": true,
+        "finished_at": "2026-12-15T20:40:23.963Z"
+      }
+    },
+    {
+      "file": "OFFICIAL_PG961_PAGE_1.json",
+      "sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a",
+      "bytes": 9829,
+      "original_receipt": {
+        "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=1",
+        "file": "OFFICIAL_PG961_PAGE_1.json",
+        "started_at": "2026-12-15T20:39:44.207Z",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 9829,
+        "sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a",
+        "finished_at": "2026-12-15T20:39:45.086Z"
+      }
+    },
+    {
+      "file": "OFFICIAL_PG961_PAGE_2.json",
+      "sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec",
+      "bytes": 9837,
+      "original_receipt": {
+        "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=2",
+        "file": "OFFICIAL_PG961_PAGE_2.json",
+        "started_at": "2026-12-15T20:39:45.086Z",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 9837,
+        "sha256": "c4e1cd393aa7cb64b4f2b2657e20699a20173fe9b03bbe3a0151ef65add569ec",
+        "finished_at": "2026-12-15T20:39:45.836Z"
+      }
+    },
+    {
+      "file": "OFFICIAL_PG961_PAGE_3.json",
+      "sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418",
+      "bytes": 9836,
+      "original_receipt": {
+        "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=3",
+        "file": "OFFICIAL_PG961_PAGE_3.json",
+        "started_at": "2026-12-15T20:39:45.836Z",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 9836,
+        "sha256": "840415db56f0a0deb7833e34d89a6b31be1fcaf84562b3c9501d6a031f521418",
+        "finished_at": "2026-12-15T20:39:46.107Z"
+      }
+    },
+    {
+      "file": "OFFICIAL_PG961_PAGE_4.json",
+      "sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe",
+      "bytes": 10173,
+      "original_receipt": {
+        "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=4",
+        "file": "OFFICIAL_PG961_PAGE_4.json",
+        "started_at": "2026-12-15T20:39:46.107Z",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 10173,
+        "sha256": "62ac8e73f4febede49cefeedfe0a16dbdc18cf8c28d68bb45aef9c420e8028fe",
+        "finished_at": "2026-12-15T20:39:46.810Z"
+      }
+    },
+    {
+      "file": "OFFICIAL_PG961_PAGE_5.json",
+      "sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712",
+      "bytes": 4439,
+      "original_receipt": {
+        "url": "https://www.pokemon-card.com/card-search/resultAPI.php?regulation_detail=all&pg=961&page=5",
+        "file": "OFFICIAL_PG961_PAGE_5.json",
+        "started_at": "2026-12-15T20:39:46.810Z",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 4439,
+        "sha256": "aa403a7db028ec1c2137242e14362b8921aad7ffbbeda2d23375b9080b5ad712",
+        "finished_at": "2026-12-15T20:39:47.384Z"
+      }
+    },
+    {
+      "file": "official_50613.html",
+      "bytes": 10818,
+      "sha256": "d27b32bbfe2a803739b705d94cfdf71f4fe5d4423df7ad670369a76ed7162c94",
+      "original_receipt": {
+        "card_id": "50613",
+        "url": "https://www.pokemon-card.com/card-search/details.php/card/50613/regu/all",
+        "file": "OFFICIAL_DETAIL_50613.html",
+        "started_at": "2026-12-15T20:39:47.384Z",
+        "source_search_file": "OFFICIAL_PG961_PAGE_1.json",
+        "source_search_sha256": "814ee43340745ef83673611e31480b85c0c53a69ad3c040a4b53940902ffa73a",
+        "production_writes": 0,
+        "status": 200,
+        "bytes": 10818,
+        "sha256": "d27b32bbfe2a803739b705d94cfdf71f4fe5d4423df7ad670369a76ed7162c94",
+        "detail": {
+          "card_id": "50613",
+          "printed_name": "タマタマ",
+          "image_url": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050613_P_TAMATAMA.jpg",
+          "card_number_raw": "001",
+          "card_number_numerator": 1,
+          "card_number_denominator": 103,
+          "unnumbered_label": null,
+          "source_set_code": "M6a",
+          "rarity": null,
+          "illustrator": "Nelnal",
+          "hp": 60,
+          "category": "たね",
+          "source_product_name": "拡張パック「30th CELEBRATION」",
+          "source_product_url": "https://www.30th.pokemon-card.com/product/m6a",
+          "source_fields": {
+            "rarity_image_url": null,
+            "printed_denominator_raw": "103",
+            "printed_unnumbered_label_raw": null
+          }
+        },
+        "passed": true,
+        "finished_at": "2026-12-15T20:39:47.610Z"
+      }
+    }
+  ]
+}

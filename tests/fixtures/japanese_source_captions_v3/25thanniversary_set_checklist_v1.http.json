@@ -1,0 +1,20 @@
+{
+  "body_path": "C:/grookai_vault_jpn_master_index_v4/docs/audits/japanese_master_index_v4/cards/raw/serebii_jp_cards/25thanniversarycollection/set_checklist_v1.html",
+  "body_sha256": "9fff59a34c3f3eba7b28fe165fc847668209d22380febc287da849ddbbb77007",
+  "byte_size": 71582,
+  "fetched_at": "2026-07-26T18:46:26.283Z",
+  "http_status": 200,
+  "request_method": "GET",
+  "request_url": "https://www.serebii.net/card/25thanniversarycollection/",
+  "response_headers": {
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=ISO-8859-1",
+    "date": "Sun, 26 Jul 2026 18:46:26 GMT",
+    "server": "nginx",
+    "vary": "Accept-Encoding"
+  },
+  "snapshot_version": "JPN-MASTER-INDEX-SOURCE-SNAPSHOT-V1",
+  "source_id": "set_checklist",
+  "status_text": "OK",
+  "user_agent": "GrookaiVault-JPNMasterIndex/4.0 (+https://grookaivault.com)"
+}

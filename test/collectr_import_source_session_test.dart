@@ -86,7 +86,12 @@ class SourceFixture {
             source = parsed.map((r) => r.sourceFields).toList();
             final returned = <Map<String, dynamic>>[];
             var added = 0, entries = 0;
-            for (final selection in body['targets'] as List) {
+            if (body.containsKey('reviewedTargets')) {
+              expect(body.containsKey('targets'), false);
+              expect(body['reviewedCardQuantities'], [7]);
+            }
+            final selections = body['reviewedTargets'] ?? body['targets'];
+            for (final selection in selections as List) {
               final indices = (selection['sourceIndices'] as List).cast<int>();
               final existing = groups
                   .where(
@@ -235,12 +240,104 @@ class SourceFixture {
 }
 
 void main() {
+  for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+    testWidgets(
+      'Find a row past 50 on $platform without changing import scope',
+      (tester) async {
+        final s = SourceFixture();
+        addTearDown(() => tester.runAsync(s.f.client.dispose));
+        await tester.binding.setSurfaceSize(const Size(360, 760));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.runAsync(s.f.signIn);
+        final rows = [
+          sourceCsv,
+          for (var n = 4; n <= 55; n++)
+            'Sample $n,Pokemon,Set,$n,,Ungraded,LP,1,1,Main,',
+          'Winter Falcon,Pokemon,Glacier,056,,Ungraded,LP,1,1,Main,Final row',
+        ];
+        addTearDown(() => FilePicker.platform = FixturePicker());
+        FilePicker.platform = FixturePicker(csv: rows.join('\n'));
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(platform: platform),
+            home: ImportCollectionScreen(client: s.f.client),
+          ),
+        );
+        Future<void> waitFor(String label) async {
+          for (var i = 0; i < 100; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
+            await tester.pumpAndSettle();
+            if (find.textContaining(label).evaluate().isNotEmpty) return;
+          }
+          fail('Did not find $label');
+        }
+
+        Future<void> press(Finder node) async {
+          await tester.ensureVisible(node);
+          await tester.pumpAndSettle();
+          await tester.tap(node);
+          await tester.pumpAndSettle();
+        }
+
+        await press(find.text('Choose CSV'));
+        await waitFor('Ready 2');
+        expect(find.text('Winter Falcon'), findsNothing);
+        expect(find.textContaining('Show more'), findsOneWidget);
+        final field = find.byType(TextField);
+        await tester.enterText(field, '  GLACIER    falcon  ');
+        await tester.pumpAndSettle();
+        expect(find.text('Winter Falcon'), findsOneWidget);
+        expect(find.textContaining('Show more'), findsNothing);
+        await press(find.text('Ready 2'));
+        expect(find.text('Winter Falcon'), findsNothing);
+        await press(find.text('Search all rows'));
+        expect(find.text('Winter Falcon'), findsOneWidget);
+        await press(find.byTooltip('Clear search'));
+        expect(find.textContaining('Show more'), findsOneWidget);
+        await tester.enterText(field, 'missing text');
+        await tester.pumpAndSettle();
+        expect(find.text('No entries match these filters.'), findsOneWidget);
+        await press(find.text('Clear filters'));
+        await tester.enterText(field, 'PSA 10');
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Showing 1 of 1'), findsOneWidget);
+        await press(find.text('Import to Vault'));
+        await waitFor('Imported 3 cards');
+        expect(s.copies.length, 3);
+        expect(s.attempts.length, 1);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   Future<SourceFixture> setup() async {
     final s = SourceFixture();
     addTearDown(s.f.client.dispose);
     await s.f.signIn();
     return s;
   }
+
+  test(
+    'paired headers require a matching server and retain seven copies',
+    () async {
+      final s = await setup();
+      const csv =
+          'Product Name,Set,Card Number,Quantity,Qty,Variance,Finish\n'
+          'Fixture,Set,1,,7,,Reverse Holofoil';
+      final session = await CollectionImportSourceSession.prepare(
+        client: s.f.client,
+        csvText: csv,
+      );
+      final row = session.preview.rows.single;
+      expect(row.canImport, true);
+      expect(row.desiredQuantity, 7);
+      expect(row.cardPrintingFinishKey, 'reverse');
+      expect((await session.save(s.f.client)).importedCards, 7);
+      expect(s.copies, hasLength(7));
+    },
+  );
 
   test('blank finish requires exactly one active printing', () async {
     final s = await setup();

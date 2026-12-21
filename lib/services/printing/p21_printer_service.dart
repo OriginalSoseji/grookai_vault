@@ -83,7 +83,25 @@ class P21PrinterService {
     );
   }
 
+  // All print screens share a channel and a single durable receipt.
+  static bool _sendingLabel = false;
+
   Future<void> printLabel(P21Label label) async {
+    if (_sendingLabel) {
+      throw PlatformException(
+        code: 'busy',
+        message: 'A label is already being sent. Check the printer before trying again.',
+      );
+    }
+    _sendingLabel = true;
+    try {
+      await _sendLabel(label);
+    } finally {
+      _sendingLabel = false;
+    }
+  }
+
+  Future<void> _sendLabel(P21Label label) async {
     final preferences = await SharedPreferences.getInstance();
     final receipt = <String, Object?>{
       'id': DateTime.now().toUtc().microsecondsSinceEpoch.toString(),

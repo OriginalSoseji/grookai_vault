@@ -330,7 +330,12 @@ export async function getGrookaiDexSpeciesPage(
     Number.isSafeInteger(requestedPage) && requestedPage > 0
       ? requestedPage
       : 1;
-  const searchQuery = normalizeGrookaiDexSearchQuery(options.searchQuery);
+  const rawSearch = (options.searchQuery ?? "").trim();
+  // A removable overflow mark survives trimming and keeps truncated digits out of exact lookup.
+  const boundedSearch = rawSearch.length > 64 ? rawSearch.slice(0, 64) + "_" : rawSearch;
+  const searchQuery = normalizeGrookaiDexSearchQuery(rawSearch.slice(0, 64))
+    ? boundedSearch
+    : "";
   const normalizedUserId = normalizeString(userId);
   // The Full Dex overview spans every species, so it must begin with every
   // owned parent identity rather than only the species on this page. There is

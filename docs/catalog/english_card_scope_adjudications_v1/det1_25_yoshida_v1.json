@@ -1,0 +1,266 @@
+{
+  "version": "ENGLISH_CARD_SCOPE_ADJUDICATION_V1",
+  "adjudication_id": "det1-25-lt-yoshida-wrong-language-v1",
+  "recorded_at": "2026-12-16T00:16:45.424704+00:00",
+  "outcome": "wrong_set_or_alias",
+  "claimed_language": "en",
+  "actual_language": "ja",
+  "claimed_set_key": "det1",
+  "claimed_number": "25",
+  "claimed_name": "Lt. Yoshida",
+  "correct_release": "SMP2",
+  "correct_number": "025/024",
+  "printed_name_ja": "ヨシダ警部補",
+  "official_detail_url": "https://www.pokemon-card.com/card-search/details.php/card/36742",
+  "upstream_issue_url": "https://github.com/tcgdex/cards-database/issues/2589",
+  "upstream_removal_commit": "22c16afd34d6bd04ad5f3163bfe68140036d7634",
+  "upstream_removal_url": "https://github.com/tcgdex/cards-database/commit/22c16afd34d6bd04ad5f3163bfe68140036d7634",
+  "reason": "The preserved single-source English claim was an upstream language/set error. The genuine card has Japanese front SMP2 025/024 SR. No English identity or Normal printing is justified.",
+  "next_action": "Preserve all erroneous English source claims as explicit adjudication evidence; qualify the independently confirmed missing Japanese identity and physical printing separately.",
+  "production_writes": 0,
+  "source_files": [
+    {
+      "file": "english_master_index_cards_v1.json",
+      "sha256": "5e16811e6b776cc9441bff49834d909ebc1f3df9e7619deba4da40b3f11fff89",
+      "source_commit": "7bc526f800b47553840534a7b5ae1601bc87e0fa"
+    },
+    {
+      "file": "english_master_index_printings_v1.json",
+      "sha256": "9598be8278db7b3902d6cfbb785882765d6a3e9c1a6a38d330bb9f6a1dd167ac",
+      "source_commit": "7bc526f800b47553840534a7b5ae1601bc87e0fa"
+    },
+    {
+      "file": "english_master_index_manual_review_v1.json",
+      "sha256": "296df580049a7a2153d80e99910de660550a486a7ac6e3aa890dcd9ef890c777",
+      "source_commit": "7bc526f800b47553840534a7b5ae1601bc87e0fa"
+    }
+  ],
+  "card_fact": {
+    "fact_type": "card_identity",
+    "key": "detective pikachu|25|lt yoshida",
+    "status": "candidate_unconfirmed",
+    "set_key": "det1",
+    "set_name": "Detective Pikachu",
+    "card_number": "25",
+    "card_name": "Lt. Yoshida",
+    "finish_key": null,
+    "rarity_values": [
+      "Promo"
+    ],
+    "source_count": 1,
+    "sources": [
+      "tcgdex"
+    ],
+    "source_authorities": [
+      "api.tcgdex.net"
+    ],
+    "source_kinds": [
+      "structured_api"
+    ],
+    "source_evidence": [
+      {
+        "source_key": "tcgdex",
+        "source_authority": "api.tcgdex.net",
+        "source_kind": "structured_api",
+        "source_url": "https://api.tcgdex.net/v2/en/cards/det1-25"
+      }
+    ],
+    "evidence_count": 1,
+    "evidence_urls": [
+      "https://api.tcgdex.net/v2/en/cards/det1-25"
+    ]
+  },
+  "printing_fact": {
+    "fact_type": "printing_finish",
+    "key": "detective pikachu|25|lt yoshida|normal",
+    "status": "candidate_unconfirmed",
+    "set_key": "det1",
+    "set_name": "Detective Pikachu",
+    "card_number": "25",
+    "card_name": "Lt. Yoshida",
+    "finish_key": "normal",
+    "rarity_values": [
+      "Promo"
+    ],
+    "source_count": 1,
+    "sources": [
+      "tcgdex"
+    ],
+    "source_authorities": [
+      "api.tcgdex.net"
+    ],
+    "source_kinds": [
+      "structured_api"
+    ],
+    "source_evidence": [
+      {
+        "source_key": "tcgdex",
+        "source_authority": "api.tcgdex.net",
+        "source_kind": "structured_api",
+        "source_url": "https://api.tcgdex.net/v2/en/cards/det1-25"
+      }
+    ],
+    "evidence_count": 1,
+    "evidence_urls": [
+      "https://api.tcgdex.net/v2/en/cards/det1-25"
+    ]
+  },
+  "manual_review_facts": [
+    {
+      "fact_type": "card_identity",
+      "key": "detective pikachu|25|lt yoshida",
+      "status": "needs_manual_review",
+      "set_key": "det1",
+      "set_name": "Detective Pikachu",
+      "card_number": "25",
+      "card_name": "Lt. Yoshida",
+      "finish_key": null,
+      "rarity_values": [
+        "Promo"
+      ],
+      "source_count": 1,
+      "sources": [
+        "tcgdex"
+      ],
+      "source_authorities": [
+        "api.tcgdex.net"
+      ],
+      "source_kinds": [
+        "structured_api"
+      ],
+      "source_evidence": [
+        {
+          "source_key": "tcgdex",
+          "source_authority": "api.tcgdex.net",
+          "source_kind": "structured_api",
+          "source_url": "https://api.tcgdex.net/v2/en/cards/det1-25"
+        }
+      ],
+      "evidence": [
+        {
+          "source_key": "tcgdex",
+          "source_authority": "api.tcgdex.net",
+          "source_kind": "structured_api",
+          "source_url": "https://api.tcgdex.net/v2/en/cards/det1-25",
+          "evidence_type": "card_identity",
+          "evidence_label": "TCGdex card det1-25",
+          "finish_key_raw": null,
+          "notes": "Structured API card identity evidence.",
+          "rarity": "Promo",
+          "retrieved_at": "2026-12-01T21:52:46.133Z",
+          "raw_snapshot_ref": "tcgdex:det1-25"
+        }
+      ]
+    },
+    {
+      "fact_type": "printing_finish",
+      "key": "detective pikachu|25|lt yoshida|normal",
+      "status": "needs_manual_review",
+      "set_key": "det1",
+      "set_name": "Detective Pikachu",
+      "card_number": "25",
+      "card_name": "Lt. Yoshida",
+      "finish_key": "normal",
+      "rarity_values": [
+        "Promo"
+      ],
+      "source_count": 1,
+      "sources": [
+        "tcgdex"
+      ],
+      "source_authorities": [
+        "api.tcgdex.net"
+      ],
+      "source_kinds": [
+        "structured_api"
+      ],
+      "source_evidence": [
+        {
+          "source_key": "tcgdex",
+          "source_authority": "api.tcgdex.net",
+          "source_kind": "structured_api",
+          "source_url": "https://api.tcgdex.net/v2/en/cards/det1-25"
+        }
+      ],
+      "evidence": [
+        {
+          "source_key": "tcgdex",
+          "source_authority": "api.tcgdex.net",
+          "source_kind": "structured_api",
+          "source_url": "https://api.tcgdex.net/v2/en/cards/det1-25",
+          "evidence_type": "finish_presence",
+          "evidence_label": "TCGdex variants normal",
+          "finish_key_raw": null,
+          "notes": "Structured API finish evidence is not final printing truth without a human-readable, official, or checklist-style source.",
+          "rarity": "Promo",
+          "retrieved_at": "2026-12-01T21:52:46.133Z",
+          "raw_snapshot_ref": "tcgdex:det1-25"
+        }
+      ]
+    }
+  ],
+  "adjudication_state": "source_backed_nonpromotion",
+  "source_preservation": "Exact historical English card, printing and both original review claims are retained. This changes no Japanese or canonical DB row.",
+  "evidence": [
+    {
+      "file": "official_english_checklist.pdf",
+      "url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/det_web_cardlist_en.pdf",
+      "retrieved_at": "2026-12-16T00:12:04.674Z",
+      "http_status": 200,
+      "sha256": "be476a83b4780f9161d83aa0ab7e703ed22b2f628daa46a15045221ecebce16e"
+    },
+    {
+      "file": "official_japanese_detail.html",
+      "url": "https://www.pokemon-card.com/card-search/details.php/card/36742",
+      "retrieved_at": "2026-12-16T00:12:02.604Z",
+      "http_status": 200,
+      "sha256": "4a4b7693091f7653d0c7d76f737ebd7fbcc42f4adcaeff76aaa89f43ec8e746b"
+    },
+    {
+      "file": "official_japanese_front.jpg",
+      "url": "https://www.pokemon-card.com/assets/images/card_images/large/SMP2/036742_T_YOSHIDAKEIBUHO.jpg",
+      "retrieved_at": "2026-12-16T00:12:02.536Z",
+      "http_status": 200,
+      "sha256": "17a12d13800df96158596231e9fce334eb4715a6f996ea15a926b72789db0614"
+    },
+    {
+      "file": "original_tcgdex_english_endpoint.bin",
+      "url": "https://api.tcgdex.net/v2/en/cards/det1-25",
+      "retrieved_at": "2026-12-16T00:12:02.551Z",
+      "http_status": 404,
+      "sha256": "53539a290795b41626308e0ef7679d4ac47c613ca9c0aaa3019dc2493c155313"
+    },
+    {
+      "file": "UPSTREAM_ISSUE.json",
+      "retrieved_at": "2026-12-16T00:13:38.121Z",
+      "source": "GitHub connector read",
+      "sha256": "b7733e96f57362b3fab9b1bb795540532ab6cd6069df13886ca3a40c84cca433",
+      "operator_capture_sha256": "9b51e5a1c611d34f968127ec84f9712540a95158897541c8e4d39d69d7b3a222",
+      "serialization_note": "Only terminal JSON whitespace normalized in repository derivative; original connector capture retained unchanged outside source. Parsed object identical."
+    },
+    {
+      "file": "UPSTREAM_COMMENTS.json",
+      "retrieved_at": "2026-12-16T00:13:38.131Z",
+      "source": "GitHub connector read",
+      "sha256": "d904da1eb3bb70595aee40db53c6746c4776fee73042fe386f3b0f8b3c720758",
+      "operator_capture_sha256": "4e6f5f221f6e6d6f1c2208e2ed2010e3230701d62379928dfd5946a521ead16e",
+      "serialization_note": "Only terminal JSON whitespace normalized in repository derivative; original connector capture retained unchanged outside source. Parsed object identical."
+    },
+    {
+      "file": "UPSTREAM_EVENTS.json",
+      "retrieved_at": "2026-12-16T00:13:38.140Z",
+      "source": "GitHub connector read",
+      "sha256": "0e808fff8b9546d35fa9896a138be85c486b72e5dec455fa0dfb679992a8a1f2",
+      "operator_capture_sha256": "be1047070a20adea24850f1f46774578914875c9341ad9225513a2a59c2f216e",
+      "serialization_note": "Only terminal JSON whitespace normalized in repository derivative; original connector capture retained unchanged outside source. Parsed object identical."
+    },
+    {
+      "file": "UPSTREAM_REMOVAL_COMMIT.json",
+      "retrieved_at": "2026-12-16T00:15:27.245Z",
+      "source": "GitHub connector read",
+      "sha256": "c854e422908527d76dea0a061b6be21232afc6eb9de72296391ba6d08e497d1d",
+      "operator_capture_sha256": "3aa24986142dac43fea85d11e523788570058e416c68844376165d676a901fa4",
+      "serialization_note": "Only terminal JSON whitespace normalized in repository derivative; original connector capture retained unchanged outside source. Parsed object identical."
+    }
+  ]
+}

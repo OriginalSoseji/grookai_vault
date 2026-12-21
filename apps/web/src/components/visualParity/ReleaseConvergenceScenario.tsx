@@ -704,6 +704,8 @@ function CardPricingState({ state }: { state: "error" | "locked" }) {
             loginHref="/login?next=%2Fcard%2FGV-FIXTURE-PIKACHU"
             gvId="GV-FIXTURE-PIKACHU"
             cardPrintId={state === "error" ? "fixture-card-print-pikachu" : null}
+            selectedCardPrintingId={state === "error" ? CARD_DETAIL_PRICING_FIXTURE.card_printing_id : null}
+            selectedPrintingGvId={state === "error" ? CARD_DETAIL_PRICING_FIXTURE.printing_gv_id : null}
             pricing={null}
           />
         </section>

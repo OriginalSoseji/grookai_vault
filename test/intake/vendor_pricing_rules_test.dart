@@ -178,6 +178,101 @@ void main() {
     },
   );
 
+  for (final scenario in [
+    'manual edit',
+    'background price',
+    'post-save race',
+    'same amount',
+    'checkout hold',
+    'disabled',
+    'different preview',
+  ]) {
+    testWidgets(
+      'Square acknowledgement stays bound to the saved offer after $scenario',
+      (tester) async {
+        var current = state(2, 'default');
+        var writes = 0;
+        var unavailable = false;
+        Map<String, dynamic> saved(int revision, String mode, int amount) => {
+          ...state(revision, mode),
+          'copy': {
+            'mode': mode,
+            'revision': revision,
+            'instance_id': 'copy-1',
+            'state': 'ready',
+            'resolved_minor': amount,
+          },
+        };
+        final service = _ReadyPricingService(
+          call: (action, data) async {
+            if (action == 'workspace') return current;
+            if (action == 'preview' && !unavailable) {
+              return {
+                'status': 'ready',
+                'amountMinor': scenario == 'different preview' && writes == 0
+                    ? 1100
+                    : 1150,
+                'ruleName': 'Show pricing',
+              };
+            }
+            throw StateError('preview unavailable');
+          },
+          applied: () {
+            writes++;
+            current = saved(
+              3,
+              'default',
+              scenario == 'post-save race' ? 1900 : 1150,
+            );
+          },
+        );
+        await render(tester, service);
+        await save(tester);
+        final ready = find.text('For sale saved. Ready to scan in Square.');
+        if (scenario != 'post-save race' && scenario != 'different preview') {
+          expect(ready, findsOneWidget);
+          current = scenario == 'manual edit'
+              ? saved(4, 'manual', 1900)
+              : saved(3, 'default', scenario == 'same amount' ? 1150 : 1900);
+          if (scenario == 'checkout hold') {
+            current = saved(3, 'default', 1150);
+            (current['copy'] as Map)['state'] = 'held';
+          }
+          if (scenario == 'disabled') {
+            current = {...saved(3, 'default', 1150), 'enabled': false};
+          }
+          unavailable = scenario == 'background price';
+          await tester.pump(const Duration(seconds: 16));
+          await tester.pumpAndSettle();
+        }
+        if (scenario == 'same amount') {
+          expect(ready, findsOneWidget);
+          expect(find.text('Check Square status'), findsNothing);
+        } else {
+          expect(ready, findsNothing);
+          expect(find.text('Check Square status'), findsOneWidget);
+          expect(find.text(r'$11.50'), findsNothing);
+          expect(find.text(r'$19.00'), findsNothing);
+        }
+        if (scenario == 'checkout hold') {
+          current = saved(3, 'default', 1150);
+          await tester.pump(const Duration(seconds: 16));
+          await tester.pumpAndSettle();
+          expect(ready, findsNothing);
+        }
+        if (scenario == 'manual edit') {
+          expect(
+            find.textContaining('changed in another view'),
+            findsOneWidget,
+          );
+          expect(find.textContaining('Current rule preview'), findsNothing);
+        }
+        expect(writes, 1);
+        expect(find.text('grookai QR'), findsOneWidget);
+      },
+    );
+  }
+
   testWidgets(
     'a refreshed automatic amount invalidates the previous Square readiness',
     (tester) async {
@@ -195,7 +290,16 @@ void main() {
           }
           throw StateError('read only');
         },
-        applied: () => current = state(3, 'default'),
+        applied: () => current = {
+          ...state(3, 'default'),
+          'copy': {
+            'revision': 3,
+            'mode': 'default',
+            'instance_id': 'copy-1',
+            'state': 'ready',
+            'resolved_minor': 1150,
+          },
+        },
       );
       await render(tester, pricing);
       await save(tester);
@@ -628,12 +732,12 @@ class _ReadyPricingService extends VendorPricingRulesService {
   _ReadyPricingService({required super.call, required this.applied});
   final VoidCallback applied;
   @override
-  Future<String> apply({
+  Future<({String squareStatus, int amountMinor})> apply({
     required String instanceId,
     required String selection,
     required int revision,
   }) async {
     applied();
-    return 'ready';
+    return (squareStatus: 'ready', amountMinor: 1150);
   }
 }

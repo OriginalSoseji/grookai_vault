@@ -29,14 +29,14 @@ import {
   parseSerebiiJapaneseCardChecklist,
   SEREBII_JP_CARD_PARSER_VERSION,
   serebiiContainerHealth,
-} from './card_source_adapters/serebii_jp_v1.mjs';
+} from './card_source_adapters/serebii_jp_v3.mjs';
 import {
   buildOfficialJapaneseCardAssertion,
   officialContainerHealth,
   OFFICIAL_JP_CARD_PARSER_VERSION,
   parseOfficialJapaneseCardDetail,
   parseOfficialJapaneseCardSearchPage,
-} from './card_source_adapters/official_jp_v1.mjs';
+} from './card_source_adapters/official_jp_v2.mjs';
 import {
   BULBAPEDIA_JP_CARD_PARSER_VERSION,
   buildBulbapediaJapaneseCardAssertion,
@@ -941,6 +941,7 @@ async function harvestSerebiiContainer({
   const checklist = parseSerebiiJapaneseCardChecklist(
     checklistSnapshot.body,
     workItem.source_container_id,
+    {contentType:checklistSnapshot.metadata.response_headers?.['content-type'] ?? null},
   );
   const selectedCards =
     options.maxCardsPerContainer === null

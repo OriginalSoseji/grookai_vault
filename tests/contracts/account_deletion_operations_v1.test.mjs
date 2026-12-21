@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import {
+  admitFulfillmentInputV1,
+  parseFulfillmentArgsV1,
+} from '../../scripts/ops/account_deletion_fulfillment_v1.mjs';
+import {
   buildDeletionDecision,
   classifyReference,
   planFingerprint,
@@ -130,4 +134,57 @@ test('production exercise is restricted to a disposable account created in-proce
   assert.match(exercise, /disposable_account_created_by_execution: true/);
   assert.match(exercise, /real_user_touched: false/);
   assert.match(exercise, /if \(!completed && userId\)/);
+});
+
+test('the operator examples use the current offline fulfillment CLI', async () => {
+  const examples = [...runbook.matchAll(/^```powershell\r?\n([\s\S]*?)^```/gm)];
+  assert.ok(examples.length, 'Include a safe offline rehearsal');
+  const commands = examples.flatMap(([, block]) => block.trim().split(/\r?\n/));
+  const rehearsed = [];
+  for (const command of commands) {
+    const [node, script, ...argv] = command.trim().split(/\s+/);
+    assert.equal(node, 'node');
+    assert.equal(script, 'scripts/ops/account_deletion_fulfillment_v1.mjs');
+    const args = parseFulfillmentArgsV1(argv);
+    if (args.help) {
+      assert.deepEqual(argv, ['--help']);
+      continue;
+    }
+    assert.deepEqual(args, { mode: 'queue' });
+    const result = await admitFulfillmentInputV1(args, {}, () => assert.fail('unexpected packet read'));
+    assert.deepEqual(result, { dryRun: true, mode: 'queue', connects: 0, writes: 0 });
+    rehearsed.push(result.mode);
+  }
+  assert.deepEqual(rehearsed, ['queue']);
+  assert.doesNotMatch(runbook, /node\s+scripts\/ops\/account_deletion_worker_v1\.mjs/);
+});
+
+test('runbook modes follow the real CLI and distinguish case writes from inspection', async () => {
+  const steps = [...runbook.matchAll(/^\| `([a-z]+)` \| (Read|Write) \|/gm)]
+    .map(([, mode, access]) => ({ mode, access }));
+  assert.deepEqual(steps.map(step => step.mode),
+    ['queue', 'plan', 'review', 'claim', 'readback', 'complete', 'confirm']);
+  for (const { mode, access } of steps) {
+    const args = parseFulfillmentArgsV1(['--mode=' + mode, '--connect']);
+    assert.equal(args.mode, mode);
+    const applying = () => parseFulfillmentArgsV1(['--mode=' + mode, '--connect', '--apply']);
+    if (access === 'Read') {
+      assert.throws(applying, /invalid_operator_mode/);
+    } else {
+      await assert.rejects(admitFulfillmentInputV1(applying(), {}), /private_packet_required/);
+    }
+  }
+  for (const guard of ['--expected-packet-sha256', 'GROOKAI_DELETION_PRIVATE_STORE_ACK',
+    'reviewedCase', 'accountDataReview', 'deliveryReceiptSha256']) {
+    assert.ok(runbook.includes(guard), 'Missing operator requirement ' + guard);
+  }
+});
+
+test('runbook keeps partial requests separate and requires actual delivery after completion', () => {
+  const text = runbook.replace(/\s+/g, ' ');
+  assert.match(text, /partial data deletion.*?keep the account open/i);
+  assert.match(text, /within 30 days after ownership is verified/i);
+  assert.match(text, /oldest 25/i);
+  assert.match(text, /do not retry automatically/i);
+  assert.match(text, /\bcomplete\b.*?pending.*?\bconfirm\b.*?delivery receipt/i);
 });

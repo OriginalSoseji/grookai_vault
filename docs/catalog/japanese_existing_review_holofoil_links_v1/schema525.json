@@ -1,0 +1,1979 @@
+{
+  "tables": {
+    "external_printing_mappings": {
+      "columns": [
+        {
+          "ordinal_position": 1,
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_schema": "pg_catalog",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": "gen_random_uuid()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 2,
+          "column_name": "card_printing_id",
+          "data_type": "uuid",
+          "udt_schema": "pg_catalog",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 3,
+          "column_name": "source",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 4,
+          "column_name": "external_id",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 5,
+          "column_name": "active",
+          "data_type": "boolean",
+          "udt_schema": "pg_catalog",
+          "udt_name": "bool",
+          "is_nullable": "NO",
+          "column_default": "true",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 6,
+          "column_name": "synced_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 7,
+          "column_name": "meta",
+          "data_type": "jsonb",
+          "udt_schema": "pg_catalog",
+          "udt_name": "jsonb",
+          "is_nullable": "NO",
+          "column_default": "'{}'::jsonb",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "external_printing_mappings_card_printing_id_fkey",
+          "type": "f",
+          "deferrable": false,
+          "deferred": false,
+          "validated": true,
+          "definition": "FOREIGN KEY (card_printing_id) REFERENCES card_printings(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "external_printing_mappings_pkey",
+          "type": "p",
+          "deferrable": false,
+          "deferred": false,
+          "validated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "external_printing_mappings_source_external_id_key",
+          "type": "u",
+          "deferrable": false,
+          "deferred": false,
+          "validated": true,
+          "definition": "UNIQUE (source, external_id)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "external_printing_mappings_active_child_source_v2_idx",
+          "definition": "CREATE INDEX external_printing_mappings_active_child_source_v2_idx ON public.external_printing_mappings USING btree (card_printing_id, source) WHERE active"
+        },
+        {
+          "name": "external_printing_mappings_pkey",
+          "definition": "CREATE UNIQUE INDEX external_printing_mappings_pkey ON public.external_printing_mappings USING btree (id)"
+        },
+        {
+          "name": "external_printing_mappings_source_external_id_key",
+          "definition": "CREATE UNIQUE INDEX external_printing_mappings_source_external_id_key ON public.external_printing_mappings USING btree (source, external_id)"
+        }
+      ],
+      "security": [
+        {
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+        }
+      ],
+      "policies": [
+        {
+          "policyname": "service role all",
+          "permissive": "PERMISSIVE",
+          "roles": "{service_role}",
+          "cmd": "ALL",
+          "qual": "true",
+          "with_check": "true"
+        }
+      ],
+      "triggers": [],
+      "rules": [],
+      "inbound": [
+        {
+          "schema": "public",
+          "relation": "market_price_pipeline_candidates",
+          "name": "market_price_pipeline_candida_cross_tcg_printing_mapping_i_fkey",
+          "definition": "FOREIGN KEY (cross_tcg_printing_mapping_id) REFERENCES external_printing_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_pipeline_candidates",
+          "name": "market_price_pipeline_candidates_mtg_printing_mapping_id_fkey",
+          "definition": "FOREIGN KEY (mtg_printing_mapping_id) REFERENCES external_printing_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_publication_snapshots",
+          "name": "market_price_publication_snap_cross_tcg_printing_mapping_i_fkey",
+          "definition": "FOREIGN KEY (cross_tcg_printing_mapping_id) REFERENCES external_printing_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_publication_snapshots",
+          "name": "market_price_publication_snapshots_mtg_printing_mapping_id_fkey",
+          "definition": "FOREIGN KEY (mtg_printing_mapping_id) REFERENCES external_printing_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_qualification_decisions",
+          "name": "market_price_qualification_de_cross_tcg_printing_mapping_i_fkey",
+          "definition": "FOREIGN KEY (cross_tcg_printing_mapping_id) REFERENCES external_printing_mappings(id) ON DELETE RESTRICT"
+        },
+        {
+          "schema": "public",
+          "relation": "market_price_qualification_decisions",
+          "name": "market_price_qualification_decisio_mtg_printing_mapping_id_fkey",
+          "definition": "FOREIGN KEY (mtg_printing_mapping_id) REFERENCES external_printing_mappings(id) ON DELETE RESTRICT"
+        }
+      ]
+    },
+    "raw_imports": {
+      "columns": [
+        {
+          "ordinal_position": 1,
+          "column_name": "id",
+          "data_type": "bigint",
+          "udt_schema": "pg_catalog",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": "nextval('raw_imports_id_seq'::regclass)",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 2,
+          "column_name": "payload",
+          "data_type": "jsonb",
+          "udt_schema": "pg_catalog",
+          "udt_name": "jsonb",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 3,
+          "column_name": "source",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 4,
+          "column_name": "status",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "NO",
+          "column_default": "'pending'::text",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 5,
+          "column_name": "ingested_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "NO",
+          "column_default": "now()",
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 6,
+          "column_name": "processed_at",
+          "data_type": "timestamp with time zone",
+          "udt_schema": "pg_catalog",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        },
+        {
+          "ordinal_position": 7,
+          "column_name": "notes",
+          "data_type": "text",
+          "udt_schema": "pg_catalog",
+          "udt_name": "text",
+          "is_nullable": "YES",
+          "column_default": null,
+          "is_identity": "NO",
+          "identity_generation": null,
+          "is_generated": "NEVER",
+          "generation_expression": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "raw_imports_pkey",
+          "type": "p",
+          "deferrable": false,
+          "deferred": false,
+          "validated": true,
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "raw_imports_ingested_at_idx",
+          "definition": "CREATE INDEX raw_imports_ingested_at_idx ON public.raw_imports USING btree (ingested_at)"
+        },
+        {
+          "name": "raw_imports_pkey",
+          "definition": "CREATE UNIQUE INDEX raw_imports_pkey ON public.raw_imports USING btree (id)"
+        },
+        {
+          "name": "raw_imports_status_idx",
+          "definition": "CREATE INDEX raw_imports_status_idx ON public.raw_imports USING btree (status)"
+        }
+      ],
+      "security": [
+        {
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+        }
+      ],
+      "policies": [
+        {
+          "policyname": "service role all",
+          "permissive": "PERMISSIVE",
+          "roles": "{service_role}",
+          "cmd": "ALL",
+          "qual": "true",
+          "with_check": "true"
+        }
+      ],
+      "triggers": [],
+      "rules": [],
+      "inbound": [
+        {
+          "schema": "public",
+          "relation": "ai_decision_logs",
+          "name": "ai_decision_logs_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (raw_import_id) REFERENCES raw_imports(id) ON DELETE SET NULL"
+        },
+        {
+          "schema": "public",
+          "relation": "external_discovery_candidates",
+          "name": "external_discovery_candidates_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (raw_import_id) REFERENCES raw_imports(id) ON DELETE CASCADE"
+        },
+        {
+          "schema": "public",
+          "relation": "mapping_conflicts",
+          "name": "mapping_conflicts_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (raw_import_id) REFERENCES raw_imports(id) ON DELETE CASCADE"
+        },
+        {
+          "schema": "public",
+          "relation": "pokemon_card_gameplay_details_v1",
+          "name": "pokemon_card_gameplay_details_v1_source_raw_import_id_fkey",
+          "definition": "FOREIGN KEY (source_raw_import_id) REFERENCES raw_imports(id) ON DELETE RESTRICT"
+        }
+      ]
+    }
+  },
+  "ledger": [
+    {
+      "version": "20251127041609"
+    },
+    {
+      "version": "20251130090000"
+    },
+    {
+      "version": "20251130100000"
+    },
+    {
+      "version": "20251201000000"
+    },
+    {
+      "version": "20251201181124"
+    },
+    {
+      "version": "20251201184245"
+    },
+    {
+      "version": "20251202000000"
+    },
+    {
+      "version": "20251205090000"
+    },
+    {
+      "version": "20251206090000"
+    },
+    {
+      "version": "20251206110000"
+    },
+    {
+      "version": "20251206113000"
+    },
+    {
+      "version": "20251206120000"
+    },
+    {
+      "version": "20251206140000"
+    },
+    {
+      "version": "20251207150000"
+    },
+    {
+      "version": "20251207235901"
+    },
+    {
+      "version": "20251208000000"
+    },
+    {
+      "version": "20251208121500"
+    },
+    {
+      "version": "20251208123000"
+    },
+    {
+      "version": "20251208124500"
+    },
+    {
+      "version": "20251208133000"
+    },
+    {
+      "version": "20251208143000"
+    },
+    {
+      "version": "20251208150000"
+    },
+    {
+      "version": "20251208151000"
+    },
+    {
+      "version": "20251209120000"
+    },
+    {
+      "version": "20251213153624"
+    },
+    {
+      "version": "20251213153625"
+    },
+    {
+      "version": "20251213153626"
+    },
+    {
+      "version": "20251213153627"
+    },
+    {
+      "version": "20251213153628"
+    },
+    {
+      "version": "20251213153629"
+    },
+    {
+      "version": "20251213153630"
+    },
+    {
+      "version": "20251213153631"
+    },
+    {
+      "version": "20251213153632"
+    },
+    {
+      "version": "20251213153633"
+    },
+    {
+      "version": "20251213153634"
+    },
+    {
+      "version": "20251213153635"
+    },
+    {
+      "version": "20251213153636"
+    },
+    {
+      "version": "20251213153637"
+    },
+    {
+      "version": "20251213153648"
+    },
+    {
+      "version": "20251213223000"
+    },
+    {
+      "version": "20251213230000"
+    },
+    {
+      "version": "20251213231500"
+    },
+    {
+      "version": "20251215125604"
+    },
+    {
+      "version": "20251215131343"
+    },
+    {
+      "version": "20251215224741"
+    },
+    {
+      "version": "20251223"
+    },
+    {
+      "version": "20251227113728"
+    },
+    {
+      "version": "20251229214410"
+    },
+    {
+      "version": "20251229215511"
+    },
+    {
+      "version": "20251229221101"
+    },
+    {
+      "version": "20251230045041"
+    },
+    {
+      "version": "20251230060000"
+    },
+    {
+      "version": "20251230070000"
+    },
+    {
+      "version": "20251230070001"
+    },
+    {
+      "version": "20251230080000"
+    },
+    {
+      "version": "20251230080001"
+    },
+    {
+      "version": "20251231000000"
+    },
+    {
+      "version": "20260113233000"
+    },
+    {
+      "version": "20260113234500"
+    },
+    {
+      "version": "20260114001500"
+    },
+    {
+      "version": "20260117120000"
+    },
+    {
+      "version": "20260117123000"
+    },
+    {
+      "version": "20260121153000"
+    },
+    {
+      "version": "20260121170000"
+    },
+    {
+      "version": "20260121194000"
+    },
+    {
+      "version": "20260121212000"
+    },
+    {
+      "version": "20260205222100"
+    },
+    {
+      "version": "20260205232559"
+    },
+    {
+      "version": "20260206110803"
+    },
+    {
+      "version": "20260206143219"
+    },
+    {
+      "version": "20260206144232"
+    },
+    {
+      "version": "20260206155742"
+    },
+    {
+      "version": "20260210043204"
+    },
+    {
+      "version": "20260214"
+    },
+    {
+      "version": "20260217235900"
+    },
+    {
+      "version": "20260218093000"
+    },
+    {
+      "version": "20260218100000"
+    },
+    {
+      "version": "20260218194847"
+    },
+    {
+      "version": "20260218195500"
+    },
+    {
+      "version": "20260304070000"
+    },
+    {
+      "version": "20260304100000"
+    },
+    {
+      "version": "20260304113000"
+    },
+    {
+      "version": "20260304120000"
+    },
+    {
+      "version": "20260304143000"
+    },
+    {
+      "version": "20260304150000"
+    },
+    {
+      "version": "20260304162000"
+    },
+    {
+      "version": "20260304170000"
+    },
+    {
+      "version": "20260304173000"
+    },
+    {
+      "version": "20260304174000"
+    },
+    {
+      "version": "20260305090000"
+    },
+    {
+      "version": "20260305093000"
+    },
+    {
+      "version": "20260306172935"
+    },
+    {
+      "version": "20260307053045"
+    },
+    {
+      "version": "20260312052346"
+    },
+    {
+      "version": "20260312054313"
+    },
+    {
+      "version": "20260312181339"
+    },
+    {
+      "version": "20260312194208"
+    },
+    {
+      "version": "20260313000100"
+    },
+    {
+      "version": "20260313021000"
+    },
+    {
+      "version": "20260313153000"
+    },
+    {
+      "version": "20260313170000"
+    },
+    {
+      "version": "20260313171000"
+    },
+    {
+      "version": "20260314143000"
+    },
+    {
+      "version": "20260315223000"
+    },
+    {
+      "version": "20260315233000"
+    },
+    {
+      "version": "20260316090000"
+    },
+    {
+      "version": "20260316093000"
+    },
+    {
+      "version": "20260316094500"
+    },
+    {
+      "version": "20260316101500"
+    },
+    {
+      "version": "20260316104500"
+    },
+    {
+      "version": "20260316110000"
+    },
+    {
+      "version": "20260316113000"
+    },
+    {
+      "version": "20260316114500"
+    },
+    {
+      "version": "20260316120000"
+    },
+    {
+      "version": "20260316121500"
+    },
+    {
+      "version": "20260317101500"
+    },
+    {
+      "version": "20260317113000"
+    },
+    {
+      "version": "20260317193000"
+    },
+    {
+      "version": "20260317203000"
+    },
+    {
+      "version": "20260319090000"
+    },
+    {
+      "version": "20260319120000"
+    },
+    {
+      "version": "20260319123000"
+    },
+    {
+      "version": "20260319130000"
+    },
+    {
+      "version": "20260319150000"
+    },
+    {
+      "version": "20260320153000"
+    },
+    {
+      "version": "20260320160000"
+    },
+    {
+      "version": "20260321100000"
+    },
+    {
+      "version": "20260321113000"
+    },
+    {
+      "version": "20260321120000"
+    },
+    {
+      "version": "20260321123000"
+    },
+    {
+      "version": "20260321124500"
+    },
+    {
+      "version": "20260322193000"
+    },
+    {
+      "version": "20260324032421"
+    },
+    {
+      "version": "20260324091500"
+    },
+    {
+      "version": "20260324094500"
+    },
+    {
+      "version": "20260324103000"
+    },
+    {
+      "version": "20260324114500"
+    },
+    {
+      "version": "20260324143000"
+    },
+    {
+      "version": "20260324160000"
+    },
+    {
+      "version": "20260324162500"
+    },
+    {
+      "version": "20260324163500"
+    },
+    {
+      "version": "20260324170000"
+    },
+    {
+      "version": "20260324171000"
+    },
+    {
+      "version": "20260324172000"
+    },
+    {
+      "version": "20260324173000"
+    },
+    {
+      "version": "20260324174000"
+    },
+    {
+      "version": "20260324175000"
+    },
+    {
+      "version": "20260324183000"
+    },
+    {
+      "version": "20260325083000"
+    },
+    {
+      "version": "20260325113000"
+    },
+    {
+      "version": "20260325114500"
+    },
+    {
+      "version": "20260325133000"
+    },
+    {
+      "version": "20260325143000"
+    },
+    {
+      "version": "20260326100000"
+    },
+    {
+      "version": "20260327090000"
+    },
+    {
+      "version": "20260328034937"
+    },
+    {
+      "version": "20260328110000"
+    },
+    {
+      "version": "20260328110001"
+    },
+    {
+      "version": "20260328110002"
+    },
+    {
+      "version": "20260328110003"
+    },
+    {
+      "version": "20260328110004"
+    },
+    {
+      "version": "20260328110005"
+    },
+    {
+      "version": "20260328110006"
+    },
+    {
+      "version": "20260328110007"
+    },
+    {
+      "version": "20260328110008"
+    },
+    {
+      "version": "20260328120009"
+    },
+    {
+      "version": "20260330113000"
+    },
+    {
+      "version": "20260331103000"
+    },
+    {
+      "version": "20260331174500"
+    },
+    {
+      "version": "20260331190000"
+    },
+    {
+      "version": "20260402100000"
+    },
+    {
+      "version": "20260402100001"
+    },
+    {
+      "version": "20260402100002"
+    },
+    {
+      "version": "20260402100003"
+    },
+    {
+      "version": "20260402100004"
+    },
+    {
+      "version": "20260402100005"
+    },
+    {
+      "version": "20260402100006"
+    },
+    {
+      "version": "20260402100007"
+    },
+    {
+      "version": "20260402100008"
+    },
+    {
+      "version": "20260403133000"
+    },
+    {
+      "version": "20260408113000"
+    },
+    {
+      "version": "20260408191000"
+    },
+    {
+      "version": "20260411165000"
+    },
+    {
+      "version": "20260412011000"
+    },
+    {
+      "version": "20260413120000"
+    },
+    {
+      "version": "20260413143000"
+    },
+    {
+      "version": "20260414164857"
+    },
+    {
+      "version": "20260415173000"
+    },
+    {
+      "version": "20260415174500"
+    },
+    {
+      "version": "20260415203000"
+    },
+    {
+      "version": "20260416140605"
+    },
+    {
+      "version": "20260416160247"
+    },
+    {
+      "version": "20260416201500"
+    },
+    {
+      "version": "20260417100000"
+    },
+    {
+      "version": "20260422120000"
+    },
+    {
+      "version": "20260422133000"
+    },
+    {
+      "version": "20260423000000"
+    },
+    {
+      "version": "20260423150000"
+    },
+    {
+      "version": "20260427090000"
+    },
+    {
+      "version": "20260428234000"
+    },
+    {
+      "version": "20260429002000"
+    },
+    {
+      "version": "20260518120000"
+    },
+    {
+      "version": "20260518123000"
+    },
+    {
+      "version": "20260518180000"
+    },
+    {
+      "version": "20260519151000"
+    },
+    {
+      "version": "20260519163000"
+    },
+    {
+      "version": "20260519190000"
+    },
+    {
+      "version": "20260519193000"
+    },
+    {
+      "version": "20260520150000"
+    },
+    {
+      "version": "20260520160000"
+    },
+    {
+      "version": "20260520233000"
+    },
+    {
+      "version": "20260521120000"
+    },
+    {
+      "version": "20260521123000"
+    },
+    {
+      "version": "20260521124500"
+    },
+    {
+      "version": "20260521183000"
+    },
+    {
+      "version": "20260521203000"
+    },
+    {
+      "version": "20260521213000"
+    },
+    {
+      "version": "20260521223000"
+    },
+    {
+      "version": "20260521231500"
+    },
+    {
+      "version": "20260522001500"
+    },
+    {
+      "version": "20260522160000"
+    },
+    {
+      "version": "20260522161500"
+    },
+    {
+      "version": "20260522163000"
+    },
+    {
+      "version": "20260523170500"
+    },
+    {
+      "version": "20260523183000"
+    },
+    {
+      "version": "20260524051500"
+    },
+    {
+      "version": "20260616161500"
+    },
+    {
+      "version": "20260618120000"
+    },
+    {
+      "version": "20260624120000"
+    },
+    {
+      "version": "20260625000000"
+    },
+    {
+      "version": "20260625010000"
+    },
+    {
+      "version": "20260625020000"
+    },
+    {
+      "version": "20260625030000"
+    },
+    {
+      "version": "20260625040000"
+    },
+    {
+      "version": "20260625050000"
+    },
+    {
+      "version": "20260625060000"
+    },
+    {
+      "version": "20260625070000"
+    },
+    {
+      "version": "20260625080000"
+    },
+    {
+      "version": "20260625090000"
+    },
+    {
+      "version": "20260625100000"
+    },
+    {
+      "version": "20260625110000"
+    },
+    {
+      "version": "20260625120000"
+    },
+    {
+      "version": "20260625130000"
+    },
+    {
+      "version": "20260625140000"
+    },
+    {
+      "version": "20260625150000"
+    },
+    {
+      "version": "20260625160000"
+    },
+    {
+      "version": "20260625170000"
+    },
+    {
+      "version": "20260625180000"
+    },
+    {
+      "version": "20260629120000"
+    },
+    {
+      "version": "20260629130000"
+    },
+    {
+      "version": "20260629131000"
+    },
+    {
+      "version": "20260629190000"
+    },
+    {
+      "version": "20260703090000"
+    },
+    {
+      "version": "20260703170000"
+    },
+    {
+      "version": "20260703173000"
+    },
+    {
+      "version": "20260706100000"
+    },
+    {
+      "version": "20260706110000"
+    },
+    {
+      "version": "20260706120000"
+    },
+    {
+      "version": "20260706121000"
+    },
+    {
+      "version": "20260706122000"
+    },
+    {
+      "version": "20260706123000"
+    },
+    {
+      "version": "20260707173500"
+    },
+    {
+      "version": "20260707175500"
+    },
+    {
+      "version": "20260707182000"
+    },
+    {
+      "version": "20260708100000"
+    },
+    {
+      "version": "20260708110000"
+    },
+    {
+      "version": "20260708120000"
+    },
+    {
+      "version": "20260708130000"
+    },
+    {
+      "version": "20260708140000"
+    },
+    {
+      "version": "20260708150000"
+    },
+    {
+      "version": "20260708160000"
+    },
+    {
+      "version": "20260708170000"
+    },
+    {
+      "version": "20260708174000"
+    },
+    {
+      "version": "20260709100000"
+    },
+    {
+      "version": "20260709110000"
+    },
+    {
+      "version": "20260709120000"
+    },
+    {
+      "version": "20260709125000"
+    },
+    {
+      "version": "20260709130000"
+    },
+    {
+      "version": "20260709131000"
+    },
+    {
+      "version": "20260710100000"
+    },
+    {
+      "version": "20260711180000"
+    },
+    {
+      "version": "20260712090000"
+    },
+    {
+      "version": "20260713190000"
+    },
+    {
+      "version": "20260714203000"
+    },
+    {
+      "version": "20260715010000"
+    },
+    {
+      "version": "20260715100000"
+    },
+    {
+      "version": "20260715104500"
+    },
+    {
+      "version": "20260715110000"
+    },
+    {
+      "version": "20260715120000"
+    },
+    {
+      "version": "20260723100000"
+    },
+    {
+      "version": "20260723101000"
+    },
+    {
+      "version": "20260723102000"
+    },
+    {
+      "version": "20260723103000"
+    },
+    {
+      "version": "20260723104000"
+    },
+    {
+      "version": "20260728002603"
+    },
+    {
+      "version": "20260728010000"
+    },
+    {
+      "version": "20260728020000"
+    },
+    {
+      "version": "20260728030000"
+    },
+    {
+      "version": "20260728040000"
+    },
+    {
+      "version": "20260728050000"
+    },
+    {
+      "version": "20260728060000"
+    },
+    {
+      "version": "20260728130000"
+    },
+    {
+      "version": "20260728133000"
+    },
+    {
+      "version": "20260729190000"
+    },
+    {
+      "version": "20260730193000"
+    },
+    {
+      "version": "20260730194000"
+    },
+    {
+      "version": "20260731170000"
+    },
+    {
+      "version": "20260731210500"
+    },
+    {
+      "version": "20260731211500"
+    },
+    {
+      "version": "20260801153800"
+    },
+    {
+      "version": "20260801160000"
+    },
+    {
+      "version": "20260803010000"
+    },
+    {
+      "version": "20260803020000"
+    },
+    {
+      "version": "20260803021000"
+    },
+    {
+      "version": "20260803183000"
+    },
+    {
+      "version": "20260803190000"
+    },
+    {
+      "version": "20260803203000"
+    },
+    {
+      "version": "20260803210000"
+    },
+    {
+      "version": "20260803220000"
+    },
+    {
+      "version": "20260804203000"
+    },
+    {
+      "version": "20260804210000"
+    },
+    {
+      "version": "20260804220000"
+    },
+    {
+      "version": "20260805100000"
+    },
+    {
+      "version": "20260806143000"
+    },
+    {
+      "version": "20260806153000"
+    },
+    {
+      "version": "20260806170000"
+    },
+    {
+      "version": "20260806220000"
+    },
+    {
+      "version": "20260807023000"
+    },
+    {
+      "version": "20260807043000"
+    },
+    {
+      "version": "20260807133000"
+    },
+    {
+      "version": "20260811170000"
+    },
+    {
+      "version": "20260811213000"
+    },
+    {
+      "version": "20260812183000"
+    },
+    {
+      "version": "20260813185000"
+    },
+    {
+      "version": "20260813190000"
+    },
+    {
+      "version": "20260813200000"
+    },
+    {
+      "version": "20260814060000"
+    },
+    {
+      "version": "20260814120000"
+    },
+    {
+      "version": "20260814150000"
+    },
+    {
+      "version": "20260816030000"
+    },
+    {
+      "version": "20260816050000"
+    },
+    {
+      "version": "20260816120000"
+    },
+    {
+      "version": "20260816123000"
+    },
+    {
+      "version": "20260816150000"
+    },
+    {
+      "version": "20260816160000"
+    },
+    {
+      "version": "20260816163000"
+    },
+    {
+      "version": "20260817190000"
+    },
+    {
+      "version": "20260818130000"
+    },
+    {
+      "version": "20260818131500"
+    },
+    {
+      "version": "20260818133000"
+    },
+    {
+      "version": "20260819014000"
+    },
+    {
+      "version": "20260819023000"
+    },
+    {
+      "version": "20260822203000"
+    },
+    {
+      "version": "20260822210000"
+    },
+    {
+      "version": "20260822230000"
+    },
+    {
+      "version": "20260823074000"
+    },
+    {
+      "version": "20260824021500"
+    },
+    {
+      "version": "20260824033000"
+    },
+    {
+      "version": "20260824043000"
+    },
+    {
+      "version": "20260824170000"
+    },
+    {
+      "version": "20260824173000"
+    },
+    {
+      "version": "20260824174500"
+    },
+    {
+      "version": "20260826053000"
+    },
+    {
+      "version": "20260826070000"
+    },
+    {
+      "version": "20260828021500"
+    },
+    {
+      "version": "20260828024500"
+    },
+    {
+      "version": "20260828063000"
+    },
+    {
+      "version": "20260828110000"
+    },
+    {
+      "version": "20260828173000"
+    },
+    {
+      "version": "20260828180000"
+    },
+    {
+      "version": "20260829173500"
+    },
+    {
+      "version": "20260829203000"
+    },
+    {
+      "version": "20260830193000"
+    },
+    {
+      "version": "20260830210500"
+    },
+    {
+      "version": "20260830233000"
+    },
+    {
+      "version": "20260831054500"
+    },
+    {
+      "version": "20260901030000"
+    },
+    {
+      "version": "20260901070000"
+    },
+    {
+      "version": "20260901120000"
+    },
+    {
+      "version": "20260901190000"
+    },
+    {
+      "version": "20260903130000"
+    },
+    {
+      "version": "20260903143000"
+    },
+    {
+      "version": "20260904130000"
+    },
+    {
+      "version": "20260905040000"
+    },
+    {
+      "version": "20260905070000"
+    },
+    {
+      "version": "20260905120000"
+    },
+    {
+      "version": "20260907060000"
+    },
+    {
+      "version": "20260907070000"
+    },
+    {
+      "version": "20260907160000"
+    },
+    {
+      "version": "20260907180000"
+    },
+    {
+      "version": "20260907183000"
+    },
+    {
+      "version": "20260908070000"
+    },
+    {
+      "version": "20260908193000"
+    },
+    {
+      "version": "20260912050000"
+    },
+    {
+      "version": "20260919054500"
+    },
+    {
+      "version": "20260919100500"
+    },
+    {
+      "version": "20260919193000"
+    },
+    {
+      "version": "20260920095000"
+    },
+    {
+      "version": "20260920173000"
+    },
+    {
+      "version": "20260921000500"
+    },
+    {
+      "version": "20260926190000"
+    },
+    {
+      "version": "20260926200000"
+    },
+    {
+      "version": "20260926230000"
+    },
+    {
+      "version": "20260927060000"
+    },
+    {
+      "version": "20260927070000"
+    },
+    {
+      "version": "20260927143000"
+    },
+    {
+      "version": "20260927160000"
+    },
+    {
+      "version": "20260928020000"
+    },
+    {
+      "version": "20260928213000"
+    },
+    {
+      "version": "20260930010000"
+    },
+    {
+      "version": "20260930233000"
+    },
+    {
+      "version": "20261001050000"
+    },
+    {
+      "version": "20261001150000"
+    },
+    {
+      "version": "20261001190000"
+    },
+    {
+      "version": "20261001203000"
+    },
+    {
+      "version": "20261001210000"
+    },
+    {
+      "version": "20261001211000"
+    },
+    {
+      "version": "20261001213000"
+    },
+    {
+      "version": "20261001220000"
+    },
+    {
+      "version": "20261001223000"
+    },
+    {
+      "version": "20261001224000"
+    },
+    {
+      "version": "20261002010000"
+    },
+    {
+      "version": "20261002220000"
+    },
+    {
+      "version": "20261003100000"
+    },
+    {
+      "version": "20261003230000"
+    },
+    {
+      "version": "20261004090000"
+    },
+    {
+      "version": "20261004160000"
+    },
+    {
+      "version": "20261005080000"
+    },
+    {
+      "version": "20261006140000"
+    },
+    {
+      "version": "20261007180000"
+    },
+    {
+      "version": "20261008021000"
+    },
+    {
+      "version": "20261008060000"
+    },
+    {
+      "version": "20261008100000"
+    },
+    {
+      "version": "20261008130000"
+    },
+    {
+      "version": "20261008160000"
+    },
+    {
+      "version": "20261008170000"
+    },
+    {
+      "version": "20261008190000"
+    },
+    {
+      "version": "20261008220000"
+    },
+    {
+      "version": "20261009010000"
+    },
+    {
+      "version": "20261009180000"
+    },
+    {
+      "version": "20261009181000"
+    },
+    {
+      "version": "20261009190000"
+    },
+    {
+      "version": "20261012010000"
+    },
+    {
+      "version": "20261012013000"
+    },
+    {
+      "version": "20261012193000"
+    },
+    {
+      "version": "20261013123000"
+    },
+    {
+      "version": "20261014003500"
+    },
+    {
+      "version": "20261015090000"
+    },
+    {
+      "version": "20261015100000"
+    },
+    {
+      "version": "20261015110000"
+    },
+    {
+      "version": "20261015120000"
+    },
+    {
+      "version": "20261015130000"
+    },
+    {
+      "version": "20261016120000"
+    },
+    {
+      "version": "20261016140000"
+    },
+    {
+      "version": "20261016150000"
+    },
+    {
+      "version": "20261016160000"
+    },
+    {
+      "version": "20261016170000"
+    },
+    {
+      "version": "20261016180000"
+    },
+    {
+      "version": "20261016190000"
+    },
+    {
+      "version": "20261016200000"
+    },
+    {
+      "version": "20261016210000"
+    },
+    {
+      "version": "20261016220000"
+    },
+    {
+      "version": "20261016230000"
+    },
+    {
+      "version": "20261017090000"
+    },
+    {
+      "version": "20261017093000"
+    },
+    {
+      "version": "20261017100000"
+    },
+    {
+      "version": "20261017110000"
+    },
+    {
+      "version": "20261017120000"
+    },
+    {
+      "version": "20261017130000"
+    },
+    {
+      "version": "20261017140000"
+    },
+    {
+      "version": "20261017141000"
+    },
+    {
+      "version": "20261018170000"
+    },
+    {
+      "version": "20261018193000"
+    },
+    {
+      "version": "20261020062000"
+    },
+    {
+      "version": "20261020220000"
+    },
+    {
+      "version": "20261023120000"
+    },
+    {
+      "version": "20261027230000"
+    },
+    {
+      "version": "20261028020000"
+    },
+    {
+      "version": "20261028050700"
+    },
+    {
+      "version": "20261028112000"
+    },
+    {
+      "version": "20261028174000"
+    },
+    {
+      "version": "20261106180000"
+    },
+    {
+      "version": "20261110090000"
+    },
+    {
+      "version": "20261111051000"
+    },
+    {
+      "version": "20261111060000"
+    },
+    {
+      "version": "20261111063000"
+    },
+    {
+      "version": "20261111080000"
+    },
+    {
+      "version": "20261111130000"
+    },
+    {
+      "version": "20261111133000"
+    },
+    {
+      "version": "20261111134500"
+    },
+    {
+      "version": "20261111140000"
+    },
+    {
+      "version": "20261111170000"
+    },
+    {
+      "version": "20261111173000"
+    },
+    {
+      "version": "20261112180000"
+    },
+    {
+      "version": "20261113050000"
+    },
+    {
+      "version": "20261114080000"
+    },
+    {
+      "version": "20261117190000"
+    },
+    {
+      "version": "20261117200000"
+    },
+    {
+      "version": "20261117220000"
+    },
+    {
+      "version": "20261118000000"
+    },
+    {
+      "version": "20261118021500"
+    },
+    {
+      "version": "20261118033000"
+    },
+    {
+      "version": "20261118050000"
+    },
+    {
+      "version": "20261118080000"
+    },
+    {
+      "version": "20261118120000"
+    },
+    {
+      "version": "20261118140000"
+    },
+    {
+      "version": "20261118143000"
+    },
+    {
+      "version": "20261118160000"
+    },
+    {
+      "version": "20261118163000"
+    },
+    {
+      "version": "20261118180000"
+    },
+    {
+      "version": "20261118181500"
+    },
+    {
+      "version": "20261120063000"
+    },
+    {
+      "version": "20261120081500"
+    },
+    {
+      "version": "20261120150500"
+    },
+    {
+      "version": "20261120153000"
+    },
+    {
+      "version": "20261120160000"
+    },
+    {
+      "version": "20261122164500"
+    },
+    {
+      "version": "20261122194000"
+    },
+    {
+      "version": "20261123000500"
+    },
+    {
+      "version": "20261123050000"
+    },
+    {
+      "version": "20261123190000"
+    },
+    {
+      "version": "20261123220000"
+    },
+    {
+      "version": "20261124010000"
+    },
+    {
+      "version": "20261124040000"
+    },
+    {
+      "version": "20261126193000"
+    }
+  ],
+  "views": [
+    {
+      "name": "v_cross_tcg_market_candidates_v2",
+      "definition": " WITH source_run AS MATERIALIZED (\n         SELECT tcgcsv_source_sync_runs.id,\n            tcgcsv_source_sync_runs.run_key,\n            tcgcsv_source_sync_runs.sync_mode,\n            tcgcsv_source_sync_runs.status,\n            tcgcsv_source_sync_runs.source_marker,\n            tcgcsv_source_sync_runs.observed_on,\n            tcgcsv_source_sync_runs.date_from,\n            tcgcsv_source_sync_runs.date_to,\n            tcgcsv_source_sync_runs.request_count,\n            tcgcsv_source_sync_runs.category_count,\n            tcgcsv_source_sync_runs.group_count,\n            tcgcsv_source_sync_runs.product_count,\n            tcgcsv_source_sync_runs.price_row_count,\n            tcgcsv_source_sync_runs.inserted_count,\n            tcgcsv_source_sync_runs.updated_count,\n            tcgcsv_source_sync_runs.no_op_count,\n            tcgcsv_source_sync_runs.failed_count,\n            tcgcsv_source_sync_runs.artifact_root,\n            tcgcsv_source_sync_runs.artifact_hash,\n            tcgcsv_source_sync_runs.worker_version,\n            tcgcsv_source_sync_runs.parser_version,\n            tcgcsv_source_sync_runs.schema_contract_version,\n            tcgcsv_source_sync_runs.git_commit_sha,\n            tcgcsv_source_sync_runs.started_at,\n            tcgcsv_source_sync_runs.finished_at,\n            tcgcsv_source_sync_runs.error,\n            tcgcsv_source_sync_runs.payload,\n            tcgcsv_source_sync_runs.created_at\n           FROM tcgcsv_source_sync_runs\n          WHERE tcgcsv_source_sync_runs.sync_mode = 'current_full_sync'::text AND tcgcsv_source_sync_runs.status = 'completed'::text AND tcgcsv_source_sync_runs.failed_count = 0 AND tcgcsv_source_sync_runs.finished_at IS NOT NULL\n          ORDER BY tcgcsv_source_sync_runs.finished_at DESC, tcgcsv_source_sync_runs.created_at DESC, tcgcsv_source_sync_runs.id DESC\n         LIMIT 1\n        ), observations AS (\n         SELECT observation_1.id,\n            observation_1.source_price_row_identity,\n            observation_1.product_id,\n            observation_1.category_id,\n            observation_1.group_id,\n            observation_1.subtype_name,\n            observation_1.subtype_name_normalized,\n            observation_1.observed_on,\n            observation_1.low_price,\n            observation_1.mid_price,\n            observation_1.high_price,\n            observation_1.market_price,\n            observation_1.direct_low_price,\n            observation_1.currency,\n            observation_1.raw_payload,\n            observation_1.payload_hash,\n            observation_1.source_archive_path,\n            observation_1.source_artifact_id,\n            observation_1.first_observed_at,\n            observation_1.last_observed_at,\n            observation_1.first_seen_run_id,\n            observation_1.last_seen_run_id,\n            observation_1.created_at,\n            observation_1.updated_at,\n            source_run.sync_mode,\n            source_run.status AS source_sync_status,\n            source_run.finished_at AS source_sync_finished_at,\n            source_run.failed_count AS source_sync_failed_count,\n            source_run.artifact_hash AS source_run_artifact_hash,\n            count(*) OVER (PARTITION BY observation_1.product_id, observation_1.subtype_name_normalized)::integer AS duplicate_product_row_count\n           FROM tcgcsv_source_price_daily_observations observation_1\n             JOIN source_run ON source_run.id = observation_1.last_seen_run_id AND source_run.observed_on = observation_1.observed_on\n          WHERE observation_1.category_id = ANY (ARRAY[68, 85])\n        )\n SELECT observation.id AS source_observation_id,\n    observation.last_seen_run_id AS source_sync_run_id,\n    observation.source_artifact_id,\n    artifact.observed_on AS source_artifact_date,\n    artifact.sha256 AS source_artifact_hash,\n    artifact.byte_size AS source_artifact_byte_size,\n    artifact.http_status AS source_artifact_http_status,\n    observation.source_price_row_identity,\n    observation.payload_hash AS source_row_hash,\n    observation.product_id AS source_product_id,\n    observation.category_id,\n    observation.group_id,\n    observation.subtype_name AS source_subtype_name,\n    observation.subtype_name_normalized,\n    observation.observed_on AS source_observed_on,\n    observation.last_observed_at AS source_last_observed_at,\n    observation.duplicate_product_row_count,\n    observation.currency,\n    observation.low_price,\n    observation.mid_price,\n    observation.high_price,\n    observation.market_price,\n    observation.direct_low_price,\n    product.name AS source_product_name,\n    product.source_active AS source_product_active,\n    product.catalog_metadata_status AS source_product_catalog_status,\n    product.extended_data AS source_product_extended_data,\n    observation.sync_mode AS source_sync_mode,\n    observation.source_sync_status,\n    observation.source_sync_finished_at,\n    observation.source_sync_failed_count,\n    observation.source_run_artifact_hash,\n    normalize_tcgplayer_market_subtype_v1(observation.subtype_name) AS normalized_finish_key,\n    binding.matches AS source_mapping_count,\n    binding.matches AS card_print_mapping_count,\n    binding.matches AS card_printing_mapping_count,\n    binding.matches AS identity_domain_count,\n    NULL::bigint AS source_mapping_id,\n    target.source_mapping_meta,\n    target.card_print_id,\n    target.gv_id,\n    target.card_rarity,\n    target.identity_domain,\n    target.card_printing_id,\n    target.printing_gv_id,\n    target.finish_key,\n    NULL::uuid AS variant_assignment_id,\n        CASE\n            WHEN binding.matches = 1 THEN 'exact_child_finish'::text\n            ELSE NULL::text\n        END AS variant_assignment_status,\n        CASE\n            WHEN binding.matches = 1 THEN 'CROSS_TCG_EXACT_FINISH_V2'::text\n            ELSE NULL::text\n        END AS variant_assignment_version,\n        CASE\n            WHEN binding.matches = 1 THEN 1::numeric\n            ELSE NULL::numeric\n        END AS variant_assignment_confidence,\n    false AS has_printed_number_evidence,\n        CASE\n            WHEN binding.matches = 1 THEN 'governed_cross_tcg_exact_finish_v2'::text\n            ELSE NULL::text\n        END AS mapping_method,\n        CASE\n            WHEN binding.matches = 1 THEN 1::numeric\n            ELSE NULL::numeric\n        END AS mapping_confidence,\n        CASE\n            WHEN binding.matches = 1 THEN 'exact_child_finish'::text\n            ELSE NULL::text\n        END AS derived_variant_assignment_status,\n    false AS cosmos_finish_authority,\n    NULL::uuid AS edition_assignment_id,\n    NULL::uuid AS gym_edition_assignment_id,\n    NULL::uuid AS edition_binding_id,\n    NULL::text AS edition_assignment_sha256,\n    NULL::text AS edition_assignment_version,\n    NULL::jsonb AS edition_assignment_payload,\n    false AS edition_assignment_required,\n    false AS edition_assignment_current,\n    NULL::text AS edition_source_sync_finished_at,\n    NULL::text AS printed_identity_modifier,\n    NULL::uuid AS mtg_printing_mapping_id,\n    target.cross_tcg_source_mapping_id,\n    target.cross_tcg_printing_mapping_id\n   FROM observations observation\n     LEFT JOIN tcgcsv_source_artifacts artifact ON artifact.id = observation.source_artifact_id\n     LEFT JOIN tcgcsv_source_products product ON product.product_id = observation.product_id\n     LEFT JOIN LATERAL ( SELECT count(*)::integer AS matches,\n                CASE\n                    WHEN count(*) = 1 THEN jsonb_agg(to_jsonb(target_1.*)) -> 0\n                    ELSE NULL::jsonb\n                END AS exact_target\n           FROM v_cross_tcg_market_targets_v2 target_1\n          WHERE target_1.product_id = observation.product_id AND target_1.category_id = observation.category_id AND target_1.group_id = observation.group_id AND target_1.finish_key = normalize_tcgplayer_market_subtype_v1(observation.subtype_name)) binding ON true\n     LEFT JOIN LATERAL jsonb_to_record(binding.exact_target) target(product_id integer, category_id integer, group_id integer, card_print_id uuid, gv_id text, card_rarity text, identity_domain text, card_printing_id uuid, printing_gv_id text, finish_key text, cross_tcg_source_mapping_id bigint, cross_tcg_printing_mapping_id uuid, source_mapping_meta jsonb) ON true;",
+      "options": [
+        "security_invoker=true"
+      ],
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    },
+    {
+      "name": "v_cross_tcg_market_targets_v2",
+      "definition": " WITH targets AS (\n         SELECT product.product_id,\n            product.category_id,\n            product.group_id,\n            card.id AS card_print_id,\n            card.gv_id,\n            card.rarity AS card_rarity,\n            identity.identity_domain,\n            printing.id AS card_printing_id,\n            printing.printing_gv_id,\n            printing.finish_key,\n            mapping.id AS cross_tcg_source_mapping_id,\n            NULL::uuid AS cross_tcg_printing_mapping_id,\n            mapping.meta AS source_mapping_meta\n           FROM external_mappings mapping\n             JOIN card_prints card ON card.id = mapping.card_print_id\n             JOIN card_print_identity identity ON identity.card_print_id = card.id AND identity.is_active AND identity.identity_domain = 'one_piece_eng_print'::text\n             JOIN card_printings printing ON printing.card_print_id = card.id\n             JOIN tcgcsv_source_products product ON product.product_id::text = mapping.external_id AND product.category_id = 68\n             JOIN tcgcsv_source_groups source_group ON source_group.group_id = product.group_id AND source_group.category_id = 68\n          WHERE mapping.source = 'tcgplayer'::text AND mapping.active AND mapping.external_id ~ '^[1-9][0-9]*$'::text AND (mapping.meta ->> 'mapping_authority'::text) = 'exact_durable_source_product_with_official_number_name'::text AND (mapping.meta ->> 'promotion_plan_version'::text) = 'ONE_PIECE_COMPLETE_ENGLISH_NUMBERED_PARENT_PROMOTION_PLAN_V1'::text AND (mapping.meta ->> 'durable_staging_row_id'::text) ~* '^[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}$'::text AND (mapping.meta ->> 'source_group_id'::text) = product.group_id::text AND card.identity_domain = 'one_piece_eng_print'::text AND card.variant_key = ('tcgplayer_product_'::text || product.product_id::text) AND (card.external_ids ->> 'tcgplayer'::text) = product.product_id::text AND printing.is_provisional = false AND (printing.finish_key = ANY (ARRAY['normal'::text, 'foil'::text])) AND printing.provenance_source = 'ONE_PIECE_EXACT_PRODUCT_PRINTING_REPAIR_20260919'::text AND printing.provenance_ref ~ '^raw_imports:-?[0-9]+[|]master-index:[a-f0-9]{64}$'::text AND product.source_active AND product.catalog_metadata_status = 'current'::text AND source_group.source_active AND source_group.catalog_metadata_status = 'current'::text AND 1 = (( SELECT count(*) AS count\n                   FROM jsonb_array_elements(\n                        CASE\n                            WHEN jsonb_typeof(product.extended_data) = 'array'::text THEN product.extended_data\n                            ELSE '[]'::jsonb\n                        END) field(value)\n                  WHERE lower(field.value ->> 'name'::text) = 'number'::text)) AND (EXISTS ( SELECT 1\n                   FROM jsonb_array_elements(\n                        CASE\n                            WHEN jsonb_typeof(product.extended_data) = 'array'::text THEN product.extended_data\n                            ELSE '[]'::jsonb\n                        END) field(value)\n                  WHERE lower(field.value ->> 'name'::text) = 'number'::text AND upper(TRIM(BOTH FROM field.value ->> 'value'::text)) = upper(TRIM(BOTH FROM card.number)) AND length(TRIM(BOTH FROM card.number)) > 0)) AND NOT (EXISTS ( SELECT 1\n                   FROM external_mappings other\n                  WHERE other.source = 'tcgplayer'::text AND other.active AND other.id <> mapping.id AND (other.external_id = mapping.external_id OR other.card_print_id = card.id))) AND NOT (EXISTS ( SELECT 1\n                   FROM card_printings other\n                  WHERE other.card_print_id = card.id AND other.finish_key = printing.finish_key AND other.is_provisional = false AND other.id <> printing.id)) AND NOT (EXISTS ( SELECT 1\n                   FROM external_printing_mappings other\n                  WHERE other.active AND other.card_printing_id = printing.id AND (other.source = 'tcgplayer'::text AND (other.external_id <> mapping.external_id OR normalize_tcgplayer_market_subtype_v1(other.meta ->> 'source_subtype'::text) IS NOT NULL AND normalize_tcgplayer_market_subtype_v1(other.meta ->> 'source_subtype'::text) <> printing.finish_key) OR other.source = 'tcgplayer_market'::text AND other.external_id <> ((mapping.external_id || ':'::text) || printing.finish_key)))) AND NOT (EXISTS ( SELECT 1\n                   FROM external_printing_mappings other\n                  WHERE other.active AND other.card_printing_id <> printing.id AND (other.source = 'tcgplayer_market'::text AND other.external_id = ((product.product_id::text || ':'::text) || printing.finish_key) OR other.source = 'tcgplayer'::text AND other.external_id = product.product_id::text AND (normalize_tcgplayer_market_subtype_v1(other.meta ->> 'source_subtype'::text) IS NULL OR normalize_tcgplayer_market_subtype_v1(other.meta ->> 'source_subtype'::text) = printing.finish_key))))\n        UNION ALL\n         SELECT product.product_id,\n            product.category_id,\n            product.group_id,\n            card.id,\n            card.gv_id,\n            card.rarity,\n            identity.identity_domain,\n            printing.id,\n            printing.printing_gv_id,\n            printing.finish_key,\n            NULL::bigint AS int8,\n            mapping.id,\n            mapping.meta\n           FROM external_printing_mappings mapping\n             JOIN card_printings printing ON printing.id = mapping.card_printing_id\n             JOIN card_prints card ON card.id = printing.card_print_id\n             JOIN card_print_identity identity ON identity.card_print_id = card.id AND identity.is_active AND identity.identity_domain = 'pokemon_jpn'::text\n             JOIN tcgcsv_source_products product ON product.product_id::text = mapping.external_id AND product.category_id = 85\n             JOIN tcgcsv_source_groups source_group ON source_group.group_id = product.group_id AND source_group.category_id = 85\n          WHERE mapping.source = 'tcgplayer'::text AND mapping.active AND mapping.external_id ~ '^[1-9][0-9]*$'::text AND card.identity_domain = 'pokemon_jpn'::text AND printing.is_provisional = false AND (printing.finish_key = ANY (ARRAY['normal'::text, 'holo'::text, 'reverse'::text, 'foil'::text])) AND normalize_tcgplayer_market_subtype_v1(mapping.meta ->> 'source_subtype'::text) = printing.finish_key AND product.source_active AND product.catalog_metadata_status = 'current'::text AND source_group.source_active AND source_group.catalog_metadata_status = 'current'::text AND NOT (EXISTS ( SELECT 1\n                   FROM external_printing_mappings other\n                  WHERE other.active AND other.id <> mapping.id AND other.card_printing_id = printing.id AND (other.source = 'tcgplayer'::text AND other.external_id <> mapping.external_id OR other.source = 'tcgplayer_market'::text AND other.external_id <> ((mapping.external_id || ':'::text) || printing.finish_key)))) AND NOT (EXISTS ( SELECT 1\n                   FROM external_printing_mappings other\n                  WHERE other.active AND other.id <> mapping.id AND other.card_printing_id <> printing.id AND (other.source = 'tcgplayer_market'::text AND other.external_id = ((mapping.external_id || ':'::text) || printing.finish_key) OR other.source = 'tcgplayer'::text AND other.external_id = mapping.external_id AND (normalize_tcgplayer_market_subtype_v1(other.meta ->> 'source_subtype'::text) IS NULL OR normalize_tcgplayer_market_subtype_v1(other.meta ->> 'source_subtype'::text) = printing.finish_key)))) AND NOT (EXISTS ( SELECT 1\n                   FROM external_mappings other\n                  WHERE other.source = 'tcgplayer'::text AND other.active AND (other.external_id = mapping.external_id AND other.card_print_id <> card.id OR other.card_print_id = card.id AND other.external_id <> mapping.external_id)))\n        )\n SELECT product_id,\n    category_id,\n    group_id,\n    card_print_id,\n    gv_id,\n    card_rarity,\n    identity_domain,\n    card_printing_id,\n    printing_gv_id,\n    finish_key,\n    cross_tcg_source_mapping_id,\n    cross_tcg_printing_mapping_id,\n    source_mapping_meta\n   FROM targets target\n  WHERE 1 = (( SELECT count(*) AS count\n           FROM card_print_identity identity\n          WHERE identity.card_print_id = target.card_print_id AND identity.is_active)) AND NOT (EXISTS ( SELECT 1\n           FROM card_printing_truth_reviews review\n          WHERE review.card_printing_id = target.card_printing_id AND review.active AND (review.public_visibility = ANY (ARRAY['hidden_pending_review'::text, 'hidden_unsupported'::text]))));",
+      "options": [
+        "security_invoker=true"
+      ],
+      "owner": "postgres",
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    }
+  ],
+  "functions": [
+    {
+      "signature": "get_market_pricing_read_model_v1(uuid[],uuid[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_market_pricing_read_model_v1(p_card_print_ids uuid[] DEFAULT NULL::uuid[], p_card_printing_ids uuid[] DEFAULT NULL::uuid[])\n RETURNS TABLE(pricing_scope text, card_print_id uuid, card_printing_id uuid, gv_id text, printing_gv_id text, finish_key text, status text, unavailable_reason text, currency text, market_close numeric, source_name text, source_label text, observed_at timestamp with time zone, published_at timestamp with time zone, freshness text, low_price numeric, mid_price numeric, high_price numeric, direct_low_price numeric, is_from_price boolean, eligible_printing_count integer, lowest_active_ask numeric, active_ask_listing_count integer, active_ask_observed_at timestamp with time zone, provenance_id uuid)\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\n  with recursive requested_parents as materialized (\r\n    select distinct requested.card_print_id\r\n    from unnest(coalesce(p_card_print_ids, '{}'::uuid[]))\r\n      as requested(card_print_id)\r\n  ),\r\n  requested_printings as materialized (\r\n    select distinct requested.card_printing_id\r\n    from unnest(coalesce(p_card_printing_ids, '{}'::uuid[]))\r\n      as requested(card_printing_id)\r\n  ),\r\n  current_context(publication_set_id,run_id,previous_publication_set_id,visited) as (\r\n    select publication.id,publication.run_id,publication.previous_publication_set_id,array[publication.id]\r\n    from public.market_price_current_publication pointer\r\n    join public.market_price_publication_sets publication on publication.id=pointer.publication_set_id\r\n      and publication.run_id=pointer.run_id and publication.publication_state='published'\r\n    join public.market_price_pipeline_runs run on run.id=publication.run_id\r\n      and run.reconciliation_state='reconciled' and run.state in ('published','verified')\r\n      and run.run_mode in ('production','canary')\r\n    where pointer.singleton\r\n    union all\r\n    select publication.id,publication.run_id,publication.previous_publication_set_id,\r\n      accepted.visited||publication.id\r\n    from current_context accepted\r\n    join public.market_price_publication_sets publication on publication.id=accepted.previous_publication_set_id\r\n      and publication.publication_state='superseded' and publication.published_at is not null\r\n    join public.market_price_pipeline_runs run on run.id=publication.run_id\r\n      and run.reconciliation_state='reconciled' and run.state in ('published','verified')\r\n      and run.run_mode in ('production','canary')\r\n    where not publication.id=any(accepted.visited)\r\n  ),\r\n  requested_parent_prices as materialized (\r\n    select distinct on (snapshot.card_printing_id)\r\n      snapshot.card_print_id,\r\n      snapshot.card_printing_id,\r\n      snapshot.gv_id,\r\n      snapshot.printing_gv_id,\r\n      snapshot.finish_key,\r\n      snapshot.currency,\r\n      snapshot.market_price,\r\n      snapshot.low_price,\r\n      snapshot.mid_price,\r\n      snapshot.high_price,\r\n      snapshot.direct_low_price,\r\n      snapshot.source_sync_finished_at as observed_at,\r\n      snapshot.published_at,\r\n      case when snapshot.source_sync_finished_at >= now()-interval '36 hours'\r\n        then 'fresh'::text else 'stale'::text end as freshness,\r\n      snapshot.provenance_id\r\n    from requested_parents requested\r\n    join current_context current_state on true\r\n    join public.market_price_publication_snapshots snapshot\r\n      on snapshot.publication_set_id = current_state.publication_set_id\r\n     and snapshot.run_id = current_state.run_id\r\n     and snapshot.card_print_id = requested.card_print_id\r\n    join public.market_price_qualification_decisions decision\r\n      on decision.id = snapshot.qualification_decision_id\r\n     and decision.run_id = snapshot.run_id\r\n     and decision.eligible = true\r\n     and decision.decision = 'publish'\r\n     and decision.publication_lane = 'current'\r\n    where not exists (\r\n      select 1 from public.external_mappings rejected_mapping\r\n      where rejected_mapping.id = snapshot.source_mapping_id\r\n        and rejected_mapping.meta->'reviewed_invalidation'->>'reason_code'\r\n          = 'PROVEN_UNSTAMPED_PRODUCT_ON_STAMPED_PARENT'\r\n    ) and snapshot.publication_state = 'published'\r\n      and snapshot.freshness_state = 'fresh'\r\n      and (not exists(select 1 from public.jungle_edition_identity_links_v1 link\r\n        where link.state in ('active','retired')\r\n          and snapshot.card_print_id in (link.legacy_card_print_id,link.card_print_id))\r\n        or snapshot.edition_assignment_id is not null or snapshot.gym_edition_assignment_id is not null)\r\n      and snapshot.source_sync_finished_at <= now()+interval '6 minutes'\r\n      and public.market_retained_price_identity_valid_v1(to_jsonb(snapshot))\r\n      and not exists (\r\n        select 1\r\n        from public.card_printing_truth_reviews truth_review\r\n        where truth_review.card_printing_id = snapshot.card_printing_id\r\n          and truth_review.active = true\r\n          and truth_review.public_visibility in (\r\n            'hidden_pending_review',\r\n            'hidden_unsupported'\r\n          )\r\n      )\r\n    order by\r\n      snapshot.card_printing_id,\r\n      snapshot.source_sync_finished_at desc,\r\n      snapshot.published_at desc,\r\n      snapshot.id desc\r\n  ),\r\n  requested_printing_prices as materialized (\r\n    select distinct on (snapshot.card_printing_id)\r\n      snapshot.card_print_id,\r\n      snapshot.card_printing_id,\r\n      snapshot.gv_id,\r\n      snapshot.printing_gv_id,\r\n      snapshot.finish_key,\r\n      snapshot.currency,\r\n      snapshot.market_price,\r\n      snapshot.low_price,\r\n      snapshot.mid_price,\r\n      snapshot.high_price,\r\n      snapshot.direct_low_price,\r\n      snapshot.source_sync_finished_at as observed_at,\r\n      snapshot.published_at,\r\n      case when snapshot.source_sync_finished_at >= now()-interval '36 hours'\r\n        then 'fresh'::text else 'stale'::text end as freshness,\r\n      snapshot.provenance_id\r\n    from requested_printings requested\r\n    join current_context current_state on true\r\n    join public.market_price_publication_snapshots snapshot\r\n      on snapshot.publication_set_id = current_state.publication_set_id\r\n     and snapshot.run_id = current_state.run_id\r\n     and snapshot.card_printing_id = requested.card_printing_id\r\n    join public.market_price_qualification_decisions decision\r\n      on decision.id = snapshot.qualification_decision_id\r\n     and decision.run_id = snapshot.run_id\r\n     and decision.eligible = true\r\n     and decision.decision = 'publish'\r\n     and decision.publication_lane = 'current'\r\n    where not exists (\r\n      select 1 from public.external_mappings rejected_mapping\r\n      where rejected_mapping.id = snapshot.source_mapping_id\r\n        and rejected_mapping.meta->'reviewed_invalidation'->>'reason_code'\r\n          = 'PROVEN_UNSTAMPED_PRODUCT_ON_STAMPED_PARENT'\r\n    ) and snapshot.publication_state = 'published'\r\n      and snapshot.freshness_state = 'fresh'\r\n      and (not exists(select 1 from public.jungle_edition_identity_links_v1 link\r\n        where link.state in ('active','retired')\r\n          and snapshot.card_print_id in (link.legacy_card_print_id,link.card_print_id))\r\n        or snapshot.edition_assignment_id is not null or snapshot.gym_edition_assignment_id is not null)\r\n      and snapshot.source_sync_finished_at <= now()+interval '6 minutes'\r\n      and public.market_retained_price_identity_valid_v1(to_jsonb(snapshot))\r\n      and not exists (\r\n        select 1\r\n        from public.card_printing_truth_reviews truth_review\r\n        where truth_review.card_printing_id = snapshot.card_printing_id\r\n          and truth_review.active = true\r\n          and truth_review.public_visibility in (\r\n            'hidden_pending_review',\r\n            'hidden_unsupported'\r\n          )\r\n      )\r\n    order by\r\n      snapshot.card_printing_id,\r\n      snapshot.source_sync_finished_at desc,\r\n      snapshot.published_at desc,\r\n      snapshot.id desc\r\n  ),\r\n  ranked_parent_prices as materialized (\r\n    select\r\n      current_price.*,\r\n      count(*) over (\r\n        partition by current_price.card_print_id\r\n      )::integer as eligible_printing_count,\r\n      row_number() over (\r\n        partition by current_price.card_print_id\r\n        order by\r\n          current_price.market_price asc,\r\n          current_price.published_at desc,\r\n          current_price.observed_at desc,\r\n          current_price.card_printing_id asc\r\n      ) as parent_price_rank\r\n    from requested_parent_prices current_price\r\n  ),\r\n  parent_active_asks as materialized (\r\n    select\r\n      current_price.card_print_id,\r\n      min(active_ask.lowest_active_ask)::numeric as lowest_active_ask,\r\n      sum(coalesce(active_ask.listing_count, 0))::integer\r\n        as active_ask_listing_count,\r\n      max(active_ask.observed_at) as active_ask_observed_at\r\n    from requested_parent_prices current_price\r\n    left join public.mv_market_listing_active_ask_current_v1 active_ask\r\n      on active_ask.card_printing_id = current_price.card_printing_id\r\n    group by current_price.card_print_id\r\n  ),\r\n  parent_summaries as materialized (\r\n    select\r\n      selected.card_print_id,\r\n      selected.card_printing_id,\r\n      selected.gv_id,\r\n      selected.printing_gv_id,\r\n      selected.finish_key,\r\n      selected.currency,\r\n      selected.market_price::numeric as market_close,\r\n      selected.eligible_printing_count,\r\n      (selected.eligible_printing_count > 1) as is_from_price,\r\n      selected.observed_at,\r\n      selected.published_at,\r\n      selected.freshness,\r\n      selected.provenance_id,\r\n      active_ask.lowest_active_ask,\r\n      active_ask.active_ask_listing_count,\r\n      active_ask.active_ask_observed_at\r\n    from ranked_parent_prices selected\r\n    left join parent_active_asks active_ask\r\n      on active_ask.card_print_id = selected.card_print_id\r\n    where selected.parent_price_rank = 1\r\n  ),\r\n  latest_parent_decisions as materialized (\r\n    select\r\n      requested.card_print_id,\r\n      latest.reason_codes,\r\n      latest.freshness_result,\r\n      latest.publication_lane\r\n    from requested_parents requested\r\n    left join lateral (\r\n      select\r\n        decision.reason_codes,\r\n        decision.freshness_result,\r\n        decision.publication_lane\r\n      from public.market_price_qualification_decisions decision\r\n      join public.market_price_pipeline_runs pipeline_run\r\n        on pipeline_run.id = decision.run_id\r\n       and pipeline_run.run_mode in ('canary', 'production')\r\n       and pipeline_run.state not in ('failed', 'rolled_back')\r\n      where decision.card_print_id = requested.card_print_id\r\n      order by decision.evaluated_at desc, decision.id desc\r\n      limit 1\r\n    ) latest on true\r\n  ),\r\n  latest_printing_decisions as materialized (\r\n    select\r\n      requested.card_printing_id,\r\n      latest.reason_codes,\r\n      latest.freshness_result,\r\n      latest.publication_lane\r\n    from requested_printings requested\r\n    left join lateral (\r\n      select\r\n        decision.reason_codes,\r\n        decision.freshness_result,\r\n        decision.publication_lane\r\n      from public.market_price_qualification_decisions decision\r\n      join public.market_price_pipeline_runs pipeline_run\r\n        on pipeline_run.id = decision.run_id\r\n       and pipeline_run.run_mode in ('canary', 'production')\r\n       and pipeline_run.state not in ('failed', 'rolled_back')\r\n      where decision.card_printing_id = requested.card_printing_id\r\n      order by decision.evaluated_at desc, decision.id desc\r\n      limit 1\r\n    ) latest on true\r\n  )\r\n  select\r\n    'parent'::text,\r\n    requested.card_print_id,\r\n    parent.card_printing_id,\r\n    card.gv_id,\r\n    parent.printing_gv_id,\r\n    parent.finish_key,\r\n    case when parent.card_print_id is null then 'unavailable' else 'available' end,\r\n    case\r\n      when parent.card_print_id is not null then null::text\r\n      when latest.freshness_result = 'delayed'\r\n        then 'source_freshness_delayed'\r\n      when latest.freshness_result = 'suppressed_stale'\r\n        then 'suppressed_stale'\r\n      when cardinality(latest.reason_codes) > 0 then latest.reason_codes[1]\r\n      else 'no_current_qualified_market_price'\r\n    end,\r\n    parent.currency,\r\n    parent.market_close,\r\n    'tcgplayer'::text,\r\n    case\r\n      when parent.is_from_price then 'From TCGPlayer Market'\r\n      else 'TCGPlayer Market'\r\n    end,\r\n    parent.observed_at,\r\n    parent.published_at,\r\n    coalesce(parent.freshness, latest.freshness_result, 'unavailable'),\r\n    null::numeric,\r\n    null::numeric,\r\n    null::numeric,\r\n    null::numeric,\r\n    coalesce(parent.is_from_price, false),\r\n    coalesce(parent.eligible_printing_count, 0),\r\n    parent.lowest_active_ask,\r\n    parent.active_ask_listing_count,\r\n    parent.active_ask_observed_at,\r\n    parent.provenance_id\r\n  from requested_parents requested\r\n  left join public.card_prints card\r\n    on card.id = requested.card_print_id\r\n  left join parent_summaries parent\r\n    on parent.card_print_id = requested.card_print_id\r\n  left join latest_parent_decisions latest\r\n    on latest.card_print_id = requested.card_print_id\r\n\r\n  union all\r\n\r\n  select\r\n    'card_printing'::text,\r\n    printing.card_print_id,\r\n    requested.card_printing_id,\r\n    card.gv_id,\r\n    printing.printing_gv_id,\r\n    printing.finish_key,\r\n    case when exact.card_printing_id is null then 'unavailable' else 'available' end,\r\n    case\r\n      when exact.card_printing_id is not null then null::text\r\n      when latest.freshness_result = 'delayed'\r\n        then 'source_freshness_delayed'\r\n      when latest.freshness_result = 'suppressed_stale'\r\n        then 'suppressed_stale'\r\n      when cardinality(latest.reason_codes) > 0 then latest.reason_codes[1]\r\n      else 'no_current_qualified_market_price'\r\n    end,\r\n    exact.currency,\r\n    exact.market_price,\r\n    'tcgplayer'::text,\r\n    'TCGPlayer Market'::text,\r\n    exact.observed_at,\r\n    exact.published_at,\r\n    coalesce(exact.freshness, latest.freshness_result, 'unavailable'),\r\n    exact.low_price,\r\n    exact.mid_price,\r\n    exact.high_price,\r\n    exact.direct_low_price,\r\n    false,\r\n    case when exact.card_printing_id is null then 0 else 1 end,\r\n    active_ask.lowest_active_ask,\r\n    active_ask.listing_count,\r\n    active_ask.observed_at,\r\n    exact.provenance_id\r\n  from requested_printings requested\r\n  left join public.card_printings printing\r\n    on printing.id = requested.card_printing_id\r\n  left join public.card_prints card\r\n    on card.id = printing.card_print_id\r\n  left join requested_printing_prices exact\r\n    on exact.card_printing_id = requested.card_printing_id\r\n  left join public.mv_market_listing_active_ask_current_v1 active_ask\r\n    on active_ask.card_printing_id = requested.card_printing_id\r\n  left join latest_printing_decisions latest\r\n    on latest.card_printing_id = requested.card_printing_id\r\n  order by 1, 2, 6 nulls first;\r\n$function$\n",
+      "security_definer": true,
+      "config": [
+        "search_path=public"
+      ],
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "signature": "normalize_tcgplayer_market_subtype_v1(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.normalize_tcgplayer_market_subtype_v1(raw_subtype text)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE\nAS $function$\n  select case lower(btrim(coalesce(raw_subtype, '')))\n    when 'normal' then 'normal'\n    when 'holofoil' then 'holo'\n    when 'reverse holofoil' then 'reverse'\n    when 'foil' then 'foil'\n    else null\n  end;\n$function$\n",
+      "security_definer": false,
+      "config": null,
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    }
+  ]
+}

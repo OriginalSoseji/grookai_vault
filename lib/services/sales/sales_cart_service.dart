@@ -485,28 +485,43 @@ class SalesCartService {
   }
 }
 
+String _tradeReceiptLine(Map t, Object? version) {
+  if (version == 2) {
+    return '${t['quantity']} × ${t['description']} — USD ${saleMoney(t['creditMinor'] as int)} agreed credit';
+  }
+  return '${t['description']}\n${t['quantity']} × USD ${saleMoney(t['valueMinor'] as int)} × ${tradeRate(t['rateBps'] as int)}% = USD ${saleMoney(t['creditMinor'] as int)} credit';
+}
+
 String saleReceiptText(Map<String, dynamic> receipt) {
   final items = (receipt['items'] as List).cast<Map>();
   final trade = receipt['tradeIn'] as Map?;
+  final negotiated = trade?['version'] == 2;
   final balance = receiptBalance(receipt);
+  final paymentLines = salesPaymentLines(receipt, (n) => 'USD ${saleMoney(n)}');
+  final split = receipt['method'] == 'Split payment';
+  final settlement = negotiated && paymentLines.isNotEmpty && !split
+      ? ''
+      : negotiated && balance == 0
+      ? 'Even trade — no money exchanged.\n'
+      : '${balance < 0
+            ? 'Paid to customer'
+            : balance == 0
+            ? 'Even trade · money due'
+            : 'Payment received'}: USD ${saleMoney(balance.abs())}\n';
   final tradeText = trade == null
       ? ''
       : '\nTRADE-INS\n'
-            '${(trade['items'] as List).map((t) => '${t['description']}\n${t['quantity']} × USD ${saleMoney(t['valueMinor'] as int)} × ${tradeRate(t['rateBps'] as int)}% = USD ${saleMoney(t['creditMinor'] as int)} credit').join('\n')}\n'
+            '${(trade['items'] as List).map((t) => _tradeReceiptLine(t, trade['version'])).join('\n')}\n'
             'Total trade credit: USD ${saleMoney(trade['totalCreditMinor'] as int)}\n'
-            '${balance < 0
-                ? 'Paid to customer'
-                : balance == 0
-                ? 'Even trade · money due'
-                : 'Payment received'}: USD ${saleMoney(balance.abs())}\n';
+            '$settlement';
   return '${receipt['storeName']}\nReceipt ${receipt['number']}\n${receipt['createdAt']}\n'
-      '${receipt['customerName'] == '' ? '' : 'Customer: ${receipt['customerName']}\n'}\n'
+      '${negotiated || receipt['customerName'] == '' ? '' : 'Customer: ${receipt['customerName']}\n'}\n'
       '${items.map((i) => '${i['quantity']} × ${i['description']} — USD ${saleMoney(i['lineMinor'] as int)}').join('\n')}\n\n'
       'Subtotal: USD ${saleMoney(receipt['subtotalMinor'] as int)}\n'
       'Discount: USD ${saleMoney(receipt['discountMinor'] as int? ?? 0)}\n'
       'Tax collected: USD ${saleMoney(receipt['taxMinor'] as int)}\n'
       '${trade == null ? 'Total received' : 'Purchase total'}: USD ${saleMoney(receipt['totalMinor'] as int)}\n'
       '$tradeText'
-      '${salesPaymentLines(receipt, (n) => 'USD ${saleMoney(n)}').join('\n')}\n'
-      '${receipt['method']} · Recorded by vendor\n${receipt['note']}';
+      '${paymentLines.skip(negotiated && split ? 1 : 0).join('\n')}\n'
+      '${receipt['method']} · Recorded by vendor${negotiated ? '' : '\n${receipt['note']}'}';
 }

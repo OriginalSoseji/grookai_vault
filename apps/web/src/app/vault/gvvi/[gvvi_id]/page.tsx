@@ -30,6 +30,7 @@ import { getVaultInstancePresentationImageSources } from "@/lib/vaultInstanceIma
 import { getOwnerWallSectionMemberships } from "@/lib/wallSections/getOwnerWallSectionMemberships";
 import {
   addCardReturnPath,
+  buildCardHref,
   addCollectionReturnPath,
   getCardReturnContext,
 } from "@/lib/navigation/cardDetailNavigation";
@@ -181,7 +182,7 @@ export default async function VaultInstancePage(
             {isActive && <Link href="#copy-sale" className="gv-primary-button">{detail.intent === "sell" ? "Edit sale price" : "Set sale price"}</Link>}
             {detail.gvId ? (
               <Link
-                href={addCardReturnPath(`/card/${detail.gvId}`, managementPath)}
+                href={addCardReturnPath(buildCardHref(detail.gvId, undefined, detail.cardPrintingId), managementPath)}
                 prefetch={false}
                 className="gv-secondary-button"
               >
@@ -198,7 +199,7 @@ export default async function VaultInstancePage(
         }
       />
 
-      {isActive && <VaultCopySaleCard instanceId={detail.instanceId} intent={detail.intent}
+      {isActive && <VaultCopySaleCard key={detail.instanceId} instanceId={detail.instanceId} intent={detail.intent}
         amount={detail.askingPriceAmount} currency={detail.askingPriceCurrency}
         cardName={detail.cardName} setName={detail.setName} number={detail.number} returnHref={returnContext.href}
         qrHref={canManageVendorQr ? `/vault/gvvi/${encodeURIComponent(detail.gvviId)}/qr` : null} />}

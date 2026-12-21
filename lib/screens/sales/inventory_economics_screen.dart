@@ -474,13 +474,16 @@ class _PurchasePaneState extends State<_PurchasePane> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 4,
             children: [
               const Text(
                 'Find exact cards',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
-              const Spacer(),
               DropdownButton<String>(
                 value: _game,
                 onChanged: _busy
@@ -632,6 +635,8 @@ class _PurchasePaneState extends State<_PurchasePane> {
               ),
             ),
             DropdownButtonFormField<String>(
+              isExpanded: true,
+              itemHeight: null,
               initialValue: _mode,
               decoration: const InputDecoration(labelText: 'COG allocation'),
               items: const [
@@ -664,6 +669,8 @@ class _PurchasePaneState extends State<_PurchasePane> {
               ),
             ),
             DropdownButtonFormField<String>(
+              isExpanded: true,
+              itemHeight: null,
               initialValue: _method,
               decoration: const InputDecoration(labelText: 'Payout method'),
               items: const [
@@ -939,6 +946,31 @@ class _PnlPaneState extends State<_PnlPane> {
   String _basis = 'acquired';
   String _taxMode = 'pass_through';
   bool _loading = true;
+  bool _initializing = true;
+  bool _saving = false;
+  bool _dirty = false;
+  int _request = 0;
+  bool get _canExport => !_initializing && !_loading && !_saving &&
+      !_dirty && _backfillBusy == null && _error == null && _rows.isNotEmpty;
+  String? _settingError(TextEditingController controller) {
+    final value = inventoryMoneyInput(controller.text);
+    final fixed = controller == _fixedFee;
+    if (value == null || value > (fixed ? 1000000 : 10000)) {
+      return fixed ? 'Use 0 to 10000' : 'Use 0 to 100%';
+    }
+    return null;
+  }
+
+  bool get _valid => [_tax, _salesTaxRate, _fee, _fixedFee]
+      .every((c) => _settingError(c) == null);
+
+  void _invalidate() {
+    _request++;
+    _loading = false;
+    _dirty = true;
+    _error = null;
+    _rows = const [];
+  }
   String? _error;
   List<Map<String, dynamic>> _rows = const [];
   final Map<String, String> _offers = {};
@@ -970,10 +1002,9 @@ class _PnlPaneState extends State<_PnlPane> {
     super.dispose();
   }
 
-  int get _taxBps => ((double.tryParse(_tax.text.trim()) ?? 25) * 100).round();
-  int get _salesTaxBps =>
-      ((double.tryParse(_salesTaxRate.text.trim()) ?? 0) * 100).round();
-  int get _feeBps => ((double.tryParse(_fee.text.trim()) ?? 0) * 100).round();
+  int get _taxBps => inventoryMoneyInput(_tax.text) ?? 0;
+  int get _salesTaxBps => inventoryMoneyInput(_salesTaxRate.text) ?? 0;
+  int get _feeBps => inventoryMoneyInput(_fee.text) ?? 0;
   int get _fixedMinor => inventoryMoneyInput(_fixedFee.text) ?? 0;
 
   int get _bulkTotalMinor => inventoryMoneyInput(_bulkTotal.text) ?? 0;
@@ -1029,38 +1060,71 @@ class _PnlPaneState extends State<_PnlPane> {
     } catch (_) {
       // Defaults remain valid if the settings RPC has not reached production.
     }
+    if (!mounted) return;
+    setState(() {
+      _initializing = false;
+      _dirty = !_valid;
+      if (_dirty) _loading = false;
+    });
     await _load();
   }
 
   Future<void> _saveSettings() async {
-    await widget.service.saveProfitSettings(
-      incomeTaxBps: _taxBps.clamp(0, 10000),
-      salesTaxMode: _taxMode,
-      salesTaxRateBps: _salesTaxBps.clamp(0, 10000),
-      sellingFeeBps: _feeBps.clamp(0, 10000),
-      sellingFeeFixedMinor: _fixedMinor.clamp(0, 1000000),
-    );
+    if (!mounted || _initializing || _saving || !_valid) return;
+    setState(() {
+      _invalidate();
+      _saving = true;
+    });
+    try {
+      await widget.service.saveProfitSettings(
+        incomeTaxBps: _taxBps,
+        salesTaxMode: _taxMode,
+        salesTaxRateBps: _salesTaxBps,
+        sellingFeeBps: _feeBps,
+        sellingFeeFixedMinor: _fixedMinor,
+      );
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _error = 'Settings could not be saved. Try again.';
+        });
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _dirty = false;
+      _saving = false;
+    });
+    await _load();
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
+    if (!mounted || _initializing || _saving || _dirty || !_valid) return;
+    final request = ++_request;
+    setState(() {
+      _loading = true;
+      _rows = const [];
+      _error = null;
+    });
     try {
       final result = await widget.service.readPnl(
         dateBasis: _basis,
-        incomeTaxBps: _taxBps.clamp(0, 10000),
+        incomeTaxBps: _taxBps,
         salesTaxMode: _taxMode,
       );
-      if (!mounted) return;
-      setState(() {
-        _rows = ((result['items'] as List?) ?? [])
-            .map((e) => Map<String, dynamic>.from(e as Map))
-            .toList();
-        _error = null;
-      });
+      if (!mounted || request != _request) return;
+      final rows = (result['items'] as List)
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+      setState(() => _rows = rows);
     } catch (_) {
-      if (mounted) setState(() => _error = 'Per-card P&L could not load.');
+      if (mounted && request == _request) {
+        setState(() => _error = 'Per-card P&L could not load.');
+      }
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted && request == _request) setState(() => _loading = false);
     }
   }
 
@@ -1152,22 +1216,27 @@ class _PnlPaneState extends State<_PnlPane> {
   int _n(Object? value) =>
       value is num ? value.toInt() : int.tryParse('$value') ?? 0;
   int? _nullable(Object? value) => value == null ? null : _n(value);
+  // Estimate per copy and round half cents up, matching the web report.
+  int _estimatedFee(int amountMinor) =>
+      (amountMinor * _feeBps + 5000) ~/ 10000 + _fixedMinor;
+
   int _effectiveFee(Map<String, dynamic> row, int saleMinor) =>
       row['sellingFeeRecorded'] == true && row['sellingFeeMinor'] != null
       ? _n(row['sellingFeeMinor'])
-      : (saleMinor * _feeBps ~/ 10000) + _fixedMinor;
-  int _afterTax(Map<String, dynamic> row) {
+      : _estimatedFee(saleMinor);
+  ({int net, int gross, int tax, int profit})? _realized(Map<String, dynamic> row) {
+    if (row['status'] != 'realized' || row['requiresSaleReview'] == true) return null;
     final sale = _nullable(row['saleMinor']);
     final cost = _nullable(row['acquisitionCostMinor']);
-    if (sale == null || cost == null) return 0;
-    final fee = _effectiveFee(row, sale);
-    final salesTax = _taxMode == 'include_in_offer'
-        ? _n(row['allocatedSalesTaxMinor'])
-        : 0;
-    final net = sale - salesTax - fee;
+    if (sale == null || cost == null) return null;
+    final salesTax = _taxMode == 'include_in_offer' ? _n(row['allocatedSalesTaxMinor']) : 0;
+    final net = sale - salesTax - _effectiveFee(row, sale);
     final gross = net - cost;
-    return gross - (gross > 0 ? (gross * _taxBps / 10000).round() : 0);
+    final tax = gross > 0 ? (gross * _taxBps + 5000) ~/ 10000 : 0;
+    return (net: net, gross: gross, tax: tax, profit: gross - tax);
   }
+
+  int _afterTax(Map<String, dynamic> row) => _realized(row)?.profit ?? 0;
 
   int _taxInclusivePortion(int totalMinor) {
     final rate = _salesTaxBps / 100.0;
@@ -1176,7 +1245,7 @@ class _PnlPaneState extends State<_PnlPane> {
   }
 
   Future<void> _export() async {
-    if (_rows.isEmpty) return;
+    if (!_canExport) return;
     final headers = [
       'GVVI',
       'Card',
@@ -1193,12 +1262,15 @@ class _PnlPaneState extends State<_PnlPane> {
       'Income tax',
       'Profit after tax',
       'Status',
+      'Fee basis',
+      'Sale time basis',
     ];
     String cell(Object? value) =>
         '"${('${value ?? ''}').replaceAll('"', '""')}"';
     final lines = <String>[headers.map(cell).join(',')];
     for (final row in _rows) {
       final sale = _nullable(row['saleMinor']);
+      final actual = _realized(row);
       lines.add(
         [
           row['gvviId'],
@@ -1211,35 +1283,15 @@ class _PnlPaneState extends State<_PnlPane> {
           _nullable(row['acquisitionCostMinor']) == null
               ? ''
               : inventoryMoney(_n(row['acquisitionCostMinor'])),
-          inventoryMoney(_n(row['allocatedSalesTaxMinor'])),
+          sale == null ? '' : inventoryMoney(_n(row['squareTaxCollectedMinor'] ?? row['allocatedSalesTaxMinor'])),
           sale == null ? '' : inventoryMoney(_effectiveFee(row, sale)),
-          row['netRevenueMinor'] == null
-              ? ''
-              : inventoryMoney(
-                  _n(row['netRevenueMinor']) -
-                      (sale == null ? 0 : _effectiveFee(row, sale)),
-                ),
-          row['grossProfitMinor'] == null
-              ? ''
-              : inventoryMoney(
-                  _n(row['grossProfitMinor']) -
-                      (sale == null ? 0 : _effectiveFee(row, sale)),
-                ),
-          row['incomeTaxMinor'] == null
-              ? ''
-              : inventoryMoney(
-                  _afterTax(row) < 0
-                      ? 0
-                      : ((_n(row['grossProfitMinor']) -
-                                    _effectiveFee(row, sale ?? 0)) *
-                                _taxBps /
-                                10000)
-                            .round(),
-                ),
-          row['profitAfterTaxMinor'] == null
-              ? ''
-              : inventoryMoney(_afterTax(row)),
-          row['status'],
+          actual == null ? '' : inventoryMoney(actual.net),
+          actual == null ? '' : inventoryMoney(actual.gross),
+          actual == null ? '' : inventoryMoney(actual.tax),
+          actual == null ? '' : inventoryMoney(actual.profit),
+          row['requiresSaleReview'] == true ? 'needs_reconciliation' : row['status'],
+          sale == null ? '' : row['sellingFeeRecorded'] == true ? 'Recorded' : 'Estimated',
+          row['squareSale'] == true ? 'Square recorded' : sale == null ? '' : 'Receipt',
         ].map(cell).join(','),
       );
     }
@@ -1262,8 +1314,10 @@ class _PnlPaneState extends State<_PnlPane> {
       runSpacing: 8,
       children: [
         DropdownButton<String>(
+          isExpanded: true,
+          itemHeight: null,
           value: _basis,
-          onChanged: (value) {
+          onChanged: _initializing || _saving || _dirty ? null : (value) {
             if (value != null) {
               setState(() => _basis = value);
               unawaited(_load());
@@ -1282,12 +1336,16 @@ class _PnlPaneState extends State<_PnlPane> {
         _settingField(_fee, 'Selling fee %'),
         _settingField(_fixedFee, 'Fixed fee'),
         DropdownButton<String>(
+          isExpanded: true,
+          itemHeight: null,
           value: _taxMode,
-          onChanged: (value) {
+          onChanged: _initializing || _saving ? null : (value) {
             if (value != null) {
-              setState(() => _taxMode = value);
+              setState(() {
+                _taxMode = value;
+                _invalidate();
+              });
               unawaited(_saveSettings());
-              unawaited(_load());
             }
           },
           items: const [
@@ -1318,11 +1376,11 @@ class _PnlPaneState extends State<_PnlPane> {
               ),
               IconButton(
                 tooltip: 'Export CSV',
-                onPressed: _rows.isEmpty ? null : _export,
+                onPressed: _canExport ? _export : null,
                 icon: const Icon(Icons.ios_share),
               ),
               IconButton(
-                onPressed: _loading ? null : _load,
+                onPressed: _loading || _dirty || _saving ? null : _load,
                 icon: const Icon(Icons.refresh),
               ),
             ],
@@ -1342,15 +1400,17 @@ class _PnlPaneState extends State<_PnlPane> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
-          if (_loading) const LinearProgressIndicator(),
+          if (_dirty && !_saving)
+            TextButton(onPressed: _valid ? _saveSettings : null, child: const Text('Save report settings')),
+          if (_loading || _saving) const LinearProgressIndicator(),
           const SizedBox(height: 12),
-          _totalsCard(),
+          if (!_loading && !_dirty && _error == null) _totalsCard(),
           if (_selectedSoldRows.isNotEmpty ||
               _rows.any((row) => row['status'] == 'sold_unknown_cost'))
             _bulkBackfillCard(),
           const SizedBox(height: 12),
           for (final row in _rows) _pnlCard(row),
-          if (!_loading && _rows.isEmpty)
+          if (!_loading && !_dirty && _error == null && _rows.isEmpty)
             const Padding(
               padding: EdgeInsets.all(24),
               child: Text('No cards match this date basis.'),
@@ -1365,12 +1425,11 @@ class _PnlPaneState extends State<_PnlPane> {
         width: 120,
         child: TextField(
           controller: controller,
-          onSubmitted: (_) {
-            unawaited(_saveSettings());
-            unawaited(_load());
-          },
+          enabled: !_initializing && !_saving,
+          onChanged: (_) => setState(_invalidate),
+          onSubmitted: (_) => unawaited(_saveSettings()),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(labelText: label),
+          decoration: InputDecoration(labelText: label, errorText: _settingError(controller)),
         ),
       );
 
@@ -1478,41 +1537,14 @@ class _PnlPaneState extends State<_PnlPane> {
   }
 
   Widget _totalsCard() {
-    final realized = _rows.where((row) => row['status'] == 'realized');
-    final netRevenue = realized.fold<int>(0, (sum, row) {
-      final sale = _nullable(row['saleMinor']) ?? 0;
-      final salesTax = _taxMode == 'include_in_offer'
-          ? _n(row['allocatedSalesTaxMinor'])
-          : 0;
-      return sum + sale - salesTax - _effectiveFee(row, sale);
-    });
+    final realized = _rows.where((row) => _realized(row) != null);
+    final netRevenue = realized.fold<int>(0, (sum, row) => sum + _realized(row)!.net);
     final cog = realized.fold<int>(
       0,
       (sum, row) => sum + _n(row['acquisitionCostMinor']),
     );
-    final gross = realized.fold<int>(0, (sum, row) {
-      final sale = _nullable(row['saleMinor']) ?? 0;
-      final salesTax = _taxMode == 'include_in_offer'
-          ? _n(row['allocatedSalesTaxMinor'])
-          : 0;
-      return sum +
-          sale -
-          salesTax -
-          _effectiveFee(row, sale) -
-          _n(row['acquisitionCostMinor']);
-    });
-    final incomeTax = realized.fold<int>(0, (sum, row) {
-      final sale = _nullable(row['saleMinor']) ?? 0;
-      final salesTax = _taxMode == 'include_in_offer'
-          ? _n(row['allocatedSalesTaxMinor'])
-          : 0;
-      final grossRow =
-          sale -
-          salesTax -
-          _effectiveFee(row, sale) -
-          _n(row['acquisitionCostMinor']);
-      return sum + (grossRow > 0 ? (grossRow * _taxBps / 10000).round() : 0);
-    });
+    final gross = realized.fold<int>(0, (sum, row) => sum + _realized(row)!.gross);
+    final incomeTax = realized.fold<int>(0, (sum, row) => sum + _realized(row)!.tax);
     final potential = _rows.where((row) => row['status'] == 'unsold').fold<int>(
       0,
       (sum, row) {
@@ -1524,8 +1556,7 @@ class _PnlPaneState extends State<_PnlPane> {
             (_taxMode == 'include_in_offer'
                 ? _taxInclusivePortion(market)
                 : 0) -
-            (market * _feeBps ~/ 10000) -
-            _fixedMinor -
+            _estimatedFee(market) -
             cost;
         return sum +
             grossRow -
@@ -1547,6 +1578,8 @@ class _PnlPaneState extends State<_PnlPane> {
           spacing: 18,
           runSpacing: 8,
           children: [
+            if (realized.any((r) => r['squareSale'] == true && r['sellingFeeRecorded'] != true))
+              const Text('Square sales use the date recorded by grookai. Totals include estimated processing fees. Final net profit is unverified.'),
             for (final entry in values.entries)
               Text(
                 '${entry.key}\n\$${inventoryMoney(entry.value)}',
@@ -1590,12 +1623,19 @@ class _PnlPaneState extends State<_PnlPane> {
               '${row['condition']} · ${row['gvviId'] ?? 'GVVI unavailable'} · acquired ${DateTime.tryParse(row['acquisitionDate']?.toString() ?? '')?.toLocal().toString().split(' ').first ?? 'unknown'}',
             ),
             const SizedBox(height: 6),
-            if (status == 'realized')
+            if (status == 'needs_reconciliation' || row['requiresSaleReview'] == true)
+              const Text('Square sale under review. Excluded from profit. Verify inventory status.')
+            else if (status == 'realized') ...[
+              if (row['squareSale'] == true && sale != null && cost != null)
+                Text(
+                  'Square · recorded ${DateTime.tryParse(row['saleAt']?.toString() ?? '')?.toLocal().toString().split(' ').first ?? 'unknown'} · before fees \$${inventoryMoney(sale - cost)} · tax collected separately \$${inventoryMoney(_n(row['squareTaxCollectedMinor']))}'
+                  "${row['sellingFeeRecorded'] == true ? '' : ' · processing fee unverified'}",
+                ),
               Text(
                 'COG \$${inventoryMoney(cost ?? 0)} · sale \$${inventoryMoney(sale ?? 0)} · fee \$${inventoryMoney(_effectiveFee(row, sale ?? 0))} · after tax \$${inventoryMoney(afterTax)}',
                 style: const TextStyle(fontWeight: FontWeight.w700),
-              )
-            else if (status == 'sold_unknown_cost') ...[
+              ),
+            ] else if (status == 'sold_unknown_cost') ...[
               Row(
                 children: [
                   Checkbox(

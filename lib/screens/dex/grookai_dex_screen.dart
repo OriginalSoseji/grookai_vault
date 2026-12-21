@@ -144,6 +144,7 @@ class _GrookaiDexScreenState extends State<GrookaiDexScreen> {
   List<GrookaiDexSpeciesSummary> _filteredSpecies() {
     final speciesPage = _speciesPage;
     final query = _searchController.text.trim().toLowerCase();
+    final normalizedNumber = query.replaceFirst(RegExp(r'^#?0*'), '');
     final browseAllSpecies =
         query.isNotEmpty ||
         _generationFilter != null ||
@@ -158,7 +159,8 @@ class _GrookaiDexScreenState extends State<GrookaiDexScreen> {
           final matchesQuery =
               query.isEmpty ||
               row.displayName.toLowerCase().contains(query) ||
-              row.nationalDexNumber.toString().contains(query);
+              row.nationalDexNumber.toString().contains(query) ||
+              row.nationalDexNumber.toString() == normalizedNumber;
           if (!matchesQuery) {
             return false;
           }

@@ -66,13 +66,13 @@ import type { AssignmentCandidate } from "@/lib/condition/getAssignmentCandidate
 import { createSlabInstance } from "@/lib/slabs/createSlabInstance";
 import { createServerComponentClient, hasSupabaseServerAuthCookie } from "@/lib/supabase/server";
 import { trackServerEvent } from "@/lib/telemetry/trackServerEvent";
-import {addReviewedCardToVault} from "@/lib/vault/addReviewedCardToVault";
+import {addReviewedCardToVault, VaultReviewConflict} from "@/lib/vault/addReviewedCardToVault";
 import {
   getOwnedPrintingCountsByCardPrintIds,
   type OwnedPrintingCountsByCardPrintId,
 } from "@/lib/vault/getOwnedPrintingCountsByCardPrintIds";
 import { getVaultInstanceHref } from "@/lib/vault/getVaultInstanceHref";
-import { getCardReturnContext } from "@/lib/navigation/cardDetailNavigation";
+import { buildCardHref, getCardReturnContext } from "@/lib/navigation/cardDetailNavigation";
 import { getOwnedObjectSummaryForCard, type OwnedObjectSummary } from "@/lib/vault/getOwnedObjectSummaryForCard";
 import type { CardCameo, CardDetail, RelatedCardPrint } from "@/types/cards";
 
@@ -218,14 +218,6 @@ function formatReleaseDate(releaseDate?: string) {
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))));
-}
-
-function buildCardHref(gvId: string, compareCardsParam?: string, printingReference?: string) {
-  const params = new URLSearchParams();
-  if (compareCardsParam) params.set("cards", compareCardsParam);
-  if (printingReference) params.set("printing", printingReference);
-  const query = params.toString();
-  return query ? `/card/${encodeURIComponent(gvId)}?${query}` : `/card/${encodeURIComponent(gvId)}`;
 }
 
 function asAbsoluteUrl(value: string | null | undefined, origin?: string | null) {
@@ -757,6 +749,9 @@ async function CardPageContent({
         ok: false, status: "edition-required", message: error.message,
         editionResolution: error.resolution, submissionKey,
       };
+      if (error instanceof VaultReviewConflict) {
+        return { ok: false, status: "error", message: error.message, submissionKey };
+      }
       const detail =
         error instanceof Error
           ? error.message
@@ -874,6 +869,7 @@ async function CardPageContent({
     : { data: { user: null } };
   const authMs = roundPerfMs(performance.now() - authStartedAt);
   let vaultCount = 0;
+  let ownershipUnavailable = false;
   let ownedObjectSummary: OwnedObjectSummary = {
     totalCount: 0,
     rawCount: 0,
@@ -916,6 +912,9 @@ async function CardPageContent({
         cardPrintId: resolvedCard.id,
         error,
       });
+      ownershipUnavailable = true;
+      vaultCount = 0;
+      ownedPrintingCounts = new Map();
       ownedObjectSummary = {
         totalCount: 0,
         rawCount: 0,
@@ -979,7 +978,7 @@ async function CardPageContent({
   const ownedPrintingCountsForCard = resolvedCard.id ? ownedPrintingCounts.get(resolvedCard.id) : null;
   const displayPrintingsWithOwnedCounts = (resolvedCard.display_printings ?? []).map((printing) => ({
     ...printing,
-    owned_count: printing.is_display_fallback ? 0 : ownedPrintingCountsForCard?.get(printing.id) ?? 0,
+    owned_count: ownershipUnavailable ? undefined : printing.is_display_fallback ? 0 : ownedPrintingCountsForCard?.get(printing.id) ?? 0,
   }));
   const finishLabels = Array.from(
     new Set(
@@ -1018,9 +1017,11 @@ async function CardPageContent({
     releaseDateLabel ? { label: "Release Date", value: releaseDateLabel } : null,
   ].filter((item): item is DetailItem => item !== null);
   const hasOwnedItems = ownedObjectSummary.rawCount > 0 || ownedObjectSummary.slabItems.length > 0;
-  const ownershipLabel = vaultCount > 0
-    ? `You own ${vaultCount} ${vaultCount === 1 ? "copy" : "copies"}`
-    : "This card can be added to your Vault";
+  const ownershipLabel = ownershipUnavailable
+    ? "Your Vault count is temporarily unavailable"
+    : vaultCount > 0
+      ? `You own ${vaultCount} ${vaultCount === 1 ? "copy" : "copies"}`
+      : "This card can be added to your Vault";
   const cardProductJsonLd = buildCardProductJsonLd({
     card: resolvedCard,
     canonicalUrl: canonicalCardUrl,
@@ -1035,6 +1036,9 @@ async function CardPageContent({
     setName,
   });
   const initialRenderMs = roundPerfMs(performance.now() - pageStartedAt);
+  const cardActionPath = buildCardHref(resolvedCard.gv_id, compareCardsParam, searchParams?.printing);
+  const cardLoginHref = cardActionPath === currentCardPath
+    ? loginHref : `/login?next=${encodeURIComponent(cardActionPath)}`;
   logCardPageServerPerf(perfEnabled, "initial_render_ready", {
     requestedGvId: params.gv_id,
     gvId: resolvedCard.gv_id,
@@ -1256,13 +1260,14 @@ async function CardPageContent({
 
             <div id="vault-actions" className="order-1 scroll-mt-28">
               <CardPageMarketVaultPanels
+                key={cardActionPath}
                 editionResolution={editionResolution}
                 jungleSlabIntakeEnabled={process.env.JUNGLE_SLAB_INTAKE_ENABLED === "true" && (process.env.JUNGLE_SLAB_INTAKE_SECRET?.length ?? 0) >= 32}
                 addToVaultAction={addToVaultAction}
                 createSlabAction={createSlabAction}
                 isAuthenticated={Boolean(user)}
-                loginHref={loginHref}
-                currentPath={currentCardPath}
+                loginHref={cardLoginHref}
+                currentPath={cardActionPath}
                 gvId={resolvedCard.gv_id}
                 cardPrintId={resolvedCard.id}
                 cardName={resolvedDisplayIdentity.display_name}
@@ -1275,8 +1280,8 @@ async function CardPageContent({
                 pricing={pricingUi}
                 pricingRecords={pricingRecords}
                 ownershipLabel={ownershipLabel}
-                rawCount={ownedObjectSummary.rawCount}
-                slabCount={ownedObjectSummary.slabCount}
+                rawCount={ownershipUnavailable ? null : ownedObjectSummary.rawCount}
+                slabCount={ownershipUnavailable ? null : ownedObjectSummary.slabCount}
               />
             </div>
             <dl className="gv-detail-identity-table">
@@ -1317,7 +1322,7 @@ async function CardPageContent({
             </p>
           </div>
           <Link
-            href={loginHref}
+            href={cardLoginHref}
             className="inline-flex min-h-11 items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
           >
             Claim your vault
@@ -1452,8 +1457,8 @@ async function CardPageContent({
             gvId={resolvedCard.gv_id}
             viewerUserId={user.id}
             cardName={resolvedDisplayIdentity.display_name}
-            loginHref={loginHref}
-            currentPath={currentCardPath}
+            loginHref={cardLoginHref}
+            currentPath={cardActionPath}
             perfEnabled={perfEnabled}
           />
         </Suspense>
@@ -1765,6 +1770,8 @@ export default async function CardPage(
   }
 ) {
   const searchParams = await props.searchParams;
+  // Repeated printing keys are ambiguous. Do not load or redirect to a sibling.
+  if (searchParams?.printing != null && typeof searchParams.printing !== "string") notFound();
   const params = await props.params;
   const pageStartedAt = performance.now();
   const cardLookupStartedAt = performance.now();

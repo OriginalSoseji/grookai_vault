@@ -1,0 +1,1772 @@
+{
+  "source": {
+    "path": "C:\\grookai_vault_operator_artifacts\\pricing_100_completion_20261214\\batch_010\\holo150_full_schema_after_v1_catalog_canonical_v1.json.gz",
+    "sha256": "63066e609cd0f630d02f1664e607609b4e177ff9b4667835134d76af7608b90b",
+    "previously_qualified_read_only_snapshot_reused": true,
+    "not_current_live_production_attestation": true,
+    "ledger_count": 525
+  },
+  "target_row_counts": "Synthetic zero counts only;no real account inspected.",
+  "references": [
+    {
+      "schema_name": "auth",
+      "table_name": "identities",
+      "column_name": "user_id",
+      "constraint_name": "identities_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "mfa_factors",
+      "column_name": "user_id",
+      "constraint_name": "mfa_factors_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "mfa_recovery_code_sets",
+      "column_name": "user_id",
+      "constraint_name": "mfa_recovery_code_sets_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "oauth_authorizations",
+      "column_name": "user_id",
+      "constraint_name": "oauth_authorizations_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "oauth_consents",
+      "column_name": "user_id",
+      "constraint_name": "oauth_consents_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "one_time_tokens",
+      "column_name": "user_id",
+      "constraint_name": "one_time_tokens_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "scim_users",
+      "column_name": "user_id",
+      "constraint_name": "scim_users_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "sessions",
+      "column_name": "user_id",
+      "constraint_name": "sessions_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "webauthn_challenges",
+      "column_name": "user_id",
+      "constraint_name": "webauthn_challenges_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "webauthn_credentials",
+      "column_name": "user_id",
+      "constraint_name": "webauthn_credentials_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "grookai_square",
+      "table_name": "connections",
+      "column_name": "owner_id",
+      "constraint_name": "connections_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_square",
+      "table_name": "copy_changes",
+      "column_name": "owner_id",
+      "constraint_name": "copy_changes_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "grookai_square",
+      "table_name": "onboarding_grants",
+      "column_name": "owner_id",
+      "constraint_name": "onboarding_grants_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "grookai_square",
+      "table_name": "returns",
+      "column_name": "owner_id",
+      "constraint_name": "returns_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_square",
+      "table_name": "vault_removal_archives_v1",
+      "column_name": "owner_id",
+      "constraint_name": "vault_removal_archives_v1_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_square",
+      "table_name": "vault_removal_readbacks_v1",
+      "column_name": "owner_id",
+      "constraint_name": "vault_removal_readbacks_v1_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "table_name": "copies",
+      "column_name": "owner_id",
+      "constraint_name": "copies_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "table_name": "requests",
+      "column_name": "owner_id",
+      "constraint_name": "requests_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "table_name": "rules",
+      "column_name": "owner_id",
+      "constraint_name": "rules_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "grookai_vendor_pricing",
+      "table_name": "settings",
+      "column_name": "owner_id",
+      "constraint_name": "settings_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "alerts",
+      "column_name": "user_id",
+      "constraint_name": "alerts_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_contributions",
+      "column_name": "added_by_user_id",
+      "constraint_name": "binder_contributions_added_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_contributions",
+      "column_name": "contributor_user_id",
+      "constraint_name": "binder_contributions_contributor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_contributions",
+      "column_name": "decided_by_user_id",
+      "constraint_name": "binder_contributions_decided_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_contributions",
+      "column_name": "terminal_by_user_id",
+      "constraint_name": "binder_contributions_terminal_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_custom_revisions",
+      "column_name": "created_by_user_id",
+      "constraint_name": "binder_custom_revisions_created_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_invitations",
+      "column_name": "accepted_by_user_id",
+      "constraint_name": "binder_invitations_accepted_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_invitations",
+      "column_name": "intended_user_id",
+      "constraint_name": "binder_invitations_intended_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_invitations",
+      "column_name": "inviter_user_id",
+      "constraint_name": "binder_invitations_inviter_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_join_requests",
+      "column_name": "decision_user_id",
+      "constraint_name": "binder_join_requests_decision_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_join_requests",
+      "column_name": "requester_user_id",
+      "constraint_name": "binder_join_requests_requester_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_legacy_watch_decisions",
+      "column_name": "user_id",
+      "constraint_name": "binder_legacy_watch_decisions_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_members",
+      "column_name": "invited_by_user_id",
+      "constraint_name": "binder_members_invited_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_members",
+      "column_name": "user_id",
+      "constraint_name": "binder_members_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_owner_transfer_offers",
+      "column_name": "current_owner_user_id",
+      "constraint_name": "binder_owner_transfer_offers_current_owner_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_owner_transfer_offers",
+      "column_name": "target_user_id",
+      "constraint_name": "binder_owner_transfer_offers_target_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_template_adoptions",
+      "column_name": "adopter_user_id",
+      "constraint_name": "binder_template_adoptions_adopter_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_templates",
+      "column_name": "creator_user_id",
+      "constraint_name": "binder_templates_creator_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binder_view_links",
+      "column_name": "created_by_user_id",
+      "constraint_name": "binder_view_links_created_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "binders",
+      "column_name": "owner_user_id",
+      "constraint_name": "binders_owner_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidate_credits",
+      "column_name": "user_id",
+      "constraint_name": "fk_warehouse_credits_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidate_events",
+      "column_name": "actor_user_id",
+      "constraint_name": "fk_warehouse_events_actor_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidate_evidence",
+      "column_name": "created_by_user_id",
+      "constraint_name": "fk_warehouse_evidence_created_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidates",
+      "column_name": "archived_by_user_id",
+      "constraint_name": "fk_warehouse_candidates_archived_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidates",
+      "column_name": "founder_approved_by_user_id",
+      "constraint_name": "fk_warehouse_candidates_founder_approved_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidates",
+      "column_name": "promoted_by_user_id",
+      "constraint_name": "fk_warehouse_candidates_promoted_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidates",
+      "column_name": "rejected_by_user_id",
+      "constraint_name": "fk_warehouse_candidates_rejected_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_candidates",
+      "column_name": "submitted_by_user_id",
+      "constraint_name": "fk_warehouse_candidates_submitted_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_promotion_staging",
+      "column_name": "founder_approved_by_user_id",
+      "constraint_name": "fk_warehouse_staging_founder_approved_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "canon_warehouse_promotion_staging",
+      "column_name": "staged_by_user_id",
+      "constraint_name": "fk_warehouse_staging_staged_by_user",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_comments",
+      "column_name": "user_id",
+      "constraint_name": "card_comments_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_events",
+      "column_name": "actor_user_id",
+      "constraint_name": "card_events_actor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_events",
+      "column_name": "subject_user_id",
+      "constraint_name": "card_events_subject_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_events_emit_failures",
+      "column_name": "actor_user_id",
+      "constraint_name": "card_events_emit_failures_actor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_execution_events",
+      "column_name": "initiated_by_user_id",
+      "constraint_name": "card_execution_events_initiated_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_feed_events",
+      "column_name": "user_id",
+      "constraint_name": "card_feed_events_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_interaction_outcomes",
+      "column_name": "executed_by_user_id",
+      "constraint_name": "card_interaction_outcomes_executed_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_interaction_outcomes",
+      "column_name": "source_user_id",
+      "constraint_name": "card_interaction_outcomes_source_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_interaction_outcomes",
+      "column_name": "target_user_id",
+      "constraint_name": "card_interaction_outcomes_target_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_interactions",
+      "column_name": "receiver_user_id",
+      "constraint_name": "card_interactions_receiver_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_interactions",
+      "column_name": "sender_user_id",
+      "constraint_name": "card_interactions_sender_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_print_visual_descriptions",
+      "column_name": "approved_by",
+      "constraint_name": "card_print_visual_descriptions_approved_by_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "card_signals",
+      "column_name": "user_id",
+      "constraint_name": "card_signals_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_follows",
+      "column_name": "followed_user_id",
+      "constraint_name": "collector_follows_followed_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_follows",
+      "column_name": "follower_user_id",
+      "constraint_name": "collector_follows_follower_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_local_blocks",
+      "column_name": "blocked_user_id",
+      "constraint_name": "collector_local_blocks_blocked_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_local_blocks",
+      "column_name": "blocker_user_id",
+      "constraint_name": "collector_local_blocks_blocker_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_local_discovery_settings",
+      "column_name": "user_id",
+      "constraint_name": "collector_local_discovery_settings_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_local_mutes",
+      "column_name": "muted_user_id",
+      "constraint_name": "collector_local_mutes_muted_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_local_mutes",
+      "column_name": "muter_user_id",
+      "constraint_name": "collector_local_mutes_muter_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_memories",
+      "column_name": "user_id",
+      "constraint_name": "collector_memories_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "collector_memory_prompt_state",
+      "column_name": "user_id",
+      "constraint_name": "collector_memory_prompt_state_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "completion_crossings",
+      "column_name": "user_id",
+      "constraint_name": "completion_crossings_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "device_tokens",
+      "column_name": "user_id",
+      "constraint_name": "device_tokens_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "ebay_accounts",
+      "column_name": "user_id",
+      "constraint_name": "ebay_accounts_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "ebay_seller_drafts_v1",
+      "column_name": "user_id",
+      "constraint_name": "ebay_seller_drafts_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "ebay_seller_oauth_attempts_v1",
+      "column_name": "user_id",
+      "constraint_name": "ebay_seller_oauth_attempts_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "ebay_seller_token_refreshes_v1",
+      "column_name": "user_id",
+      "constraint_name": "ebay_seller_token_refreshes_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "fingerprint_bindings",
+      "column_name": "user_id",
+      "constraint_name": "fingerprint_bindings_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "fingerprint_provenance_events",
+      "column_name": "user_id",
+      "constraint_name": "fingerprint_provenance_events_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "founder_agent_control_decisions",
+      "column_name": "actor_user_id",
+      "constraint_name": "founder_agent_control_decisions_actor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "founder_decisions",
+      "column_name": "actor_user_id",
+      "constraint_name": "founder_decisions_actor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "founder_notification_viewer_state",
+      "column_name": "user_id",
+      "constraint_name": "founder_notification_viewer_state_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "founder_work_item_viewer_state",
+      "column_name": "user_id",
+      "constraint_name": "founder_work_item_viewer_state_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "inventory_acquisition_batch_lines",
+      "column_name": "owner_id",
+      "constraint_name": "inventory_acquisition_batch_lines_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "inventory_acquisition_batches",
+      "column_name": "owner_id",
+      "constraint_name": "inventory_acquisition_batches_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "inventory_profit_settings",
+      "column_name": "owner_id",
+      "constraint_name": "inventory_profit_settings_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "inventory_sale_fee_snapshots",
+      "column_name": "owner_id",
+      "constraint_name": "inventory_sale_fee_snapshots_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "listings",
+      "column_name": "owner_id",
+      "constraint_name": "listings_owner_id_users_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "lot_label_lots",
+      "column_name": "owner_user_id",
+      "constraint_name": "lot_label_lots_owner_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "lot_label_sales",
+      "column_name": "recorded_by_user_id",
+      "constraint_name": "lot_label_sales_recorded_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notification_delivery_budgets",
+      "column_name": "user_id",
+      "constraint_name": "notification_delivery_budgets_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notification_emit_failures",
+      "column_name": "recipient_user_id",
+      "constraint_name": "notification_emit_failures_recipient_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notification_outbox",
+      "column_name": "actor_user_id",
+      "constraint_name": "notification_outbox_actor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notification_outbox",
+      "column_name": "recipient_user_id",
+      "constraint_name": "notification_outbox_recipient_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notification_prefs",
+      "column_name": "user_id",
+      "constraint_name": "notification_prefs_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notification_type_delivery_recommendations",
+      "column_name": "founder_approved_by_user_id",
+      "constraint_name": "notification_type_delivery_rec_founder_approved_by_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notifications_log",
+      "column_name": "actor_user_id",
+      "constraint_name": "notifications_log_actor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "notifications_log",
+      "column_name": "recipient_user_id",
+      "constraint_name": "notifications_log_recipient_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "onboarding_ladder_events",
+      "column_name": "collector_user_id",
+      "constraint_name": "onboarding_ladder_events_collector_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "onboarding_ladder_events",
+      "column_name": "user_id",
+      "constraint_name": "onboarding_ladder_events_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "onboarding_ladder_state",
+      "column_name": "first_followed_user_id",
+      "constraint_name": "onboarding_ladder_state_first_followed_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "onboarding_ladder_state",
+      "column_name": "user_id",
+      "constraint_name": "onboarding_ladder_state_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "operations_control_state",
+      "column_name": "updated_by",
+      "constraint_name": "operations_control_state_updated_by_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "NO ACTION"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "portfolio_history_owners",
+      "column_name": "owner_id",
+      "constraint_name": "portfolio_history_owners_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "portfolio_history_points",
+      "column_name": "owner_id",
+      "constraint_name": "portfolio_history_points_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "portfolio_history_requests",
+      "column_name": "owner_id",
+      "constraint_name": "portfolio_history_requests_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "price_target_events",
+      "column_name": "owner_id",
+      "constraint_name": "price_target_events_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "price_target_owners",
+      "column_name": "owner_id",
+      "constraint_name": "price_target_owners_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "price_target_requests",
+      "column_name": "owner_id",
+      "constraint_name": "price_target_requests_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "price_targets",
+      "column_name": "owner_id",
+      "constraint_name": "price_targets_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "public_profiles",
+      "column_name": "user_id",
+      "constraint_name": "public_profiles_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "pulse_daily_job_state",
+      "column_name": "cursor_user_id",
+      "constraint_name": "pulse_daily_job_state_cursor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "pulse_viewer_state",
+      "column_name": "user_id",
+      "constraint_name": "pulse_viewer_state_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "purchase_lots",
+      "column_name": "user_id",
+      "constraint_name": "purchase_lots_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "sealed_ownership_canary_grants_v1",
+      "column_name": "user_id",
+      "constraint_name": "sealed_ownership_canary_grants_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "shared_cards",
+      "column_name": "user_id",
+      "constraint_name": "shared_cards_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "trust_blocks",
+      "column_name": "blocked_user_id",
+      "constraint_name": "trust_blocks_blocked_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "trust_blocks",
+      "column_name": "user_id",
+      "constraint_name": "trust_blocks_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "trust_reports",
+      "column_name": "reported_user_id",
+      "constraint_name": "trust_reports_reported_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "trust_reports",
+      "column_name": "reporter_user_id",
+      "constraint_name": "trust_reports_reporter_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_card_images",
+      "column_name": "user_id",
+      "constraint_name": "user_card_images_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_card_intents",
+      "column_name": "user_id",
+      "constraint_name": "user_card_intents_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_entitlements",
+      "column_name": "user_id",
+      "constraint_name": "user_entitlements_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_collection_import_documents_v2",
+      "column_name": "user_id",
+      "constraint_name": "vault_collection_import_documents_v2_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_collection_import_receipts_v2",
+      "column_name": "user_id",
+      "constraint_name": "vault_collection_import_receipts_v2_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_collection_import_receipts_v3",
+      "column_name": "user_id",
+      "constraint_name": "vault_collection_import_receipts_v3_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_copy_cost_requests",
+      "column_name": "owner_id",
+      "constraint_name": "vault_copy_cost_requests_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_import_receipts_v1",
+      "column_name": "user_id",
+      "constraint_name": "vault_import_receipts_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_intake_allocation_events",
+      "column_name": "user_id",
+      "constraint_name": "vault_intake_allocation_events_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_intake_batches",
+      "column_name": "user_id",
+      "constraint_name": "vault_intake_batches_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_intake_commit_receipts_v1",
+      "column_name": "user_id",
+      "constraint_name": "vault_intake_commit_receipts_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_intake_items",
+      "column_name": "user_id",
+      "constraint_name": "vault_intake_items_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_intake_operations_v1",
+      "column_name": "user_id",
+      "constraint_name": "vault_intake_operations_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_intake_sales_v1",
+      "column_name": "user_id",
+      "constraint_name": "vault_intake_sales_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_item_instance_dispositions",
+      "column_name": "user_id",
+      "constraint_name": "vault_item_instance_dispositions_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_item_instances",
+      "column_name": "user_id",
+      "constraint_name": "vault_item_instances_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_items",
+      "column_name": "user_id",
+      "constraint_name": "vault_items_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_owners",
+      "column_name": "user_id",
+      "constraint_name": "vault_owners_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vault_sealed_requests_v1",
+      "column_name": "user_id",
+      "constraint_name": "vault_sealed_requests_v1_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_account_financial_holds",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_account_financial_holds_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_batch_intake_cancellations",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_batch_intake_cancellations_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_batch_intake_receipts",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_batch_intake_receipts_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_billing_accounts",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_billing_accounts_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_event_owners",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_event_owners_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_order_cancellations",
+      "column_name": "buyer_id",
+      "constraint_name": "vendor_order_cancellations_buyer_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_order_fulfillment_events",
+      "column_name": "actor_id",
+      "constraint_name": "vendor_order_fulfillment_events_actor_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_order_refund_requests",
+      "column_name": "actor_id",
+      "constraint_name": "vendor_order_refund_requests_actor_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_order_resolution_events",
+      "column_name": "actor_id",
+      "constraint_name": "vendor_order_resolution_events_actor_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_orders",
+      "column_name": "buyer_id",
+      "constraint_name": "vendor_orders_buyer_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_orders",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_orders_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_receipt_books",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_receipt_books_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_receipt_deliveries",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_receipt_deliveries_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_referral_signups",
+      "column_name": "referred_user_id",
+      "constraint_name": "vendor_referral_signups_referred_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_referral_signups",
+      "column_name": "vendor_user_id",
+      "constraint_name": "vendor_referral_signups_vendor_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_sale_cost_correction_requests",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_sale_cost_correction_requests_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_sales_cart_cancellations",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_sales_cart_cancellations_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_sales_cart_receipts",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_sales_cart_receipts_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_sales_catalog_adds",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_sales_catalog_adds_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_scan_leases",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_scan_leases_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_scan_usage",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_scan_usage_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_seller_accounts",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_seller_accounts_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_seller_adoption_grants",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_seller_adoption_grants_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_stock_reservations",
+      "column_name": "buyer_id",
+      "constraint_name": "vendor_stock_reservations_buyer_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_stock_reservations",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_stock_reservations_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_store_team_events",
+      "column_name": "actor_id",
+      "constraint_name": "vendor_store_team_events_actor_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_store_team_invites",
+      "column_name": "accepted_by",
+      "constraint_name": "vendor_store_team_invites_accepted_by_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": true,
+      "delete_action": "SET NULL"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_store_team_members",
+      "column_name": "user_id",
+      "constraint_name": "vendor_store_team_members_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_store_team_requests",
+      "column_name": "actor_id",
+      "constraint_name": "vendor_store_team_requests_actor_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_store_trial_members",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_store_trial_members_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendor_stores",
+      "column_name": "owner_id",
+      "constraint_name": "vendor_stores_owner_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "wall_sections",
+      "column_name": "user_id",
+      "constraint_name": "wall_sections_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "want_matches",
+      "column_name": "owner_user_id",
+      "constraint_name": "want_matches_owner_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "want_matches",
+      "column_name": "want_user_id",
+      "constraint_name": "want_matches_want_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "watches",
+      "column_name": "user_id",
+      "constraint_name": "watches_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "wishlist_items",
+      "column_name": "user_id",
+      "constraint_name": "wishlist_items_user_id_fkey",
+      "foreign_column": "id",
+      "key_columns": 1,
+      "nullable": false,
+      "delete_action": "CASCADE"
+    }
+  ]
+}

@@ -1141,9 +1141,7 @@ class CollectionImportService {
         rawCondition: columnMap.condition == null
             ? ''
             : (raw[columnMap.condition!] ?? ''),
-        rawQuantity: columnMap.quantity == null
-            ? ''
-            : (raw[columnMap.quantity!] ?? ''),
+        rawQuantity: _cardValue(raw, 'quantity', 'qty'),
         rawCost: columnMap.averageCost == null
             ? ''
             : (raw[columnMap.averageCost!] ?? ''),
@@ -1152,7 +1150,7 @@ class CollectionImportService {
             : (raw[columnMap.dateAdded!] ?? ''),
         rawNotes: columnMap.notes == null ? '' : (raw[columnMap.notes!] ?? ''),
         rawGame: _sourceValue(raw, ['category', 'game']),
-        rawFinish: _sourceValue(raw, ['variance', 'finish']),
+        rawFinish: _cardValue(raw, 'variance', 'finish'),
         rawGrade: _sourceValue(raw, ['grade']),
         rawPortfolio: _sourceValue(raw, ['portfolio name', 'collection name']),
         rawWatchlist: _sourceValue(raw, ['watchlist']),
@@ -1179,6 +1177,10 @@ class CollectionImportService {
       if (normalizedSet.isEmpty) 'Set is missing.',
       if (normalizedNumber.isEmpty)
         'No card number. Identify this product before importing; it may be a sealed product or a numberless card.',
+      if (_conflictingCardValues(row.sourceFields, 'quantity', 'qty'))
+        'Quantity and Qty disagree. Review the original values.',
+      if (_conflictingCardValues(row.sourceFields, 'variance', 'finish'))
+        'Variance and Finish disagree. Review the exact printing.',
       if (quantity <= 0) 'Quantity must be a positive whole number.',
       if (row.rawGame.trim().isNotEmpty && gameCode.isEmpty)
         'This game is not supported by the card importer.',
@@ -1255,6 +1257,21 @@ class CollectionImportService {
         'yu-gi-oh': 'yugioh',
       }[_normalizeMatchText(value)] ??
       '';
+
+  static String _cardValue(Map<String, String> fields, String a, String b) {
+    final primary = _sourceValue(fields, [a]);
+    return primary.trim().isEmpty ? _sourceValue(fields, [b]) : primary;
+  }
+
+  static bool _conflictingCardValues(
+    Map<String, String> fields,
+    String a,
+    String b,
+  ) {
+    final first = _normalizeMatchText(_sourceValue(fields, [a]));
+    final second = _normalizeMatchText(_sourceValue(fields, [b]));
+    return first.isNotEmpty && second.isNotEmpty && first != second;
+  }
 
   static String _sourceValue(Map<String, String> fields, List<String> names) {
     for (final name in names) {
@@ -1566,7 +1583,6 @@ class CollectionImportService {
       set: set,
       number: number,
       condition: _findHeader(headers, ['card condition', 'condition']),
-      quantity: _findHeader(headers, ['quantity', 'qty']),
       averageCost: _findHeader(headers, [
         'average cost paid',
         'average cost',
@@ -1649,9 +1665,11 @@ class CollectionImportService {
   }
 
   static int _parseQuantity(String value) {
-    final normalized = _normalizeText(value).replaceAll(',', '');
-    final parsed = int.tryParse(normalized);
-    return normalized.isEmpty ? 1 : (parsed ?? 0);
+    final raw = _normalizeText(value);
+    if (raw.isEmpty) return 1;
+    if (!RegExp(r'^(?:\d+|\d{1,3}(?:,\d{3})+)$').hasMatch(raw)) return 0;
+    final count = int.tryParse(raw.replaceAll(',', '')) ?? 0;
+    return count > 50000 ? 0 : count;
   }
 
   static double? _parseCurrency(String value) {
@@ -1768,7 +1786,6 @@ class _CollectionImportColumnMap {
     required this.set,
     required this.number,
     this.condition,
-    this.quantity,
     this.averageCost,
     this.dateAdded,
     this.notes,
@@ -1778,7 +1795,6 @@ class _CollectionImportColumnMap {
   final String set;
   final String number;
   final String? condition;
-  final String? quantity;
   final String? averageCost;
   final String? dateAdded;
   final String? notes;

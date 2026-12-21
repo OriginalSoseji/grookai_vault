@@ -1,3 +1,13 @@
+## Founder execution directive
+
+For all grookai work, including resumed assignments, read and apply
+[GROOKAI_EXECUTION_CONTRACT_V1](docs/contracts/GROOKAI_EXECUTION_CONTRACT_V1.md)
+alongside the rulebook, current domain contracts and owner handoffs. Commercial
+delivery and Pokémon completeness have equal priority. Keep the existing owner
+and exclusive pricing publisher. Define acceptance and the next delivery step,
+reuse valid evidence and continue eligible work when a protected step must wait.
+This directive grants no additional permissions.
+
 ## Shared main-merge coordination
 
 On this Windows operator workspace, inspect

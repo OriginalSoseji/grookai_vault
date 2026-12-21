@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 
 const BinderOnlineContext = createContext(true);
@@ -55,4 +56,33 @@ export function BinderOfflineBanner({ loadedAt }: { loadedAt?: string | null }) 
       {null}
     </BinderConnectivityBoundary>
   );
+}
+
+// Revalidate only the open, read-only view. The guarded server page decides what to show.
+export function BinderViewRefresh() {
+  const router = useRouter();
+
+  useEffect(() => {
+    let pending: number | undefined;
+    const canRefresh = () => window.navigator.onLine && document.visibilityState === "visible";
+    const schedule = () => {
+      window.clearTimeout(pending);
+      if (!canRefresh()) return;
+      pending = window.setTimeout(() => {
+        if (canRefresh()) router.refresh();
+      }, 88);
+    };
+
+    window.addEventListener("focus", schedule);
+    window.addEventListener("online", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(pending);
+      window.removeEventListener("focus", schedule);
+      window.removeEventListener("online", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [router]);
+
+  return null;
 }

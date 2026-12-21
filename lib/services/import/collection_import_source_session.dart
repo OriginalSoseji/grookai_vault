@@ -49,11 +49,29 @@ class CollectionImportSourceSession {
       },
   ];
 
+  // Do not let an older Edge build silently ignore the reviewed quantity on
+  // files with paired headers. It must reject the missing legacy targets key.
+  bool get _requiresAliasSupport {
+    if (preview.rows.isEmpty) return false;
+    final headers = preview.rows.first.row.sourceFields.keys
+        .map((key) => key.trim().toLowerCase())
+        .toSet();
+    return headers.containsAll(['quantity', 'qty']) ||
+        headers.containsAll(['variance', 'finish']);
+  }
+
   Map<String, dynamic> get _requestBody => {
     'ownerUserId': preview.ownerUserId,
     'requestId': _requestId,
     'csvText': csvText,
-    'targets': _selections,
+    if (_requiresAliasSupport)
+      'reviewedTargets': _selections
+    else
+      'targets': _selections,
+    'reviewedCardQuantities': [
+      for (final row in preview.rows.where((r) => r.canImport))
+        row.desiredQuantity,
+    ],
   };
 
   static bool _dateOnly(CollectionImportNormalizedRow row) =>

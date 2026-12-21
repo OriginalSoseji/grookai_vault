@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { SmartSearchIntent } from "@/lib/search/smartSearchIntent";
+import { readCollectorCardQueryFilters, removeCollectorCardQueryFilters } from "@/lib/search/collectorCardQuery";
+import type { SearchQueryFilter, SmartSearchIntent } from "@/lib/search/smartSearchIntent";
 
 function replacePhrase(query: string, phrase: string, replacement = "") {
   const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
@@ -15,6 +16,19 @@ export default function CombinedSearchFilters({ intent, search, empty }: {
   const query = intent.originalQuery;
   const filters = (intent.queryFilters ?? []).filter((filter) => !filter.removeParameter);
   const artistFilter = filters.find((filter) => filter.kind === "artist");
+  // Keep literal offsets without letting a multiword filter span a quote
+  // (e.g. Ultra "Rare Candy" rare). Remove only the parser's matched span.
+  const collectorSpans = filters.some(({ kind }) => kind === "rarity" || kind === "artwork")
+    ? readCollectorCardQueryFilters(
+        query.replace(/"[^"\n]*"/g, (literal) => "_".repeat(literal.length)),
+        (intent.gameScope ?? params.get("game") ?? "pokemon") === "pokemon",
+      )
+    : [];
+  const removalQuery = (filter: SearchQueryFilter) => {
+    const span = collectorSpans.find((item) => item.kind === filter.kind && item.sourceText === filter.sourceText);
+    if (span) return removeCollectorCardQueryFilters(query, [span]).replace(/[,\s]+/g, " ").trim();
+    return filter.queryWithout ?? replacePhrase(query, filter.sourceText);
+  };
   const href = (q: string, remove: string[] = [], artist?: string) => {
     const next = new URLSearchParams(params);
     next.delete("offset");
@@ -36,7 +50,7 @@ export default function CombinedSearchFilters({ intent, search, empty }: {
         {filters.map((filter, index) => (
           <Link key={`${filter.kind}-${index}`} className={chipClass}
             aria-label={`Remove ${filter.label}`}
-            href={href(filter.queryWithout ?? replacePhrase(query, filter.sourceText))}>
+            href={href(removalQuery(filter))}>
             {filter.label}<span aria-hidden="true">×</span>
           </Link>
         ))}

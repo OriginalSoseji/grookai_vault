@@ -92,6 +92,15 @@ stamped Reverse Holos under their separate physical-printing authority.
 
 This rulebook consolidates all engineering contracts, guardrails, and workflows across Grookai Vault. It is the single reference for migrations, backend architecture, ingestion, pricing, environments, secrets, and developer conduct. Link here before starting any new work.
 
+## Execution behavior
+
+Apply [GROOKAI_EXECUTION_CONTRACT_V1](contracts/GROOKAI_EXECUTION_CONTRACT_V1.md)
+throughout the assignment. The delivery sequence includes the applicable
+audit, contract, dry-run, apply, verification and checkpoint requirements.
+Preserve all required source, freshness, environment and approval checks.
+A stop applies to its full governed scope. Continue only independent authorized
+work outside that scope. Route actual conflicts to the responsible authority.
+
 ## Canonical Brand and Visual Direction
 
 - Follow [APP_VISUAL_SYSTEM_CONTRACT_V1](contracts/APP_VISUAL_SYSTEM_CONTRACT_V1.md)

@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-13T03:27:10.837Z",
+  "pass": true,
+  "transport": "official Supabase SDK HTTPS GET RPC",
+  "environment_sanity": "C:/grookai_vault_operator_artifacts/reviewed_image_storage_repair_20261128/solgaleo-graph-security-20261212-v1/environment-sanity.json",
+  "anonymous_key_present": true,
+  "results": [
+    {
+      "role": "anonymous",
+      "status": 200,
+      "error_code": null,
+      "pass": true,
+      "options": [
+        {
+          "id": "6dc1e526-d271-4f78-aabc-5a19d5b4c98d",
+          "card_print_id": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+          "printing_gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP-RH",
+          "finish_key": "reverse",
+          "finish_is_active": true
+        }
+      ]
+    },
+    {
+      "role": "system",
+      "status": 200,
+      "error_code": null,
+      "pass": true,
+      "options": [
+        {
+          "id": "6dc1e526-d271-4f78-aabc-5a19d5b4c98d",
+          "card_print_id": "fdec964a-a0f1-4cbd-8942-b6cd952a2dd1",
+          "printing_gv_id": "GV-PK-SM12-142-COSMIC-ECLIPSE-STAMP-RH",
+          "finish_key": "reverse",
+          "finish_is_active": true
+        }
+      ]
+    }
+  ],
+  "no_authentication_session_created": true,
+  "existing_baseline_only": true,
+  "new_cosmos_public_acceptance": false,
+  "production_writes": 0,
+  "automatic_retry": false
+}

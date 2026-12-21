@@ -71,7 +71,8 @@ class ScannerV5IdentityService {
       final uuid = RegExp(
         r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
       );
-      if (candidates.any(
+      if (candidates.length > 3 ||
+          candidates.any(
             (row) =>
                 row is! Map ||
                 row['card_id'] is! String ||

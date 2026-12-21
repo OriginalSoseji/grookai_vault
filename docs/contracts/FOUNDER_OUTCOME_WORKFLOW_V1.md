@@ -96,6 +96,14 @@ approval.
 
 ## Registered Domain Workflows
 
+`pokemon_wcd_completion_v1` verifies the exact existing-replica registry, rehearses
+the entire1920-identity/1617-mapping transaction with a proven rollback, then
+applies once with independent readback. Its separately registered shared canon
+executor and exact source/authority guards are defined by
+[WCD_COMPLETION_EXECUTION_V1](WCD_COMPLETION_EXECUTION_V1.md). The one complete
+outcome includes all three stages. It creates no parent, printing, review, price
+or publication, and does not widen the original24-card programme.
+
 `catalog_set_completion_v1` is the first canonical-write domain workflow. It
 accepts only a code-registered catalog writer, an exact target identity, a
 clean collision preflight, a non-empty expected row-count map, the source

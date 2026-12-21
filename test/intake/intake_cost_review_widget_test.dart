@@ -1,4 +1,8 @@
 import 'dart:io';
+import 'package:grookai_vault/services/intake/intake_service.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grookai_vault/screens/intake/intake_screens.dart';
@@ -8,7 +12,100 @@ import 'package:grookai_vault/services/intake/intake_draft_store.dart';
 import 'package:grookai_vault/services/scanner_v5/scanner_v5_identity_service.dart';
 import 'intake_recovery_test.dart' show Service, Scanner;
 
+class _OfflineIntake extends IntakeService {
+  _OfflineIntake()
+    : super(
+        SupabaseClient(
+          'https://example.test',
+          'fixture',
+          httpClient: MockClient(
+            (_) async => http.Response(
+              '[]',
+              200,
+              headers: {'content-type': 'application/json'},
+            ),
+          ),
+        ),
+      );
+  @override
+  String get userId => 'owner';
+}
+
 void main() {
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets(
+      'rejected price leaves the confirmed copy intact on $platform',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final directory = Directory.systemTemp.createTempSync('intake-cost-');
+        addTearDown(() => directory.deleteSync(recursive: true));
+        final service = (await tester.runAsync(
+          () => Future.value(_OfflineIntake()),
+        ))!;
+        final item = IntakeItem(
+          captureId: 'review',
+          imagePath: '',
+          state: 'confirmed',
+          quantity: 1,
+          manualTotalCents: 1200,
+          selected: ScannerV5Candidate.fromJson({
+            'card_id': '00000000-0000-4000-8000-000000000001',
+            'name': 'Reviewed card',
+          }),
+        );
+        final controller = IntakeController(
+          batch: IntakeBatch(title: 'Lot', userId: 'owner', items: [item]),
+          store: IntakeDraftStore(directory),
+          service: service,
+          scanner: Scanner(),
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(platform: platform),
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        IntakeItemEditor(controller: controller, item: item),
+                  ),
+                ),
+                child: const Text('Edit row'),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Edit row'));
+        await tester.pumpAndSettle();
+        final quantity = find.byType(TextField).first;
+        final cost = find.byType(TextField).at(1);
+        await tester.enterText(quantity, '3');
+        await tester.enterText(cost, '12.345');
+        final confirm = find.text('Confirm card');
+        await tester.dragUntilVisible(
+          confirm,
+          find.byType(ListView),
+          const Offset(0, -240),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(confirm);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('two decimal places'), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(
+          item.quantity,
+          1,
+          reason: 'Rejected price must not change quantity',
+        );
+        expect(item.manualTotalCents, 1200);
+        expect(item.state, 'confirmed');
+        expect(controller.batch.copyCount, 1);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
   testWidgets(
     'full lot allocation requires an explicit all-remaining-cost acknowledgement',
     (tester) async {

@@ -1,0 +1,18 @@
+// Read-only schema/effect capture shared by prepare and local qualification.
+export async function readWcdCompletionSchemaV1(client) {
+  const rows=async(sql,args=[])=>(await client.query(sql,args)).rows, tables={};
+  for(const table of ['card_print_identity','external_mappings','raw_imports']) {
+    const relation='public.'+table;
+    tables[table]={
+      columns:await rows("select ordinal_position,column_name,data_type,udt_schema,udt_name,is_nullable,column_default,is_identity,identity_generation,is_generated,generation_expression from information_schema.columns where table_schema='public' and table_name=$1 order by ordinal_position",[table]),
+      constraints:await rows('select conname,contype,condeferrable,condeferred,convalidated,pg_get_constraintdef(oid,true) definition from pg_constraint where conrelid=$1::regclass order by conname',[relation]),
+      indexes:await rows("select indexname,indexdef from pg_indexes where schemaname='public' and tablename=$1 order by indexname",[table]),
+      security:await rows('select pg_get_userbyid(relowner) owner,relrowsecurity rls,relforcerowsecurity force_rls,relacl::text acl from pg_class where oid=$1::regclass',[relation]),
+      policies:await rows("select policyname,permissive,roles,cmd,qual,with_check from pg_policies where schemaname='public' and tablename=$1 order by policyname",[table]),
+      triggers:await rows('select tgname,pg_get_triggerdef(oid,true) definition,pg_get_functiondef(tgfoid) function_definition from pg_trigger where tgrelid=$1::regclass and not tgisinternal order by tgname',[relation]),
+      rules:await rows("select rulename,pg_get_ruledef(oid,true) definition from pg_rewrite where ev_class=$1::regclass and rulename<>'_RETURN' order by rulename",[relation]),
+      inbound:await rows('select n.nspname schema,c.relname relation,k.conname,pg_get_constraintdef(k.oid,true) definition from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace where k.contype=\'f\' and k.confrelid=$1::regclass order by n.nspname,c.relname,k.conname',[relation]),
+    };
+  }
+  return {tables,ledger:await rows('select version from supabase_migrations.schema_migrations order by version'),functions:await rows("select p.oid::regprocedure::text signature,pg_get_functiondef(p.oid) definition,p.prosecdef security_definer,p.proconfig config,pg_get_userbyid(p.proowner) owner,p.proacl::text acl from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in('card_print_identity_backfill_projection_v1','normalize_tcgplayer_market_subtype_v1') order by signature")};
+}

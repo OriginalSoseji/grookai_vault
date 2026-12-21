@@ -287,7 +287,9 @@ test("Card condition references switch to exact reported amounts without replaci
 
 test("Card pricing exposes an actionable failure and recovers on retry", async ({ page }) => {
   let requestCount = 0;
+  const requestedPrintIds: string[][] = [];
   await page.route("**/api/card-pricing?**", async (route) => {
+    requestedPrintIds.push(new URL(route.request().url()).searchParams.getAll("card_print_id"));
     requestCount += 1;
     if (requestCount === 1) {
       await route.fulfill({ status: 503, body: "unavailable" });
@@ -331,6 +333,7 @@ test("Card pricing exposes an actionable failure and recovers on retry", async (
   await retry.click();
   await expect(page.getByText("$3.42", { exact: true })).toBeVisible();
   await expect(page.getByRole("status")).toHaveCount(0);
+  expect(requestedPrintIds).toEqual([["fixture-card-print-pikachu"], ["fixture-card-print-pikachu"]]);
 });
 
 test("Signed-out card pricing has a clear full-size sign-in action", async ({ page }) => {

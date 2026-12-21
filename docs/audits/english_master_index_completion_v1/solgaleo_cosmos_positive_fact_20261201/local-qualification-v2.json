@@ -1,0 +1,52 @@
+{
+  "version": "SOLGALEO_LOCAL_QUALIFICATION_REFERENCES_V1",
+  "scope": "task_owned_full_schema_fixture_only",
+  "source_base": "06cb739330a8a60d2336370bf21bc6ee169b7329",
+  "source_base_tree": "ab499f245f8125d0f6922f81a580375bfdcd2753",
+  "source_adopted": false,
+  "production_execution_enabled": false,
+  "production_connections": 0,
+  "production_writes": 0,
+  "owner_decision_encoded": false,
+  "registry_location_only_adaptation": true,
+  "plan_sha256": "5d9be02d56a1dd98d35543bd8db05e51ec1db7c94a7e2b3191fac976ed3ecfd4",
+  "retained_original_source_files": 13,
+  "snapshots": [
+    {
+      "state": "before",
+      "path": "tests/fixtures/solgaleo_cosmos_proposal_v2/before.json.gz",
+      "raw_sha256": "0e9a32b42c2718b6ae6d1b605b7829e362f0a9330ccaa9c730c0ddf9271c2322"
+    },
+    {
+      "state": "after",
+      "path": "tests/fixtures/solgaleo_cosmos_proposal_v2/after.json.gz",
+      "raw_sha256": "ae7f0fe98f623663c88c12a509a237f47879adccf69abc6ed87cfad69ef0016c"
+    }
+  ],
+  "receipts": [
+    {
+      "file": "proposal-qualification.json",
+      "sha256": "e070ddf5c7f90739d69f21061508630f802b310b4059cc3dd708cdd5b05bb4ca"
+    },
+    {
+      "file": "attempt3/full-schema-result.json",
+      "sha256": "6f858d7865a7e2d5cb5e0fcd8b25027b028eff1a486fbb8dca0995018efa40c1"
+    },
+    {
+      "file": "fresh-readback-result.json",
+      "sha256": "1b5240062566f5504b8cbc5329bbbb1172e7d165f6c8e018945b6b107b2b9769"
+    },
+    {
+      "file": "qualification-manifest.json",
+      "sha256": "1ea34b85b5f133274e8fadca866026568c0ce664a675a295a70e39aa0fc91cf6"
+    }
+  ],
+  "external_evidence_root": "C:/grookai_vault_operator_artifacts/reviewed_image_storage_repair_20261128/solgaleo-full-conservation-20261216-v1",
+  "limitations": [
+    "No current production frame captured",
+    "No command or actor is admitted",
+    "No source or hosted release qualification inferred",
+    "No production HTTP or collector acceptance inferred",
+    "Older graph fixture source pins remain historical"
+  ]
+}

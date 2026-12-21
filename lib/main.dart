@@ -91,7 +91,6 @@ import 'services/sealed/owned_sealed_service_v1.dart';
 import 'services/sealed/owned_sealed_totals_controller.dart';
 import 'services/sealed/owned_sealed_lot_v1.dart';
 import 'widgets/vault/owned_sealed_panel.dart';
-import 'services/vault/vault_gvvi_service.dart';
 import 'services/vault/ownership_resolver_adapter.dart';
 import 'services/binders/binder_feature_flags.dart';
 import 'services/binders/binder_private_cache.dart';
@@ -5193,46 +5192,15 @@ class HomePageState extends State<HomePage> with WidgetsBindingObserver {
             });
 
             try {
-              final target = await _resolveLatestOwnedCopyTarget(card.id);
-              final anchor = target == null
-                  ? await _resolveOwnedCardAnchor(card.id)
-                  : null;
-              if (!mounted || !sheetContext.mounted) {
-                return;
-              }
-              if (target == null && anchor == null) {
-                final refreshedOwnershipState =
-                    await _refreshCatalogOwnershipState(card.id);
-                if (!sheetContext.mounted) {
-                  return;
-                }
-                setSheetState(() {
-                  ownershipState = refreshedOwnershipState;
-                });
-                return;
-              }
-
-              if (target != null) {
-                await VaultGvviService.archiveExactCopy(
-                  client: supabase,
-                  instanceId: target.instanceId,
-                );
-              } else {
-                final userId = supabase.auth.currentUser?.id;
-                if (userId == null || userId.isEmpty) {
-                  throw Exception('Sign in required.');
-                }
-                await VaultCardService.archiveOneVaultItem(
-                  client: supabase,
-                  userId: userId,
-                  vaultItemId: anchor!.vaultItemId,
-                  cardId: anchor.cardPrintId,
-                );
-              }
-
-              if (!mounted || !sheetContext.mounted) {
-                return;
-              }
+              final owner = supabase.auth.currentUser?.id;
+              if (owner == null) throw Exception('Sign in required.');
+              final removed = await VaultCardService.archiveOneVaultItem(
+                client: supabase,
+                userId: owner,
+                cardId: card.id,
+                chooseCopy: (copies) => chooseVaultCopyForRemoval(sheetContext, copies),
+              );
+              if (!removed || !mounted || !sheetContext.mounted) return;
               HapticFeedback.selectionClick();
               parentMessenger
                 ..hideCurrentSnackBar()

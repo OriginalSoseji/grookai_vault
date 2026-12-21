@@ -1,7 +1,7 @@
 // Candidate adapter only. Existing V2 routes remain unchanged until qualification.
 import { corsHeaders, corsJson } from "../_shared/cors.ts";
 import { body, selections, resolveTargets, type Dependencies } from "./handler.ts";
-import { field, ImportValidationError, jsonbByteSize, parseCsv, text } from "./source.ts";
+import { aliasReviewRequired, ImportValidationError, jsonbByteSize, parseCsv, reviewedCardCounts } from "./source.ts";
 import { sealedMetadata } from "./sealed_metadata.ts";
 import { sealedSelections, resolveSealedTargets } from "./sealed_targets.ts";
 
@@ -30,13 +30,11 @@ export function createImportHandlerV3(dependencies: Dependencies & { allowNewReq
       const currency = input.sealedAcquisitionCurrency?.trim().toUpperCase() || null;
       const sourceSha256 = await hash(input.csvText);
       const requestSha256 = await hash(canonical({ owner: auth.userId, source: sourceSha256, cards, sealed, currency }));
-      const cardCounts = cards.map(c => c.sourceIndices.reduce((n, i) => {
-        // Parse only quantity for receipt verification; no catalog lookup on recovery.
-        const value = text(field(source[i], "quantity", "qty")).replaceAll(",", "") || "1";
-        if (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1) throw new ImportValidationError("invalid_import_quantity");
-        return n + Number(value);
-      }, 0));
       const sealedCounts = sealed.map(s => s.sourceIndices.reduce((n, i) => n + sealedMetadata(source[i], currency).quantity, 0));
+      // Read the durable original receipt before catalog/rollout validation.
+      const receipt = await auth.sb.rpc("get_collection_import_receipt_v3", { p_request_id: requestId, p_request_sha256: requestSha256 });
+      if (receipt.error) throw new Error("receipt_unavailable");
+      const cardCounts = reviewedCardCounts(source, cards, input.reviewedCardQuantities, receipt.data !== null);
       if ([...cardCounts, ...sealedCounts].reduce((a, b) => a + b, 0) > 50000) throw new ImportValidationError("invalid_import_quantity");
       const respond = (data: unknown): Response => {
         const unconfirmed = () => corsJson(503, { error: "import_outcome_unconfirmed", requestId });
@@ -63,11 +61,10 @@ export function createImportHandlerV3(dependencies: Dependencies & { allowNewReq
             remaining.delete(k);
           }
         }
-        return corsJson(200, data);
+        const priorCardAliases = receipt.data !== null && input.reviewedCardQuantities === undefined &&
+          cards.some(c => c.sourceIndices.some(i => aliasReviewRequired(source[i])));
+        return corsJson(200, priorCardAliases ? { ...data, priorCardAliases: true } : data);
       };
-      // Read the durable original receipt before catalog/rollout validation.
-      const receipt = await auth.sb.rpc("get_collection_import_receipt_v3", { p_request_id: requestId, p_request_sha256: requestSha256 });
-      if (receipt.error) throw new Error("receipt_unavailable");
       if (receipt.data !== null) return respond(receipt.data);
       if (dependencies.allowNewRequest === false) return corsJson(422, {error:"sealed_import_disabled",requestId});
       const cardTargets = await resolveTargets(auth.sb, source, cards);

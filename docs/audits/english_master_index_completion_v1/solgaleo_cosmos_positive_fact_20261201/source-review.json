@@ -1,0 +1,161 @@
+{
+  "version": "SOLGALEO_COSMOS_POSITIVE_SOURCE_REVIEW_V1",
+  "audit_only": true,
+  "db_writes": false,
+  "canonical_execution_ready": false,
+  "whole_set_completion": false,
+  "fact": {
+    "game": "pokemon",
+    "language": "en",
+    "product_scope": "english_physical_pokemon_tcg",
+    "set_code": "sm12",
+    "set_name": "Cosmic Eclipse",
+    "card_number": "142",
+    "printed_total": "236",
+    "card_name": "Solgaleo",
+    "printed_stamp": "Cosmic Eclipse expansion logo in lower-right artwork",
+    "variant_key": "cosmic_eclipse_stamp",
+    "finish_key": "cosmos"
+  },
+  "source_count": 2,
+  "source_claims": [
+    {
+      "source_key": "pokeguardian_primary_report",
+      "independence_group": "primary_report_20191025",
+      "kind": "human_readable_primary_report",
+      "source_url": "https://www.pokeguardian.com/365781_solgaleo-cosmic-eclipse-store-promo-revealed",
+      "published_date": "2019-10-25",
+      "claim": {
+        "game": "pokemon",
+        "language": "en",
+        "product_scope": "english_physical_pokemon_tcg",
+        "set_code": "sm12",
+        "set_name": "Cosmic Eclipse",
+        "card_number": "142",
+        "printed_total": "236",
+        "card_name": "Solgaleo",
+        "printed_stamp": "Cosmic Eclipse expansion logo in lower-right artwork",
+        "variant_key": "cosmic_eclipse_stamp",
+        "finish_key": "cosmos"
+      },
+      "artifact_id": "primary-report-html",
+      "language_artifact_id": "primary-english-render",
+      "normalized_finish_term": "cosmofoil",
+      "physical_foil_inferred_from_render": false
+    },
+    {
+      "source_key": "pokumon_collector_reference",
+      "independence_group": "collector_reference_family",
+      "kind": "collector_reference",
+      "source_url": "https://pokumon.com/card/stamped-solgaleo-142-236-fall-2020-collector-chest-special-print/",
+      "claim": {
+        "game": "pokemon",
+        "language": "en",
+        "product_scope": "english_physical_pokemon_tcg",
+        "set_code": "sm12",
+        "set_name": "Cosmic Eclipse",
+        "card_number": "142",
+        "printed_total": "236",
+        "card_name": "Solgaleo",
+        "printed_stamp": "Cosmic Eclipse expansion logo in lower-right artwork",
+        "variant_key": "cosmic_eclipse_stamp",
+        "finish_key": "cosmos"
+      },
+      "artifact_id": "collector-page-html",
+      "language_artifact_id": "collector-english-front",
+      "normalized_finish_term": "Cosmos Holo",
+      "physical_foil_inferred_from_render": false
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "primary-report-html",
+      "url": "https://www.pokeguardian.com/365781_solgaleo-cosmic-eclipse-store-promo-revealed",
+      "sha256": "76fb7708d4eb1e15f6ee89fd7423e85fa52f7a703141e1e108e485cdfc833f22",
+      "bytes": 85185,
+      "media_type": "text/html; charset=UTF-8",
+      "role": "checked_human_reference"
+    },
+    {
+      "id": "collector-page-html",
+      "url": "https://pokumon.com/card/stamped-solgaleo-142-236-fall-2020-collector-chest-special-print/",
+      "sha256": "2a0c4bcf63a55eb558e5164e5ee7efdb580678cf19d8229287d9157d6f57d6ba",
+      "bytes": 785017,
+      "media_type": "text/html; charset=UTF-8",
+      "role": "checked_human_reference"
+    },
+    {
+      "id": "primary-english-render",
+      "url": "https://primary.jwwb.nl/public/h/t/i/temp-zjpebgcobmaxydcmrfwb/45rhz6/5dbc88ad7b.png",
+      "sha256": "9d74ffe357ce0acbbba7cb26b378667fff2d4b45aab56dddf4b5ea505978da88",
+      "bytes": 672580,
+      "media_type": "image/png",
+      "role": "language_and_identity_reference"
+    },
+    {
+      "id": "collector-english-front",
+      "url": "https://cdn6966.templcdn.com/wp-content/uploads/2022/01/EN_S929StampedSpecial-Print.jpg",
+      "sha256": "bdbe7ebc95755abf749630173b92bc8d427abd16ae611a3344970ceb014b04aa",
+      "bytes": 827573,
+      "media_type": "image/jpeg",
+      "role": "language_and_identity_reference"
+    }
+  ],
+  "review": {
+    "reviewer": "assistant source audit",
+    "reviewed_at": "2026-12-01T19:00:23.851Z",
+    "scope": "One exact positive English Cosmos finish fact only",
+    "language_observations": [
+      {
+        "artifact_id": "primary-english-render",
+        "sha256": "9d74ffe357ce0acbbba7cb26b378667fff2d4b45aab56dddf4b5ea505978da88",
+        "language": "en",
+        "visible_text": [
+          "STAGE 2",
+          "Evolves from Cosmoem"
+        ],
+        "render_not_physical_foil_proof": true
+      },
+      {
+        "artifact_id": "collector-english-front",
+        "sha256": "bdbe7ebc95755abf749630173b92bc8d427abd16ae611a3344970ceb014b04aa",
+        "language": "en",
+        "visible_text": [
+          "Armor of the Sunne",
+          "Sol Fangs",
+          "142/236"
+        ],
+        "printed_stamp": "Sun & Moon Cosmic Eclipse logo"
+      }
+    ],
+    "independence_review": "The primary 2019 report explicitly states cosmofoil and the exact number and includes an English render. The separate collector record explicitly states Cosmos Holo and supplies an English stamped front. Bulbapedia/Pokumon are not counted as multiple collector families; CardCorpus is not counted.",
+    "fact_conflicts": [],
+    "provenance_limits": [
+      "Collector URL/category says Fall 2020 Collector Chest; the primary report describes a 2019 store promotion. Product, distribution date and packaging are excluded from this exact finish fact.",
+      "The existing Reverse printing is not verified, rejected, hidden, deleted or renamed by this positive fact."
+    ]
+  },
+  "excluded_evidence": [
+    {
+      "url": "https://primary.jwwb.nl/public/h/t/i/temp-zjpebgcobmaxydcmrfwb/a403zk/s-l1600-4.jpg?enable-io=true&enable=upscale&fit=bounds&width=1200",
+      "sha256": "37760bed675675b15da2d14b779df0c9b543edba343a7be5b29ab192ba7fad9e",
+      "language": "fr",
+      "reason": "French physical card is outside this English fact; not counted as English evidence"
+    },
+    {
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Solgaleo_(Cosmic_Eclipse_142)",
+      "status": 403,
+      "reason": "Direct acquisition denied; error page is not source proof; no bypass or retry"
+    },
+    {
+      "source": "CardCorpus",
+      "reason": "Source independence not admitted; mirror data not counted"
+    }
+  ],
+  "preservation": {
+    "all_existing_master_facts_retained": true,
+    "old_reverse_unadjudicated": true,
+    "earlier_four_card_authority_unchanged": true,
+    "execution_authority": false
+  }
+}

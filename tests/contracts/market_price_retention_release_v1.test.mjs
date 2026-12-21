@@ -1,4 +1,4 @@
-import {retained531InventoryV1,assertWall532ForwardSourceV4 as assertSquareForwardSourceV4} from '../../scripts/lib/wall_private_section_532_source_continuity_v1.mjs';
+import {retained531InventoryV1,assertWall532ForwardSourceV4 as assertSquareForwardSourceV4} from '../../scripts/lib/storage_live_auth_533_test_continuity_v1.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
 import {validatePriceReleaseInvocationV1,assertPriceReleaseInventoryV1,assertPriceReleaseHostedV1} from '../../scripts/schema/verify_market_price_retention_release_v1.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),out='C:/grookai_vault_operator_artifacts/pricing_retention_release_523_20261123/release-gate-v1-contract-negative';

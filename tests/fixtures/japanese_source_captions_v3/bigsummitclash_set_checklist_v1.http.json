@@ -1,0 +1,20 @@
+{
+  "body_path": "C:/grookai_vault_jpn_master_index_v4/docs/audits/japanese_master_index_v4/cards/raw/serebii_jp_cards/bigsummitclash/set_checklist_v1.html",
+  "body_sha256": "aa9465bf183530010ab705d09871209f3467a334592f10bb2db438a7f3d6dd53",
+  "byte_size": 134606,
+  "fetched_at": "2026-07-26T18:46:46.028Z",
+  "http_status": 200,
+  "request_method": "GET",
+  "request_url": "https://www.serebii.net/card/bigsummitclash/",
+  "response_headers": {
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=ISO-8859-1",
+    "date": "Sun, 26 Jul 2026 18:46:46 GMT",
+    "server": "nginx",
+    "vary": "Accept-Encoding"
+  },
+  "snapshot_version": "JPN-MASTER-INDEX-SOURCE-SNAPSHOT-V1",
+  "source_id": "set_checklist",
+  "status_text": "OK",
+  "user_agent": "GrookaiVault-JPNMasterIndex/4.0 (+https://grookaivault.com)"
+}

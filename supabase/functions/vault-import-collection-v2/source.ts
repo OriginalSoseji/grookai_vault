@@ -12,6 +12,65 @@ export function field(row: SourceRow, ...names: string[]): string {
   );
   return key === undefined ? "" : row[key];
 }
+// A blank header must not hide a populated alias. Ambiguous rows stay in review.
+function cardAlias(row: SourceRow, a: string, b: string, code: string): string {
+  const first = lower(field(row, a)), second = lower(field(row, b));
+  if (first && second && first !== second) throw new ImportValidationError(code);
+  return first || second;
+}
+export function cardQuantity(row: SourceRow): number {
+  const raw = cardAlias(row, "quantity", "qty", "invalid_import_quantity") || "1";
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw)) throw new ImportValidationError("invalid_import_quantity");
+  const count = Number(raw.replaceAll(",", ""));
+  if (!Number.isSafeInteger(count) || count < 1 || count > 50000) throw new ImportValidationError("invalid_import_quantity");
+  return count;
+}
+// Previous clients previewed the first header only. Never use that interpretation
+// to create copies. It is evidence for replay and a guard against stale previews.
+function previousCardQuantity(row: SourceRow): number {
+  const value = text(field(row, "quantity", "qty")).replaceAll(",", "") || "1";
+  if (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1 || Number(value) > 50000) {
+    throw new ImportValidationError("invalid_import_quantity");
+  }
+  return Number(value);
+}
+// An older pending attempt can have different meanings for the same columns.
+// Only its durable receipt can confirm those values. Never feed them to a writer.
+export function previousCardEvidence(row: SourceRow): SourceRow {
+  const original = { ...row };
+  for (const key of Object.keys(row)) {
+    if (["quantity", "qty"].includes(lower(key))) original[key] = String(previousCardQuantity(row));
+    if (["variance", "finish"].includes(lower(key))) original[key] = field(row, "variance", "finish");
+  }
+  return original;
+}
+export function aliasReviewRequired(row: SourceRow): boolean {
+  try {
+    return cardQuantity(row) !== previousCardQuantity(row) ||
+      cardAlias(row, "variance", "finish", "import_finish_requires_review") !== lower(field(row, "variance", "finish"));
+  } catch (error) {
+    if (!(error instanceof ImportValidationError)) throw error;
+    return true;
+  }
+}
+export function reviewedCardCounts(
+  source: SourceRow[], selections: { sourceIndices: number[] }[], reviewed: unknown,
+  replayOriginal = false,
+): number[] {
+  if (reviewed !== undefined && (!Array.isArray(reviewed) || reviewed.length !== selections.length)) {
+    throw new ImportValidationError("invalid_import_quantity");
+  }
+  return selections.map(({sourceIndices}, index) => {
+    const sum = (read: (row: SourceRow) => number) => sourceIndices.reduce((n, i) => n + read(source[i]), 0);
+    if (replayOriginal && reviewed === undefined) return sum(previousCardQuantity);
+    const current = sum(cardQuantity);
+    // The reviewed count is a veto only. The writer always uses normalized CSV.
+    if (Array.isArray(reviewed) ? reviewed[index] !== current : sourceIndices.some(i => aliasReviewRequired(source[i]))) {
+      throw new ImportValidationError("import_quantity_review_required");
+    }
+    return current;
+  });
+}
 export function parseCsv(csv: string): SourceRow[] {
   const table: string[][] = [];
   let row: string[] = [], value = "", quoted = false, closed = false;
@@ -254,7 +313,7 @@ export function normalize(row: SourceRow): Normalized {
     !name || !set || !collector || (rawGame.trim() && !scope) ||
     !["", "ungraded"].includes(grade) || !["", "false"].includes(watchlist)
   ) throw new ImportValidationError("import_target_requires_review");
-  const rawFinish = lower(field(row, "variance", "finish"));
+  const rawFinish = cardAlias(row, "variance", "finish", "import_finish_requires_review");
   const edition = scope === "pokemon" ? collectrPokemonEdition({
     set: field(row, "set", "series"),
     variance: rawFinish,
@@ -282,15 +341,7 @@ export function normalize(row: SourceRow): Normalized {
       !lower(key).startsWith("market price")
     ) throw new ImportValidationError("import_column_requires_review");
   }
-  const rawQuantity = text(field(row, "quantity", "qty")).replaceAll(",", "") ||
-    "1";
-  if (!/^\d+$/.test(rawQuantity)) {
-    throw new ImportValidationError("invalid_import_quantity");
-  }
-  const quantity = Number(rawQuantity);
-  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 50000) {
-    throw new ImportValidationError("invalid_import_quantity");
-  }
+  const quantity = cardQuantity(row);
   const rawCondition = lower(field(row, "card condition", "condition"));
   const condition = rawCondition ? conditions[rawCondition] : "NM";
   if (!condition) throw new ImportValidationError("invalid_import_condition");

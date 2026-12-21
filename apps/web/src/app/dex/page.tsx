@@ -33,7 +33,8 @@ function parsePage(value: string | string[] | undefined) {
 
 function parseSearchQuery(value: string | string[] | undefined) {
   const raw = Array.isArray(value) ? value[0] : value;
-  return (raw ?? "").trim().slice(0, 64);
+  const text = (raw ?? "").trim();
+  return text.length > 64 ? text.slice(0, 64) + "\u2026" : text;
 }
 
 function dexPageHref(page: number, query: string) {
