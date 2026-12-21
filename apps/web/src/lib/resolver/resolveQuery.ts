@@ -28,6 +28,7 @@ type DirectResolveOptions = {
 
 type RankedResolveOptions = {
   mode: "ranked";
+  signal?: AbortSignal;
   sortMode:
     | "relevance"
     | "newest"
@@ -320,6 +321,7 @@ export async function resolveQueryWithMeta(
     options.releaseYearMax,
     options.languageScope,
     options.includePricing,
+    options.signal,
   );
   const meta = buildRankedResolverMeta(resolved.rows, resolved.timing, packet);
 

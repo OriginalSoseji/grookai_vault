@@ -1,5 +1,57 @@
 part of 'main.dart';
 
+Future<VaultManageCardCopy?> chooseVaultCopyForRemoval(
+  BuildContext context,
+  List<VaultManageCardCopy> copies,
+) async {
+  if (!context.mounted || copies.isEmpty) return null;
+  VaultManageCardCopy? choice = copies.length == 1 ? copies.single : null;
+  return showDialog<VaultManageCardCopy>(
+    context: context,
+    builder: (dialog) => StatefulBuilder(
+      builder: (context, update) => AlertDialog(
+        title: Text(copies.length == 1 ? 'Remove this copy?' : 'Which copy should be removed?'),
+        scrollable: true,
+        content: SizedBox(
+          width: 360,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final copy in copies)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  selected: choice == copy,
+                  title: Text(copy.gvviId!),
+                  subtitle: Text([
+                    if (copy.isGraded) ...[
+                      copy.grader ?? 'Graded',
+                      if (copy.grade != null) copy.grade!,
+                    ] else ...[
+                      copy.printingIdentityLabel,
+                      copy.conditionLabel,
+                    ],
+                  ].join(' · ')),
+                  trailing: choice == copy ? const Icon(Icons.check) : null,
+                  onTap: () => update(() => choice = copy),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: choice == null ? null : () => Navigator.of(dialog).pop(choice),
+            child: const Text('Remove copy'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 String? _vaultDisplayImageUrl(Map<String, dynamic> row) {
   return normalizeDisplayImageUrl(row['photo_url']) ??
       resolveDisplayImageUrlFromRow(row);
@@ -1034,8 +1086,10 @@ class VaultPageState extends State<VaultPage> {
     );
   }
 
+  bool _choosingCopy = false;
+
   Future<void> _incQty(Map<String, dynamic> row, int delta) async {
-    final vaultItemId = _vaultItemIdForRow(row);
+    if (_choosingCopy) return;
     final cardId = (row['card_id'] ?? '').toString().trim();
     if (_uid == null || cardId.isEmpty) {
       _showVaultMutationError('Unable to update this card yet.');
@@ -1064,12 +1118,18 @@ class VaultPageState extends State<VaultPage> {
           cardPrintingId: printing.id,
         );
       } else {
-        await VaultCardService.archiveOneVaultItem(
-          client: supabase,
-          userId: _uid!,
-          vaultItemId: vaultItemId,
-          cardId: cardId,
-        );
+        _choosingCopy = true;
+        try {
+          final removed = await VaultCardService.archiveOneVaultItem(
+            client: supabase,
+            userId: _uid!,
+            cardId: cardId,
+            chooseCopy: (copies) => chooseVaultCopyForRemoval(context, copies),
+          );
+          if (!removed || !mounted) return;
+        } finally {
+          _choosingCopy = false;
+        }
       }
 
       await reload();

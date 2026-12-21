@@ -8,12 +8,13 @@ import {renderVendorLabelQr} from "@/lib/gvvi/vendorQr";
 import VendorLabelPicker from "@/components/gvvi/VendorLabelPicker";
 import VendorWorkspaceNavigation from "@/components/vendor/VendorWorkspaceNavigation";
 export const dynamic = "force-dynamic";
-export default async function BatchLabelsPage({searchParams}: {searchParams: Promise<{copies?: string; page?: string}>}) {
+export default async function BatchLabelsPage({searchParams}: {searchParams: Promise<{copies?: string | string[]; page?: string}>}) {
   const {supabase, user} = await requireServerUser("/vault/labels");
   const entitlement = await resolveServerUserEntitlement(user);
   if (!entitlement.capabilities.canUseVendorTools) notFound();
   const params = await searchParams;
   const raw = params.copies ?? "";
+  if (Array.isArray(raw)) notFound();
   if (!raw) {
     const page = Number(params.page ?? 0);
     if (!Number.isInteger(page) || page < 0 || page > 10000) notFound();

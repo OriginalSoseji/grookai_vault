@@ -2249,8 +2249,9 @@ function sortRows(
   });
 }
 
-async function fetchRpcIds(query: ResolverQuery) {
+async function fetchRpcIds(query: ResolverQuery, signal?: AbortSignal) {
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   const rpcPromises = [
     supabase.rpc("search_card_prints_v1", {
       q: query.normalized,
@@ -2289,7 +2290,10 @@ async function fetchRpcIds(query: ResolverQuery) {
     }
   }
 
-  const rpcResults = await Promise.all(rpcPromises);
+  const rpcResults = await Promise.all(
+    rpcPromises.map((request) => (signal ? request.abortSignal(signal) : request)),
+  );
+  signal?.throwIfAborted();
   const rpcError = rpcResults.find((result) => result.error);
   if (rpcError?.error) {
     throw new Error(rpcError.error.message);
@@ -2304,13 +2308,15 @@ async function fetchRpcIds(query: ResolverQuery) {
   );
 }
 
-async function fetchPrintIdentitySearchRows(query: ResolverQuery) {
+async function fetchPrintIdentitySearchRows(query: ResolverQuery, signal?: AbortSignal) {
+  signal?.throwIfAborted();
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   const primaryNumberToken = query.numberTokens[0] ?? query.numberDigitTokens[0] ?? null;
   const exactSetCode =
     query.expectedSetCodes.length === 1 ? query.expectedSetCodes[0] : null;
 
-  const { data, error } = await supabase.rpc("search_print_identity_v1", {
+  const identityRequest = supabase.rpc("search_print_identity_v1", {
     q: query.normalized || null,
     set_code_in: exactSetCode,
     number_in: primaryNumberToken,
@@ -2318,6 +2324,8 @@ async function fetchPrintIdentitySearchRows(query: ResolverQuery) {
     limit_in: SEARCH_LIMIT,
     offset_in: 0,
   });
+  const { data, error } = await (signal ? identityRequest.abortSignal(signal) : identityRequest);
+  signal?.throwIfAborted();
 
   if (error) {
     if (
@@ -2345,16 +2353,19 @@ async function fetchPrintIdentitySearchRows(query: ResolverQuery) {
     const parentGvIds = uniqueValues(
       childRows.map((row) => row.parent_gv_id ?? "").filter(Boolean),
     );
-    const { data: parentRows, error: parentError } = await supabase
+    const parentRowsRequest = supabase
       .from("card_prints")
       .select("id,gv_id")
       .in("gv_id", parentGvIds);
+    const { data: parentRows, error: parentError } = await (signal ? parentRowsRequest.abortSignal(signal) : parentRowsRequest);
+    signal?.throwIfAborted();
     if (parentError) {
       throw new Error(parentError.message);
     }
     const parentIds = ((parentRows ?? []) as Array<{ id?: string | null }>)
       .map((row) => row.id?.trim() ?? "")
       .filter(Boolean);
+    signal?.throwIfAborted();
     const publicOptions = await getPublicCardPrintingOptions(supabase, parentIds);
     const publicPrintingGvIds = new Set(
       publicOptions.map((option) => option.printing_gv_id?.trim()).filter(Boolean),
@@ -2370,11 +2381,13 @@ async function fetchPrintIdentitySearchRows(query: ResolverQuery) {
     return rows;
   }
 
-  const { data: directChildRows, error: directChildError } = await supabase
+  const directChildRowsRequest = supabase
     .from("card_printings")
     .select("id,card_print_id,printing_gv_id,finish_key,card_prints(gv_id,name)")
     .eq("printing_gv_id", query.directGvId)
     .limit(1);
+  const { data: directChildRows, error: directChildError } = await (signal ? directChildRowsRequest.abortSignal(signal) : directChildRowsRequest);
+  signal?.throwIfAborted();
 
   if (directChildError) {
     if (process.env.NODE_ENV !== "production") {
@@ -2396,6 +2409,7 @@ async function fetchPrintIdentitySearchRows(query: ResolverQuery) {
   if (!parentGvId || !cardPrintId || !cardPrintingId || !printingGvId) {
     return rows;
   }
+  signal?.throwIfAborted();
   const directPublicOptions = await getPublicCardPrintingOptions(supabase, [
     cardPrintId,
   ]);
@@ -2461,12 +2475,21 @@ function rowMatchesScopedTextTokens(
   });
 }
 
-async function fetchReprintAnthologySetCodes() {
+function observeRankedRead<T extends object>(request: T, signal?: AbortSignal): T {
+  signal?.throwIfAborted();
+  if (signal && "abortSignal" in request && typeof request.abortSignal === "function") {
+    request.abortSignal(signal);
+  }
+  return request;
+}
+
+async function fetchReprintAnthologySetCodes(signal?: AbortSignal) {
   const supabase = await createServerComponentClient();
-  const { data, error } = await supabase
+  signal?.throwIfAborted();
+  const { data, error } = await observeRankedRead(supabase
     .from("sets")
     .select("code")
-    .eq("identity_model", "reprint_anthology");
+    .eq("identity_model", "reprint_anthology"), signal);
 
   if (error) {
     throw new Error(error.message);
@@ -2488,6 +2511,7 @@ async function addIdentityFilterRequests(
       error: { message: string } | null;
     }>,
   ) => void,
+  signal?: AbortSignal,
 ) {
   const normalizedFilter = normalizeIdentityFilterKey(filterKey);
   if (normalizedFilter === "all") {
@@ -2495,6 +2519,7 @@ async function addIdentityFilterRequests(
   }
 
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   const variantKey = getVariantKeyForFilter(normalizedFilter);
   if (variantKey) {
     addRequest(
@@ -2515,7 +2540,8 @@ async function addIdentityFilterRequests(
         .eq("variant_key", "cc")
         .limit(160),
     );
-    const anthologySetCodes = await fetchReprintAnthologySetCodes();
+    const anthologySetCodes = await fetchReprintAnthologySetCodes(signal);
+    signal?.throwIfAborted();
     if (anthologySetCodes.length > 0) {
       addRequest(
         supabase
@@ -2528,7 +2554,7 @@ async function addIdentityFilterRequests(
   }
 }
 
-async function fetchNameFamilyRows(query: ResolverQuery, selectClause: string) {
+async function fetchNameFamilyRows(query: ResolverQuery, selectClause: string, signal?: AbortSignal) {
   const familyTokens = getPrimaryFamilyTokensFromTokens(
     query.significantTextTokens.length > 0
       ? query.significantTextTokens
@@ -2540,6 +2566,7 @@ async function fetchNameFamilyRows(query: ResolverQuery, selectClause: string) {
   }
 
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   const normalizedExpectedSetCodes = normalizeExpectedSetCodes(
     query.expectedSetCodes,
   );
@@ -2555,7 +2582,7 @@ async function fetchNameFamilyRows(query: ResolverQuery, selectClause: string) {
     }>,
   ) => {
     requests.push(
-      Promise.resolve(builderPromise).then((result) => ({
+      Promise.resolve(observeRankedRead(builderPromise, signal)).then((result) => ({
         data: ((result.data ?? []) as CardPrintLookupRow[]) ?? [],
         error: result.error,
       })),
@@ -2577,6 +2604,7 @@ async function fetchNameFamilyRows(query: ResolverQuery, selectClause: string) {
   }
 
   const results = await Promise.all(requests);
+  signal?.throwIfAborted();
   const lookupError = results.find((result) => result.error);
   if (lookupError?.error) {
     throw new Error(lookupError.error.message);
@@ -2599,6 +2627,7 @@ async function fetchNameFamilyRows(query: ResolverQuery, selectClause: string) {
 async function fetchIntentScopedRows(
   query: ResolverQuery,
   selectClause: string,
+  signal?: AbortSignal,
 ) {
   if (query.expectedSetCodes.length > 0) {
     return [] as CardPrintLookupRow[];
@@ -2613,6 +2642,7 @@ async function fetchIntentScopedRows(
   }
 
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   type LookupQueryResult = {
     data: CardPrintLookupRow[] | null;
     error: { message: string } | null;
@@ -2626,7 +2656,7 @@ async function fetchIntentScopedRows(
     }>,
   ) => {
     requests.push(
-      Promise.resolve(builderPromise).then((result) => ({
+      Promise.resolve(observeRankedRead(builderPromise, signal)).then((result) => ({
         data: ((result.data ?? []) as CardPrintLookupRow[]) ?? [],
         error: result.error,
       })),
@@ -2738,7 +2768,9 @@ async function fetchIntentScopedRows(
         normalizeIdentityFilterKey(intent),
         selectClause,
         addRequest,
+        signal,
       );
+      signal?.throwIfAborted();
       continue;
     }
 
@@ -2806,6 +2838,7 @@ async function fetchIntentScopedRows(
   }
 
   const results = await Promise.all(requests);
+  signal?.throwIfAborted();
   const fetchError = results.find((result) => result.error);
   if (fetchError?.error) {
     throw new Error(fetchError.error.message);
@@ -2825,7 +2858,7 @@ async function fetchIntentScopedRows(
   return [...deduped.values()];
 }
 
-async function fetchSetAwareTcgdexCardIds(query: ResolverQuery) {
+async function fetchSetAwareTcgdexCardIds(query: ResolverQuery, signal?: AbortSignal) {
   if (query.expectedSetCodes.length > 0) {
     return {
       setNameById: new Map<string, string>(),
@@ -2841,9 +2874,10 @@ async function fetchSetAwareTcgdexCardIds(query: ResolverQuery) {
   }
 
   const supabase = await createServerComponentClient();
-  const { data: setRows, error: setError } = await supabase
+  signal?.throwIfAborted();
+  const { data: setRows, error: setError } = await observeRankedRead(supabase
     .from("tcgdex_sets")
-    .select("tcgdex_set_id,name");
+    .select("tcgdex_set_id,name"), signal);
   if (setError) {
     throw new Error(setError.message);
   }
@@ -2907,7 +2941,8 @@ async function fetchSetAwareTcgdexCardIds(query: ResolverQuery) {
     );
   }
 
-  const tcgdexResults = await Promise.all(tcgdexCardPromises);
+  const tcgdexResults = await Promise.all(tcgdexCardPromises.map((r) => observeRankedRead(r, signal)));
+  signal?.throwIfAborted();
   const tcgdexError = tcgdexResults.find((result) => result.error);
   if (tcgdexError?.error) {
     throw new Error(tcgdexError.error.message);
@@ -2932,8 +2967,10 @@ async function fetchExactCardRows(
   directGvId: string | null,
   expectedSetCodes: string[],
   query: ResolverQuery,
+  signal?: AbortSignal,
 ) {
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   const selectClause =
     "id,gv_id,name,number,rarity,artist,image_url,image_alt_url,image_source,image_path,representative_image_url,image_status,image_note,set_code,printed_set_abbrev,external_ids,variant_key,printed_identity_modifier,variants";
   const normalizedExpectedSetCodes =
@@ -2956,68 +2993,69 @@ async function fetchExactCardRows(
   ] = await Promise.all([
     ids.length > 0
       ? hasExpectedSetScope
-        ? supabase
+        ? observeRankedRead(supabase
             .from("v_card_prints_discovery_v1")
             .select(selectClause)
             .in("set_code", normalizedExpectedSetCodes)
-            .in("id", ids)
-        : supabase.from("v_card_prints_discovery_v1").select(selectClause).in("id", ids)
+            .in("id", ids), signal)
+        : observeRankedRead(supabase.from("v_card_prints_discovery_v1").select(selectClause).in("id", ids), signal)
       : Promise.resolve({ data: [] as CardPrintLookupRow[], error: null }),
     printIdentityParentGvIds.length > 0
       ? hasExpectedSetScope
-        ? supabase
+        ? observeRankedRead(supabase
             .from("card_prints")
             .select(selectClause)
             .in("set_code", normalizedExpectedSetCodes)
-            .in("gv_id", printIdentityParentGvIds)
-        : supabase
+            .in("gv_id", printIdentityParentGvIds), signal)
+        : observeRankedRead(supabase
             .from("card_prints")
             .select(selectClause)
-            .in("gv_id", printIdentityParentGvIds)
+            .in("gv_id", printIdentityParentGvIds), signal)
       : Promise.resolve({ data: [] as CardPrintLookupRow[], error: null }),
     tcgdexCardIds.length > 0
       ? hasExpectedSetScope
-        ? supabase
+        ? observeRankedRead(supabase
             .from("v_card_prints_discovery_v1")
             .select(selectClause)
             .in("set_code", normalizedExpectedSetCodes)
-            .in("external_ids->>tcgdex", tcgdexCardIds)
-        : supabase
+            .in("external_ids->>tcgdex", tcgdexCardIds), signal)
+        : observeRankedRead(supabase
             .from("v_card_prints_discovery_v1")
             .select(selectClause)
-            .in("external_ids->>tcgdex", tcgdexCardIds)
+            .in("external_ids->>tcgdex", tcgdexCardIds), signal)
       : Promise.resolve({ data: [] as CardPrintLookupRow[], error: null }),
     directGvId
       ? hasExpectedSetScope
-        ? supabase
+        ? observeRankedRead(supabase
             .from("card_prints")
             .select(selectClause)
             .in("set_code", normalizedExpectedSetCodes)
             .eq("gv_id", directGvId)
-            .limit(1)
-        : supabase
+            .limit(1), signal)
+        : observeRankedRead(supabase
             .from("card_prints")
             .select(selectClause)
             .eq("gv_id", directGvId)
-            .limit(1)
+            .limit(1), signal)
       : Promise.resolve({ data: [] as CardPrintLookupRow[], error: null }),
     hasExpectedSetScope
-      ? supabase
+      ? observeRankedRead(supabase
           .from("v_card_prints_discovery_v1")
           .select(selectClause)
           .in("set_code", normalizedExpectedSetCodes)
-          .limit(250)
+          .limit(250), signal)
       : Promise.resolve({ data: [] as CardPrintLookupRow[], error: null }),
-    fetchIntentScopedRows(query, selectClause).then((data) => ({
+    fetchIntentScopedRows(query, selectClause, signal).then((data) => ({
       data,
       error: null,
     })),
-    fetchNameFamilyRows(query, selectClause).then((data) => ({
+    fetchNameFamilyRows(query, selectClause, signal).then((data) => ({
       data,
       error: null,
     })),
   ]);
 
+  signal?.throwIfAborted();
   const lookupError =
     lookupById.error ??
     lookupByPrintIdentityGvId.error ??
@@ -5340,7 +5378,7 @@ export async function getExploreRowsForPlayableCards(
   return enrichCompleteSearchParents(parents, {...options, gameScope: "pokemon"}, supabase);
 }
 
-async function fetchPublicSetMetadata(setCodes: string[], searchSets?: SearchSet[]) {
+async function fetchPublicSetMetadata(setCodes: string[], searchSets?: SearchSet[], signal?: AbortSignal) {
   if (setCodes.length === 0) {
     return new Map<string, PublicSetMetadata>();
   }
@@ -5356,8 +5394,10 @@ async function fetchPublicSetMetadata(setCodes: string[], searchSets?: SearchSet
   const missingCodes = uniqueValues(setCodes).filter((code) => !availableCodes.has(code));
   const supabase = missingCodes.length ? await createServerComponentClient() : undefined;
   for (const codes of chunkArray(missingCodes, 80)) {
-    const result = await supabase!.from("sets")
-      .select("code,name,printed_total,release_date,identity_model").in("code", codes);
+    signal?.throwIfAborted();
+    const result = await observeRankedRead(supabase!.from("sets")
+      .select("code,name,printed_total,release_date,identity_model").in("code", codes), signal);
+    signal?.throwIfAborted();
     if (result.error) throw new Error(result.error.message);
     data.push(...(result.data ?? []) as SetMetadataLookupRow[]);
   }
@@ -5395,10 +5435,12 @@ export async function getExploreRowsPacketWithTiming(
   releaseYearMax?: number,
   languageScope: PublicLanguageScope = "all",
   includePricing = false,
+  signal?: AbortSignal,
 ): Promise<{ rows: ExploreRow[]; timing: ExploreRowsTiming }> {
   assertValueSortPricingEnabled(sortMode, includePricing);
   const totalStartMs = performance.now();
   const totalStartRemote = snapshotRemoteTiming();
+  signal?.throwIfAborted();
   const buildQueryStage = await measureStage(() => buildResolverQuery(packet));
   const query = buildQueryStage.value;
 
@@ -5467,11 +5509,12 @@ export async function getExploreRowsPacketWithTiming(
   };
 
   if (query.normalized) {
+    signal?.throwIfAborted();
     const timedCandidates = await measureStage(async () =>
       Promise.all([
-        fetchRpcIds(query),
-        fetchPrintIdentitySearchRows(query),
-        fetchSetAwareTcgdexCardIds(query),
+        fetchRpcIds(query, signal),
+        fetchPrintIdentitySearchRows(query, signal),
+        fetchSetAwareTcgdexCardIds(query, signal),
       ]),
     );
     Object.assign(fetchCandidatesStage, timedCandidates.timing);
@@ -5479,6 +5522,7 @@ export async function getExploreRowsPacketWithTiming(
     const [rpcIds, printIdentityRows, resolvedSetAwareResults] = timedCandidates.value;
     setAwareResults = resolvedSetAwareResults;
 
+    signal?.throwIfAborted();
     const timedExactRows = await measureStage(() =>
       fetchExactCardRows(
         rpcIds,
@@ -5487,6 +5531,7 @@ export async function getExploreRowsPacketWithTiming(
         query.directGvId,
         query.expectedSetCodes,
         query,
+        signal,
       ),
     );
     Object.assign(fetchExactRowsStage, timedExactRows.timing);
@@ -5494,6 +5539,7 @@ export async function getExploreRowsPacketWithTiming(
   }
 
   if (!query.normalized) {
+    signal?.throwIfAborted();
     const timedFallbackRows = await measureStage(async () => {
       if (exactSetCode) {
         return fetchCardRowsBySetCode(exactSetCode);
@@ -5592,15 +5638,20 @@ export async function getExploreRowsPacketWithTiming(
     exactRows = limitRowsBeforeEnrichment(exactRows, query, sortMode);
   }
 
+  signal?.throwIfAborted();
   const timedSetMetadata = await measureStage(() =>
     fetchPublicSetMetadata(
       uniqueValues(exactRows.map((row) => row.set_code ?? "").filter(Boolean)),
+      undefined,
+      signal,
     ),
   );
   Object.assign(fetchSetMetadataStage, timedSetMetadata.timing);
   const setMetadataByCode = timedSetMetadata.value;
 
+  signal?.throwIfAborted();
   const supabase = await createServerComponentClient();
+  signal?.throwIfAborted();
   const timedPricing = await measureStage(() =>
     includePricing
       ? getPublicPricingByCardIds(

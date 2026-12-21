@@ -252,3 +252,30 @@ test("unavailable printing cannot be added to the batch", async () => {
   ui.view().click("Choose exact copy");ui.view().control("Exact printing").onChange({target:{value:"other-printing"}});
   ui.view().click("Add exact copy");assert.equal(ui.view().copies,0);assert.match(ui.view().error,/printing is no longer available/i);
 });
+
+test("purchase fields preserve typed cents and require a choice between finishes", async () => {
+  const ui = await mount();
+  ui.type("card");
+  await ui.start("card").finish({ name: "Card", id: "card", printings: [
+    { id: "base", printing_gv_id: "GV-B" }, { id: "foil", printing_gv_id: "GV-F" }
+  ] });
+  ui.view().click("Choose exact copy");
+  ui.view().click("Add exact copy");
+  assert.equal(ui.view().copies, 0);
+  const change = (label, value) => ui.view().control(label).onChange({ target: { value } });
+  change("Exact printing", "foil");
+  ui.view().click("Add exact copy");
+  change("Allocation", "manual");
+  for (const label of ["Allocated COG", "Reference value (optional)"]) {
+    for (const value of ["0", "0.", "0.0", "0.01", "7.", "7.0", "7.01"]) {
+      change(label, value);
+      assert.equal(ui.view().control(label).value, value);
+    }
+    change(label, "12.345");
+    assert.equal(ui.view().control(label)["aria-invalid"], true);
+    change(label, "7.01");
+    assert.equal(ui.view().control(label)["aria-invalid"], false);
+  }
+  assert.deepEqual(ui.view().removeLabels, ["Remove Card · GV-F · NM"]);
+  ui.close();
+});

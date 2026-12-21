@@ -359,6 +359,11 @@ export default function AddToVaultCardAction({
     try {
       sessionStorage.removeItem(requestStorageKey);
     } catch { /* In-memory retry identity remains available. */ }
+    // A confirmed purchase must not become another draft under the fresh request ID.
+    setQuantity(1);
+    setCondition("Unspecified");
+    setTotalPaid("");
+    setAcquisition(localCollectorAcquisition(localCollectorToday()));
     setRequestId(crypto.randomUUID());
     setReviewed(false);
     setSuccessPulse(state.status);

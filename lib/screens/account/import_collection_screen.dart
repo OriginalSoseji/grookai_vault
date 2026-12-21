@@ -37,6 +37,38 @@ class _ImportCollectionScreenState extends State<ImportCollectionScreen> {
   CollectionImportResult? _result;
   _ImportPreviewFilter _filter = _ImportPreviewFilter.all;
   int _displayLimit = 50;
+  final _search = TextEditingController();
+  final _searchText = <CollectionImportPreviewRow, String>{};
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _show(_ImportPreviewFilter filter, {bool clearSearch = false}) {
+    if (clearSearch) _search.clear();
+    setState(() {
+      _filter = filter;
+      _displayLimit = 50;
+    });
+  }
+
+  String _indexEntry(CollectionImportPreviewRow entry) {
+    final row = entry.row;
+    return [
+      for (final record in row.sourceRecords) ...record.sourceFields.values,
+      row.displayName,
+      row.displaySet,
+      row.displayNumber,
+      row.grade,
+      row.finish,
+      entry.match?.name,
+      entry.cardPrintingFinishKey,
+      ...entry.reviewReasons,
+      ...row.reviewReasons,
+    ].whereType<String>().join(' ').toLowerCase();
+  }
 
   Future<void> _pickCsv() async {
     if (_importing || _matching) return;
@@ -90,6 +122,8 @@ class _ImportCollectionScreenState extends State<ImportCollectionScreen> {
       }
 
       setState(() {
+        _search.clear();
+        _searchText.clear();
         _fileName = file.name;
         _preview = preview;
         _sourceSession = sourceSession;
@@ -150,29 +184,34 @@ class _ImportCollectionScreenState extends State<ImportCollectionScreen> {
     }
   }
 
-  List<CollectionImportPreviewRow> get _filteredRows {
-    final preview = _preview;
-    if (preview == null) {
-      return const [];
-    }
-
-    switch (_filter) {
-      case _ImportPreviewFilter.matched:
-        return preview.rows.where((row) => row.canImport).toList();
-      case _ImportPreviewFilter.needsReview:
-        return preview.rows.where((row) => !row.canImport).toList();
-      case _ImportPreviewFilter.all:
-        return preview.rows;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final preview = _preview;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final matchedCount = preview?.summary.matchedRows ?? 0;
-    final filteredRows = _filteredRows;
+    final query = _search.text.trim().toLowerCase();
+    final terms = query.split(RegExp(r'\s+'));
+    final rows = preview?.rows ?? const <CollectionImportPreviewRow>[];
+    // Only index on demand. Never feed filtered rows into import or recovery.
+    final results = query.isEmpty
+        ? rows
+        : rows.where((entry) {
+            final text = _searchText.putIfAbsent(
+              entry,
+              () => _indexEntry(entry),
+            );
+            return terms.every(text.contains);
+          }).toList();
+    final filteredRows = switch (_filter) {
+      _ImportPreviewFilter.all => results,
+      _ImportPreviewFilter.matched =>
+        results.where((row) => row.canImport).toList(),
+      _ImportPreviewFilter.needsReview =>
+        results.where((row) => !row.canImport).toList(),
+    };
+    final canExpandSearch =
+        query.isNotEmpty && results.isNotEmpty && filteredRows.isEmpty;
     final visibleRows = filteredRows.take(_displayLimit).toList();
 
     return Scaffold(
@@ -311,34 +350,84 @@ class _ImportCollectionScreenState extends State<ImportCollectionScreen> {
                         _FilterChip(
                           label: 'All ${preview.summary.totalRows}',
                           selected: _filter == _ImportPreviewFilter.all,
-                          onTap: () => setState(
-                            () => _filter = _ImportPreviewFilter.all,
-                          ),
+                          onTap: () => _show(_ImportPreviewFilter.all),
                         ),
                         _FilterChip(
                           label: 'Ready ${preview.summary.matchedRows}',
                           selected: _filter == _ImportPreviewFilter.matched,
-                          onTap: () => setState(
-                            () => _filter = _ImportPreviewFilter.matched,
-                          ),
+                          onTap: () => _show(_ImportPreviewFilter.matched),
                         ),
                         _FilterChip(
                           label:
                               'Need Review ${preview.summary.multipleRows + preview.summary.unmatchedRows}',
                           selected: _filter == _ImportPreviewFilter.needsReview,
-                          onTap: () => setState(
-                            () => _filter = _ImportPreviewFilter.needsReview,
-                          ),
+                          onTap: () => _show(_ImportPreviewFilter.needsReview),
                         ),
                       ],
                     ),
                     const SizedBox(height: 14),
+                    if (rows.isNotEmpty) ...[
+                      TextField(
+                        controller: _search,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        textInputAction: TextInputAction.search,
+                        onChanged: (_) => setState(() => _displayLimit = 50),
+                        decoration: InputDecoration(
+                          labelText: 'Search this import',
+                          hintText: 'Name, set, number or grade',
+                          prefixIcon: const Icon(Icons.search),
+                          suffixIcon: _search.text.isEmpty
+                              ? null
+                              : IconButton(
+                                  tooltip: 'Clear search',
+                                  onPressed: () =>
+                                      _show(_filter, clearSearch: true),
+                                  icon: const Icon(Icons.clear),
+                                ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          filteredRows.isEmpty
+                              ? canExpandSearch
+                                    ? 'Other rows match your search.'
+                                    : 'No entries match these filters.'
+                              : 'Showing ${visibleRows.length} of ${filteredRows.length} matching entries.',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                      if (filteredRows.isEmpty)
+                        TextButton(
+                          onPressed: () => _show(
+                            _ImportPreviewFilter.all,
+                            clearSearch: !canExpandSearch,
+                          ),
+                          child: Text(
+                            canExpandSearch
+                                ? 'Search all rows'
+                                : 'Clear filters',
+                          ),
+                        ),
+                      if (query.isNotEmpty ||
+                          _filter != _ImportPreviewFilter.all)
+                        Text(
+                          'Filters only change this view. All ready rows are included when saving.',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      const SizedBox(height: 12),
+                    ],
                     for (
                       var index = 0;
                       index < visibleRows.length;
                       index++
                     ) ...[
-                      _ImportPreviewTile(row: visibleRows[index]),
+                      _ImportPreviewTile(
+                        key: ObjectKey(visibleRows[index]),
+                        row: visibleRows[index],
+                      ),
                       if (index < visibleRows.length - 1)
                         const SizedBox(height: 10),
                     ],
@@ -539,7 +628,7 @@ class _ReportPill extends StatelessWidget {
 }
 
 class _ImportPreviewTile extends StatelessWidget {
-  const _ImportPreviewTile({required this.row});
+  const _ImportPreviewTile({super.key, required this.row});
 
   final CollectionImportPreviewRow row;
 

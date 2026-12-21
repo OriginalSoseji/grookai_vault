@@ -6,6 +6,7 @@ import '../../utils/vault_printing_identity.dart';
 import '../identity/canon_image_url_service.dart';
 import '../network/intent_presentation.dart' as intent_presentation;
 import 'owned_copy_read_service.dart';
+import 'vault_gvvi_service.dart';
 import 'square_aware_vault_archive.dart';
 import '../square/square_sync_notifier.dart';
 import '../public/jungle_edition_resolution_service.dart';
@@ -1676,23 +1677,70 @@ class VaultCardService {
           );
   }
 
-  static Future<void> archiveOneVaultItem({
+  /// A grouped row cannot identify the physical copy. The picker and the
+  /// writer must agree on the same owner, instance, GVVI and printing.
+  static Future<bool> archiveOneVaultItem({
     required SupabaseClient client,
     required String userId,
-    required String vaultItemId,
     required String cardId,
+    required Future<VaultManageCardCopy?> Function(List<VaultManageCardCopy>)
+        chooseCopy,
   }) async {
-    debugPrint('vault.mobile.archive.begin: $cardId');
-    await squareAwareVaultArchive(
+    const changed = 'Your copies changed. Refresh your vault and try again.';
+    void checkOwner() {
+      if (userId.isEmpty || client.auth.currentUser?.id != userId) {
+        throw Exception('Sign in to the same account to remove a copy.');
+      }
+    }
+
+    Future<List<VaultManageCardCopy>> readCopies() async {
+      checkOwner();
+      final rows = await OwnedCopyReadService.load(
+        client: client,
+        cardPrintId: cardId,
+      );
+      checkOwner();
+      final ids = <String>{};
+      final copies = rows.map(VaultManageCardCopy.fromJson).toList();
+      for (final copy in copies) {
+        if (copy.gvviId == null || !ids.add(copy.gvviId!)) {
+          throw Exception(changed);
+        }
+      }
+      if (copies.isEmpty) throw Exception(changed);
+      return copies;
+    }
+
+    final current = await readCopies();
+    final copies = await _enrichManageCardCopiesWithPrintingIdentity(
       client: client,
-      archive: () => client.rpc(
-        'vault_archive_one_instance_v1',
-        params: {
-          'p_vault_item_id': _trimmedOrNull(vaultItemId),
-          'p_card_print_id': cardId,
-        },
-      ),
+      copies: current,
     );
+    checkOwner();
+    final selected = await chooseCopy(List.unmodifiable(copies));
+    if (selected == null) return false;
+    if (!copies.contains(selected)) throw Exception(changed);
+    final fresh = await _enrichManageCardCopiesWithPrintingIdentity(
+      client: client,
+      copies: await readCopies(),
+    );
+    if (!fresh.any((copy) =>
+        copy.instanceId == selected.instanceId &&
+        copy.gvviId == selected.gvviId &&
+        copy.cardPrintingId == selected.cardPrintingId &&
+        copy.isGraded == selected.isGraded &&
+        copy.grader == selected.grader &&
+        copy.grade == selected.grade &&
+        copy.certNumber == selected.certNumber &&
+        copy.conditionLabel == selected.conditionLabel)) {
+      throw Exception(changed);
+    }
+    checkOwner();
+    await VaultGvviService.archiveExactCopy(
+      client: client,
+      instanceId: selected.instanceId,
+    );
+    return true;
   }
 
   static Future<void> archiveAllVaultItems({

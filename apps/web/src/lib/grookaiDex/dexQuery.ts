@@ -29,7 +29,13 @@ export function buildGrookaiDexSpeciesSearchFilter(searchQuery: string) {
     normalizedQuery.replace(/^#/, ""),
     10,
   );
-  if (Number.isInteger(numericSearch) && numericSearch > 0) {
+  if (
+    searchQuery.trim().length <= 64 &&
+    /^#?[0-9]+$/.test(searchQuery.trim()) &&
+    numericSearch <= 2147483647 &&
+    Number.isInteger(numericSearch) &&
+    numericSearch > 0
+  ) {
     clauses.push(`national_dex_number.eq.${numericSearch}`);
   }
   return clauses.join(",");

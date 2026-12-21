@@ -12,7 +12,7 @@ import s from "./SalesDesk.module.css";
 
 type Printing = { id: string; finish_label: string; printing_gv_id: string };
 type Card = { id: string; name: string; set_code?: string; number?: string; image?: string | null; printings?: Printing[] };
-type Line = { id: string; cardId: string; printingId: string; description: string; condition: string; image?: string | null; referenceMinor: number | null; allocatedMinor: number };
+type Line = { id: string; cardId: string; printingId: string; description: string; condition: string; image?: string | null; reference: string; allocated: string };
 
 const blankSeller = { name: "", email: "", phone: "", wants: "", notes: "" };
 
@@ -89,7 +89,15 @@ function PurchaseDesk({ owner }: { owner: string }) {
     return () => { live = false; disabled.current = true; subscription.unsubscribe(); window.removeEventListener("storage", changed); };
   }, [key, owner]);
   const totalMinor = minor(total) ?? 0;
-  const allocations = useMemo(() => allocationPreview(totalMinor, lines, mode), [totalMinor, lines, mode]);
+  // Preserve incomplete decimal text while editing. Only parsed cents reach a purchase.
+  const amounts = useMemo(() => lines.map(line => ({
+    referenceMinor: line.reference === "" ? null : minor(line.reference),
+    allocatedMinor: line.allocated === "" ? 0 : minor(line.allocated),
+  })), [lines]);
+  const badReference = (index: number) => lines[index].reference !== "" && !amounts[index].referenceMinor;
+  const invalidAmount = amounts.some((amount, index) =>
+    badReference(index) || (mode === "manual" && amount.allocatedMinor === null));
+  const allocations = useMemo(() => allocationPreview(totalMinor, amounts, mode), [totalMinor, amounts, mode]);
   const allocatedTotal = allocations.reduce((sum, value) => sum + value, 0);
 
   function changeSearch(nextQuery: string, nextGame: string) {
@@ -123,19 +131,24 @@ function PurchaseDesk({ owner }: { owner: string }) {
   }, [searchKey]);
 
   function choose(card: Card) {
-    setSelected(card); setPrintingId(card.printings?.[0]?.id ?? ""); setCondition("NM"); setError("");
+    setSelected(card); setPrintingId(card.printings?.length === 1 ? card.printings[0].id : ""); setCondition("NM"); setError("");
   }
   function addLine() {
     if (!selected || !printingId) { setError("Choose the exact printing/finish before adding the copy."); return; }
     if (lines.length >= 50) { setError("A purchase can contain up to 50 exact copies."); return; }
     const printing = selected.printings?.find(item => item.id === printingId);
     if (!printing) { setError("That printing is no longer available. Search again."); return; }
-    setLines(current => [...current, { id: crypto.randomUUID(), cardId: selected.id, printingId, description: `${selected.name} · ${printing.printing_gv_id} · ${condition}`, condition, image: selected.image, referenceMinor: null, allocatedMinor: 0 }]);
+    setLines(current => [...current, { id: crypto.randomUUID(), cardId: selected.id, printingId, description: `${selected.name} · ${printing.printing_gv_id} · ${condition}`, condition, image: selected.image, reference: "", allocated: "" }]);
     setSelected(null);
+    setError("");
   }
   async function submit() {
     if (disabled.current || !journal || stale || submitting.current || receipt) return;
     if (!journal.request && !lines.length) { setError("Add at least one exact card copy."); return; }
+    if (!journal.request && invalidAmount) {
+      setError("Correct the highlighted amounts before recording this purchase.");
+      return;
+    }
     if (!journal.request && (!totalMinor || allocatedTotal !== totalMinor)) {
       setError("Enter the total paid. The allocation must reconcile exactly to that total.");
       return;
@@ -146,7 +159,7 @@ function PurchaseDesk({ owner }: { owner: string }) {
     try {
       const request = journal.request ?? purchaseRequest({
         storeName: storeName.trim() || "grookai vault",
-        items: lines.map((line, index) => ({ description: line.description, quantity: 1, unitMinor: allocations[index], referenceMinor: line.referenceMinor, rateBps: line.referenceMinor == null ? null : 10000, cardId: line.cardId, printingId: line.printingId, condition: line.condition, addToVault: true })),
+        items: lines.map((line, index) => ({ description: line.description, quantity: 1, unitMinor: allocations[index], referenceMinor: amounts[index].referenceMinor, rateBps: amounts[index].referenceMinor == null ? null : 10000, cardId: line.cardId, printingId: line.printingId, condition: line.condition, addToVault: true })),
         payments: [{ method, amountMinor: totalMinor, tenderedMinor: totalMinor }], note, customerId: null, customer: seller, confirmed: true,
       }, crypto.randomUUID());
       await navigator.locks.request(key, async () => {
@@ -198,7 +211,9 @@ function PurchaseDesk({ owner }: { owner: string }) {
               printingId: line.printingId, condition: line.condition, referenceMinor: line.referenceMinor,
               allocatedMinor: line.unitMinor };
           });
-          setLines(restored);
+          setLines(restored.map(({ referenceMinor, allocatedMinor, ...copy }) => ({
+            ...copy, reference: referenceMinor === null ? "" : money(referenceMinor), allocated: money(allocatedMinor),
+          })));
           setTotal(money(restored.reduce((sum, item) => sum + item.allocatedMinor, 0)));
           setMode("manual");
           setSeller({ ...cart.customer });
@@ -250,14 +265,22 @@ function PurchaseDesk({ owner }: { owner: string }) {
       <aside className={s.cart} aria-label="Purchase batch">
         <h2>Purchase batch</h2><p className={s.muted}>Add up to 50 exact cards. The total is allocated in cents and must reconcile exactly.</p>
         {selected && <section className={s.editor}><h3>{selected.name}</h3><label>Exact printing<select value={printingId} onChange={event => setPrintingId(event.target.value)}><option value="">Choose printing / finish</option>{selected.printings?.map(printing => <option key={printing.id} value={printing.id}>{printing.finish_label} · {printing.printing_gv_id}</option>)}</select></label><label>Condition<select value={condition} onChange={event => setCondition(event.target.value)}>{conditions.map(value => <option key={value}>{value}</option>)}</select></label><button className={s.primary} onClick={addLine}><Plus size={16}/> Add exact copy</button></section>}
-        <div className={s.lines}>{lines.map((line, index) => <div className={s.line} key={line.id}>{line.image && <Image unoptimized width={80} height={110} src={line.image} alt=""/>}<div><strong>{line.description}</strong><small>GVVI assigned when recorded</small><label>Reference value (optional)<input inputMode="decimal" value={line.referenceMinor == null ? "" : money(line.referenceMinor)} onChange={event => { const value = event.target.value.trim(); setLines(current => current.map(item => item.id === line.id ? { ...item, referenceMinor: value ? minor(value) : null } : item)); }}/></label>{mode === "manual" && <label>Allocated COG<input inputMode="decimal" value={line.allocatedMinor ? money(line.allocatedMinor) : ""} onChange={event => { const value = minor(event.target.value) ?? 0; setLines(current => current.map(item => item.id === line.id ? { ...item, allocatedMinor: value } : item)); }}/></label>}<strong>${money(allocations[index] ?? 0)} COG</strong></div><button aria-label={`Remove ${line.description}`} onClick={() => setLines(current => current.filter(item => item.id !== line.id))}><Trash2 size={16}/></button></div>)}</div>
+        <div className={s.lines}>{lines.map((line, index) => <div className={s.line} key={line.id}>{line.image && <Image unoptimized width={80} height={110} src={line.image} alt=""/>}<div><strong>{line.description}</strong><small>GVVI assigned when recorded</small><label>Reference value (optional)<input inputMode="decimal" value={line.reference} aria-describedby={badReference(index) ? `reference-${line.id}` : undefined} aria-invalid={badReference(index)} onChange={event => {
+            const reference = event.target.value;
+            setLines(current => current.map(item => item.id === line.id ? { ...item, reference } : item));
+          }}/></label>
+          {badReference(index) && <small id={`reference-${line.id}`}>Enter a positive reference with up to two decimal places, or leave it blank.</small>}{mode === "manual" && <><label>Allocated COG<input inputMode="decimal" value={line.allocated} aria-describedby={amounts[index].allocatedMinor === null ? `allocated-${line.id}` : undefined} aria-invalid={amounts[index].allocatedMinor === null} onChange={event => {
+            const allocated = event.target.value;
+            setLines(current => current.map(item => item.id === line.id ? { ...item, allocated } : item));
+          }}/></label>
+          {amounts[index].allocatedMinor === null && <small id={`allocated-${line.id}`}>Enter a cost with up to two decimal places.</small>}</>}<strong>${money(allocations[index] ?? 0)} COG</strong></div><button aria-label={`Remove ${line.description}`} onClick={() => setLines(current => current.filter(item => item.id !== line.id))}><Trash2 size={16}/></button></div>)}</div>
         <label>Total paid (USD)<input inputMode="decimal" placeholder="300.00" value={total} onChange={event => setTotal(event.target.value)}/></label>
         <label>Allocation<select value={mode} onChange={event => setMode(event.target.value as typeof mode)}><option value="equal_split">Equal split across exact copies</option><option value="weighted_reference">Weighted by reference value</option><option value="manual">Manual per-copy COG</option></select></label>
         {mode === "manual" && <p className={s.muted}>Manual mode uses each line’s COG shown above; enter a reference value only for audit context. Equal split is recommended for a lot purchase.</p>}
         <label>Seller / source<input value={seller.name} placeholder="Seller name (optional)" onChange={event => setSeller({ ...seller, name: event.target.value })}/></label><label>Payment method<select value={method} onChange={event => setMethod(event.target.value)}><option>Cash</option><option>Card (external terminal)</option><option>Bank / payment app</option><option>Other</option></select></label><label>Receipt note<textarea maxLength={500} value={note} onChange={event => setNote(event.target.value)}/></label>
         <dl><dt>Exact copies</dt><dd>{lines.length}</dd><dt>Total paid</dt><dd>${money(totalMinor)}</dd><dt>Allocated COG</dt><dd>${money(allocatedTotal)}</dd></dl>
         <p className={s.muted}>Record only after receiving the cards and completing the payout.</p>
-        <button className={s.primary} disabled={busy || !lines.length || allocatedTotal !== totalMinor || !totalMinor} onClick={() => void submit()}>{busy ? "Recording…" : "Record purchase"}</button>
+        <button className={s.primary} disabled={busy || invalidAmount || !lines.length || allocatedTotal !== totalMinor || !totalMinor} onClick={() => void submit()}>{busy ? "Recording…" : "Record purchase"}</button>
       </aside>
     </div></fieldset>}
   </main>;

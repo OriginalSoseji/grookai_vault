@@ -79,8 +79,9 @@ class _IntakeItemEditorState extends State<IntakeItemEditor> {
       if (c.batch.copyCount - item.quantity + count > 500) {
         throw StateError('A batch supports up to 500 copies.');
       }
+      final manualTotalCents = parseIntakeMoney(cost.text);
       item.quantity = count;
-      item.manualTotalCents = parseIntakeMoney(cost.text);
+      item.manualTotalCents = manualTotalCents;
       item.notes = notes.text.trim();
       item.state = 'confirmed';
       await c.changed();

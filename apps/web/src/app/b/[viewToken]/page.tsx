@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import PageSection from "@/components/layout/PageSection";
 import { BinderPublicView } from "@/components/binders/BinderViews";
-import { BinderConnectivityBoundary } from "@/components/binders/BinderOfflineBanner";
+import { BinderConnectivityBoundary, BinderViewRefresh } from "@/components/binders/BinderOfflineBanner";
 import { getOptionalServerUser } from "@/lib/auth/requireServerUser";
 import { getBinderFeatureFlags } from "@/lib/binders/featureFlags";
 import { BinderRpcError, getBinderViewLinkDetail } from "@/lib/binders/rpc";
@@ -42,6 +42,7 @@ export default async function BinderViewLinkPage(
     return (
       <div className="space-y-6 py-6">
         <BinderConnectivityBoundary loadedAt={new Date().toISOString()}>
+          <BinderViewRefresh />
         <div
           role="note"
           className="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950"
